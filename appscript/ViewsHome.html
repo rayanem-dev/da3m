@@ -23,7 +23,7 @@ VIEWS.home = { fn: function (box) {
   if (S.user.role === 'owner') return VIEWS.ownerHome.fn(box);
   return call('dashboard').then(function (d) {
     var u = S.user; var hour = new Date().getHours(); var greet = hour < 12 ? t('Bonjour') : hour < 18 ? t('Bon après-midi') : t('Bonsoir');
-    add(box, h('div', { class: 'hero mb' }, h('div', { class: 'star' }, ic('star')), h('h1', null, greet + ', ' + firstName(u.nom) + ' 👋'), h('p', null, fmtDay(d.today) + ' — ' + (S.boot.ecole.nom || ''))));
+    add(box, h('div', { class: 'hero mb' }, h('div', { class: 'star' }, ic('star')), h('h1', null, greet + (S.lang === 'ar' ? '، ' : ', ') + firstName(u.nom) + ' 👋'), h('p', null, fmtDay(d.today) + ' — ' + (S.boot.ecole.nom || ''))));
     if (d.licence) add(box, h('div', { class: 'alert ' + (d.licence.jours < 0 ? 'bad' : 'warn') }, ic('shield'), h('div', { class: 'grow' }, d.licence.jours < 0 ? t('Votre licence a expiré. Contactez l\'éditeur.') : t('Votre licence expire dans {n} jour(s).', { n: d.licence.jours }))));
     if (isStaff()) {
       var k = h('div', { class: 'grid g4 mb mt' });

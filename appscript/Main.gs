@@ -168,6 +168,8 @@ var HANDLERS = {
   files: { roles: ALL, fn: function (u, a) { return Files.list(u, a[0]); } },
   fileDownload: { roles: ALL, fn: function (u, a) { return Files.download(u, a[0]); } },
   fileRemove: { roles: ['prof', 'admin', 'secretaire'], write: true, fn: function (u, a) { return Files.remove(u, a[0]); } },
+  exportData: { roles: STAFF, fn: function (u, a) { return Archive.exportData(u, a[0]); } },
+  promoteLevels: { roles: ['admin'], write: true, fn: function (u) { return Archive.promote(u); } },
   // ----- maintenance manuelle (direction) -----
   rappelsRun: { roles: ['admin'], write: true, fn: function () { return Notify.tick(); } },
   syncBilling: { roles: STAFF, write: true, fn: function (u) { Users.require_(u, 'paiements'); Seances.generateAll(); Billing.sync({}); return true; } }

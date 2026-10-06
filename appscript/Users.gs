@@ -19,7 +19,7 @@ var Users = (function () {
   function lang(u) { return CFG.LANGUES.indexOf(u.langue) >= 0 ? u.langue : (Params.get().langue || 'fr'); }
   function inviteText(u, password) {
     var p = Params.get(); var code = Store.tenantCode(); var l = lang(u); var link = Tenants.lien(code);
-    var ident = u.email || u.tel;
+    var ident = u.email || (u.tel ? '0' + u.tel : '');
     var T = {
       fr: 'Bonjour ' + u.nom + ',\nVotre espace « ' + p.nom + ' » est prêt sur da3m.\nLien : ' + link + '\nCode école : ' + code + '\nIdentifiant : ' + ident + '\nMot de passe provisoire : ' + password + '\n(à changer à la première connexion)',
       ar: 'مرحبا ' + u.nom + '،\nفضاؤكم في « ' + p.nom + ' » جاهز على da3m.\nالرابط: ' + link + '\nرمز المدرسة: ' + code + '\nالمعرّف: ' + ident + '\nكلمة السر المؤقتة: ' + password + '\n(يُرجى تغييرها عند أول دخول)',

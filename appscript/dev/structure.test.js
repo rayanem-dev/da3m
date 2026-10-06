@@ -11,8 +11,8 @@ test('files.json liste exactement les fichiers du projet Apps Script', () => {
 
 test('chaque script de l’interface a une syntaxe valide', () => {
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html') && x !== 'Index.html' && x !== 'Style.html')) {
-    const src = fs.readFileSync(path.join(DIR, f), 'utf8'); const m = /<script>([\s\S]*)<\/script>/.exec(src);
-    assert.ok(m, f + ' : pas de script'); assert.doesNotThrow(() => new vm.Script(m[1], { filename: f }), f);
+    const src = fs.readFileSync(path.join(DIR, f), 'utf8'); const blocks = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    assert.ok(blocks.length, f + ' : pas de script'); blocks.forEach((m, i) => assert.doesNotThrow(() => new vm.Script(m[1], { filename: f + '#' + i }), f));
   }
 });
 

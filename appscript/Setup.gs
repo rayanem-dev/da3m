@@ -34,3 +34,17 @@ var Setup = (function () {
   }
   return { repairStructure: repairStructure, seedSchool: seedSchool, install: install };
 })();
+
+// ----- Menu du classeur principal (script lié à la feuille) -----
+function onOpen() {
+  try { SpreadsheetApp.getUi().createMenu('da3m').addItem('Installer / mettre à jour la structure', 'installDa3m').addItem('Activer les rappels automatiques', 'activerRappels').addToUi(); } catch (e) { /* hors classeur */ }
+}
+// À lancer une fois depuis l'éditeur : renseignez d'abord OWNER_EMAIL et OWNER_PASSWORD (Paramètres du projet → Propriétés du script).
+function installDa3m() {
+  var p = PropertiesService.getScriptProperties(); var email = p.getProperty('OWNER_EMAIL'); var pw = p.getProperty('OWNER_PASSWORD');
+  if (!email || !pw) throw new Error('Renseignez OWNER_EMAIL et OWNER_PASSWORD dans Paramètres du projet → Propriétés du script, puis relancez.');
+  Setup.install(email, pw, p.getProperty('OWNER_NAME') || 'Éditeur'); p.deleteProperty('OWNER_PASSWORD'); // le mot de passe n'est conservé que sous forme d'empreinte
+  if (!p.getProperty('OWNER_EMAILS')) p.setProperty('OWNER_EMAILS', email);
+  Logger.log('da3m installé. Connectez-vous avec le code ADMIN et ' + email + '.');
+}
+function activerRappels() { if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'tickAll'; })) ScriptApp.newTrigger('tickAll').timeBased().everyMinutes(15).create(); }

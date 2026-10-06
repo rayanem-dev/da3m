@@ -303,3 +303,15 @@ test('demande du prof (annuler) validée par la direction', () => {
   ok(app.call(s.admin, 'demandeRepondre', d.id, true, 'OK'));
   assert.strictEqual(ok(app.call(nadia, 'calendar', '2026-10-06', '2026-10-12')).seances.find((x) => x.id === sc.id).statut, 'annulee');
 });
+
+test('exports CSV, passage de fin d’année et archivage', () => {
+  const { app, s } = fresh();
+  const ex = ok(app.call(s.admin, 'exportData', 'eleves')); assert.strictEqual(ex.rows[0][0], 'Nom'); assert.strictEqual(ex.rows.length, 7);
+  assert.ok(ok(app.call(s.admin, 'exportData', 'echeances')).rows.length > 1);
+  fail(app.call(login(app, 'karim@amal.dz', 'demo1234'), 'exportData', 'eleves'), /refusé/);
+  const r = ok(app.call(s.admin, 'promoteLevels')); assert.ok(r.passes >= 1);
+  const els = ok(app.call(s.admin, 'eleves'));
+  assert.ok(els.some((e) => e.niveau === '3AM')); // 2AM -> 3AM ; 3AS (dernier niveau) -> archivé
+  assert.ok(r.archives >= 1); assert.ok(ok(app.call(s.admin, 'eleves')).filter((e) => e.actif !== '1').length >= 1);
+  fail(app.call(s.secr.id ? login(app, 'lina@amal.dz', 'demo1234') : null, 'promoteLevels'), /refusé/);
+});

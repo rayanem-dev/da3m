@@ -5,7 +5,7 @@ const vm = require('vm');
 const { makeEnv } = require('./mock');
 
 const DIR = path.join(__dirname, '..');
-const ORDER = ['Config', 'Dates', 'Format', 'Store', 'Params', 'Tenants', 'Auth', 'Users', 'Catalog', 'Students', 'Groups', 'Seances', 'Presences', 'Billing', 'Notify', 'Annonces', 'Messages', 'Suivi', 'Files', 'Accounting', 'Ical', 'Prospects', 'Setup', 'Main'];
+const ORDER = ['Config', 'Dates', 'Format', 'Store', 'Params', 'Tenants', 'Auth', 'Users', 'Catalog', 'Students', 'Groups', 'Seances', 'Presences', 'Billing', 'Notify', 'Annonces', 'Messages', 'Suivi', 'Files', 'Accounting', 'Ical', 'Prospects', 'Archive', 'Setup', 'Main'];
 
 function loadApp(order) {
   const { env, globals } = makeEnv();

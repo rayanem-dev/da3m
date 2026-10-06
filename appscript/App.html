@@ -21,6 +21,7 @@ function setLang(l, silent) {
   document.documentElement.lang = l; document.body.dir = l === 'ar' ? 'rtl' : 'ltr'; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   store.set('d3-lang', l);
   if (!silent) { try { window.parent.postMessage({ d3Lang: l }, '*'); } catch (e) { /* ignore */ } }
+  if (S.user && S.boot && $('#shell')) { buildShell(); render(); }
 }
 function langStored() { return store.get('d3-lang') || ''; }
 var LOC = { fr: 'fr-DZ', ar: 'ar-DZ-u-nu-latn', en: 'en-GB' };
@@ -66,7 +67,7 @@ function weekStart(s) { var d = pdate(s); d.setDate(d.getDate() - d.getDay()); r
 function fmtDate(s, o) { if (!s) return ''; return new Intl.DateTimeFormat(LOC[S.lang], o || { day: 'numeric', month: 'short', year: 'numeric' }).format(pdate(s.slice(0, 10))); }
 function fmtDay(s) { return new Intl.DateTimeFormat(LOC[S.lang], { weekday: 'long', day: 'numeric', month: 'long' }).format(pdate(s)); }
 function fmtMonth(k) { return new Intl.DateTimeFormat(LOC[S.lang], { month: 'long', year: 'numeric' }).format(pdate(k + '-01')); }
-function money(n) { n = Math.round(Number(n) || 0); var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (n < 0 ? '-' : '') + s + ' DA'; }
+function money(n) { n = Math.round(Number(n) || 0); var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (n < 0 ? '-' : '') + s + ' ' + (S.lang === 'ar' ? 'دج' : 'DA'); }
 function monthKey(s) { return s.slice(0, 7); } function addMonths(k, n) { var p = k.split('-'); var d = new Date(Number(p[0]), Number(p[1]) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
 function initials(n) { return String(n || '?').replace(/^(M\.|Mme|Mlle|Dr)\s+/i, '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
 function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko'; }
@@ -88,7 +89,16 @@ function call(name) {
 }
 function tr(msg) { var d = DICT[S.lang]; msg = String(msg || ''); if (d && d[msg]) return d[msg]; var m; // messages dynamiques : « Groupe complet (x/y) »
   if ((m = /^Groupe complet \((\d+)\/(\d+)\)$/.exec(msg)) && d && d['Groupe complet ({a}/{b})']) return d['Groupe complet ({a}/{b})'].replace('{a}', m[1]).replace('{b}', m[2]); return msg; }
-function guard(promise, btn) { if (btn) btn.disabled = true; return promise.catch(function (e) { toast(e.message, 'bad'); throw e; }).then(function (r) { if (btn) btn.disabled = false; return r; }, function (e) { if (btn) btn.disabled = false; throw e; }); }
+// Exécute une action : bouton désactivé pendant l'appel ; en cas d'erreur, message affiché et la suite de la chaîne est abandonnée
+// (sauf les erreurs « à décider » CONFLICT / FULL, relancées pour que l'appelant propose de forcer).
+function guard(promise, btn) {
+  if (btn) btn.disabled = true;
+  return promise.then(function (r) { if (btn) btn.disabled = false; return r; }, function (e) {
+    if (btn) btn.disabled = false;
+    if (e && (e.code === 'CONFLICT' || e.code === 'FULL')) throw e;
+    toast(e && e.message || 'Erreur', 'bad'); return new Promise(function () { /* chaîne abandonnée */ });
+  });
+}
 function toast(msg, kind) { var box = $('#toast'); if (!box) return; var d = h('div', { class: kind || '' }, msg); box.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, kind === 'bad' ? 5000 : 2800); }
 
 /* ---------- fenêtres ---------- */
@@ -215,6 +225,7 @@ function startApp() {
 function refreshBadges() { if (!S.user || S.user.role === 'owner') return; call('boot').then(function (b) { var changed = b.non_lues !== S.boot.non_lues || b.messages_non_lus !== S.boot.messages_non_lus; S.boot.non_lues = b.non_lues; S.boot.messages_non_lus = b.messages_non_lus; if (changed) paintBadges(); }).catch(function () { /* silencieux */ }); }
 function paintBadges() { var bell = $('#bell-dot'); if (bell) { bell.textContent = S.boot.non_lues; bell.hidden = !S.boot.non_lues; } document.querySelectorAll('[data-badge="messages"]').forEach(function (d) { d.textContent = S.boot.messages_non_lus; d.hidden = !S.boot.messages_non_lus; }); }
 function buildShell() {
+  if (S.tab && S.tab.parentNode) S.tab.parentNode.removeChild(S.tab);
   document.body.classList.add('in'); var u = S.user; var items = navFor(u); var eco = S.boot.ecole; var root = $('#root'); var isOwner = u.role === 'owner';
   var side = h('nav', { id: 'side', class: 'nav', 'aria-label': 'Menu' }, h('div', { class: 'brand' }, h('img', { src: eco.logo || LOGO_URL(), alt: '' }), h('div', null, h('b', null, isOwner ? 'da3m' : eco.nom), h('small', null, isOwner ? t('Console éditeur') : roleLabel(u.role)))),
     items.map(function (it) { return h('a', { 'data-r': it[0], onclick: function () { S.stack = []; go(it[0], {}, true); } }, ic(it[1]), t(it[2]), it[0] === 'messages' ? h('span', { class: 'dot', 'data-badge': 'messages', hidden: !S.boot.messages_non_lus }, S.boot.messages_non_lus) : null); }),
