@@ -333,8 +333,8 @@ body.bdp-avec-prefs { padding-bottom: 46px; } /* évite que les préférences ma
       t: function (x) { return ((LANG === 'ar' ? TXT_AR : LANG === 'en' ? TXT_EN : TXT)[x]) || x; }, surLangue: function (code) { setLang(code); } });
     LANG = BasDePage.langue();
     paint();
-    // Application installée ou lien d'invitation (?go) : ouverture directe ; sinon écran d'accueil (c'est là que le navigateur propose l'installation).
-    if (store.get('d3-code') && (standalone || /[?&]go\b/.test(location.search))) launch();
+    // Lien d'invitation (?go) : ouverture directe ; sinon l'écran d'accueil s'affiche toujours (code mémorisé, un seul bouton « Ouvrir »).
+    if (store.get('d3-code') && /[?&]go\b/.test(location.search)) launch();
   })();
   </script>
 </body>
