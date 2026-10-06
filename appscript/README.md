@@ -10,6 +10,7 @@
    echo '{"scriptId":"<ID_DU_SCRIPT>","rootDir":"."}' > .clasp.json
    ./deploy.sh new          # envoie les fichiers et crée le déploiement ; ensuite : ./deploy.sh
    ```
+   Sous **Windows (PowerShell)** : `.\deploy.ps1` (envoie le code **et** met à jour le déploiement existant : l'adresse `/exec` ne change jamais) ; `.\deploy.ps1 -New` crée un nouveau déploiement (nouvelle adresse).
    (L'ID du script : Paramètres du projet. Activez l'API Apps Script : <https://script.google.com/home/usersettings>.)
 3. Dans l'éditeur → ⚙ **Paramètres du projet → Propriétés du script**, ajoutez :
    `OWNER_EMAIL` (votre e-mail), `OWNER_PASSWORD` (≥ 6 caractères, provisoire), éventuellement `OWNER_EMAILS` (éditeurs ayant accès aux classeurs des écoles).
@@ -18,7 +19,7 @@
 6. Connectez-vous (code **ADMIN**, votre e-mail) → **Réglages → Activer les rappels automatiques** (déclencheur toutes les 15 min : rappels la veille et 1 h avant, relances de paiement, génération des séances).
 7. **Écoles → Nouvelle école** : le directeur reçoit un e-mail d'invitation (et vous obtenez le message à transmettre par WhatsApp / SMS).
 
-**Mises à jour** : `git pull` puis `./deploy.sh` (l'adresse `/exec` ne change pas ; les données ne sont pas touchées). Les colonnes ajoutées par une nouvelle version sont créées au besoin (`Setup.repairStructure`).
+**Mises à jour** : `git pull` puis `.\deploy.ps1` (Windows) ou `./deploy.sh` (l'adresse `/exec` ne change pas ; les données ne sont pas touchées). Les colonnes ajoutées par une nouvelle version sont créées au besoin (`Setup.repairStructure`).
 
 ## Limites Google à connaître
 
