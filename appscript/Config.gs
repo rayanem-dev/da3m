@@ -2,9 +2,9 @@
 var CFG = {
   EDITEUR: 'Rayane M.', // éditeur du logiciel
   CODE_EDITEUR: 'ADMIN', // code réservé : console de l'éditeur (gestion des écoles)
-  APP_SHELL_URL: 'https://rayanem-dev.github.io/da3m/', // page d'accueil installable (liens d'invitation ?c=CODE)
+  APP_SHELL_URL: 'https://rayanem-dev.github.io/da3m-site/', // page d'accueil installable (liens d'invitation ?c=CODE)
   COPYRIGHT: '© 2026 Rayane M. — Tous droits réservés',
-  VERSION: '2026.10.06.2',
+  VERSION: '2026.10.06.3',
   TABLES: {
     Params: ['cle', 'valeur'],
     Users: ['id', 'nom', 'email', 'tel', 'role', 'droits', 'actif', 'password_hash', 'salt', 'cree_le', 'mode_paie', 'taux', 'notif_off', 'langue', 'ical', 'note', 'invite'],
