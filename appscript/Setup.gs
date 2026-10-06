@@ -48,3 +48,11 @@ function installDa3m() {
   Logger.log('da3m installé. Connectez-vous avec le code ADMIN et ' + email + '.');
 }
 function activerRappels() { if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'tickAll'; })) ScriptApp.newTrigger('tickAll').timeBased().everyMinutes(15).create(); }
+
+// Test d'envoi d'e-mail : à lancer depuis l'éditeur Apps Script (journal d'exécution). Envoie un message à OWNER_EMAIL et affiche le quota restant.
+function testerEmail() {
+  var to = PropertiesService.getScriptProperties().getProperty('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
+  Logger.log('Quota restant avant envoi : ' + MailApp.getRemainingDailyQuota());
+  MailApp.sendEmail({ to: to, subject: 'da3m — test d\'envoi', body: 'Si vous lisez ce message, l\'envoi d\'e-mails fonctionne. (Regardez aussi les Spams.)' });
+  Logger.log('Message envoyé à ' + to + ' depuis ' + Session.getEffectiveUser().getEmail() + '. Quota restant : ' + MailApp.getRemainingDailyQuota());
+}
