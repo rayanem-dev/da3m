@@ -57,7 +57,11 @@ var Notify = (function () {
   var ALWAYS = ['horaire_demande', 'horaire_reponse', 'licence'];
 
   function render(type, lang, ctx) { var t = T[type]; if (!t) return { t: type, b: '' }; return (t[lang] || t.fr)(ctx || {}); }
-  function mailAllowed() { return Format.allow('MAILD_' + Store.tenantCode() + '_' + Dates.today(), 90, 86400); }
+  // Quota d'e-mails : le quota réel du compte Google s'il est lisible, plus un plafond de 40 par école et par tranche de 6 h.
+  function mailAllowed() {
+    try { if (MailApp.getRemainingDailyQuota() < 10) return false; } catch (e) { /* quota illisible : plafond local seul */ }
+    return Format.allow('MAILD_' + Store.tenantCode() + '_' + Dates.today() + '_' + Math.floor(Number(Dates.now().slice(11, 13)) / 6), 40, 21600);
+  }
 
   // Envoie la notification à chaque utilisateur (boîte + e-mail), en respectant les réglages de l'école et les préférences.
   function toUsers(ids, type, ctx, opts) {
@@ -126,11 +130,11 @@ var Notify = (function () {
     var cache = CacheService.getScriptCache(); var ck = 'DAY_' + Store.tenantCode() + '_' + today;
     if (!cache.get(ck)) { // une fois par jour : séances, échéances, licence
       out.generees = Seances.generateAll(); Billing.sync({});
-      cache.put(ck, '1', 86400);
+      cache.put(ck, '1', 21600);
     }
     var rk = 'REL_' + Store.tenantCode() + '_' + today;
     if (hm >= '08:00' && !cache.get(rk)) {
-      out.relances = Billing.relances(); cache.put(rk, '1', 86400);
+      out.relances = Billing.relances(); cache.put(rk, '1', 21600);
       var lic = Tenants.licenceAlerte();
       if (lic) toUsers(Users.list().filter(function (u) { return u.role === 'admin' && u.actif === '1'; }).map(function (u) { return u.id; }), 'licence', { j: lic.jours }, { cle: 'lic_' + today });
     }

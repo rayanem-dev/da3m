@@ -27,7 +27,7 @@ var Params = (function () {
     Object.keys(patch || {}).forEach(function (k) {
       if (!(k in DEFAULTS)) return;
       var v = patch[k]; v = v == null ? '' : String(v);
-      if (k === 'logo' && v.length > 45000) throw httpErr_('Logo trop volumineux');
+      if (k === 'logo') { if (v.length > 45000) throw httpErr_('Logo trop volumineux'); if (v && !/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v)) throw httpErr_('Logo invalide'); }
       if (k === 'theme' && !Themes.has(v)) throw httpErr_('Thème inconnu');
       if (k === 'langue' && CFG.LANGUES.indexOf(v) < 0) throw httpErr_('Langue inconnue');
       if (k === 'absence_regle' && ['compte', 'justifiee_credit', 'jamais'].indexOf(v) < 0) throw httpErr_("Règle d'absence inconnue");

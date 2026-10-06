@@ -2,3 +2,4 @@ node_modules/
 .clasp.json
 .deployment-id
 *.log
+__pycache__/

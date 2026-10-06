@@ -10,7 +10,7 @@ var Format = (function () {
   function allow(key, max, seconds) {
     var cache = CacheService.getScriptCache(); var n = Number(cache.get(key) || 0);
     if (n >= max) return false;
-    cache.put(key, String(n + 1), seconds); return true;
+    cache.put(key, String(n + 1), Math.min(seconds, 21600)); return true; // CacheService : 6 heures au maximum
   }
   function clip(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]+/g, ' ').trim().slice(0, n); }
   function email(v) { v = String(v || '').trim().toLowerCase(); return /^\S+@\S+\.\S+$/.test(v) ? v : ''; }

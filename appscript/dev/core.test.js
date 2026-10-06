@@ -315,3 +315,11 @@ test('exports CSV, passage de fin d’année et archivage', () => {
   assert.ok(r.archives >= 1); assert.ok(ok(app.call(s.admin, 'eleves')).filter((e) => e.actif !== '1').length >= 1);
   fail(app.call(s.secr.id ? login(app, 'lina@amal.dz', 'demo1234') : null, 'promoteLevels'), /refusé/);
 });
+
+test('logo : seuls les formats image sûrs sont acceptés (pas de SVG ni de script)', () => {
+  const { app, s } = fresh();
+  fail(app.call(s.admin, 'paramsSet', { logo: 'javascript:alert(1)' }), /invalide/);
+  fail(app.call(s.admin, 'paramsSet', { logo: 'data:image/svg+xml;base64,PHN2Zz4=' }), /invalide/);
+  ok(app.call(s.admin, 'paramsSet', { logo: 'data:image/png;base64,iVBORw0KGgo=' }));
+  assert.match(ok(app.call(null, 'appInfo', 'AMAL')).ecole.logo, /^data:image\/png/);
+});
