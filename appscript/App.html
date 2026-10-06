@@ -35,7 +35,7 @@ function mountFooter() {
   if (!window.BasDePage) return; var owner = !!(S.user && S.user.role === 'owner'); var shell = (S.boot && S.boot.shell) || (S.info && S.info.shell) || '';
   BasDePage.monter({ cle: 'd3', nom: t('Propulsé par') + ' da3m', version: (S.boot && S.boot.version) || (S.info && S.info.version) || '', copyright: (S.boot && S.boot.copyright) || (S.info && S.info.copyright) || '© 2026 Rayane M. — Tous droits réservés',
     comparer: owner && shell ? { urlSite: shell + 'version.json' } : null,
-    liens: shell ? [{ label: 'Confidentialité', href: shell + 'confidentialite.html', surClic: function () { window.open(shell + 'confidentialite.html', '_blank', 'noopener'); } }] : [],
+    liens: shell ? [{ label: 'Confidentialité', href: shell + 'confidentialite.html', surClic: function () { window.open(shell + 'confidentialite.html?l=' + S.lang, '_blank', 'noopener'); } }] : [],
     actualiser: function () { if (S.user) render(); else loadInfo().then(function () { showLogin(); }); },
     langue: S.lang, t: function (x) { return t(x); }, surLangue: function (code) { setLang(code, false, true); if (!S.user) showLogin(); } });
 }
