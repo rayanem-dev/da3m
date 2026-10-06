@@ -4,12 +4,12 @@
 <style>
 body{font:16px/1.7 system-ui,'Segoe UI','Noto Sans Arabic',sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 60px;color:#1b2233;background:#F5F1E6}
 h1{color:#0E1B40}h2{margin-top:1.6em;color:#1F3470;font-size:1.1rem}a{color:#1F3470}
-.langs{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}.langs a{padding:4px 12px;border:1px solid #d9d3c0;border-radius:16px;text-decoration:none;font-size:.85rem;background:#fff}.langs a.on{background:#1F3470;color:#fff;border-color:#1F3470}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.back{padding:6px 14px;border:1px solid #d9d3c0;border-radius:16px;text-decoration:none;font-size:.9rem;background:#fff;font-weight:600}.langs{display:flex;gap:8px;justify-content:flex-end}.langs a{padding:4px 12px;border:1px solid #d9d3c0;border-radius:16px;text-decoration:none;font-size:.85rem;background:#fff}.langs a.on{background:#1F3470;color:#fff;border-color:#1F3470}
 section[hidden]{display:none}
-@media (prefers-color-scheme:dark){body{background:#0b1020;color:#e9ecf5}h1{color:#E8B84A}h2{color:#9fb4ff}a{color:#E8B84A}.langs a{background:#151c33;border-color:#263055}.langs a.on{background:#E8B84A;color:#3a2a05;border-color:#E8B84A}}
+@media (prefers-color-scheme:dark){body{background:#0b1020;color:#e9ecf5}h1{color:#E8B84A}h2{color:#9fb4ff}a{color:#E8B84A}.langs a{background:#151c33;border-color:#263055}.langs a.on{background:#E8B84A;color:#3a2a05;border-color:#E8B84A}.back{background:#151c33;border-color:#263055}}
 </style></head>
 <body>
-<div class="langs"><a href="#" data-l="fr">Français</a><a href="#" data-l="ar">العربية</a><a href="#" data-l="en">English</a></div>
+<div class="top"><a href="./" id="back" class="back">← Retour</a><div class="langs"><a href="#" data-l="fr">Français</a><a href="#" data-l="ar">العربية</a><a href="#" data-l="en">English</a></div></div>
 
 <section data-l="fr">
 <h1>Confidentialité — da3m</h1>
@@ -59,9 +59,15 @@ section[hidden]{display:none}
     document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('section').forEach(function (s) { s.hidden = s.getAttribute('data-l') !== l; });
     document.querySelectorAll('.langs a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-l') === l); });
+    document.getElementById('back').textContent = ({ fr: '← Retour', ar: 'رجوع →', en: '← Back' })[l];
     document.title = 'da3m — ' + ({ fr: 'Confidentialité', ar: 'الخصوصية', en: 'Privacy' })[l];
   }
   document.querySelectorAll('.langs a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var l = a.getAttribute('data-l'); try { localStorage.setItem('d3-lang', l); } catch (x) { /* ignore */ } show(l); }); });
+  document.getElementById('back').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.opener) { window.close(); } else if (history.length > 1) { history.back(); } else { location.href = './'; } // onglet ouvert depuis l'appli : on le ferme ; sinon retour à la page précédente
+    setTimeout(function () { if (!window.closed) location.href = './'; }, 400);
+  });
   show(lang);
 })();
 </script>
