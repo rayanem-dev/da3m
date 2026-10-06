@@ -1,0 +1,85 @@
+<script>
+/* =====================================================================
+   Paiements (échéances, historique, relances), comptabilité, revenus du prof.
+   ===================================================================== */
+var PM = { tab: 'dus', statut: 'impayes', groupe: '', q: '', mois: '' };
+VIEWS.paiements = { fn: function (box, p) {
+  if (S.user.role === 'parent') return parentPayments(box);
+  if (p && p.tab) { PM.tab = p.tab; p.tab = null; }
+  var tabs = [['dus', t('À encaisser')], ['historique', t('Historique')], ['relances', t('Relances')]];
+  add(box, pageHead(t('Paiements'), h('button', { class: 'btn gold', onclick: function () { eleveChooser(function (e) { paySheet({ eleve_id: e.id, eleve: e.nom_complet, reste: 0, id: '' }); }); } }, ic('plus'), t('Encaisser')), t('Sessions, échéances et reçus numérotés')));
+  add(box, h('div', { class: 'tabs' }, tabs.map(function (x) { return h('a', { class: PM.tab === x[0] ? 'on' : '', onclick: function () { PM.tab = x[0]; render(); } }, x[1]); })));
+  if (PM.tab === 'dus') return call('echeances', { statut: PM.statut === 'tous' ? '' : PM.statut, groupe_id: PM.groupe }).then(function (rows) {
+    var q = h('input', { type: 'search', placeholder: t('Rechercher un élève…'), value: PM.q }); var statuts = [['impayes', t('Impayés')], ['retard', t('En retard')], ['partiel', t('Partiels')], ['a_venir', t('À venir')], ['paye', t('Payés')], ['tous', t('Tous')]];
+    var out = h('div', { class: 'card' }); var tot = h('div', { class: 'muted small mb' });
+    var paint = function () { var n = Format_norm(PM.q); var list = rows.filter(function (x) { return !n || Format_norm(x.eleve).indexOf(n) >= 0; }); var reste = list.reduce(function (a, x) { return a + x.reste; }, 0); tot.textContent = list.length + ' ' + t('échéance(s)') + ' · ' + t('Reste') + ' ' + money(reste); mount(out, list.length ? h('div', { class: 'list' }, list.slice(0, 200).map(function (x) { return echeanceRow(x, true); })) : empty(t('Aucune échéance'), 'wallet')); };
+    q.addEventListener('input', function () { PM.q = q.value; paint(); });
+    add(box, h('div', { class: 'tabs' }, statuts.map(function (x) { return h('a', { class: PM.statut === x[0] ? 'on' : '', onclick: function () { PM.statut = x[0]; render(); } }, x[1]); }))); add(box, h('div', { class: 'mb' }, q)); add(box, tot); add(box, out); paint();
+  });
+  if (PM.tab === 'historique') return call('paiements', { mois: PM.mois }).then(function (rows) {
+    var m = h('input', { type: 'month', value: PM.mois, style: 'width:auto', onchange: function () { PM.mois = m.value; render(); } });
+    var total = rows.filter(function (p) { return p.annule !== '1'; }).reduce(function (a, p) { return a + p.montant; }, 0);
+    add(box, h('div', { class: 'row mb' }, m, h('b', null, t('Total') + ' : ' + money(total)), PM.mois ? h('button', { class: 'btn ghost sm', onclick: function () { PM.mois = ''; render(); } }, t('Tous les mois')) : null));
+    add(box, h('div', { class: 'card' }, rows.length ? paymentList(rows.slice(0, 300), true, true) : empty(t('Aucun paiement'), 'wallet')));
+  });
+  if (PM.tab === 'relances') return call('echeances', { statut: 'retard' }).then(function (late) { return call('echeances', { statut: 'impaye' }).then(function (soon) {
+    return call('eleves').then(function (els) { var byId = els.reduce(function (m, e) { m[e.id] = e; return m; }, {}); var rows = late.concat(soon);
+      add(box, h('div', { class: 'alert info mb' }, ic('bell'), t("Les relances automatiques partent aux jours réglés ({j}) : notification + e-mail aux parents. Ici, relancez à la main par WhatsApp ou SMS.", { j: (S.boot.params.relance_jours || '') })));
+      var rel = function (x) { var e = byId[x.eleve_id] || {}; return t("Bonjour, rappel de l'école {ecole} : le paiement de {m} pour {e} ({g}) est attendu depuis le {d}. Merci.", { ecole: S.boot.ecole.nom, m: money(x.reste), e: x.eleve, g: x.groupe, d: fmtDate(x.debut) }); };
+      add(box, h('div', { class: 'card' }, rows.length ? h('div', { class: 'list' }, rows.map(function (x) { var e = byId[x.eleve_id] || {}; var msg = rel(x); return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:170px' }, h('b', null, x.eleve), h('div', { class: 'small muted' }, x.groupe + ' · ' + fmtDate(x.debut) + ' · ' + (e.parent_nom || ''))), h('b', null, money(x.reste)), badge(x.statut === 'retard' ? t('En retard') : t('À payer'), x.statut === 'retard' ? 'bad' : 'warn'), e.parent_tel ? [h('a', { class: 'btn ok sm', href: waLink(e.parent_tel, msg), target: '_blank', rel: 'noopener' }, ic('whats')), h('a', { class: 'btn sm', href: smsLink(e.parent_tel, msg) }, ic('sms'))] : null, h('button', { class: 'btn gold sm', onclick: function () { paySheet(x); } }, ic('money'))); })) : empty(t('Aucune relance à faire'), 'check'))); });
+  }); });
+} };
+function eleveChooser(cb) {
+  call('eleves').then(function (list) { var q = h('input', { type: 'search', placeholder: t('Rechercher un élève…') }); var out = h('div', { class: 'list', style: 'max-height:50vh;overflow:auto' }); var s;
+    var paint = function () { var n = Format_norm(q.value); mount(out, list.filter(function (e) { return !n || Format_norm(e.nom_complet + ' ' + e.parent_nom).indexOf(n) >= 0; }).slice(0, 60).map(function (e) { return h('div', { class: 'item click', onclick: function () { s.close(); cb(e); } }, h('div', { class: 'avatar', style: 'width:34px;height:34px' }, initials(e.nom_complet)), h('div', { class: 'grow' }, h('b', null, e.nom_complet), h('div', { class: 'tiny muted' }, e.parent_nom)), e.reste > 0 ? badge(money(e.reste), 'warn') : null); })); };
+    q.addEventListener('input', paint); s = sheet(t('Choisir un élève'), h('div', null, q, out)); paint(); });
+}
+function parentPayments(box) {
+  return call('echeances', {}).then(function (rows) { return call('paiements', {}).then(function (pays) {
+    var due = rows.filter(function (x) { return x.reste > 0; }).reduce(function (a, x) { return a + x.reste; }, 0); var late = rows.filter(function (x) { return x.reste > 0 && x.statut.indexOf('retard') >= 0; });
+    add(box, pageHead(t('Paiements'), null, t('Sessions, reçus et échéances de vos enfants')));
+    add(box, h('div', { class: 'grid g3 mb' }, h('div', { class: 'kpi ' + (late.length ? 'bad' : due ? '' : 'ok') }, h('small', null, t('Reste à payer')), h('b', null, money(due))), h('div', { class: 'kpi' }, h('small', null, t('Payé au total')), h('b', null, money(pays.filter(function (p) { return p.annule !== '1'; }).reduce(function (a, p) { return a + p.montant; }, 0))))));
+    add(box, h('div', { class: 'alert info mb' }, ic('wallet'), t("Le paiement se fait à l'école (espèces, virement, CCP, BaridiMob). Un reçu numéroté est généré à chaque paiement.")));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('Échéances')), rows.length ? h('div', { class: 'list' }, rows.map(function (x) { return echeanceRow(x, false); })) : empty(t('Aucune échéance'), 'wallet')));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('Historique des paiements')), pays.length ? paymentList(pays, false, true) : empty(t('Aucun paiement'), 'wallet')));
+  }); });
+}
+
+/* ---------- comptabilité ---------- */
+var CP = { mois: '' };
+VIEWS.compta = { fn: function (box) {
+  if (!CP.mois) CP.mois = todayStr().slice(0, 7);
+  return call('compta', CP.mois).then(function (c) {
+    var m = h('input', { type: 'month', value: CP.mois, style: 'width:auto', onchange: function () { CP.mois = m.value || CP.mois; render(); } });
+    add(box, pageHead(t('Comptabilité'), m, fmtMonth(CP.mois)));
+    add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Encaissé'), money(c.encaisse), 'ok'), kpi(t('Dépenses'), money(c.depenses), ''), kpi(t('Paie des profs'), money(c.paie_profs_payee) + ' / ' + money(c.paie_profs_due), ''), kpi(t('Résultat'), money(c.benefice), c.benefice >= 0 ? 'ok' : 'bad')));
+    add(box, h('div', { class: 'grid g3 mb' }, kpi(t('À encaisser (exigible)'), money(c.a_encaisser), ''), kpi(t('En retard'), money(c.en_retard) + ' (' + c.nb_retards + ')', c.en_retard > 0 ? 'bad' : 'ok')));
+    var max = Math.max.apply(null, c.serie.map(function (s) { return Math.max(s.encaisse, s.sorties); }).concat([1]));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('6 derniers mois')), h('div', { class: 'chart' }, c.serie.map(function (s) { return h('div', { class: 'b' }, h('div', null, h('i', { style: 'height:' + Math.max(2, s.encaisse / max * 100) + '%', title: money(s.encaisse) }), h('i', { class: 'o', style: 'height:' + Math.max(2, s.sorties / max * 100) + '%', title: money(s.sorties) })), h('small', null, s.mois.slice(5))); })), h('div', { class: 'row small muted' }, h('span', { style: 'color:var(--p2)' }, '■ ' + t('Encaissé')), h('span', { style: 'color:var(--a)' }, '■ ' + t('Dépenses et paie')))));
+    var modes = Object.keys(c.par_mode);
+    add(box, h('div', { class: 'grid g2' }, h('div', { class: 'card' }, h('h2', null, t('Par mode de paiement')), modes.length ? h('div', { class: 'list' }, modes.map(function (k) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, t(MODE_LABEL[k] || k)), h('b', null, money(c.par_mode[k]))); })) : empty(t('Aucun paiement'), 'wallet')),
+      h('div', { class: 'card' }, h('h2', null, t('Par groupe (échéances du mois)')), c.par_groupe.length ? h('div', { class: 'list' }, c.par_groupe.map(function (g) { var pct = g.du ? Math.round(g.paye / g.du * 100) : 0; return h('div', { class: 'item' }, h('div', { class: 'grow' }, h('div', { class: 'row sp' }, h('b', null, g.groupe), h('span', { class: 'small' }, money(g.paye) + ' / ' + money(g.du))), h('div', { class: 'bar' }, h('i', { style: 'width:' + pct + '%' })))); })) : empty(t('Aucune échéance ce mois'), 'chart'))));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('Paie des professeurs')), c.paie_profs.length ? h('div', { class: 'tablewrap' }, h('table', { class: 't' }, h('thead', null, h('tr', null, [t('Professeur'), t('Mode'), t('Séances'), t('Heures'), t('Élèves'), t('Dû'), t('Payé'), ''].map(function (x) { return h('th', null, x); }))), h('tbody', null, c.paie_profs.map(function (p) { return h('tr', null, h('td', null, h('b', null, p.nom)), h('td', { class: 'small' }, { heure: t("À l'heure"), forfait_eleve: t('Par élève'), fixe: t('Fixe'), pourcent: '%' }[p.mode] + ' ' + p.taux), h('td', { class: 'num' }, p.seances), h('td', { class: 'num' }, p.heures), h('td', { class: 'num' }, p.eleves), h('td', { class: 'num' }, h('b', null, money(p.montant))), h('td', { class: 'num' }, money(p.paye)), h('td', null, p.reste > 0 ? h('button', { class: 'btn gold sm', onclick: function () { promptBox(t('Payer {n}', { n: p.nom }), t('Montant (DA)'), p.reste, 'number').then(function (v) { if (v !== null) guard(call('payProf', { prof_id: p.prof_id, mois: CP.mois, montant: v })).then(function () { toast(t('Paiement du prof enregistré'), 'ok'); render(); }); }); } }, t('Payer')) : badge('✓', 'ok'))); })))) : empty(t('Aucun professeur'), 'users')));
+    return call('depenses', CP.mois).then(function (deps) { add(box, h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h2', null, t("Dépenses de l'école")), h('button', { class: 'btn sm', onclick: function () { depenseSheet(); } }, ic('plus'), t('Dépense'))), deps.length ? h('div', { class: 'list' }, deps.map(function (d) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, h('b', null, d.libelle), h('div', { class: 'small muted' }, d.categorie + ' · ' + fmtDate(d.date))), h('b', null, money(d.montant)), h('button', { class: 'btn ghost sm', onclick: function () { depenseSheet(d); } }, ic('edit')), h('button', { class: 'btn ghost sm', onclick: function () { confirmBox(t('Supprimer cette dépense ?'), t('Supprimer'), true).then(function (ok) { if (ok) guard(call('depenseRemove', d.id)).then(render); }); } }, ic('trash'))); })) : empty(t('Aucune dépense ce mois'), 'wallet'))); });
+  });
+} };
+function kpi(label, val, cls) { return h('div', { class: 'kpi ' + (cls || '') }, h('small', null, label), h('b', { style: 'font-size:1.2rem' }, val)); }
+function depenseSheet(d) {
+  d = d || {}; var f = makeForm([{ k: 'libelle', label: t('Libellé'), def: d.libelle, req: true, full: true }, { k: 'categorie', label: t('Catégorie'), def: d.categorie || 'Divers', ph: t('Loyer, Électricité, Matériel…') }, { k: 'montant', label: t('Montant (DA)'), type: 'number', def: d.montant, req: true }, { k: 'date', label: t('Date'), type: 'date', def: d.date || todayStr() }], {});
+  sheet(d.id ? t('Modifier la dépense') : t('Nouvelle dépense'), f.node, { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); if (d.id) v.id = d.id; guard(call('depenseSave', v), b).then(function () { close(); render(); }); } }, t('Enregistrer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+}
+
+/* ---------- revenus du prof (cumul multi-écoles) ---------- */
+var RV = { mois: '' };
+VIEWS.revenus = { fn: function (box) {
+  if (!RV.mois) RV.mois = todayStr().slice(0, 7);
+  return call('profView', RV.mois).then(function (v) {
+    var m = h('input', { type: 'month', value: RV.mois, style: 'width:auto', onchange: function () { RV.mois = m.value || RV.mois; render(); } });
+    add(box, pageHead(t('Mes revenus'), m, fmtMonth(RV.mois)));
+    var all = [v.ici].concat(v.autres); var multi = v.autres.length > 0;
+    add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Revenu du mois'), money(v.total.montant), 'ok'), kpi(t('Déjà payé'), money(v.total.paye), ''), kpi(t('Reste à recevoir'), money(v.total.reste), v.total.reste > 0 ? '' : 'ok'), kpi(t('Heures'), v.total.heures + ' h · ' + v.total.seances + ' ' + t('séances'), '')));
+    if (multi) add(box, h('div', { class: 'alert info mb' }, ic('school'), t('Tableau de bord jumelé : vos revenus de toutes les écoles où vous enseignez sont cumulés.')));
+    add(box, h('div', { class: 'card' }, h('h2', null, multi ? t('Détail par école') : t('Détail')), h('div', { class: 'tablewrap' }, h('table', { class: 't' }, h('thead', null, h('tr', null, [t('École'), t('Mode'), t('Séances'), t('Heures'), t('Élèves'), t('Revenu'), t('Payé')].map(function (x) { return h('th', null, x); }))), h('tbody', null, all.map(function (c) { return h('tr', null, h('td', null, h('b', null, c.ecole)), h('td', { class: 'small' }, { heure: t("À l'heure"), forfait_eleve: t('Par élève'), fixe: t('Fixe'), pourcent: '%' }[c.mode] + ' ' + c.taux), h('td', { class: 'num' }, c.seances), h('td', { class: 'num' }, c.heures), h('td', { class: 'num' }, c.eleves), h('td', { class: 'num' }, h('b', null, money(c.montant))), h('td', { class: 'num' }, money(c.paye))); }))))));
+  });
+} };
+</script>

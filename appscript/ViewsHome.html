@@ -1,0 +1,142 @@
+<script>
+/* =====================================================================
+   Accueil (tous profils), calendrier unique de l'école, fiche d'une séance, appel.
+   ===================================================================== */
+function firstName(n) { var w = String(n || '').split(/\s+/).filter(function (x) { return !/^(M\.|Mme|Mlle|Dr|Pr|Mr)$/i.test(x); }); return w[0] || n; }
+var can = function (d) { return S.user && (S.user.role === 'admin' || S.user.droits.indexOf(d) >= 0); };
+var isStaff = function () { return S.user.role === 'admin' || S.user.role === 'secretaire'; };
+function dayLabel(s) { return s === todayStr() ? t("Aujourd'hui") : s === addDays(todayStr(), 1) ? t('Demain') : fmtDay(s); }
+function seanceStatusBadge(s) { return s.statut === 'annulee' ? badge(t('Annulée'), 'bad') : s.statut === 'faite' ? badge(t('Faite'), 'ok') : s.rattrapage === '1' ? badge(t('Rattrapage'), 'info') : null; }
+function seanceRow(s, showDate) {
+  var col = s.couleur || '#2563eb';
+  return h('div', { class: 'item click', onclick: function () { seanceSheet(s); } },
+    h('div', { style: 'width:56px;text-align:center;flex:none' }, h('b', null, s.debut), h('div', { class: 'tiny muted' }, s.fin)),
+    h('div', { style: 'width:4px;align-self:stretch;border-radius:4px;background:' + col }),
+    h('div', { class: 'grow' }, h('div', { class: 'row gap-s' }, h('b', { style: s.statut === 'annulee' ? 'text-decoration:line-through;opacity:.6' : '' }, s.groupe), s.type === 'semivip' ? badge('VIP', 'vip') : null, seanceStatusBadge(s)),
+      h('div', { class: 'small muted' }, [showDate ? fmtDay(s.date) : null, s.salle, S.user.role !== 'prof' ? s.prof : null, s.enfants ? s.enfants.map(function (e) { return e.nom; }).join(', ') : null].filter(Boolean).join(' · '))),
+    s.enfants && s.date <= todayStr() ? s.enfants.map(function (e) { return e.presence ? badge(presLabel(e.presence), presKind(e.presence)) : null; }) : null);
+}
+function presLabel(p) { return { present: t('Présent'), absent: t('Absent'), retard: t('Retard'), justifie: t('Justifié') }[p] || p; }
+function presKind(p) { return { present: 'ok', absent: 'bad', retard: 'warn', justifie: 'info' }[p] || ''; }
+
+VIEWS.home = { fn: function (box) {
+  if (S.user.role === 'owner') return VIEWS.ownerHome.fn(box);
+  return call('dashboard').then(function (d) {
+    var u = S.user; var hour = new Date().getHours(); var greet = hour < 12 ? t('Bonjour') : hour < 18 ? t('Bon après-midi') : t('Bonsoir');
+    add(box, h('div', { class: 'hero mb' }, h('div', { class: 'star' }, ic('star')), h('h1', null, greet + ', ' + firstName(u.nom) + ' 👋'), h('p', null, fmtDay(d.today) + ' — ' + (S.boot.ecole.nom || ''))));
+    if (d.licence) add(box, h('div', { class: 'alert ' + (d.licence.jours < 0 ? 'bad' : 'warn') }, ic('shield'), h('div', { class: 'grow' }, d.licence.jours < 0 ? t('Votre licence a expiré. Contactez l\'éditeur.') : t('Votre licence expire dans {n} jour(s).', { n: d.licence.jours }))));
+    if (isStaff()) {
+      var k = h('div', { class: 'grid g4 mb mt' });
+      var kp = function (label, val, cls, route) { k.appendChild(h('div', { class: 'kpi click ' + (cls || ''), onclick: route ? function () { go(route); } : null }, h('small', null, label), h('b', null, val))); };
+      kp(t('Élèves'), d.eleves, '', can('eleves') ? 'eleves' : null); kp(t('Groupes'), d.groupes, '', can('groupes') ? 'groupes' : null);
+      if (d.a_encaisser !== undefined) { kp(t('À encaisser'), money(d.a_encaisser), '', 'paiements'); kp(t('En retard'), money(d.en_retard), d.en_retard > 0 ? 'bad' : 'ok', 'paiements'); }
+      if (d.encaisse_mois !== undefined) kp(t('Encaissé ce mois'), money(d.encaisse_mois), 'ok', 'compta'); kp(t('Professeurs'), d.profs, '', null); kp(t('Parents'), d.parents, '', null);
+      add(box, k);
+      var al = h('div', { class: 'mb' });
+      if (d.sans_appel) al.appendChild(h('div', { class: 'alert warn' }, ic('clock'), t("{n} séance(s) sans appel cette semaine", { n: d.sans_appel })));
+      if (d.demandes_en_attente) al.appendChild(h('div', { class: 'alert info click', onclick: function () { demandesSheet(); } }, ic('calendar'), h('div', { class: 'grow' }, t('{n} demande(s) de professeur à traiter', { n: d.demandes_en_attente })), h('span', { class: 'btn sm' }, t('Voir'))));
+      if (d.invites_en_attente) al.appendChild(h('div', { class: 'alert' }, ic('key'), t("{n} compte(s) n'ont pas encore changé leur mot de passe provisoire", { n: d.invites_en_attente })));
+      if (d.nb_retards) al.appendChild(h('div', { class: 'alert bad' }, ic('wallet'), h('div', { class: 'grow' }, t('{n} élève(s) en retard de paiement', { n: d.nb_retards })), h('button', { class: 'btn sm', onclick: function () { go('paiements', { tab: 'relances' }); } }, t('Relancer'))));
+      add(box, al);
+    }
+    if (u.role === 'parent') {
+      add(box, h('div', { class: 'grid g2 mb mt' }, d.enfants.map(function (e) { return h('div', { class: 'card click', style: 'cursor:pointer', onclick: function () { go('eleve', { id: e.id, parent: 'eleves' }); } }, h('div', { class: 'row nw' }, h('div', { class: 'avatar' }, initials(e.nom_complet)), h('div', { class: 'grow' }, h('b', null, e.nom_complet), h('div', { class: 'small muted' }, e.reste > 0 ? t('Reste à payer') + ' : ' + money(e.reste) : t('Paiements à jour'))), e.retard > 0 ? badge(t('En retard'), 'bad') : e.reste > 0 ? badge(t('À payer'), 'warn') : badge('✓', 'ok'))); })));
+      var pend = d.enfants.filter(function (e) { return e.prochaine; });
+      if (pend.length) add(box, pend.map(function (e) { var p = e.prochaine; return h('div', { class: 'alert ' + (p.debut < d.today ? 'bad' : 'warn') }, ic('wallet'), h('div', { class: 'grow' }, e.nom + ' — ' + p.groupe + ' : ' + money(p.reste) + (p.debut < d.today ? ' (' + t('en retard depuis le {d}', { d: fmtDate(p.debut) }) + ')' : ' (' + t('à payer avant le {d}', { d: fmtDate(p.debut) }) + ')'))); }));
+    }
+    if (u.role === 'prof') {
+      if (d.sans_appel) add(box, h('div', { class: 'alert warn mb' }, ic('clock'), t("{n} séance(s) sans appel cette semaine", { n: d.sans_appel })));
+      if (d.paie) add(box, h('div', { class: 'grid g3 mb' }, h('div', { class: 'kpi' }, h('small', null, t('Mes groupes')), h('b', null, d.groupes.length)), h('div', { class: 'kpi' }, h('small', null, t('Heures ce mois (toutes écoles)')), h('b', null, d.paie.total.heures + ' h')), h('div', { class: 'kpi ok click', onclick: function () { go('revenus'); } }, h('small', null, t('Revenu ce mois (toutes écoles)')), h('b', null, money(d.paie.total.montant)))));
+    }
+    var today = h('div', { class: 'card mt' }, h('div', { class: 'row sp' }, h('h2', null, t("Aujourd'hui")), h('a', { class: 'small', style: 'cursor:pointer', onclick: function () { go('calendar'); } }, t('Calendrier') + ' →')),
+      d.aujourdhui.length ? h('div', { class: 'list' }, d.aujourdhui.map(function (s) { return seanceRow(s); })) : empty(t("Pas de séance aujourd'hui"), 'calendar'));
+    add(box, today);
+    if (d.semaine.length) add(box, h('div', { class: 'card' }, h('h2', null, t('À venir')), h('div', { class: 'list' }, d.semaine.map(function (s) { return seanceRow(s, true); }))));
+    if (d.annonces.length) add(box, h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h2', null, t('Annonces')), h('a', { class: 'small', style: 'cursor:pointer', onclick: function () { go('annonces'); } }, t('Tout voir') + ' →')), h('div', { class: 'list' }, d.annonces.map(function (a) { return h('div', { class: 'item' }, ic('mega'), h('div', { class: 'grow' }, h('b', null, a.titre), h('div', { class: 'small muted' }, (a.texte || '').slice(0, 110)))); }))));
+  });
+} };
+
+/* ---------- fiche d'une séance ---------- */
+function seanceSheet(s) {
+  var u = S.user; var isPast = s.date <= todayStr(); var body = h('div', { class: 'col' },
+    h('div', { class: 'row' }, h('div', { class: 'avatar', style: 'background:' + (s.couleur || '#2563eb') }, ic('book')), h('div', null, h('b', { style: 'font-size:1.1rem' }, s.groupe), h('div', { class: 'muted small' }, s.matiere))),
+    h('div', { class: 'grid g2' }, info(t('Date'), fmtDay(s.date)), info(t('Heure'), s.debut + ' – ' + s.fin), info(t('Salle'), s.salle || '—'), info(t('Professeur'), s.prof || '—')),
+    s.statut === 'annulee' ? h('div', { class: 'alert bad' }, ic('ban'), t('Séance annulée') + (s.motif || s.note ? ' — ' + (s.motif || s.note) : '')) : null, s.note && s.statut !== 'annulee' ? h('div', { class: 'small muted' }, s.note) : null,
+    s.enfants ? h('div', null, h('b', null, t('Enfants concernés')), h('div', { class: 'chips mt' }, s.enfants.map(function (e) { return h('span', { class: 'chip' }, e.nom, e.presence ? ' · ' + presLabel(e.presence) : ''); }))) : null);
+  var sh = sheet(t('Séance'), body, { foot: function (close) {
+    var b = [];
+    if (s.statut !== 'annulee' && (isStaff() || u.role === 'prof') && isPast && (u.role !== 'prof' || true)) b.push(h('button', { class: 'btn gold', onclick: function () { close(); appelSheet(s); } }, ic('check'), t("Faire l'appel")));
+    if (can('planning') && s.statut !== 'annulee') { b.push(h('button', { class: 'btn ghost', onclick: function () { close(); moveSheet(s); } }, ic('calendar'), t('Déplacer'))); b.push(h('button', { class: 'btn bad', onclick: function () { promptBox(t('Annuler la séance'), t("Motif (les familles seront prévenues)"), '').then(function (m) { if (m === null) return; guard(call('seanceCancel', s.id, m)).then(function () { toast(t('Séance annulée, familles prévenues'), 'ok'); close(); render(); }); }); } }, ic('ban'), t('Annuler'))); }
+    if (u.role === 'prof' && s.statut !== 'annulee' && s.date >= todayStr()) b.push(h('button', { class: 'btn ghost', onclick: function () { close(); demandeSheet(s); } }, ic('send'), t('Demander un changement')));
+    if (!b.length) b.push(h('button', { class: 'btn', onclick: close }, t('Fermer'))); return b; } });
+}
+function info(l, v) { return h('div', null, h('div', { class: 'tiny muted' }, l), h('b', null, v)); }
+function moveSheet(s) {
+  var salles = S.boot.catalog.salles; var f = makeForm([{ k: 'date', label: t('Nouvelle date'), type: 'date', def: s.date }, { k: 'debut', label: t('Début'), type: 'time', def: s.debut }, { k: 'fin', label: t('Fin'), type: 'time', def: s.fin }, { k: 'salle_id', label: t('Salle'), type: 'select', options: opts(salles, 'id', 'nom', '—') }], {});
+  var salleCur = salles.filter(function (x) { return x.nom === s.salle; })[0]; if (salleCur && f.input('salle_id')) f.input('salle_id').value = salleCur.id;
+  sheet(t('Déplacer la séance'), h('div', null, f.node, h('p', { class: 'small muted' }, t('Les familles et le professeur seront prévenus automatiquement.'))), { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); var run = function (force) { v.forcer = force; return call('seanceMove', s.id, v); }; guard(run(false), b).then(function () { toast(t('Séance déplacée'), 'ok'); close(); render(); }).catch(function (e) { if (e.code === 'CONFLICT') confirmBox(e.message + ' — ' + t('Déplacer quand même ?'), t('Forcer')).then(function (ok) { if (ok) guard(run(true), b).then(function () { toast(t('Séance déplacée'), 'ok'); close(); render(); }); }); }); } }, t('Déplacer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+}
+function demandeSheet(s) {
+  var f = makeForm([{ k: 'type', label: t('Demande'), type: 'select', def: 'annuler', options: [{ v: 'annuler', l: t('Annuler la séance') }, { v: 'deplacer', l: t('Déplacer la séance') }] }, { k: 'date', label: t('Nouvelle date'), type: 'date', def: s.date }, { k: 'debut', label: t('Début'), type: 'time', def: s.debut }, { k: 'fin', label: t('Fin'), type: 'time', def: s.fin }, { k: 'motif', label: t('Motif'), type: 'textarea', full: true }], {});
+  sheet(t('Demander un changement'), h('div', null, f.node, h('p', { class: 'small muted' }, t("La direction valide ou refuse ; vous serez prévenu."))), { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); v.seance_id = s.id; guard(call('demandeCreate', v), b).then(function () { toast(t('Demande envoyée'), 'ok'); close(); }); } }, t('Envoyer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+}
+function demandesSheet() {
+  var box = h('div', null, skeleton(2)); sheet(t('Demandes des professeurs'), box, { wide: true });
+  call('demandes').then(function (rows) { var pend = rows.filter(function (d) { return d.statut === 'attente'; }); mount(box, rows.length ? h('div', { class: 'list' }, rows.slice(0, 30).map(function (d) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, h('b', null, d.prof_nom + ' — ' + d.groupe), h('div', { class: 'small' }, (d.type === 'annuler' ? t('Annuler') : t('Déplacer vers le {d} {h}', { d: fmtDate(d.date), h: d.debut })) + ' · ' + fmtDate(d.seance_date) + ' ' + (d.seance_debut || '')), d.motif ? h('div', { class: 'tiny muted' }, d.motif) : null), d.statut === 'attente' ? [h('button', { class: 'btn ok sm', onclick: function () { guard(call('demandeRepondre', d.id, true, '')).then(function () { toast(t('Acceptée'), 'ok'); render(); }); } }, t('Accepter')), h('button', { class: 'btn ghost sm', onclick: function () { promptBox(t('Refuser'), t('Motif'), '').then(function (m) { if (m !== null) guard(call('demandeRepondre', d.id, false, m)).then(function () { toast(t('Refusée')); render(); }); }); } }, t('Refuser'))] : badge(d.statut === 'acceptee' ? t('Acceptée') : t('Refusée'), d.statut === 'acceptee' ? 'ok' : 'bad')); })) : empty(t('Aucune demande'))); });
+}
+
+/* ---------- appel ---------- */
+function appelSheet(s) {
+  var box = h('div', null, skeleton(3)); var state = {};
+  sheet(t("Appel — {g}", { g: s.groupe }), box, { wide: true, foot: function (close) { var b = h('button', { class: 'btn gold', onclick: function () { var items = Object.keys(state).filter(function (k) { return state[k].statut; }).map(function (k) { return { eleve_id: k, statut: state[k].statut, note: state[k].note }; }); guard(call('appelMark', s.id, items), b).then(function (r) { toast(t('Appel enregistré') + (r.absents ? ' · ' + t('{n} absence(s) notifiée(s)', { n: r.absents }) : ''), 'ok'); close(); render(); }); } }, ic('check'), t('Enregistrer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+  call('appel', s.id).then(function (r) {
+    if (!r.eleves.length) { mount(box, empty(t('Aucun élève inscrit'), 'users')); return; }
+    r.eleves.forEach(function (e) { state[e.id] = { statut: e.statut, note: e.note }; });
+    var all = h('div', { class: 'row mb' }, h('button', { class: 'btn ghost sm', onclick: function () { r.eleves.forEach(function (e) { state[e.id].statut = 'present'; }); paint(); } }, t('Tous présents')), h('span', { class: 'muted small' }, fmtDay(r.seance.date) + ' · ' + r.seance.debut));
+    var list = h('div', { class: 'list' }); var paint = function () { mount(list, r.eleves.map(function (e) { return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'avatar', style: 'width:34px;height:34px' }, initials(e.nom_complet)), h('div', { class: 'grow', style: 'min-width:130px' }, h('b', null, e.nom_complet)), h('div', { class: 'row gap-s' }, ['present', 'absent', 'retard', 'justifie'].map(function (st) { return h('button', { class: 'btn sm ' + (state[e.id].statut === st ? (st === 'present' ? 'ok' : st === 'absent' ? 'bad' : '') : 'ghost'), style: state[e.id].statut === st && (st === 'retard' || st === 'justifie') ? 'background:' + (st === 'retard' ? 'var(--warn)' : 'var(--info)') : '', onclick: function () { state[e.id].statut = st; paint(); } }, presLabel(st)); }))); })); };
+    paint(); mount(box, h('div', null, all, list));
+  });
+}
+
+/* ---------- calendrier ---------- */
+var CAL = { mode: 'week', anchor: null, group: '' };
+VIEWS.calendar = { fn: function (box) {
+  if (!CAL.anchor) CAL.anchor = todayStr(); var mode = CAL.mode; var a = CAL.anchor;
+  var from, to; if (mode === 'week') { from = weekStart(a); to = addDays(from, 6); } else { var first = a.slice(0, 7) + '-01'; from = weekStart(first); to = addDays(from, 41); }
+  return call('calendar', from, to).then(function (r) {
+    var groups = {}; r.seances.forEach(function (s) { groups[s.groupe_id] = s.groupe; });
+    var rows = r.seances.filter(function (s) { return !CAL.group || s.groupe_id === CAL.group; });
+    var step = function (n) { CAL.anchor = mode === 'week' ? addDays(a, 7 * n) : addMonths(a.slice(0, 7), n) + '-01'; render(); };
+    var title = mode === 'week' ? fmtDate(from, { day: 'numeric', month: 'short' }) + ' — ' + fmtDate(addDays(from, 6), { day: 'numeric', month: 'short', year: 'numeric' }) : fmtMonth(a.slice(0, 7));
+    var gsel = h('select', { style: 'width:auto', onchange: function () { CAL.group = gsel.value; render(); } }, h('option', { value: '' }, t('Tous les groupes')), Object.keys(groups).map(function (k) { return h('option', { value: k, selected: CAL.group === k }, groups[k]); }));
+    add(box, pageHead(t('Calendrier'), [can('planning') ? h('button', { class: 'btn gold sm', onclick: seanceAddSheet }, ic('plus'), t('Séance')) : null, h('button', { class: 'btn ghost sm', onclick: profileSheet }, ic('link'), t('Mon agenda'))], S.boot.ecole.nom));
+    add(box, h('div', { class: 'cal-head' }, h('button', { class: 'btn ghost sm', onclick: function () { step(-1); } }, ic(S.lang === 'ar' ? 'chevR' : 'chevL')), h('div', { class: 't' }, title), h('button', { class: 'btn ghost sm', onclick: function () { step(1); } }, ic(S.lang === 'ar' ? 'chevL' : 'chevR')), h('button', { class: 'btn ghost sm', onclick: function () { CAL.anchor = todayStr(); render(); } }, t("Aujourd'hui")),
+      h('div', { class: 'tabs', style: 'margin:0' }, [['week', t('Semaine')], ['month', t('Mois')]].map(function (m) { return h('a', { class: mode === m[0] ? 'on' : '', onclick: function () { CAL.mode = m[0]; render(); } }, m[1]); })), Object.keys(groups).length > 1 ? gsel : null));
+    var vac = function (d) { return r.vacances.filter(function (v) { return d >= v.du && d <= v.au; })[0]; };
+    var evFor = function (d) { return r.evenements.filter(function (e) { return e.date === d; }); };
+    if (mode === 'week') {
+      var wk = h('div', { class: 'week' });
+      for (var i = 0; i < 7; i += 1) { (function (d) {
+        var items = rows.filter(function (s) { return s.date === d; }); var evs = evFor(d); var v = vac(d);
+        var col = h('div', { class: 'day' + (d === todayStr() ? ' today show' : '') + (v ? ' off' : '') + (items.length || evs.length ? ' has' : '') }, h('h4', null, h('span', null, fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' })), v ? h('span', { title: v.nom }, '🌴') : null),
+          evs.map(function (e) { return h('div', { class: 'ev evt', onclick: function () { sheet(e.titre, h('div', null, h('p', null, e.texte || ''), h('div', { class: 'muted small' }, fmtDay(e.date) + (e.debut ? ' · ' + e.debut : '')))); } }, h('b', null, '📌 ' + e.titre), e.debut || ''); }),
+          items.map(function (s) { return h('div', { class: 'ev' + (s.statut === 'annulee' ? ' x' : '') + (s.type === 'semivip' ? ' vip' : ''), style: '--c:' + s.couleur, onclick: function () { seanceSheet(s); } }, h('b', null, s.debut + ' ' + s.groupe), s.salle || '', s.enfants ? ' · ' + s.enfants.map(function (e) { return e.nom; }).join(', ') : ''); }));
+        wk.appendChild(col); })(addDays(from, i)); }
+      add(box, wk); if (!rows.length) add(box, empty(t('Aucune séance cette semaine'), 'calendar'));
+    } else {
+      var m = h('div', { class: 'month' }); fmtWeekdays().forEach(function (w) { m.appendChild(h('div', { class: 'mhead' }, w)); });
+      var cur = a.slice(0, 7);
+      for (var j = 0; j < 42; j += 1) { (function (d) { var items = rows.filter(function (s) { return s.date === d; }); var v = vac(d); m.appendChild(h('div', { class: 'mday' + (d === todayStr() ? ' today' : '') + (monthKey(d) !== cur ? ' out' : ''), style: v ? 'background:rgba(232,184,74,.2)' : '', onclick: function () { CAL.mode = 'week'; CAL.anchor = d; render(); } }, h('b', null, Number(d.slice(8))), items.slice(0, 3).map(function (s) { return h('i', { style: '--c:' + s.couleur + ';background:' + s.couleur + (s.statut === 'annulee' ? ';opacity:.3' : '') }); }), items.length > 3 ? h('span', { class: 'tiny muted' }, '+' + (items.length - 3)) : null)); })(addDays(from, j)); }
+      add(box, m);
+    }
+    if (r.vacances.length) add(box, h('p', { class: 'small muted mt' }, '🌴 ' + r.vacances.map(function (v) { return (v.nom || t('Vacances')) + ' (' + fmtDate(v.du, { day: 'numeric', month: 'short' }) + ' → ' + fmtDate(v.au, { day: 'numeric', month: 'short' }) + ')'; }).join(' · ')));
+  });
+} };
+function fmtWeekdays() { var out = []; var base = pdate('2026-10-04'); for (var i = 0; i < 7; i += 1) { var d = new Date(base); d.setDate(base.getDate() + i); out.push(new Intl.DateTimeFormat(LOC[S.lang], { weekday: 'short' }).format(d)); } return out; }
+function seanceAddSheet() {
+  call('groupes').then(function (groups) {
+    var f = makeForm([{ k: 'groupe_id', label: t('Groupe'), type: 'select', options: opts(groups, 'id', 'nom') }, { k: 'date', label: t('Date'), type: 'date', def: todayStr() }, { k: 'debut', label: t('Début'), type: 'time', def: '16:00' }, { k: 'fin', label: t('Fin'), type: 'time', def: '17:30' }, { k: 'salle_id', label: t('Salle'), type: 'select', options: opts(S.boot.catalog.salles, 'id', 'nom', t('Salle du groupe')) }, { k: 'rattrapage', label: t('Séance de rattrapage'), type: 'check' }, { k: 'note', label: t('Note'), full: true }], {});
+    sheet(t('Nouvelle séance'), f.node, { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); var run = function (force) { v.forcer = force; return call('seanceAdd', v); }; guard(run(false), b).then(function () { toast(t('Séance ajoutée, familles prévenues'), 'ok'); close(); render(); }).catch(function (e) { if (e.code === 'CONFLICT') confirmBox(e.message + ' — ' + t('Ajouter quand même ?'), t('Forcer')).then(function (ok) { if (ok) guard(run(true), b).then(function () { close(); render(); }); }); }); } }, t('Ajouter')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+  });
+}
+</script>

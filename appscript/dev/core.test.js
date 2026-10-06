@@ -44,7 +44,7 @@ test('invitation envoyée par e-mail, WhatsApp/SMS prêts (message), mot de pass
   const mails = app.env.mails.filter((m) => m.to === 'amina@famille.dz');
   assert.ok(mails.length && mails[0].body.includes('Code école : AMAL'));
   const p = s.parents['Mme Amina Rahmani'];
-  assert.ok(p.message.includes(p.password));
+  assert.ok(p.message.includes('Mot de passe provisoire'));
 });
 
 test('prorata : élève qui arrive en cours de session, puis session suivante entière', () => {

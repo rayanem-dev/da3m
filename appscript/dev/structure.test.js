@@ -1,0 +1,38 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs'); const path = require('path'); const vm = require('vm');
+const DIR = path.join(__dirname, '..');
+
+test('files.json liste exactement les fichiers du projet Apps Script', () => {
+  const listed = JSON.parse(fs.readFileSync(path.join(DIR, 'files.json'), 'utf8')).sort();
+  const actual = fs.readdirSync(DIR).filter((f) => /\.(gs|html|json)$/.test(f) && f !== 'files.json').sort();
+  assert.deepStrictEqual(listed, actual);
+});
+
+test('chaque script de l’interface a une syntaxe valide', () => {
+  for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html') && x !== 'Index.html' && x !== 'Style.html')) {
+    const src = fs.readFileSync(path.join(DIR, f), 'utf8'); const m = /<script>([\s\S]*)<\/script>/.exec(src);
+    assert.ok(m, f + ' : pas de script'); assert.doesNotThrow(() => new vm.Script(m[1], { filename: f }), f);
+  }
+});
+
+test('Index.html inclut toutes les pages et les fichiers existent', () => {
+  const idx = fs.readFileSync(path.join(DIR, 'Index.html'), 'utf8');
+  for (const m of idx.matchAll(/include\('(\w+)'\)/g)) assert.ok(fs.existsSync(path.join(DIR, m[1] + '.html')), m[1]);
+});
+
+test('aucun innerHTML avec des données dans l’interface', () => {
+  for (const f of fs.readdirSync(DIR).filter((x) => /^(App|Views).*\.html$/.test(x))) assert.doesNotMatch(fs.readFileSync(path.join(DIR, f), 'utf8'), /\.innerHTML\s*=|insertAdjacentHTML/, f);
+});
+
+test('toutes les fonctions du dispatcher ont une cible définie et les rôles sont connus', () => {
+  const { loadApp } = require('./load'); const app = loadApp();
+  const names = app.run('Object.keys(HANDLERS)');
+  const roles = app.run('Object.keys(HANDLERS).map(function (k) { return HANDLERS[k].roles || []; })').flat();
+  for (const r of new Set(roles)) assert.ok(['owner', 'admin', 'secretaire', 'prof', 'parent'].includes(r), r);
+  // chaque appel `call('xxx')` de l'interface existe côté serveur
+  const used = new Set();
+  for (const f of fs.readdirSync(DIR).filter((x) => /^(App|Views).*\.html$/.test(x))) for (const m of fs.readFileSync(path.join(DIR, f), 'utf8').matchAll(/\bcall\('(\w+)'/g)) used.add(m[1]);
+  const missing = [...used].filter((u) => !names.includes(u));
+  assert.deepStrictEqual(missing, []);
+});

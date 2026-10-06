@@ -12,7 +12,7 @@ var Tenants = (function () {
   function list() { return Store.withMaster(function () { return Store.readTable('Clients'); }); }
   function save(rows) { Store.withMaster(function () { Store.writeTable('Clients', rows); }); }
   function find(code) { return list().filter(function (c) { return c.code === code; })[0]; }
-  function lien(code) { return CFG.APP_SHELL_URL + '?c=' + code; }
+  function lien(code) { return CFG.APP_SHELL_URL + '?c=' + code + '&go'; }
 
   function failedCode() {
     var cache = CacheService.getScriptCache(); var n = Number(cache.get('CODE_FAILS') || 0);
