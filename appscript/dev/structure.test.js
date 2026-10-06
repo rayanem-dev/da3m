@@ -36,3 +36,11 @@ test('toutes les fonctions du dispatcher ont une cible définie et les rôles so
   const missing = [...used].filter((u) => !names.includes(u));
   assert.deepStrictEqual(missing, []);
 });
+
+test('version.json (publié avec la page d’accueil) = CFG.VERSION ; basdepage est branché, sans ancien sélecteur', () => {
+  const cfg = fs.readFileSync(path.join(DIR, 'Config.gs'), 'utf8'); const v = /VERSION: '([^']+)'/.exec(cfg)[1];
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(DIR, '..', 'version.json'), 'utf8')).version, v, 'mettre à jour version.json avec CFG.VERSION');
+  const app = fs.readFileSync(path.join(DIR, 'App.html'), 'utf8');
+  assert.match(app, /BasDePage\.monter/); assert.doesNotMatch(app, /langPicker|modeButton|class: 'powered'/);
+  assert.ok(fs.existsSync(path.join(DIR, 'BasDePage.html')));
+});

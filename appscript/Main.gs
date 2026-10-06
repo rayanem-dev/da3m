@@ -51,7 +51,7 @@ function boot_(u) {
   var p = Params.pub(Params.get());
   var cat = u.role === 'owner' ? { niveaux: [], matieres: [], salles: [] } : Catalog.all();
   return { user: Users.pub(u), owner: Tenants.isOwner(u), code: Store.tenantCode(), ecole: { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }, params: u.role === 'owner' ? {} : (Users.isStaff(u) ? p : { relance_jours: p.relance_jours, absence_regle: p.absence_regle, vacances_liste: p.vacances_liste, mode_libre: p.mode_libre }),
-    catalog: cat, version: CFG.VERSION, copyright: CFG.COPYRIGHT, non_lues: u.role === 'owner' ? 0 : Notify.unread(u), messages_non_lus: u.role === 'owner' ? 0 : Messages.unread(u), licence: Tenants.licenceAlerte(), droits_liste: CFG.DROITS };
+    catalog: cat, version: CFG.VERSION, copyright: CFG.COPYRIGHT, shell: CFG.APP_SHELL_URL, non_lues: u.role === 'owner' ? 0 : Notify.unread(u), messages_non_lus: u.role === 'owner' ? 0 : Messages.unread(u), licence: Tenants.licenceAlerte(), droits_liste: CFG.DROITS };
 }
 
 var HANDLERS = {

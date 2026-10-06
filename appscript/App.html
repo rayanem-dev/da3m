@@ -16,18 +16,29 @@ function t(s, p) {
   if (p) r = r.replace(/\{(\w+)\}/g, function (m, k) { return p[k] === undefined ? m : p[k]; });
   return r;
 }
-function setLang(l, silent) {
+function setLang(l, silent, fromFooter) {
   if (['fr', 'ar', 'en'].indexOf(l) < 0) l = 'fr'; S.lang = l;
   document.documentElement.lang = l; document.body.dir = l === 'ar' ? 'rtl' : 'ltr'; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   store.set('d3-lang', l);
+  if (!fromFooter && window.BasDePage && BasDePage.langue() !== l) BasDePage.langue(l);
   if (!silent) { try { window.parent.postMessage({ d3Lang: l }, '*'); } catch (e) { /* ignore */ } }
   if (S.user && S.boot && $('#shell')) { buildShell(); render(); }
+  if (window.BasDePage && typeof mountFooter === 'function') mountFooter(); // libellés du pied de page dans la nouvelle langue
 }
 function langStored() { return store.get('d3-lang') || ''; }
 var LOC = { fr: 'fr-DZ', ar: 'ar-DZ-u-nu-latn', en: 'en-GB' };
-function modeEffective() { var m = store.get('d3-mode') || 'auto'; return m === 'auto' ? ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : m; }
-function applyMode() { S.mode = modeEffective(); document.documentElement.setAttribute('data-mode', S.mode); }
-function applyTheme(name) { document.documentElement.setAttribute('data-theme', name || 'nuit'); }
+// Couleurs de l'école : attribut data-skin (le mode clair / sombre est réglé par la bibliothèque basdepage : data-theme).
+function applyTheme(name) { document.documentElement.setAttribute('data-skin', name || 'nuit'); }
+// Pied de page + langue + thème clair / sombre : bibliothèque basdepage (copie de rayanem-dev/lib), clés de stockage d3-lang / d3-theme.
+var FOOT_I18N = [_('version'), _('nouveautés'), _('Actualiser'), _('Confidentialité'), _('✓ Tout est à jour'), _('⚠ Le serveur est en retard : à déployer'), _('⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)'), _('Relire les données depuis le serveur'), _('Mode sombre'), _('Langue'), _('Mode clair / sombre')];
+function mountFooter() {
+  if (!window.BasDePage) return; var owner = !!(S.user && S.user.role === 'owner'); var shell = (S.boot && S.boot.shell) || (S.info && S.info.shell) || '';
+  BasDePage.monter({ cle: 'd3', nom: t('Propulsé par') + ' da3m', version: (S.boot && S.boot.version) || (S.info && S.info.version) || '', copyright: (S.boot && S.boot.copyright) || (S.info && S.info.copyright) || '© 2026 Rayane M. — Tous droits réservés',
+    comparer: owner && shell ? { urlSite: shell + 'version.json' } : null,
+    liens: shell ? [{ label: 'Confidentialité', href: shell + 'confidentialite.html', surClic: function () { window.open(shell + 'confidentialite.html', '_blank', 'noopener'); } }] : [],
+    actualiser: function () { if (S.user) render(); else loadInfo().then(function () { showLogin(); }); },
+    langue: S.lang, t: function (x) { return t(x); }, surLangue: function (code) { setLang(code, false, true); if (!S.user) showLogin(); } });
+}
 
 /* ---------- icônes (tracés 24x24) ---------- */
 var ICONS = {
@@ -182,12 +193,10 @@ function showLogin(msg) {
     h('p', { class: 'center small mt' }, h('a', { href: '#', onclick: function (e) { e.preventDefault(); forgotSheet(code.value); } }, t('Mot de passe oublié ?')), ' · ', h('a', { href: '#', onclick: function (e) { e.preventDefault(); S.code = ''; store.del('d3-code'); S.info = null; showLogin(); } }, t("Changer d'école"))));
   var logo = h('img', { class: 'logo', src: ecole && ecole.logo ? ecole.logo : LOGO_URL(), alt: '' });
   mount(root, h('div', { id: 'login' }, h('div', { class: 'box' }, logo, h('div', { class: 'school' }, ecole && ecole.nom ? ecole.nom : 'da3m'), h('div', { class: 'sub' }, t(ecole && ecole.nom ? 'Espace de gestion' : 'Gestion d\'école de soutien')), form,
-    h('div', { class: 'row', style: 'justify-content:center;margin-top:14px' }, langPicker(), modeButton()), h('div', { class: 'powered' }, t('Propulsé par'), ' ', h('b', null, 'da3m')))));
+    h('div', { style: 'height:6px' }))));
 }
 var LOGO = '';
 function LOGO_URL() { return LOGO || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0E1B40"/><text x="32" y="43" text-anchor="middle" font-size="30" font-family="Amiri,serif" fill="#E8B84A">دعم</text></svg>'); }
-function langPicker() { var s = h('select', { 'aria-label': 'Langue', style: 'width:auto;padding:6px 10px;border-radius:20px', onchange: function () { setLang(s.value); if (S.user) { render(); } else showLogin(); } }, [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(function (l) { return h('option', { value: l[0], selected: S.lang === l[0] }, l[1]); })); return s; }
-function modeButton() { return h('button', { class: 'btn ghost sm', type: 'button', 'aria-label': t('Mode clair / sombre'), onclick: function () { store.set('d3-mode', modeEffective() === 'dark' ? 'light' : 'dark'); applyMode(); if (!S.user) showLogin(); } }, ic(modeEffective() === 'dark' ? 'sun' : 'moon')); }
 function forgotSheet(code) {
   var f = makeForm([{ k: 'code', label: t("Code de l'école"), def: code || S.code, req: true }, { k: 'email', label: t('E-mail du compte'), type: 'email', req: true }], {}); var step2 = null;
   var s = sheet(t('Mot de passe oublié'), h('div', null, h('p', { class: 'muted small' }, t("Un code à 6 chiffres sera envoyé à votre e-mail. Sans e-mail, demandez à l'école de réinitialiser votre mot de passe.")), f.node), { foot: function (close) {
@@ -218,7 +227,7 @@ function startApp() {
   call('boot').then(function (b) {
     S.boot = b; S.user = b.user; var u = b.user; var stored = langStored(); applyTheme(b.ecole.theme); LOGO = b.ecole.logo || '';
     setLang(stored || u.langue || b.ecole.langue || 'fr'); document.title = (b.ecole.nom || 'da3m'); S.route = 'home'; S.params = {}; S.stack = [];
-    buildShell(); render(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
+    buildShell(); render(); mountFooter(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
     clearInterval(S.poll); S.poll = setInterval(refreshBadges, 60000);
   }).catch(function (e) { showLogin(e.message); });
 }
@@ -228,14 +237,13 @@ function buildShell() {
   if (S.tab && S.tab.parentNode) S.tab.parentNode.removeChild(S.tab);
   document.body.classList.add('in'); var u = S.user; var items = navFor(u); var eco = S.boot.ecole; var root = $('#root'); var isOwner = u.role === 'owner';
   var side = h('nav', { id: 'side', class: 'nav', 'aria-label': 'Menu' }, h('div', { class: 'brand' }, h('img', { src: eco.logo || LOGO_URL(), alt: '' }), h('div', null, h('b', null, isOwner ? 'da3m' : eco.nom), h('small', null, isOwner ? t('Console éditeur') : roleLabel(u.role)))),
-    items.map(function (it) { return h('a', { 'data-r': it[0], onclick: function () { S.stack = []; go(it[0], {}, true); } }, ic(it[1]), t(it[2]), it[0] === 'messages' ? h('span', { class: 'dot', 'data-badge': 'messages', hidden: !S.boot.messages_non_lus }, S.boot.messages_non_lus) : null); }),
-    h('div', { style: 'margin-top:auto;padding-top:16px;font-size:.72rem;opacity:.7;text-align:center' }, t('Propulsé par'), ' da3m'));
+    items.map(function (it) { return h('a', { 'data-r': it[0], onclick: function () { S.stack = []; go(it[0], {}, true); } }, ic(it[1]), t(it[2]), it[0] === 'messages' ? h('span', { class: 'dot', 'data-badge': 'messages', hidden: !S.boot.messages_non_lus }, S.boot.messages_non_lus) : null); }));
   var support = S.support ? h('div', { class: 'install', style: 'border-radius:0;justify-content:center' }, ic('eye'), h('b', null, t('Mode gérant')), ' — ', S.support.ecole, h('button', { class: 'btn gold sm', onclick: leaveSupport }, t('Retour à la console'))) : null;
   var main = h('div', { id: 'main' }, support,
     h('header', { class: 'topbar' }, h('img', { class: 'logo mob', src: eco.logo || LOGO_URL(), alt: '' }), h('div', { class: 'title', id: 'ttl' }, ''),
       isOwner ? null : h('button', { class: 'iconbtn', 'aria-label': t('Notifications'), onclick: notifSheet }, ic('bell'), h('span', { class: 'dot', id: 'bell-dot', hidden: !S.boot.non_lues }, S.boot.non_lues)),
       h('button', { class: 'iconbtn', 'aria-label': t('Profil'), onclick: profileSheet }, ic('user'))),
-    h('main', { id: 'view' }), h('div', { class: 'powered' }, t('Propulsé par'), ' ', h('b', null, 'da3m')));
+    h('main', { id: 'view' }));
   var tabs = items.slice(0, items.length > 5 ? 4 : 5); var tab = h('nav', { class: 'tabbar', 'aria-label': 'Navigation' }, tabs.map(function (it) { return h('a', { 'data-r': it[0], onclick: function () { S.stack = []; go(it[0], {}, true); } }, ic(it[1]), t(it[3] || it[2]), it[0] === 'messages' ? h('span', { class: 'dot', 'data-badge': 'messages', hidden: !S.boot.messages_non_lus }, S.boot.messages_non_lus) : null); }),
     items.length > 5 ? h('a', { onclick: function () { moreSheet(items.slice(4)); } }, ic('more'), t('Plus')) : null);
   mount(root, h('div', { id: 'shell' }, side, main)); document.body.appendChild(tab); S.tab = tab;
@@ -273,7 +281,7 @@ function profileSheet() {
   var ical = h('div', { class: 'mt' });
   var s = sheet(t('Mon profil'), h('div', null, h('div', { class: 'row mb' }, h('div', { class: 'avatar' }, initials(u.nom)), h('div', null, h('b', null, u.nom), h('div', { class: 'small muted' }, roleLabel(u.role)))), f.node, isOwner ? null : prefs,
     isOwner ? null : h('div', { class: 'mt' }, h('h3', { class: 'mb' }, t('Mon calendrier')), h('p', { class: 'small muted' }, t("Abonnez votre agenda (Google Agenda, Android, iPhone) : vos séances s'affichent avec une alarme 1 h avant.")), ical, h('button', { class: 'btn ghost sm', onclick: function () { guard(call('icalLink')).then(function (r) { var web = r.url.replace(/^https:/, 'webcal:'); mount(ical, h('div', { class: 'col' }, h('input', { readOnly: true, value: r.url, onfocus: function (e) { e.target.select(); } }), h('div', { class: 'row' }, h('a', { class: 'btn sm', href: web }, ic('calendar'), t("Ouvrir dans l'agenda")), h('a', { class: 'btn ghost sm', target: '_blank', rel: 'noopener', href: 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web) }, 'Google Agenda'), h('button', { class: 'btn ghost sm', onclick: function () { copyText(r.url); } }, ic('copy'), t('Copier le lien'))))); }); } }, ic('link'), t('Obtenir mon lien'))),
-    h('div', { class: 'mt' }, h('h3', { class: 'mb' }, t('Changer le mot de passe')), pw.node), h('div', { class: 'row mt' }, h('button', { class: 'btn ghost sm', onclick: function () { store.set('d3-mode', modeEffective() === 'dark' ? 'light' : 'dark'); applyMode(); } }, ic('moon'), t('Mode clair / sombre')), isOwner ? null : h('button', { class: 'btn ghost sm', onclick: function () { s.close(); aproposSheet(); } }, ic('shield'), t('À propos et licence')))),
+    h('div', { class: 'mt' }, h('h3', { class: 'mb' }, t('Changer le mot de passe')), pw.node), h('div', { class: 'row mt' }, isOwner ? null : h('button', { class: 'btn ghost sm', onclick: function () { s.close(); aproposSheet(); } }, ic('shield'), t('À propos et licence')))),
     { wide: true, foot: function (close) { return [h('button', { class: 'btn bad sm', onclick: function () { close(); logout(); } }, ic('logout'), t('Déconnexion')), h('button', { class: 'btn', onclick: function (ev) { var v = f.values(); var b = ev.currentTarget; var ops = [guard(call('profileUpdate', { nom: v.nom, email: v.email, tel: v.tel, langue: v.langue, notif_off: Object.keys(off) }), b)]; var p = pw.values(); if (p.nw) ops.push(guard(call('passwordOwn', p.old, p.nw), b)); Promise.all(ops).then(function () { setLang(v.langue); toast(t('Profil enregistré'), 'ok'); close(); return call('boot'); }).then(function (bt) { S.boot = bt; S.user = bt.user; buildShell(); render(); }); } }, t('Enregistrer'))]; } });
 }
 function CFGNOTIF() { return ['rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'absence', 'paiement_du', 'paiement_recu', 'fichier', 'evaluation', 'message'].filter(function (k) { var role = S.user.role; if (role === 'parent') return true; if (role === 'prof') return ['rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'message', 'fichier'].indexOf(k) >= 0; return ['annonce', 'message'].indexOf(k) >= 0; }); }
@@ -285,14 +293,14 @@ function commentSheet() { var f = makeForm([{ k: 'sujet', label: t('Sujet'), ful
 function logout() { var rm = store.get('d3-rm'); call('logout').catch(function () { /* ignore */ }); if (rm) call('forget', rm).catch(function () { /* ignore */ }); store.del('d3-rm'); sstore.del('d3-tk'); S.token = ''; if (S.tab && S.tab.parentNode) S.tab.parentNode.removeChild(S.tab); S.info = null; clearInterval(S.poll); loadInfo().then(function () { showLogin(); }); }
 
 /* ---------- démarrage ---------- */
-function loadInfo() { return call('appInfo', S.code || null).then(function (i) { S.info = i; if (i.ecole) { applyTheme(i.ecole.theme); LOGO = i.ecole.logo || ''; } return i; }).catch(function (e) { S.info = null; if (S.code && /inconnu|suspendu|expir/i.test(e.message)) { S.code = ''; store.del('d3-code'); } return null; }); }
+function loadInfo() { return call('appInfo', S.code || null).then(function (i) { S.info = i; if (i.ecole) { applyTheme(i.ecole.theme); LOGO = i.ecole.logo || ''; } mountFooter(); return i; }).catch(function (e) { S.info = null; if (S.code && /inconnu|suspendu|expir/i.test(e.message)) { S.code = ''; store.del('d3-code'); } return null; }); }
 function readLocation(cb) {
   var clean = function (c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9_-]/g, ''); };
   if (window.__CODE !== undefined) { cb(clean(window.__CODE), window.__LANG || ''); return; }
-  try { google.script.url.getLocation(function (loc) { var c = '', l = ''; try { c = (loc.parameter && loc.parameter.c) || ''; if (!c && loc.hash) { var m = /(?:^|[&#])c=([\w-]+)/i.exec(loc.hash); c = m ? m[1] : ''; } var ml = /(?:^|[&#])l=(fr|ar|en)\b/i.exec(loc.hash || ''); l = ml ? ml[1].toLowerCase() : ''; var mt = /(?:^|[&#])t=(light|dark)\b/i.exec(loc.hash || ''); if (mt) store.set('d3-mode', mt[1].toLowerCase()); } catch (e) { /* ignore */ } cb(clean(c), l); }); } catch (e) { cb('', ''); }
+  try { google.script.url.getLocation(function (loc) { var c = '', l = ''; try { c = (loc.parameter && loc.parameter.c) || ''; if (!c && loc.hash) { var m = /(?:^|[&#])c=([\w-]+)/i.exec(loc.hash); c = m ? m[1] : ''; } var ml = /(?:^|[&#])l=(fr|ar|en)\b/i.exec(loc.hash || ''); l = ml ? ml[1].toLowerCase() : ''; var mt = /(?:^|[&#])t=(light|dark)\b/i.exec(loc.hash || ''); if (mt && !store.get('d3-theme') && window.BasDePage) BasDePage.theme(mt[1].toLowerCase()); } catch (e) { /* ignore */ } cb(clean(c), l); }); } catch (e) { cb('', ''); }
 }
 function boot() {
-  applyMode(); window.addEventListener('message', function (e) { if (e.data && /^(fr|ar|en)$/.test(e.data.d3Lang) && e.data.d3Lang !== S.lang) { setLang(e.data.d3Lang, true); if (S.user) render(); else showLogin(); } });
+  mountFooter(); window.addEventListener('message', function (e) { if (e.data && /^(fr|ar|en)$/.test(e.data.d3Lang) && e.data.d3Lang !== S.lang) { setLang(e.data.d3Lang, true); if (S.user) render(); else showLogin(); } });
   readLocation(function (c, l) {
     S.code = c || store.get('d3-code') || ''; setLang(l || langStored() || 'fr', true); if (S.code) store.set('d3-code', S.code);
     S.token = sstore.get('d3-tk') || ''; var rm = store.get('d3-rm') || '';

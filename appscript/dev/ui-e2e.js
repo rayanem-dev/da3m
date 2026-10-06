@@ -41,7 +41,7 @@ require('fs').mkdirSync(OUT, { recursive: true }); const errors = [];
   await step('reglages', async () => { await p.evaluate(() => go('reglages')); await p.waitForSelector('.swatch'); await shot(p, 'a-reglages'); });
   await step('theme', async () => { await p.locator('.swatch', { hasText: 'Émeraude' }).click(); await p.waitForTimeout(700); await shot(p, 'a-theme-emeraude'); await p.locator('.swatch', { hasText: 'Nuit dorée' }).click(); await p.waitForTimeout(500); });
   await step('arabic', async () => { await p.evaluate(() => { setLang('ar'); go('home'); }); await p.waitForTimeout(900); await shot(p, 'a-ar-home'); await p.evaluate(() => go('paiements')); await shot(p, 'a-ar-paiements'); await p.evaluate(() => { setLang('fr'); }); });
-  await step('dark', async () => { await p.evaluate(() => { store.set('d3-mode', 'dark'); applyMode(); go('home'); }); await shot(p, 'a-dark'); await p.evaluate(() => { store.set('d3-mode', 'light'); applyMode(); }); });
+  await step('dark', async () => { await p.evaluate(() => { BasDePage.theme('dark'); go('home'); }); await shot(p, 'a-dark'); await p.evaluate(() => { BasDePage.theme('light'); }); });
   // --- prof ---
   p = await login({ width: 390, height: 844 }, 'AMAL', 'karim@amal.dz', 'demo1234', 'prof');
   await step('prof', async () => { await shot(p, 'p-home'); await p.evaluate(() => go('groupes')); await shot(p, 'p-groupes'); await p.evaluate(() => go('revenus')); await shot(p, 'p-revenus'); });
