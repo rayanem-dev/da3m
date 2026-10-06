@@ -19,6 +19,8 @@
 6. Connectez-vous (code **ADMIN**, votre e-mail) → **Réglages → Activer les rappels automatiques** (déclencheur toutes les 15 min : rappels la veille et 1 h avant, relances de paiement, génération des séances).
 7. **Écoles → Nouvelle école** : le directeur reçoit un e-mail d'invitation (et vous obtenez le message à transmettre par WhatsApp / SMS).
 
+**Page d'accueil** : `.\publier-site.ps1` (racine du dépôt) copie les fichiers du site vers le dépôt public `da3m-site`, régénère `version.json` et pousse.
+
 **Mises à jour** : `git pull` puis `.\deploy.ps1` (Windows) ou `./deploy.sh` (l'adresse `/exec` ne change pas ; les données ne sont pas touchées). Les colonnes ajoutées par une nouvelle version sont créées au besoin (`Setup.repairStructure`).
 
 ## Limites Google à connaître

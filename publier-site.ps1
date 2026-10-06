@@ -1,0 +1,33 @@
+# Publie la page d'accueil (depot public da3m-site) : copie les fichiers, regenere version.json depuis appscript\Config.gs, commit et push.
+#   .\publier-site.ps1                       -> publie
+#   .\publier-site.ps1 -Message "texte"      -> message de commit personnalise
+# Le depot da3m-site est clone a cote de celui-ci (dossier voisin "da3m-site") la premiere fois.
+param([string]$Message = "mise a jour du site", [string]$Repo = "https://github.com/rayanem-dev/da3m-site.git")
+$ErrorActionPreference = "Stop"
+$src = $PSScriptRoot
+$dest = Join-Path (Split-Path $src -Parent) "da3m-site"
+
+# version.json = CFG.VERSION (le pied de page de l'editeur compare les deux : coche verte si identiques)
+$cfg = Get-Content (Join-Path $src "appscript\Config.gs") -Raw
+if ($cfg -match "VERSION:\s*'([^']+)'") { $version = $Matches[1] } else { throw "VERSION introuvable dans appscript\Config.gs" }
+Set-Content -Path (Join-Path $src "version.json") -Value ('{"version":"' + $version + '"}') -NoNewline -Encoding ascii
+Write-Host "Version : $version"
+
+if (-not (Test-Path (Join-Path $dest ".git"))) { git clone $Repo $dest; if ($LASTEXITCODE -ne 0) { throw "git clone a echoue" } }
+else { git -C $dest pull --ff-only; if ($LASTEXITCODE -ne 0) { throw "git pull a echoue dans $dest" } }
+
+$files = @("index.html", "manifest.json", "sw.js", "exec.json", "version.json", "confidentialite.html", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png")
+foreach ($f in $files) {
+  $from = Join-Path $src $f
+  if (-not (Test-Path $from)) { throw "Fichier manquant : $f" }
+  Copy-Item $from (Join-Path $dest $f) -Force
+}
+
+git -C $dest add -A
+$status = git -C $dest status --porcelain
+if (-not $status) { Write-Host "Rien a publier : le site est deja a jour."; exit 0 }
+git -C $dest commit -m "$Message (version $version)"
+if ($LASTEXITCODE -ne 0) { throw "git commit a echoue" }
+git -C $dest push
+if ($LASTEXITCODE -ne 0) { throw "git push a echoue (connexion GitHub requise)" }
+Write-Host "Publie. Le site sera a jour dans 1 a 2 minutes : https://rayanem-dev.github.io/da3m-site/"

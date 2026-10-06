@@ -13,3 +13,4 @@
 - **Isolation :** un classeur par école ; l'annuaire (`Clients`) et le compte suprême vivent dans le classeur principal ; la session fixe l'école (`Tenants.use`) et la licence est vérifiée à chaque appel.
 - **Pied de page, langue, thème clair / sombre :** bibliothèque `basdepage` de `rayanem-dev/lib` (copiée telle quelle dans `appscript/BasDePage.html` et inlinée dans `index.html`) ; ne pas la recoder ni changer son design. Clés de stockage `d3-lang` / `d3-theme`. Les couleurs de l'école sont portées par `data-skin` (le `data-theme` est réservé à basdepage : `light` / `dark`).
 - **`version.json`** (racine, publié avec la page d'accueil) doit toujours égaler `CFG.VERSION` (un test le vérifie) : l'éditeur voit ✓ / ⚠ dans le pied de page.
+- **Publication :** `appscript\deploy.ps1` (Apps Script) puis `publier-site.ps1` (page d'accueil dans le dépôt public `da3m-site`, régénère `version.json`).
