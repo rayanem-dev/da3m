@@ -20,10 +20,11 @@ if ($New) {
 if (Test-Path $idFile) { $id = (Get-Content $idFile -Raw).Trim() }
 else {
   $list = clasp deployments | Out-String
-  $ids = [regex]::Matches($list, "(AKfy[\w-]+)\s+@(\d+)") | ForEach-Object { $_.Groups[1].Value }
+  $ids = @([regex]::Matches($list, "(AKfy[\w-]+)\s+@(\d+)") | ForEach-Object { $_.Groups[1].Value })  # @() : un seul resultat reste une liste (sinon $ids[0] = 1re lettre)
   if ($ids.Count -eq 1) { $id = $ids[0]; Set-Content -Path $idFile -Value $id -NoNewline; Write-Host "Deploiement choisi et memorise : $id" }
   else { Write-Host $list; throw "Pas de .deployment-id et $($ids.Count) deploiements : copiez l'identifiant voulu dans appscript\.deployment-id (Set-Content -NoNewline), ou lancez .\deploy.ps1 -New." }
 }
+if ($id.Length -lt 20) { Remove-Item $idFile -ErrorAction SilentlyContinue; throw "Identifiant de deploiement invalide ($id) : supprimez .deployment-id et relancez." }
 clasp deploy --deploymentId $id --description $Description
 if ($LASTEXITCODE -ne 0) {
   Write-Warning "clasp n'a pas pu mettre a jour le deploiement $id."
