@@ -4,7 +4,7 @@ var Files = (function () {
   function root() {
     var props = PropertiesService.getScriptProperties(); var key = Store.propKey('FILES_FOLDER'); var id = props.getProperty(key);
     if (id) { try { return DriveApp.getFolderById(id); } catch (e) { /* recréé */ } }
-    var f = DriveApp.createFolder('da3m ' + (Store.tenantCode() || 'ADMIN') + ' — fichiers'); props.setProperty(key, f.getId()); return f;
+    var f = DriveApp.createFolder('Siraj ' + (Store.tenantCode() || 'ADMIN') + ' — fichiers'); props.setProperty(key, f.getId()); return f;
   }
   function groupFolder(g) {
     var r = root(); var name = g.nom + ' (' + g.id + ')'; var it = r.getFoldersByName(name);

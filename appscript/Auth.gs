@@ -123,7 +123,7 @@ var Auth = (function () {
       if (user) {
         var secret = ('000000' + (parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % 1000000)).slice(-6);
         cache.put(forgotKey(tenant.code, ident), JSON.stringify({ h: hash(secret, ident), n: 0 }), 1800);
-        try { MailApp.sendEmail({ to: ident, subject: 'da3m — code de réinitialisation', body: 'Bonjour ' + user.nom + ',\n\nVotre code de réinitialisation du mot de passe da3m : ' + secret + '\n\nIl est valable 30 minutes.\n\nSi vous n\'avez rien demandé, ignorez ce message.' }); }
+        try { MailApp.sendEmail({ to: ident, subject: 'Siraj — code de réinitialisation', body: 'Bonjour ' + user.nom + ',\n\nVotre code de réinitialisation du mot de passe Siraj : ' + secret + '\n\nIl est valable 30 minutes.\n\nSi vous n\'avez rien demandé, ignorez ce message.' }); }
         catch (e) { Logger.log('Code non envoyé : ' + e.message); }
       }
     }

@@ -6,9 +6,9 @@ function seed(app) {
   const ref = app.env.clock ? new Date(app.env.clock) : new Date();
   const day = (n) => new Date(Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate() - ref.getUTCDay() + n)).toISOString().slice(0, 10);
   const base = day(-14); // dimanche d'il y a deux semaines : les sessions ont commencé
-  run("Setup.install('owner@da3m.dz', 'owner1234', 'Rayane M.')");
-  const owner = ok(call(null, 'login', 'owner@da3m.dz', 'owner1234', 'ADMIN')).token;
-  ok(call(owner, 'contactSet', { nom: 'Rayane M.', email: 'contact@da3m.dz', tel: '0555000000' }));
+  run("Setup.install('owner@Siraj.dz', 'owner1234', 'Rayane M.')");
+  const owner = ok(call(null, 'login', 'owner@Siraj.dz', 'owner1234', 'ADMIN')).token;
+  ok(call(owner, 'contactSet', { nom: 'Rayane M.', email: 'contact@Siraj.dz', tel: '0555000000' }));
   const created = ok(call(owner, 'ecoleCreate', { code: 'AMAL', nom: 'École Al Amal', ville: 'Alger', admin_email: 'directeur@amal.dz', admin_nom: 'Mme Benali', admin_password: 'admin1234', plan: 'annuel', prix: 120000, statut: 'actif' }));
   const admin = ok(call(null, 'login', 'directeur@amal.dz', 'admin1234', 'AMAL')).token;
   ok(call(admin, 'cguAccept'));

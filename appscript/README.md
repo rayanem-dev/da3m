@@ -1,4 +1,4 @@
-# da3m — application Apps Script
+# Siraj — application Apps Script
 
 ## Installation (10 minutes)
 
@@ -25,7 +25,7 @@
 
 ## Limites Google à connaître
 
-* E-mails : ~100/jour (compte gratuit) — da3m s'arrête à 90/jour et par école ; les notifications dans l'application ne sont pas limitées.
+* E-mails : ~100/jour (compte gratuit) — Siraj s'arrête à 90/jour et par école ; les notifications dans l'application ne sont pas limitées.
 * Une exécution Apps Script est limitée à 6 minutes ; un classeur Google Sheets confortable jusqu'à quelques centaines d'élèves par école.
 * Notifications « push » du téléphone : non incluses en bêta (les alertes passent par la boîte de notifications, l'e-mail et l'abonnement agenda avec alarme).
 

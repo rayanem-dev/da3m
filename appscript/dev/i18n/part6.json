@@ -1,11 +1,47 @@
 [
-["version","الإصدار","version"],
-["nouveautés","المستجدات","what's new"],
-["Actualiser","تحديث","Refresh"],
-["Confidentialité","الخصوصية","Privacy"],
-["✓ Tout est à jour","✓ كل شيء محدَّث","✓ Everything is up to date"],
-["⚠ Le serveur est en retard : à déployer","⚠ الخادم متأخر: يجب نشره","⚠ The server is behind: deploy it"],
-["⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)","⚠ الموقع متأخر: يجب نشره (انتظروا دقيقة إلى دقيقتين)","⚠ The site is behind: publish it (wait 1 to 2 minutes)"],
-["Relire les données depuis le serveur","إعادة قراءة البيانات من الخادم","Reload the data from the server"],
-["Mode sombre","الوضع الداكن","Dark mode"]
+[
+"version",
+"الإصدار",
+"version"
+],
+[
+"nouveautés",
+"المستجدات",
+"what's new"
+],
+[
+"Actualiser",
+"تحديث",
+"Refresh"
+],
+[
+"Confidentialité",
+"الخصوصية",
+"Privacy"
+],
+[
+"✓ Tout est à jour",
+"✓ كل شيء محدَّث",
+"✓ Everything is up to date"
+],
+[
+"⚠ Le serveur est en retard : à déployer",
+"⚠ الخادم متأخر: يجب نشره",
+"⚠ The server is behind: deploy it"
+],
+[
+"⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)",
+"⚠ الموقع متأخر: يجب نشره (انتظروا دقيقة إلى دقيقتين)",
+"⚠ The site is behind: publish it (wait 1 to 2 minutes)"
+],
+[
+"Relire les données depuis le serveur",
+"إعادة قراءة البيانات من الخادم",
+"Reload the data from the server"
+],
+[
+"Mode sombre",
+"الوضع الداكن",
+"Dark mode"
+]
 ]

@@ -1,7 +1,7 @@
 // Parcours complet dans un vrai navigateur (Playwright) avec captures d'écran : node dev/ui-e2e.js (serveur de dev lancé : node dev/server.js 5057)
 // PLAYWRIGHT_PATH : chemin du module playwright ; SHOTS : dossier des captures.
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const OUT = (process.env.SHOTS || '/tmp/da3m-shots') + '/';
+const OUT = (process.env.SHOTS || '/tmp/Siraj-shots') + '/';
 require('fs').mkdirSync(OUT, { recursive: true }); const errors = [];
 (async () => {
   const b = await chromium.launch();
@@ -50,7 +50,7 @@ require('fs').mkdirSync(OUT, { recursive: true }); const errors = [];
   await step('parent', async () => { await shot(p, 'f-home'); await p.evaluate(() => go('calendar')); await shot(p, 'f-calendar'); await p.evaluate(() => go('eleves')); await shot(p, 'f-enfants'); await p.locator('.card').first().click(); await p.waitForTimeout(700); await shot(p, 'f-eleve'); await p.evaluate(() => { ET.tab = 'suivi'; render(); }); await shot(p, 'f-suivi'); await p.evaluate(() => { ET.tab = 'paiements'; render(); }); await shot(p, 'f-pay'); await p.evaluate(() => go('paiements')); await shot(p, 'f-paiements'); });
   await step('notifs', async () => { await p.locator('.topbar .iconbtn').first().click(); await p.waitForSelector('.sheet'); await shot(p, 'f-notifs'); });
   // --- owner ---
-  p = await login({ width: 1280, height: 860 }, 'ADMIN', 'owner@da3m.dz', 'owner1234', 'owner');
+  p = await login({ width: 1280, height: 860 }, 'ADMIN', 'owner@Siraj.dz', 'owner1234', 'owner');
   await step('owner', async () => { await p.evaluate(() => go('ecoles')); await p.waitForSelector('.card'); await p.locator('.card').first().click(); await p.waitForSelector('.sheet'); await shot(p, 'o-ecole'); await p.locator('text=Mode gérant (voir').click(); await p.waitForSelector('text=Retour à la console'); await shot(p, 'o-support'); await p.locator('text=Retour à la console').click(); await p.waitForTimeout(800); await shot(p, 'o-back'); });
   console.log(errors.join('\n') || 'no errors'); await b.close();
 })();

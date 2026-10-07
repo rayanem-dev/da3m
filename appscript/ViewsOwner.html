@@ -7,7 +7,7 @@ var STATUT_ECOLE = { actif: ['ok', _('Actif')], essai: ['gold', _('Essai')], sus
 var PLAN_LABEL = { mensuel: _('Mensuel'), annuel: _('Annuel'), unique: _('Paiement unique') };
 VIEWS.ownerHome = { fn: function (box) {
   return call('ownerDashboard').then(function (d) {
-    add(box, h('div', { class: 'hero mb' }, h('div', { class: 'star' }, ic('star')), h('h1', null, t('Console da3m')), h('p', null, t('{n} école(s) · {e} élèves · {p} professeurs', { n: d.ecoles, e: d.eleves, p: d.profs }))));
+    add(box, h('div', { class: 'hero mb' }, h('div', { class: 'star' }, ic('star')), h('h1', null, t('Console Siraj')), h('p', null, t('{n} école(s) · {e} élèves · {p} professeurs', { n: d.ecoles, e: d.eleves, p: d.profs }))));
     add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Écoles actives'), d.actives, 'ok'), kpi(t('En essai'), d.essais, ''), kpi(t('Suspendues'), d.suspendues, d.suspendues ? 'bad' : ''), kpi(t('Revenu mensuel (licences)'), money(d.revenu_mensuel), 'ok')));
     if (d.revenu_unique) add(box, h('div', { class: 'alert info mb' }, ic('wallet'), t('Ventes à paiement unique') + ' : ' + money(d.revenu_unique)));
     if (d.prospects_nouveaux) add(box, h('div', { class: 'alert warn click mb', onclick: function () { go('prospects'); } }, ic('mail'), h('div', { class: 'grow' }, t('{n} nouvelle(s) demande(s) d\'essai', { n: d.prospects_nouveaux })), h('span', { class: 'btn sm' }, t('Voir'))));
@@ -61,7 +61,7 @@ VIEWS.settings = { fn: function (box) {
     add(box, pageHead(t('Réglages éditeur')));
     add(box, h('div', { class: 'card' }, h('h2', null, t('Contact éditeur')), f.node, h('div', { class: 'row mt' }, h('button', { class: 'btn', onclick: function () { guard(call('contactSet', f.values())).then(function () { toast(t('Enregistré'), 'ok'); }); } }, t('Enregistrer')))));
     add(box, h('div', { class: 'card' }, h('h2', null, t('Rappels automatiques')), h('p', { class: 'small muted' }, t("Un déclencheur toutes les 15 minutes envoie les rappels de séance (la veille et 1 h avant), les relances de paiement et génère les séances à venir pour toutes les écoles.")), tr.actif ? h('div', { class: 'alert' }, ic('check'), t('Actif')) : h('button', { class: 'btn gold', onclick: function (ev) { guard(call('triggersInstall'), ev.currentTarget).then(function () { toast(t('Rappels activés'), 'ok'); render(); }); } }, ic('bell'), t('Activer les rappels automatiques'))));
-    add(box, h('div', { class: 'card' }, h('h2', null, t('Version')), h('div', { class: 'small muted' }, 'da3m ' + S.boot.version + ' — ' + S.boot.copyright)));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('Version')), h('div', { class: 'small muted' }, 'Siraj ' + S.boot.version + ' — ' + S.boot.copyright)));
   });
 } };
 </script>

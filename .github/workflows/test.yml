@@ -1,4 +1,4 @@
-name: Tests da3m
+name: Tests Siraj
 on:
   push:
     paths: ['appscript/**']

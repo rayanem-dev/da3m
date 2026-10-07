@@ -1,105 +1,517 @@
 [
-["Prof introuvable","الأستاذ غير موجود","Teacher not found"],
-["Montant invalide","مبلغ غير صالح","Invalid amount"],
-["Accès refusé","وصول مرفوض","Access denied"],
-["Libellé obligatoire","البيان إلزامي","Description required"],
-["Choisissez au moins un de vos groupes","اختاروا مجموعة واحدة على الأقل من مجموعاتكم","Choose at least one of your groups"],
-["Choisissez à qui adresser cette annonce","اختاروا من توجَّه إليه هذا الإعلان","Choose who this announcement is for"],
-["Titre obligatoire","العنوان إلزامي","Title required"],
-["Date de l'événement invalide","تاريخ الحدث غير صالح","Invalid event date"],
-["Annonce introuvable","الإعلان غير موجود","Announcement not found"],
-["Mot de passe : 6 caractères minimum","كلمة السر: 6 أحرف على الأقل","Password: 6 characters minimum"],
-["Identifiant ou mot de passe incorrect","المعرّف أو كلمة السر غير صحيحة","Incorrect login or password"],
-["Trop de tentatives, réessayez dans 15 minutes","محاولات كثيرة، أعيدوا المحاولة بعد 15 دقيقة","Too many attempts, try again in 15 minutes"],
-["Session expirée","انتهت الجلسة","Session expired"],
-["Trop de demandes pour cette adresse, réessayez dans une heure","طلبات كثيرة لهذا العنوان، أعيدوا المحاولة بعد ساعة","Too many requests for this address, try again in an hour"],
-["Trop de demandes en ce moment, réessayez plus tard","طلبات كثيرة حاليًا، أعيدوا المحاولة لاحقًا","Too many requests right now, try again later"],
-["Code invalide ou expiré","رمز غير صالح أو منتهي","Invalid or expired code"],
-["Trop d'essais : demandez un nouveau code","محاولات كثيرة: اطلبوا رمزًا جديدًا","Too many tries: request a new code"],
-["Élève introuvable","التلميذ غير موجود","Student not found"],
-["Montant trop élevé","المبلغ مرتفع جدًا","Amount too high"],
-["Échéance introuvable","الاستحقاق غير موجود","Due date not found"],
-["Date dans le futur","تاريخ في المستقبل","Date in the future"],
-["Paiement introuvable","الدفع غير موجود","Payment not found"],
-["Liste inconnue","قائمة غير معروفة","Unknown list"],
-["Nom obligatoire","الاسم إلزامي","Name required"],
-["Introuvable","غير موجود","Not found"],
-["Utilisé par des groupes ou des élèves : modifiez-les d'abord","مستعمل في مجموعات أو تلاميذ: عدّلوها أولًا","Used by groups or students: edit them first"],
-["Nom de fichier manquant","اسم الملف مفقود","File name missing"],
-["Type de fichier non autorisé (PDF, images, Word/Excel/PowerPoint, MP4, ZIP)","نوع الملف غير مسموح (PDF، صور، Word/Excel/PowerPoint، MP4، ZIP)","File type not allowed (PDF, images, Word/Excel/PowerPoint, MP4, ZIP)"],
-["Fichier vide","ملف فارغ","Empty file"],
-["Fichier introuvable","الملف غير موجود","File not found"],
-["Créneau : jour invalide","الموعد: يوم غير صالح","Time slot: invalid day"],
-["Créneau : heures invalides (HH:MM)","الموعد: ساعات غير صالحة (HH:MM)","Time slot: invalid times (HH:MM)"],
-["Créneau : la fin doit être après le début","الموعد: النهاية يجب أن تكون بعد البداية","Time slot: the end must be after the start"],
-["Nom du groupe obligatoire","اسم المجموعة إلزامي","Group name required"],
-["Groupe introuvable","المجموعة غير موجودة","Group not found"],
-["Le tarif libre est désactivé dans les réglages","السعر الحرّ معطّل في الإعدادات","Free rate is disabled in the settings"],
-["Lien invalide","رابط غير صالح","Invalid link"],
-["Message vide","رسالة فارغة","Empty message"],
-["Trop de messages : réessayez plus tard","رسائل كثيرة: أعيدوا المحاولة لاحقًا","Too many messages: try again later"],
-["Message introuvable","الرسالة غير موجودة","Message not found"],
-["Logo trop volumineux","الشعار كبير جدًا","Logo too large"],
-["Thème inconnu","نمط غير معروف","Unknown theme"],
-["Langue inconnue","لغة غير معروفة","Unknown language"],
-["Règle d'absence inconnue","قاعدة غياب غير معروفة","Unknown absence rule"],
-["Relances : jours séparés par des virgules (ex. -3,0,3,7)","التذكيرات: أيام مفصولة بفواصل (مثال -3,0,3,7)","Reminders: days separated by commas (e.g. -3,0,3,7)"],
-["Vacances invalides","عطل غير صالحة","Invalid holidays"],
-["Séance introuvable","الحصة غير موجودة","Class not found"],
-["Séance annulée","حصة ملغاة","Class cancelled"],
-["Impossible de faire l'appel d'une séance à venir","لا يمكن تسجيل حضور حصة قادمة","Cannot take attendance for a future class"],
-["Indiquez le nom de votre école","أدخلوا اسم مدرستكم","Enter your school's name"],
-["Adresse e-mail invalide","عنوان بريد غير صالح","Invalid e-mail address"],
-["Trop de demandes pour le moment, réessayez plus tard","طلبات كثيرة حاليًا، أعيدوا المحاولة لاحقًا","Too many requests at the moment, try again later"],
-["Demande introuvable","الطلب غير موجود","Request not found"],
-["Statut invalide","حالة غير صالحة","Invalid status"],
-["Date invalide","تاريخ غير صالح","Invalid date"],
-["Heures invalides (HH:MM)","ساعات غير صالحة (HH:MM)","Invalid times (HH:MM)"],
-["La fin doit être après le début","النهاية يجب أن تكون بعد البداية","The end must be after the start"],
-["Période invalide","فترة غير صالحة","Invalid period"],
-["Période trop longue","فترة طويلة جدًا","Period too long"],
-["Demande introuvable ou déjà traitée","الطلب غير موجود أو تمت معالجته","Request not found or already handled"],
-["Date de naissance : AAAA-MM-JJ","تاريخ الميلاد: سنة-شهر-يوم","Date of birth: YYYY-MM-DD"],
-["Parent introuvable","الولي غير موجود","Parent not found"],
-["Élève ou groupe introuvable","التلميذ أو المجموعة غير موجودين","Student or group not found"],
-["Déjà inscrit à ce groupe","مسجّل في هذه المجموعة بالفعل","Already enrolled in this group"],
-["Inscription introuvable","التسجيل غير موجود","Enrolment not found"],
-["Mois invalide (AAAA-MM)","شهر غير صالح (سنة-شهر)","Invalid month (YYYY-MM)"],
-["Note : entre 0 et 20","النقطة: بين 0 و20","Grade: between 0 and 20"],
-["Titre du contrôle obligatoire","عنوان الاختبار إلزامي","Test title required"],
-["Barème invalide","سلّم غير صالح","Invalid scale"],
-["Trop de codes incorrects, réessayez dans 10 minutes","رموز خاطئة كثيرة، أعيدوا المحاولة بعد 10 دقائق","Too many wrong codes, try again in 10 minutes"],
-["Code école inconnu","رمز المدرسة غير معروف","Unknown school code"],
-["Accès suspendu : contactez l'éditeur ou votre direction","الوصول موقوف: اتصلوا بالناشر أو بإدارتكم","Access suspended: contact the publisher or your management"],
-["Réservé à l'éditeur","مخصص للناشر","Reserved for the publisher"],
-["École introuvable","المدرسة غير موجودة","School not found"],
-["Code : 2 à 20 caractères (lettres, chiffres, - ou _)","الرمز: من 2 إلى 20 حرفًا (حروف، أرقام، - أو _)","Code: 2 to 20 characters (letters, digits, - or _)"],
-["Nom de l'école obligatoire","اسم المدرسة إلزامي","School name required"],
-["E-mail du directeur invalide","بريد المدير غير صالح","Invalid director e-mail"],
-["Fin de licence : AAAA-MM-JJ","نهاية الترخيص: سنة-شهر-يوم","Licence end: YYYY-MM-DD"],
-["Ce code existe déjà","هذا الرمز موجود بالفعل","This code already exists"],
-["Plan invalide","صيغة غير صالحة","Invalid plan"],
-["Adresse dédiée : https://script.google.com/macros/s/…/exec","العنوان المخصّص: https://script.google.com/macros/s/…/exec","Dedicated address: https://script.google.com/macros/s/…/exec"],
-["Plan à paiement unique : pas de renouvellement","صيغة الدفع الواحد: لا تجديد","One-time plan: no renewal"],
-["Directeur introuvable","المدير غير موجود","Director not found"],
-["E-mail invalide","بريد غير صالح","Invalid e-mail"],
-["Écrivez votre commentaire","اكتبوا تعليقكم","Write your comment"],
-["Trop de messages : réessayez dans une heure","رسائل كثيرة: أعيدوا المحاولة بعد ساعة","Too many messages: try again in an hour"],
-["L'éditeur n'a pas encore indiqué son adresse e-mail : contactez-le directement","لم يحدد الناشر بريده بعد: اتصلوا به مباشرة","The publisher has not set an e-mail yet: contact them directly"],
-["Message vide ou trop long","رسالة فارغة أو طويلة جدًا","Message empty or too long"],
-["Code école requis","رمز المدرسة مطلوب","School code required"],
-["Rôle invalide","صفة غير صالحة","Invalid role"],
-["Indiquez un e-mail ou un téléphone (identifiant de connexion)","أدخلوا بريدًا أو هاتفًا (معرّف الدخول)","Enter an e-mail or a phone (login ID)"],
-["Téléphone invalide","هاتف غير صالح","Invalid phone"],
-["Cet e-mail est déjà utilisé dans cette école","هذا البريد مستعمل بالفعل في هذه المدرسة","This e-mail is already used in this school"],
-["Ce téléphone est déjà utilisé dans cette école","هذا الهاتف مستعمل بالفعل في هذه المدرسة","This phone is already used in this school"],
-["Compte introuvable","الحساب غير موجود","Account not found"],
-["Cet e-mail est déjà utilisé","هذا البريد مستعمل بالفعل","This e-mail is already used"],
-["Ce téléphone est déjà utilisé","هذا الهاتف مستعمل بالفعل","This phone is already used"],
-["Indiquez un e-mail ou un téléphone","أدخلوا بريدًا أو هاتفًا","Enter an e-mail or a phone"],
-["Vous ne pouvez pas désactiver votre propre compte","لا يمكنكم تعطيل حسابكم الخاص","You cannot disable your own account"],
-["Il faut au moins un directeur actif","يجب وجود مدير نشط واحد على الأقل","At least one active director is required"],
-["Mot de passe actuel incorrect","كلمة السر الحالية غير صحيحة","Current password incorrect"],
-["Groupe complet ({a}/{b})","المجموعة ممتلئة ({a}/{b})","Group full ({a}/{b})"],
-["Erreur","خطأ","Error"]
+[
+"Prof introuvable",
+"الأستاذ غير موجود",
+"Teacher not found"
+],
+[
+"Montant invalide",
+"مبلغ غير صالح",
+"Invalid amount"
+],
+[
+"Accès refusé",
+"وصول مرفوض",
+"Access denied"
+],
+[
+"Libellé obligatoire",
+"البيان إلزامي",
+"Description required"
+],
+[
+"Choisissez au moins un de vos groupes",
+"اختاروا مجموعة واحدة على الأقل من مجموعاتكم",
+"Choose at least one of your groups"
+],
+[
+"Choisissez à qui adresser cette annonce",
+"اختاروا من توجَّه إليه هذا الإعلان",
+"Choose who this announcement is for"
+],
+[
+"Titre obligatoire",
+"العنوان إلزامي",
+"Title required"
+],
+[
+"Date de l'événement invalide",
+"تاريخ الحدث غير صالح",
+"Invalid event date"
+],
+[
+"Annonce introuvable",
+"الإعلان غير موجود",
+"Announcement not found"
+],
+[
+"Mot de passe : 6 caractères minimum",
+"كلمة السر: 6 أحرف على الأقل",
+"Password: 6 characters minimum"
+],
+[
+"Identifiant ou mot de passe incorrect",
+"المعرّف أو كلمة السر غير صحيحة",
+"Incorrect login or password"
+],
+[
+"Trop de tentatives, réessayez dans 15 minutes",
+"محاولات كثيرة، أعيدوا المحاولة بعد 15 دقيقة",
+"Too many attempts, try again in 15 minutes"
+],
+[
+"Session expirée",
+"انتهت الجلسة",
+"Session expired"
+],
+[
+"Trop de demandes pour cette adresse, réessayez dans une heure",
+"طلبات كثيرة لهذا العنوان، أعيدوا المحاولة بعد ساعة",
+"Too many requests for this address, try again in an hour"
+],
+[
+"Trop de demandes en ce moment, réessayez plus tard",
+"طلبات كثيرة حاليًا، أعيدوا المحاولة لاحقًا",
+"Too many requests right now, try again later"
+],
+[
+"Code invalide ou expiré",
+"رمز غير صالح أو منتهي",
+"Invalid or expired code"
+],
+[
+"Trop d'essais : demandez un nouveau code",
+"محاولات كثيرة: اطلبوا رمزًا جديدًا",
+"Too many tries: request a new code"
+],
+[
+"Élève introuvable",
+"التلميذ غير موجود",
+"Student not found"
+],
+[
+"Montant trop élevé",
+"المبلغ مرتفع جدًا",
+"Amount too high"
+],
+[
+"Échéance introuvable",
+"الاستحقاق غير موجود",
+"Due date not found"
+],
+[
+"Date dans le futur",
+"تاريخ في المستقبل",
+"Date in the future"
+],
+[
+"Paiement introuvable",
+"الدفع غير موجود",
+"Payment not found"
+],
+[
+"Liste inconnue",
+"قائمة غير معروفة",
+"Unknown list"
+],
+[
+"Nom obligatoire",
+"الاسم إلزامي",
+"Name required"
+],
+[
+"Introuvable",
+"غير موجود",
+"Not found"
+],
+[
+"Utilisé par des groupes ou des élèves : modifiez-les d'abord",
+"مستعمل في مجموعات أو تلاميذ: عدّلوها أولًا",
+"Used by groups or students: edit them first"
+],
+[
+"Nom de fichier manquant",
+"اسم الملف مفقود",
+"File name missing"
+],
+[
+"Type de fichier non autorisé (PDF, images, Word/Excel/PowerPoint, MP4, ZIP)",
+"نوع الملف غير مسموح (PDF، صور، Word/Excel/PowerPoint، MP4، ZIP)",
+"File type not allowed (PDF, images, Word/Excel/PowerPoint, MP4, ZIP)"
+],
+[
+"Fichier vide",
+"ملف فارغ",
+"Empty file"
+],
+[
+"Fichier introuvable",
+"الملف غير موجود",
+"File not found"
+],
+[
+"Créneau : jour invalide",
+"الموعد: يوم غير صالح",
+"Time slot: invalid day"
+],
+[
+"Créneau : heures invalides (HH:MM)",
+"الموعد: ساعات غير صالحة (HH:MM)",
+"Time slot: invalid times (HH:MM)"
+],
+[
+"Créneau : la fin doit être après le début",
+"الموعد: النهاية يجب أن تكون بعد البداية",
+"Time slot: the end must be after the start"
+],
+[
+"Nom du groupe obligatoire",
+"اسم المجموعة إلزامي",
+"Group name required"
+],
+[
+"Groupe introuvable",
+"المجموعة غير موجودة",
+"Group not found"
+],
+[
+"Le tarif libre est désactivé dans les réglages",
+"السعر الحرّ معطّل في الإعدادات",
+"Free rate is disabled in the settings"
+],
+[
+"Lien invalide",
+"رابط غير صالح",
+"Invalid link"
+],
+[
+"Message vide",
+"رسالة فارغة",
+"Empty message"
+],
+[
+"Trop de messages : réessayez plus tard",
+"رسائل كثيرة: أعيدوا المحاولة لاحقًا",
+"Too many messages: try again later"
+],
+[
+"Message introuvable",
+"الرسالة غير موجودة",
+"Message not found"
+],
+[
+"Logo trop volumineux",
+"الشعار كبير جدًا",
+"Logo too large"
+],
+[
+"Thème inconnu",
+"نمط غير معروف",
+"Unknown theme"
+],
+[
+"Langue inconnue",
+"لغة غير معروفة",
+"Unknown language"
+],
+[
+"Règle d'absence inconnue",
+"قاعدة غياب غير معروفة",
+"Unknown absence rule"
+],
+[
+"Relances : jours séparés par des virgules (ex. -3,0,3,7)",
+"التذكيرات: أيام مفصولة بفواصل (مثال -3,0,3,7)",
+"Reminders: days separated by commas (e.g. -3,0,3,7)"
+],
+[
+"Vacances invalides",
+"عطل غير صالحة",
+"Invalid holidays"
+],
+[
+"Séance introuvable",
+"الحصة غير موجودة",
+"Class not found"
+],
+[
+"Séance annulée",
+"حصة ملغاة",
+"Class cancelled"
+],
+[
+"Impossible de faire l'appel d'une séance à venir",
+"لا يمكن تسجيل حضور حصة قادمة",
+"Cannot take attendance for a future class"
+],
+[
+"Indiquez le nom de votre école",
+"أدخلوا اسم مدرستكم",
+"Enter your school's name"
+],
+[
+"Adresse e-mail invalide",
+"عنوان بريد غير صالح",
+"Invalid e-mail address"
+],
+[
+"Trop de demandes pour le moment, réessayez plus tard",
+"طلبات كثيرة حاليًا، أعيدوا المحاولة لاحقًا",
+"Too many requests at the moment, try again later"
+],
+[
+"Demande introuvable",
+"الطلب غير موجود",
+"Request not found"
+],
+[
+"Statut invalide",
+"حالة غير صالحة",
+"Invalid status"
+],
+[
+"Date invalide",
+"تاريخ غير صالح",
+"Invalid date"
+],
+[
+"Heures invalides (HH:MM)",
+"ساعات غير صالحة (HH:MM)",
+"Invalid times (HH:MM)"
+],
+[
+"La fin doit être après le début",
+"النهاية يجب أن تكون بعد البداية",
+"The end must be after the start"
+],
+[
+"Période invalide",
+"فترة غير صالحة",
+"Invalid period"
+],
+[
+"Période trop longue",
+"فترة طويلة جدًا",
+"Period too long"
+],
+[
+"Demande introuvable ou déjà traitée",
+"الطلب غير موجود أو تمت معالجته",
+"Request not found or already handled"
+],
+[
+"Date de naissance : AAAA-MM-JJ",
+"تاريخ الميلاد: سنة-شهر-يوم",
+"Date of birth: YYYY-MM-DD"
+],
+[
+"Parent introuvable",
+"الولي غير موجود",
+"Parent not found"
+],
+[
+"Élève ou groupe introuvable",
+"التلميذ أو المجموعة غير موجودين",
+"Student or group not found"
+],
+[
+"Déjà inscrit à ce groupe",
+"مسجّل في هذه المجموعة بالفعل",
+"Already enrolled in this group"
+],
+[
+"Inscription introuvable",
+"التسجيل غير موجود",
+"Enrolment not found"
+],
+[
+"Mois invalide (AAAA-MM)",
+"شهر غير صالح (سنة-شهر)",
+"Invalid month (YYYY-MM)"
+],
+[
+"Note : entre 0 et 20",
+"النقطة: بين 0 و20",
+"Grade: between 0 and 20"
+],
+[
+"Titre du contrôle obligatoire",
+"عنوان الاختبار إلزامي",
+"Test title required"
+],
+[
+"Barème invalide",
+"سلّم غير صالح",
+"Invalid scale"
+],
+[
+"Trop de codes incorrects, réessayez dans 10 minutes",
+"رموز خاطئة كثيرة، أعيدوا المحاولة بعد 10 دقائق",
+"Too many wrong codes, try again in 10 minutes"
+],
+[
+"Code école inconnu",
+"رمز المدرسة غير معروف",
+"Unknown school code"
+],
+[
+"Accès suspendu : contactez l'éditeur ou votre direction",
+"الوصول موقوف: اتصلوا بالناشر أو بإدارتكم",
+"Access suspended: contact the publisher or your management"
+],
+[
+"Réservé à l'éditeur",
+"مخصص للناشر",
+"Reserved for the publisher"
+],
+[
+"École introuvable",
+"المدرسة غير موجودة",
+"School not found"
+],
+[
+"Code : 2 à 20 caractères (lettres, chiffres, - ou _)",
+"الرمز: من 2 إلى 20 حرفًا (حروف، أرقام، - أو _)",
+"Code: 2 to 20 characters (letters, digits, - or _)"
+],
+[
+"Nom de l'école obligatoire",
+"اسم المدرسة إلزامي",
+"School name required"
+],
+[
+"E-mail du directeur invalide",
+"بريد المدير غير صالح",
+"Invalid director e-mail"
+],
+[
+"Fin de licence : AAAA-MM-JJ",
+"نهاية الترخيص: سنة-شهر-يوم",
+"Licence end: YYYY-MM-DD"
+],
+[
+"Ce code existe déjà",
+"هذا الرمز موجود بالفعل",
+"This code already exists"
+],
+[
+"Plan invalide",
+"صيغة غير صالحة",
+"Invalid plan"
+],
+[
+"Adresse dédiée : https://script.google.com/macros/s/…/exec",
+"العنوان المخصّص: https://script.google.com/macros/s/…/exec",
+"Dedicated address: https://script.google.com/macros/s/…/exec"
+],
+[
+"Plan à paiement unique : pas de renouvellement",
+"صيغة الدفع الواحد: لا تجديد",
+"One-time plan: no renewal"
+],
+[
+"Directeur introuvable",
+"المدير غير موجود",
+"Director not found"
+],
+[
+"E-mail invalide",
+"بريد غير صالح",
+"Invalid e-mail"
+],
+[
+"Écrivez votre commentaire",
+"اكتبوا تعليقكم",
+"Write your comment"
+],
+[
+"Trop de messages : réessayez dans une heure",
+"رسائل كثيرة: أعيدوا المحاولة بعد ساعة",
+"Too many messages: try again in an hour"
+],
+[
+"L'éditeur n'a pas encore indiqué son adresse e-mail : contactez-le directement",
+"لم يحدد الناشر بريده بعد: اتصلوا به مباشرة",
+"The publisher has not set an e-mail yet: contact them directly"
+],
+[
+"Message vide ou trop long",
+"رسالة فارغة أو طويلة جدًا",
+"Message empty or too long"
+],
+[
+"Code école requis",
+"رمز المدرسة مطلوب",
+"School code required"
+],
+[
+"Rôle invalide",
+"صفة غير صالحة",
+"Invalid role"
+],
+[
+"Indiquez un e-mail ou un téléphone (identifiant de connexion)",
+"أدخلوا بريدًا أو هاتفًا (معرّف الدخول)",
+"Enter an e-mail or a phone (login ID)"
+],
+[
+"Téléphone invalide",
+"هاتف غير صالح",
+"Invalid phone"
+],
+[
+"Cet e-mail est déjà utilisé dans cette école",
+"هذا البريد مستعمل بالفعل في هذه المدرسة",
+"This e-mail is already used in this school"
+],
+[
+"Ce téléphone est déjà utilisé dans cette école",
+"هذا الهاتف مستعمل بالفعل في هذه المدرسة",
+"This phone is already used in this school"
+],
+[
+"Compte introuvable",
+"الحساب غير موجود",
+"Account not found"
+],
+[
+"Cet e-mail est déjà utilisé",
+"هذا البريد مستعمل بالفعل",
+"This e-mail is already used"
+],
+[
+"Ce téléphone est déjà utilisé",
+"هذا الهاتف مستعمل بالفعل",
+"This phone is already used"
+],
+[
+"Indiquez un e-mail ou un téléphone",
+"أدخلوا بريدًا أو هاتفًا",
+"Enter an e-mail or a phone"
+],
+[
+"Vous ne pouvez pas désactiver votre propre compte",
+"لا يمكنكم تعطيل حسابكم الخاص",
+"You cannot disable your own account"
+],
+[
+"Il faut au moins un directeur actif",
+"يجب وجود مدير نشط واحد على الأقل",
+"At least one active director is required"
+],
+[
+"Mot de passe actuel incorrect",
+"كلمة السر الحالية غير صحيحة",
+"Current password incorrect"
+],
+[
+"Groupe complet ({a}/{b})",
+"المجموعة ممتلئة ({a}/{b})",
+"Group full ({a}/{b})"
+],
+[
+"Erreur",
+"خطأ",
+"Error"
+]
 ]

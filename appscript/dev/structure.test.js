@@ -53,3 +53,11 @@ test('conditions d’utilisation : Legal.html et conditions.html sont à jour, v
   for (const k of ['ecole', 'utilisateur', 'parent']) { const n = d.docs[k].fr.sections.length; for (const l of ['fr', 'ar', 'en']) assert.strictEqual(d.docs[k][l].sections.length, n, k + '/' + l); }
   for (const l of ['fr', 'ar', 'en']) for (const k of ['ok_ecole', 'ok_utilisateur', 'ok_parent', 'accepter', 'refuser']) assert.ok(d.labels[l][k], l + k);
 });
+
+test('identité Siraj : logos, icônes et fonds présents ; plus de trace de l’ancien nom dans l’interface', () => {
+  for (const f of ['siraj-mark.svg', 'siraj-word.svg', 'bg-left.webp', 'bg-right.webp', 'icon-512.png', 'icon-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png']) assert.ok(fs.existsSync(path.join(DIR, '..', f)), f);
+  assert.ok(fs.existsSync(path.join(DIR, 'Brand.html')));
+  const ui = ['App.html', 'ViewsHome.html', 'ViewsPeople.html', 'ViewsMoney.html', 'ViewsComm.html', 'ViewsOwner.html', 'Index.html'].map((f) => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n');
+  assert.doesNotMatch(ui, /da3m(?!-site)/i);
+  assert.match(fs.readFileSync(path.join(DIR, '..', 'manifest.json'), 'utf8'), /"name": "Siraj/);
+});

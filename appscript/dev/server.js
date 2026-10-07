@@ -1,6 +1,6 @@
 // Serveur de développement : exécute les vrais .gs sur le simulateur Google et sert l'interface (google.script.run -> /rpc).
 // Usage : node dev/server.js [port]
-// Comptes : owner@da3m.dz / owner1234 (code ADMIN) ; école AMAL : directeur@amal.dz / admin1234 ; lina@amal.dz, karim@amal.dz, farid@famille.dz … / demo1234
+// Comptes : owner@Siraj.dz / owner1234 (code ADMIN) ; école AMAL : directeur@amal.dz / admin1234 ; lina@amal.dz, karim@amal.dz, farid@famille.dz … / demo1234
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

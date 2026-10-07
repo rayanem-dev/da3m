@@ -8,11 +8,11 @@ function legalHtml(d) { return '<script>window.LEGAL = ' + JSON.stringify({ vers
 function publicPage(d) {
   const names = { ecole: { fr: 'École (directeur)', ar: 'المدرسة (المدير)', en: 'School (director)' }, utilisateur: { fr: 'Professeurs et personnel', ar: 'الأساتذة والموظفون', en: 'Teachers and staff' }, parent: { fr: 'Parents et élèves', ar: 'الأولياء والتلاميذ', en: 'Parents and students' } };
   const sections = ['fr', 'ar', 'en'].map((l) => `<section data-l="${l}"${l === 'fr' ? '' : ' hidden'}${l === 'ar' ? ' dir="rtl"' : ''}>
-<h1>${esc(d.labels[l].titre)} — da3m</h1><p class="v">${esc(d.labels[l].version)} ${esc(d.version)}</p>
+<h1>${esc(d.labels[l].titre)} — Siraj</h1><p class="v">${esc(d.labels[l].version)} ${esc(d.version)}</p>
 ${Object.keys(d.docs).map((k) => `<details><summary>${esc(names[k][l])}</summary><h2>${esc(d.docs[k][l].titre)}</h2><ol>${d.docs[k][l].sections.map((s) => `<li><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join('')}</ol></details>`).join('\n')}
 </section>`).join('\n');
   return `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>da3m — Conditions d'utilisation</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Siraj — Conditions d'utilisation</title>
 <link rel="icon" type="image/png" href="favicon-32.png">
 <!-- Fichier généré par appscript/dev/gen-legal.js depuis legal/conditions.json : ne pas modifier à la main. -->
 <style>
@@ -37,7 +37,7 @@ ${sections}
     document.querySelectorAll('.langs a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-l') === l); });
     document.getElementById('back').textContent = ({ fr: '← Retour', ar: 'رجوع →', en: '← Back' })[l];
     document.getElementById('priv').textContent = ({ fr: 'Confidentialité', ar: 'الخصوصية', en: 'Privacy' })[l];
-    document.title = 'da3m — ' + ({ fr: "Conditions d'utilisation", ar: 'شروط الاستعمال', en: 'Terms of use' })[l];
+    document.title = 'سراج — ' + ({ fr: "Conditions d'utilisation", ar: 'شروط الاستعمال', en: 'Terms of use' })[l];
   }
   document.querySelectorAll('.langs a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var l = a.getAttribute('data-l'); try { localStorage.setItem('d3-lang', l); } catch (x) { /* ignore */ } show(l); }); });
   document.getElementById('back').addEventListener('click', function (e) { e.preventDefault(); if (window.opener) { window.close(); } else if (history.length > 1) { history.back(); } else { location.href = './'; } setTimeout(function () { if (!window.closed) location.href = './'; }, 400); });

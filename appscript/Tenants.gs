@@ -28,7 +28,7 @@ var Tenants = (function () {
   function use(code) {
     code = normCode(code);
     Store.setTenant('', '');
-    if (!code || code === CFG.CODE_EDITEUR) return { code: '', nom: 'da3m', master: true };
+    if (!code || code === CFG.CODE_EDITEUR) return { code: '', nom: 'Siraj', master: true };
     var c = find(code);
     if (!c) failedCode();
     checkLicense(c);
@@ -95,7 +95,7 @@ var Tenants = (function () {
     var plan = PLANS.indexOf(o.plan) >= 0 ? o.plan : 'mensuel';
     var rows = list();
     if (rows.some(function (c) { return c.code === code; })) throw httpErr_('Ce code existe déjà');
-    var book = SpreadsheetApp.create('da3m — ' + nom + ' (' + code + ')');
+    var book = SpreadsheetApp.create('Siraj — ' + nom + ' (' + code + ')');
     var id = book.getId();
     try {
       var f = DriveApp.getFileById(id);
@@ -236,7 +236,7 @@ var Tenants = (function () {
     var to = contact().email || ownerEmails()[0] || '';
     if (!to) throw httpErr_("L'éditeur n'a pas encore indiqué son adresse e-mail : contactez-le directement");
     var c = Store.tenantCode() ? find(Store.tenantCode()) : null;
-    MailApp.sendEmail({ to: to, replyTo: user.email || undefined, subject: '[da3m] ' + (c ? c.nom : 'École') + ' — ' + (sujet || 'Commentaire'), body: message + '\n\n— ' + user.nom + ' <' + (user.email || user.tel) + '>\nÉcole : ' + (c ? c.nom + ' (' + c.code + ')' : '') + '\nVersion : ' + CFG.VERSION });
+    MailApp.sendEmail({ to: to, replyTo: user.email || undefined, subject: '[Siraj] ' + (c ? c.nom : 'École') + ' — ' + (sujet || 'Commentaire'), body: message + '\n\n— ' + user.nom + ' <' + (user.email || user.tel) + '>\nÉcole : ' + (c ? c.nom + ' (' + c.code + ')' : '') + '\nVersion : ' + CFG.VERSION });
     return { envoye: true };
   }
   function envoyerMessage(user, to, message, nom) {
@@ -244,7 +244,7 @@ var Tenants = (function () {
     if (!to) throw httpErr_('Adresse e-mail invalide');
     message = String(message || '').trim();
     if (message.length < 10 || message.length > 3000) throw httpErr_('Message vide ou trop long');
-    MailApp.sendEmail({ to: to, replyTo: contact().email || undefined, subject: 'Votre espace da3m' + (nom ? ' — ' + String(nom).slice(0, 80) : ''), body: message });
+    MailApp.sendEmail({ to: to, replyTo: contact().email || undefined, subject: 'Votre espace Siraj' + (nom ? ' — ' + String(nom).slice(0, 80) : ''), body: message });
     return { envoye: true, to: to };
   }
   function vitrine() {
@@ -252,7 +252,7 @@ var Tenants = (function () {
   }
   function resolve(code) {
     code = normCode(code); if (!code) throw httpErr_('Code école requis');
-    if (code === CFG.CODE_EDITEUR) return { nom: 'da3m', exec_url: '' };
+    if (code === CFG.CODE_EDITEUR) return { nom: 'Siraj', exec_url: '' };
     var c = find(code); if (!c) failedCode(); checkLicense(c);
     return { nom: c.nom, exec_url: c.exec_url || '' };
   }

@@ -37,7 +37,7 @@ var Setup = (function () {
 
 // ----- Menu du classeur principal (script lié à la feuille) -----
 function onOpen() {
-  try { SpreadsheetApp.getUi().createMenu('da3m').addItem('Installer / mettre à jour la structure', 'installDa3m').addItem('Activer les rappels automatiques', 'activerRappels').addToUi(); } catch (e) { /* hors classeur */ }
+  try { SpreadsheetApp.getUi().createMenu('Siraj').addItem('Installer / mettre à jour la structure', 'installDa3m').addItem('Activer les rappels automatiques', 'activerRappels').addToUi(); } catch (e) { /* hors classeur */ }
 }
 // À lancer une fois depuis l'éditeur : renseignez d'abord OWNER_EMAIL et OWNER_PASSWORD (Paramètres du projet → Propriétés du script).
 function installDa3m() {
@@ -45,7 +45,7 @@ function installDa3m() {
   if (!email || !pw) throw new Error('Renseignez OWNER_EMAIL et OWNER_PASSWORD dans Paramètres du projet → Propriétés du script, puis relancez.');
   Setup.install(email, pw, p.getProperty('OWNER_NAME') || 'Éditeur'); p.deleteProperty('OWNER_PASSWORD'); // le mot de passe n'est conservé que sous forme d'empreinte
   if (!p.getProperty('OWNER_EMAILS')) p.setProperty('OWNER_EMAILS', email);
-  Logger.log('da3m installé. Connectez-vous avec le code ADMIN et ' + email + '.');
+  Logger.log('Siraj installé. Connectez-vous avec le code ADMIN et ' + email + '.');
 }
 function activerRappels() { if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'tickAll'; })) ScriptApp.newTrigger('tickAll').timeBased().everyMinutes(15).create(); }
 
@@ -53,6 +53,6 @@ function activerRappels() { if (!ScriptApp.getProjectTriggers().some(function (t
 function testerEmail() {
   var to = PropertiesService.getScriptProperties().getProperty('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
   Logger.log('Quota restant avant envoi : ' + MailApp.getRemainingDailyQuota());
-  MailApp.sendEmail({ to: to, subject: 'da3m — test d\'envoi', body: 'Si vous lisez ce message, l\'envoi d\'e-mails fonctionne. (Regardez aussi les Spams.)' });
+  MailApp.sendEmail({ to: to, subject: 'Siraj — test d\'envoi', body: 'Si vous lisez ce message, l\'envoi d\'e-mails fonctionne. (Regardez aussi les Spams.)' });
   Logger.log('Message envoyé à ' + to + ' depuis ' + Session.getEffectiveUser().getEmail() + '. Quota restant : ' + MailApp.getRemainingDailyQuota());
 }

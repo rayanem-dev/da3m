@@ -7,7 +7,7 @@ function doGet(e) {
   if (p.prospect !== undefined) { var d; try { Store.setTenant('', ''); d = Prospects.soumettre(JSON.parse(Utilities.newBlob(Utilities.base64Decode(String(p.prospect).replace(/-/g, '+').replace(/_/g, '/'))).getDataAsString('UTF-8'))); } catch (err) { d = { ok: false, error: err.message }; } return json_(d); }
   if (p.ical) { try { return ContentService.createTextOutput(Ical.feed(p.ical)).setMimeType(ContentService.MimeType.ICAL); } catch (err) { return ContentService.createTextOutput('Lien invalide').setMimeType(ContentService.MimeType.TEXT); } }
   if (p.ping) return json_({ ok: true, version: CFG.VERSION });
-  return HtmlService.createTemplateFromFile('Index').evaluate().setTitle('da3m')
+  return HtmlService.createTemplateFromFile('Index').evaluate().setTitle('Siraj')
     .setFaviconUrl(CFG.APP_SHELL_URL + 'favicon-32.png').addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function include(name) { return HtmlService.createHtmlOutputFromFile(name).getContent(); }
@@ -62,7 +62,7 @@ var HANDLERS = {
     var base = { version: CFG.VERSION, copyright: CFG.COPYRIGHT, shell: CFG.APP_SHELL_URL, themes: Themes.list };
     if (!a[0]) return base;
     var t = Tenants.use(a[0]);
-    if (t.master) { base.ecole = { nom: 'da3m', theme: 'nuit', logo: '', langue: 'fr' }; base.master = true; return base; }
+    if (t.master) { base.ecole = { nom: 'Siraj', theme: 'nuit', logo: '', langue: 'fr' }; base.master = true; return base; }
     var p = Params.get(); base.ecole = { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }; base.code = t.code; return base;
   } },
   login: { pub: true, fn: function (u, a) { return Auth.login(a[0], a[1], a[2], a[3]); } },

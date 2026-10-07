@@ -1,4 +1,4 @@
-# da3m — دعم
+# سراج — دعم
 
 **Gestion d'école de soutien**, 100 % Google (Google Sheets = base de données, Apps Script = serveur, site statique installable = PWA), sans hébergement à payer. Même socle que *Sijil* et *Coursup*.
 
@@ -15,7 +15,7 @@
 |---|---|
 | `index.html`, `manifest.json`, `sw.js`, `icon-*.png` | page d'accueil installable (PWA) : code école, demande d'essai, installation sur l'écran d'accueil |
 | `appscript/` | application Apps Script (`*.gs` serveur, `*.html` interface) — voir [`appscript/README.md`](appscript/README.md) |
-| `brand/` | logo « دعم / da3m » (calligraphie Amiri + Fraunces), générateur d'icônes |
+| `brand/` | logo « دعم / سراج » (calligraphie Amiri + Fraunces), générateur d'icônes |
 
 ## Essayer en local (sans Google)
 
@@ -23,7 +23,7 @@
 cd appscript
 node dev/server.js 5057        # simulateur Google + vraie interface
 # http://localhost:5057/?c=AMAL  →  directeur@amal.dz / admin1234
-# code ADMIN → owner@da3m.dz / owner1234 ; profs : karim@amal.dz / demo1234 ; parents : amina@famille.dz / demo1234
+# code ADMIN → owner@Siraj.dz / owner1234 ; profs : karim@amal.dz / demo1234 ; parents : amina@famille.dz / demo1234
 node --test dev/*.test.js      # tests
 ```
 
@@ -31,6 +31,6 @@ node --test dev/*.test.js      # tests
 
 1. **Apps Script** : voir [`appscript/README.md`](appscript/README.md) (10 minutes).
 2. **Page d'accueil** (dépôt privé : GitHub Pages gratuit exige un dépôt public) : créez un dépôt public `da3m-site` contenant seulement `index.html`, `manifest.json`, `sw.js`, `exec.json`, `confidentialite.html`, `conditions.html` et les icônes (`icon-*.png`, `apple-touch-icon.png`, `favicon-32.png`), puis *Settings → Pages* → « Deploy from a branch » `main`, dossier `/ (root)`. Renseignez l'adresse `/exec` dans `exec.json` (`{ "url": "https://script.google.com/macros/s/…/exec" }`) ; `CFG.APP_SHELL_URL` (`appscript/Config.gs`) doit être l'adresse Pages (`https://<compte>.github.io/da3m-site/`).
-3. Créez votre première école depuis la console (code `ADMIN`), partagez le lien d'invitation `…/da3m/?c=CODE&go`.
+3. Créez votre première école depuis la console (code `ADMIN`), partagez le lien d'invitation `…/da3m-site/?c=CODE&go`.
 
 © 2026 Rayane M. — Tous droits réservés.

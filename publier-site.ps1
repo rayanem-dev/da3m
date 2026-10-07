@@ -16,7 +16,7 @@ Write-Host "Version : $version"
 if (-not (Test-Path (Join-Path $dest ".git"))) { git clone $Repo $dest; if ($LASTEXITCODE -ne 0) { throw "git clone a echoue" } }
 else { git -C $dest pull --ff-only; if ($LASTEXITCODE -ne 0) { throw "git pull a echoue dans $dest" } }
 
-$files = @("index.html", "manifest.json", "sw.js", "exec.json", "version.json", "confidentialite.html", "conditions.html", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png")
+$files = @("index.html", "manifest.json", "sw.js", "exec.json", "version.json", "confidentialite.html", "conditions.html", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "siraj-mark.svg", "siraj-word.svg", "bg-left.webp", "bg-right.webp")
 foreach ($f in $files) {
   $from = Join-Path $src $f
   if (-not (Test-Path $from)) { throw "Fichier manquant : $f" }

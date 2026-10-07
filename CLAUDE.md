@@ -1,4 +1,4 @@
-# da3m — habitudes du projet
+# Siraj — habitudes du projet
 
 - **Langue :** répondre et écrire les commits en français. Interface en trois langues : français (source), arabe (de droite à gauche), anglais.
 - **Livraison :** pousser sur la branche de travail ; ne créer une pull request que si le propriétaire le demande.
@@ -15,3 +15,4 @@
 - **`version.json`** (racine, publié avec la page d'accueil) doit toujours égaler `CFG.VERSION` (un test le vérifie) : l'éditeur voit ✓ / ⚠ dans le pied de page.
 - **Publication :** `appscript\deploy.ps1` (Apps Script) puis `publier-site.ps1` (page d'accueil dans le dépôt public `da3m-site`, régénère `version.json`).
 - **Conditions d'utilisation :** source unique `legal/conditions.json` (3 publics : école, personnel, parent × fr / ar / en). `node dev/gen-legal.js` régénère `appscript/Legal.html` (écran d'acceptation) et `conditions.html` (page publique). Changer le texte ⇒ incrémenter `version` dans le JSON **et** `CFG.CGU_VERSION` : tout le monde devra réaccepter. Le serveur bloque toute action (code `CGU`) tant que la version courante n'est pas acceptée ; les sessions de support de l'éditeur en sont dispensées. Les textes sont un **projet à faire valider par un avocat**.
+- **Nom et identité :** le produit s'appelle **Siraj / سراج** (ancien nom de travail « da3m », conservé seulement dans les noms techniques : dépôts `da3m` / `da3m-site`, clés de stockage `d3-…`, identifiant PWA `/da3m-site/`). Logo = tracé vectoriel de `brand/reference-login.webp` (`brand/trace.py` → `siraj-paths.json` ; `brand/gen_logo.py` génère les SVG et `appscript/Brand.html` ; `brand/render_icons.js` les icônes PNG). Siraj Plus (écoles privées académiques payantes) est un futur produit distinct, pas encore développé : voir `brand/reference-plus.webp`.

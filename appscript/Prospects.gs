@@ -16,7 +16,7 @@ var Prospects = (function () {
     if (open) { Object.keys(data).forEach(function (k) { if (data[k]) open[k] = data[k]; }); open.date = stamp; }
     else rows.push({ id: newId_('P'), date: stamp, ecole: ecole, nom: data.nom, email: email, tel: data.tel, message: data.message, statut: 'nouveau', note: '', client: '' });
     save(rows);
-    if (isNew) { try { var to = Store.withMaster(function () { return Tenants.contact().email; }); if (to) MailApp.sendEmail({ to: to, replyTo: email, subject: "[da3m] Demande d'essai — " + ecole, body: "Nouvelle demande d'essai\n\nÉcole : " + ecole + '\nContact : ' + data.nom + ' <' + email + '>\nTéléphone : ' + data.tel + '\n\n' + data.message }); } catch (e) { Logger.log('Prospect non notifié : ' + e.message); } }
+    if (isNew) { try { var to = Store.withMaster(function () { return Tenants.contact().email; }); if (to) MailApp.sendEmail({ to: to, replyTo: email, subject: "[Siraj] Demande d'essai — " + ecole, body: "Nouvelle demande d'essai\n\nÉcole : " + ecole + '\nContact : ' + data.nom + ' <' + email + '>\nTéléphone : ' + data.tel + '\n\n' + data.message }); } catch (e) { Logger.log('Prospect non notifié : ' + e.message); } }
     return { ok: true };
   }
   function list(user) { Tenants.requireOwner(user); return all().sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }

@@ -50,9 +50,9 @@ var Notify = (function () {
       ar: function (c) { return { t: 'الرد على طلبكم', b: (c.ok ? 'مقبول' : 'مرفوض') + (c.r ? ' — ' + c.r : '') }; },
       en: function (c) { return { t: 'Reply to your request', b: (c.ok ? 'Accepted' : 'Declined') + (c.r ? ' — ' + c.r : '') }; } },
     licence: {
-      fr: function (c) { return { t: 'Licence da3m', b: c.j < 0 ? 'Votre licence a expiré.' : 'Votre licence expire dans ' + c.j + ' jour(s).' }; },
-      ar: function (c) { return { t: 'ترخيص da3m', b: c.j < 0 ? 'انتهى ترخيصكم.' : 'ينتهي ترخيصكم بعد ' + c.j + ' يوم.' }; },
-      en: function (c) { return { t: 'da3m licence', b: c.j < 0 ? 'Your licence has expired.' : 'Your licence expires in ' + c.j + ' day(s).' }; } }
+      fr: function (c) { return { t: 'Licence Siraj', b: c.j < 0 ? 'Votre licence a expiré.' : 'Votre licence expire dans ' + c.j + ' jour(s).' }; },
+      ar: function (c) { return { t: 'ترخيص سراج', b: c.j < 0 ? 'انتهى ترخيصكم.' : 'ينتهي ترخيصكم بعد ' + c.j + ' يوم.' }; },
+      en: function (c) { return { t: 'Siraj licence', b: c.j < 0 ? 'Your licence has expired.' : 'Your licence expires in ' + c.j + ' day(s).' }; } }
   };
   var ALWAYS = ['horaire_demande', 'horaire_reponse', 'licence'];
 
@@ -77,7 +77,7 @@ var Notify = (function () {
       var msg = render(type, Users.lang(u), ctx);
       rows.push({ id: newId_('T'), user_id: id, type: type, titre: msg.t, corps: msg.b, date: Dates.now(), lu: '0', cle: opts.cle || '' }); n += 1;
       if (p.email_notifs === '1' && u.email && !opts.sans_email && mailAllowed()) {
-        try { MailApp.sendEmail({ to: u.email, subject: (p.nom || 'da3m') + ' — ' + msg.t, body: msg.b + '\n\n— ' + (p.nom || 'da3m') + '\n' + Tenants.lien(Store.tenantCode()) }); } catch (e) { Logger.log('E-mail non envoyé : ' + e.message); }
+        try { MailApp.sendEmail({ to: u.email, subject: (p.nom || 'Siraj') + ' — ' + msg.t, body: msg.b + '\n\n— ' + (p.nom || 'Siraj') + '\n' + Tenants.lien(Store.tenantCode()) }); } catch (e) { Logger.log('E-mail non envoyé : ' + e.message); }
       }
     });
     if (n) { if (rows.length > 4000) rows = rows.slice(rows.length - 3000); Store.writeTable('Notifs', rows); }

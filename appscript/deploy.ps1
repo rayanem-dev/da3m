@@ -1,4 +1,4 @@
-# da3m — publie le code ET met a jour le deploiement EXISTANT : l'adresse /exec ne change jamais.
+# Siraj — publie le code ET met a jour le deploiement EXISTANT : l'adresse /exec ne change jamais.
 #   .\deploy.ps1          -> clasp push + nouvelle version du deploiement memorise (.deployment-id)
 #   .\deploy.ps1 -New     -> cree un NOUVEAU deploiement (nouvelle adresse !) et le memorise
 # Sans .deployment-id : si le projet n'a qu'un seul deploiement (hors @HEAD), il est choisi et memorise ; sinon le script s'arrete.

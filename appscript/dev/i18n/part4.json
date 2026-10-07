@@ -1,10 +1,42 @@
 [
-["Exporter les données (Excel / CSV)","تصدير البيانات (Excel / CSV)","Export data (Excel / CSV)"],
-["Passage de fin d'année","الانتقال في نهاية السنة","End-of-year promotion"],
-["Chaque élève passe au niveau suivant ; ceux du dernier niveau sont archivés.","ينتقل كل تلميذ إلى المستوى الموالي؛ ويُؤرشف تلاميذ المستوى الأخير.","Each student moves up one level; those in the last level are archived."],
-["Passer tous les élèves actifs au niveau supérieur ? Cette action est à faire une seule fois par année.","نقل كل التلاميذ النشطين إلى المستوى الأعلى؟ يتم هذا مرة واحدة في السنة.","Move all active students to the next level? Do this only once a year."],
-["Passer","نقل","Promote"],
-["{a} élève(s) passé(s), {b} archivé(s)","انتقل {a} تلميذ، وأُرشف {b}","{a} student(s) promoted, {b} archived"],
-["Export inconnu","تصدير غير معروف","Unknown export"],
-["Définissez au moins deux niveaux","حدّدوا مستويين على الأقل","Define at least two levels"]
+[
+"Exporter les données (Excel / CSV)",
+"تصدير البيانات (Excel / CSV)",
+"Export data (Excel / CSV)"
+],
+[
+"Passage de fin d'année",
+"الانتقال في نهاية السنة",
+"End-of-year promotion"
+],
+[
+"Chaque élève passe au niveau suivant ; ceux du dernier niveau sont archivés.",
+"ينتقل كل تلميذ إلى المستوى الموالي؛ ويُؤرشف تلاميذ المستوى الأخير.",
+"Each student moves up one level; those in the last level are archived."
+],
+[
+"Passer tous les élèves actifs au niveau supérieur ? Cette action est à faire une seule fois par année.",
+"نقل كل التلاميذ النشطين إلى المستوى الأعلى؟ يتم هذا مرة واحدة في السنة.",
+"Move all active students to the next level? Do this only once a year."
+],
+[
+"Passer",
+"نقل",
+"Promote"
+],
+[
+"{a} élève(s) passé(s), {b} archivé(s)",
+"انتقل {a} تلميذ، وأُرشف {b}",
+"{a} student(s) promoted, {b} archived"
+],
+[
+"Export inconnu",
+"تصدير غير معروف",
+"Unknown export"
+],
+[
+"Définissez au moins deux niveaux",
+"حدّدوا مستويين على الأقل",
+"Define at least two levels"
+]
 ]

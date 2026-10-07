@@ -22,7 +22,7 @@ var Archive = (function () {
       head = ['Date', 'Heure', 'Groupe', 'Élève', 'Statut', 'Note'];
       rows = Store.readTable('Presences').filter(function (p) { return se[p.seance_id]; }).map(function (p) { var s = se[p.seance_id]; return [s.date, s.debut, g2[s.groupe_id] || '', el[p.eleve_id] || '', p.statut, p.note]; }).sort(function (a, b) { return a[0] < b[0] ? 1 : -1; });
     } else throw httpErr_('Export inconnu');
-    return { nom: 'da3m-' + kind + '-' + Dates.today(), rows: [head].concat(rows) };
+    return { nom: 'Siraj-' + kind + '-' + Dates.today(), rows: [head].concat(rows) };
   }
   // Fin d'année : chaque élève actif passe au niveau suivant (ordre des niveaux) ; ceux du dernier niveau sont archivés (inactifs, inscriptions terminées).
   function promote(user) {

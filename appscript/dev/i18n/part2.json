@@ -1,301 +1,1497 @@
 [
-["Difficultés","الصعوبات","Difficulties"],
-["Objectifs du mois prochain","أهداف الشهر القادم","Goals for next month"],
-["Publier aux parents (ils sont notifiés)","نشر للأولياء (يتم إشعارهم)","Publish to parents (they are notified)"],
-["Évaluation mensuelle","التقييم الشهري","Monthly evaluation"],
-["Évaluation enregistrée","تم حفظ التقييم","Evaluation saved"],
-["Aucun fichier","لا توجد ملفات","No files"],
-["Ouvrir","فتح","Open"],
-["Supprimer ce fichier ?","حذف هذا الملف؟","Delete this file?"],
-["Supprimer","حذف","Delete"],
-["Titre","العنوان","Title"],
-["Déposer un fichier","رفع ملف","Upload a file"],
-["Fichier (8 Mo max)","ملف (8 ميغابايت كحد أقصى)","File (8 MB max)"],
-["Les parents des élèves du groupe sont prévenus.","يتم إبلاغ أولياء تلاميذ المجموعة.","Parents of the group's students are notified."],
-["Choisissez un fichier","اختاروا ملفًا","Choose a file"],
-["Fichier trop volumineux (8 Mo maximum)","الملف كبير جدًا (8 ميغابايت كحد أقصى)","File too large (8 MB maximum)"],
-["Fichier déposé","تم رفع الملف","File uploaded"],
-["Déposer","رفع","Upload"],
-["Votre message…","رسالتكم…","Your message…"],
-["Votre message est adressé à l'administration de l'école.","رسالتكم موجّهة إلى إدارة المدرسة.","Your message goes to the school administration."],
-["Rendre visible au professeur","جعلها مرئية للأستاذ","Make visible to the teacher"],
-["Visibilité mise à jour","تم تحديث الظهور","Visibility updated"],
-["visible au prof","مرئي للأستاذ","visible to teacher"],
-["Aucun message","لا توجد رسائل","No messages"],
-["Nouveau groupe","مجموعة جديدة","New group"],
-["groupe(s)","مجموعة","group(s)"],
-["élèves","تلاميذ","students"],
-["en attente","في الانتظار","waiting"],
-["session de {n} séances","حزمة من {n} حصص","session of {n} classes"],
-["mois","شهر","month"],
-["séance","حصة","class"],
-["tarif libre","سعر حرّ","free rate"],
-["Ajouter un créneau","إضافة موعد","Add a time slot"],
-["Nom du groupe","اسم المجموعة","Group name"],
-["Matière","المادة","Subject"],
-["Salle par défaut","القاعة الافتراضية","Default room"],
-["Type","النوع","Type"],
-["Normal","عادي","Normal"],
-["Semi-VIP","شبه VIP","Semi-VIP"],
-["Capacité (0 = illimitée)","السعة (0 = غير محدودة)","Capacity (0 = unlimited)"],
-["Facturation","الفوترة","Billing"],
-["Par session (paquet de N séances)","بالحزمة (N حصص)","Per session (pack of N classes)"],
-["Par mois","بالشهر","Per month"],
-["À la séance","بالحصة","Per class"],
-["Tarif libre (gestes ponctuels)","سعر حرّ (مساهمات ظرفية)","Free rate (occasional gestures)"],
-["Tarif (DA)","السعر (دج)","Price (DA)"],
-["Séances par session","حصص في الحزمة","Classes per session"],
-["Début des cours","بداية الدروس","Start of classes"],
-["Fin (facultatif)","النهاية (اختياري)","End (optional)"],
-["Couleur","اللون","Colour"],
-["Groupe actif","مجموعة نشطة","Active group"],
-["Créneaux hebdomadaires","المواعيد الأسبوعية","Weekly time slots"],
-["Les séances sont créées automatiquement (8 semaines à l'avance) en tenant compte des vacances.","تُنشأ الحصص تلقائيًا (8 أسابيع مسبقًا) مع مراعاة العطل.","Classes are created automatically (8 weeks ahead), skipping holidays."],
-["Modifier le groupe","تعديل المجموعة","Edit group"],
-["Groupe enregistré","تم حفظ المجموعة","Group saved"],
-["{n} séances créées","تم إنشاء {n} حصة","{n} classes created"],
-["⚠ {n} conflit(s) de salle ou de professeur à vérifier","⚠ {n} تعارض في القاعة أو الأستاذ للمراجعة","⚠ {n} room or teacher conflict(s) to check"],
-["Séances","الحصص","Classes"],
-["Contrôles","الاختبارات","Tests"],
-["Prochaines séances","الحصص القادمة","Upcoming classes"],
-["Aucune séance","لا توجد حصص","No classes"],
-["Fichiers du groupe","ملفات المجموعة","Group files"],
-["Contrôles et notes","الاختبارات والنقاط","Tests and grades"],
-["Saisir des notes","إدخال النقاط","Enter grades"],
-["notes","نقاط","grades"],
-["Moyenne","المعدل","Average"],
-["Aucun contrôle","لا توجد اختبارات","No tests"],
-["Intitulé du contrôle","عنوان الاختبار","Test title"],
-["Barème (sur)","السلّم (من)","Scale (out of)"],
-["Coefficient","المعامل","Coefficient"],
-["{n} note(s) enregistrée(s)","تم حفظ {n} نقطة","{n} grade(s) saved"],
-["Secrétaires","السكرتيرات","Secretaries"],
-["Directeurs","المديرون","Directors"],
-["Équipe et comptes","الفريق والحسابات","Team and accounts"],
-["Nouveau compte","حساب جديد","New account"],
-["Désactivé","معطّل","Disabled"],
-["Aucun compte","لا توجد حسابات","No accounts"],
-["Planning","التخطيط","Planning"],
-["Profs","الأساتذة","Teachers"],
-["à l'heure","بالساعة","hourly"],
-["forfait par élève","جُزافي لكل تلميذ","flat rate per student"],
-["forfait mensuel","جُزافي شهري","monthly flat rate"],
-["% des encaissements","% من المحصَّل","% of collections"],
-["Nom complet","الاسم الكامل","Full name"],
-["E-mail ou téléphone : identifiant de connexion","البريد أو الهاتف: معرّف الدخول","E-mail or phone: login ID"],
-["Mode de rémunération","طريقة الأجر","Pay method"],
-["À l'heure","بالساعة","Hourly"],
-["Forfait par élève et par mois","جُزافي لكل تلميذ في الشهر","Flat rate per student per month"],
-["Forfait mensuel fixe","جُزافي شهري ثابت","Fixed monthly flat rate"],
-["% des encaissements de ses groupes","% من مداخيل مجموعاته","% of his/her groups' collections"],
-["Taux (DA ou %)","المعدل (دج أو %)","Rate (DA or %)"],
-["Droits de la secrétaire","صلاحيات السكرتيرة","Secretary permissions"],
-["Note interne","ملاحظة داخلية","Internal note"],
-["Compte actif","حساب نشط","Active account"],
-["Si ce professeur a déjà un compte dans une autre école (même e-mail), il garde son mot de passe : son tableau de bord cumule ses revenus.","إن كان لهذا الأستاذ حساب في مدرسة أخرى (نفس البريد)، يحتفظ بكلمة سره وتُجمع مداخيله في لوحته.","If this teacher already has an account in another school (same e-mail), they keep their password and their dashboard combines their earnings."],
-["Modifier le compte","تعديل الحساب","Edit account"],
-["Réinitialiser le mot de passe","إعادة تعيين كلمة السر","Reset password"],
-["Enregistré","تم الحفظ","Saved"],
-["Compte jumelé : ce professeur utilise son mot de passe existant","حساب مزدوج: هذا الأستاذ يستعمل كلمة سره الحالية","Linked account: this teacher uses their existing password"],
-["Historique","السجل","History"],
-["Relances","التذكيرات","Reminders"],
-["Sessions, échéances et reçus numérotés","الحزم والاستحقاقات والوصولات المرقمة","Sessions, due dates and numbered receipts"],
-["Rechercher un élève…","ابحثوا عن تلميذ…","Search a student…"],
-["Partiels","جزئية","Partial"],
-["Payés","مدفوعة","Paid"],
-["Tous","الكل","All"],
-["échéance(s)","استحقاق","due date(s)"],
-["Total","المجموع","Total"],
-["Tous les mois","كل الشهور","All months"],
-["Les relances automatiques partent aux jours réglés ({j}) : notification + e-mail aux parents. Ici, relancez à la main par WhatsApp ou SMS.","التذكيرات التلقائية تُرسل في الأيام المحددة ({j}): إشعار + بريد للأولياء. هنا يمكنكم التذكير يدويًا عبر واتساب أو رسالة نصية.","Automatic reminders go out on the set days ({j}): notification + e-mail to parents. Here you can remind manually by WhatsApp or SMS."],
-["Bonjour, rappel de l'école {ecole} : le paiement de {m} pour {e} ({g}) est attendu depuis le {d}. Merci.","السلام عليكم، تذكير من مدرسة {ecole}: دفع {m} عن {e} ({g}) مستحق منذ {d}. شكرًا.","Hello, a reminder from {ecole}: the payment of {m} for {e} ({g}) has been due since {d}. Thank you."],
-["Aucune relance à faire","لا توجد تذكيرات","No reminders to send"],
-["Choisir un élève","اختيار تلميذ","Choose a student"],
-["Sessions, reçus et échéances de vos enfants","حزم ووصولات واستحقاقات أبنائكم","Your children's sessions, receipts and due dates"],
-["Payé au total","المدفوع إجمالًا","Total paid"],
-["Le paiement se fait à l'école (espèces, virement, CCP, BaridiMob). Un reçu numéroté est généré à chaque paiement.","الدفع يتم في المدرسة (نقدًا، تحويل، CCP، بريدي موب). يُصدر وصل مرقم عند كل دفع.","Payment is made at the school (cash, transfer, CCP, BaridiMob). A numbered receipt is issued for each payment."],
-["Échéances","الاستحقاقات","Due dates"],
-["Encaissé","المحصَّل","Collected"],
-["Dépenses","المصاريف","Expenses"],
-["Paie des profs","أجور الأساتذة","Teacher pay"],
-["Résultat","النتيجة","Result"],
-["À encaisser (exigible)","للتحصيل (مستحق)","To collect (due)"],
-["6 derniers mois","آخر 6 أشهر","Last 6 months"],
-["Dépenses et paie","المصاريف والأجور","Expenses and pay"],
-["Par mode de paiement","حسب طريقة الدفع","By payment method"],
-["Par groupe (échéances du mois)","حسب المجموعة (استحقاقات الشهر)","By group (this month's due dates)"],
-["Aucune échéance ce mois","لا توجد استحقاقات هذا الشهر","No due dates this month"],
-["Paie des professeurs","أجور الأساتذة","Teacher pay"],
-["Heures","الساعات","Hours"],
-["Dû","المستحق","Due"],
-["Par élève","لكل تلميذ","Per student"],
-["Fixe","ثابت","Fixed"],
-["Payer {n}","دفع لـ {n}","Pay {n}"],
-["Paiement du prof enregistré","تم تسجيل أجر الأستاذ","Teacher payment recorded"],
-["Payer","دفع","Pay"],
-["Aucun professeur","لا يوجد أساتذة","No teachers"],
-["Dépenses de l'école","مصاريف المدرسة","School expenses"],
-["Dépense","مصروف","Expense"],
-["Supprimer cette dépense ?","حذف هذا المصروف؟","Delete this expense?"],
-["Aucune dépense ce mois","لا توجد مصاريف هذا الشهر","No expenses this month"],
-["Libellé","البيان","Description"],
-["Catégorie","الفئة","Category"],
-["Loyer, Électricité, Matériel…","كراء، كهرباء، عتاد…","Rent, Electricity, Supplies…"],
-["Modifier la dépense","تعديل المصروف","Edit expense"],
-["Nouvelle dépense","مصروف جديد","New expense"],
-["Revenu du mois","مدخول الشهر","Month's earnings"],
-["Déjà payé","المدفوع سابقًا","Already paid"],
-["Reste à recevoir","المتبقي للاستلام","Left to receive"],
-["séances","حصص","classes"],
-["Tableau de bord jumelé : vos revenus de toutes les écoles où vous enseignez sont cumulés.","لوحة مزدوجة: تُجمع مداخيلكم من كل المدارس التي تدرّسون بها.","Combined dashboard: your earnings from every school where you teach are added up."],
-["Détail par école","التفصيل حسب المدرسة","Breakdown by school"],
-["Détail","التفصيل","Breakdown"],
-["École","المدرسة","School"],
-["Revenu","المدخول","Earnings"],
-["Supprimer cette annonce ?","حذف هذا الإعلان؟","Delete this announcement?"],
-["Tout le monde","الجميع","Everyone"],
-["personne(s)","شخص","person(s)"],
-["Aucune annonce","لا توجد إعلانات","No announcements"],
-["Épingler en haut","تثبيت في الأعلى","Pin to top"],
-["Date de l'événement (apparaît dans le calendrier)","تاريخ الحدث (يظهر في الجدول)","Event date (shown in the calendar)"],
-["destinataire(s)","مستلم","recipient(s)"],
-["Parents / élèves","الأولياء / التلاميذ","Parents / students"],
-["Par profil","حسب الصفة","By profile"],
-["Par niveau","حسب المستوى","By level"],
-["Par groupe","حسب المجموعة","By group"],
-["Ajouter une personne…","إضافة شخص…","Add a person…"],
-["Personnes précises","أشخاص محدّدون","Specific people"],
-["Destinataires","المستلمون","Recipients"],
-["Annonce publiée","تم نشر الإعلان","Announcement published"],
-["{n} personne(s) notifiée(s)","تم إشعار {n} شخص","{n} person(s) notified"],
-["Publier","نشر","Publish"],
-["Écrire à l'administration de l'école","مراسلة إدارة المدرسة","Write to the school administration"],
-["Aucune conversation","لا توجد محادثات","No conversations"],
-["École et apparence","المدرسة والمظهر","School and appearance"],
-["Règles","القواعد","Rules"],
-["Listes","القوائم","Lists"],
-["Outils","أدوات","Tools"],
-["Nom de l'école","اسم المدرسة","School name"],
-["Ville","المدينة","City"],
-["Langue par défaut","اللغة الافتراضية","Default language"],
-["Identité","الهوية","Identity"],
-["Image trop lourde","الصورة ثقيلة جدًا","Image too large"],
-["Logo","الشعار","Logo"],
-["Choisir un logo","اختيار شعار","Choose a logo"],
-["Revenir au logo da3m","العودة إلى شعار da3m","Back to the da3m logo"],
-["Par défaut, le logo da3m est utilisé. « Propulsé par da3m » reste affiché discrètement en bas.","افتراضيًا يُستعمل شعار da3m. عبارة «بدعم من da3m» تبقى ظاهرة بخفّة في الأسفل.","By default the da3m logo is used. \"Powered by da3m\" stays discreetly displayed at the bottom."],
-["Thème de couleurs","نمط الألوان","Colour theme"],
-["Thème appliqué","تم تطبيق النمط","Theme applied"],
-["Les absences consomment-elles une séance de la session ?","هل تستهلك الغيابات حصة من الحزمة؟","Do absences use up a class of the session?"],
-["Oui : toute absence compte (la séance est due)","نعم: كل غياب يُحتسب (الحصة مستحقة)","Yes: every absence counts (the class is due)"],
-["Les absences justifiées donnent droit à un rattrapage","الغيابات المبرَّرة تمنح حق التعويض","Excused absences entitle to a make-up"],
-["Aucune absence n'est due : tout se rattrape","لا غياب مستحق: كل شيء يُعوَّض","No absence is due: everything is made up"],
-["L'élève est toujours pointé absent ; ce réglage ne change que le décompte des séances à rattraper.","يُسجَّل التلميذ غائبًا دائمًا؛ هذا الإعداد يغيّر فقط عدّ الحصص المطلوب تعويضها.","The student is always marked absent; this setting only changes the count of classes to make up."],
-["Prorata : l'élève qui arrive en cours de session paye les séances restantes seulement","احتساب نسبي: التلميذ الملتحق أثناء الحزمة يدفع الحصص المتبقية فقط","Prorata: a student joining mid-session pays only the remaining classes"],
-["Jours de relance (par rapport au début de la session)","أيام التذكير (بالنسبة لبداية الحزمة)","Reminder days (relative to the start of the session)"],
-["Ex. -3,0,3,7 : 3 jours avant, le jour même, puis 3 et 7 jours après","مثال -3,0,3,7: قبل 3 أيام، يوم الاستحقاق، ثم بعد 3 و7 أيام","E.g. -3,0,3,7: 3 days before, on the day, then 3 and 7 days after"],
-["Autoriser le « tarif libre » (cas spéciaux)","السماح بـ«السعر الحرّ» (حالات خاصة)","Allow \"free rate\" (special cases)"],
-["Par défaut, les professeurs voient les messages des parents concernant leurs élèves","افتراضيًا، يرى الأساتذة رسائل الأولياء المتعلقة بتلاميذهم","By default, teachers see parents' messages about their students"],
-["Préfixe des reçus","بادئة الوصولات","Receipt prefix"],
-["Règles de l'école","قواعد المدرسة","School rules"],
-["Rappel la veille de la séance (18 h)","تذكير عشية الحصة (18 سا)","Reminder the evening before the class (6 pm)"],
-["Rappel 1 h avant la séance","تذكير قبل الحصة بساعة","Reminder 1 h before the class"],
-["Changement ou annulation d'horaire (immédiat)","تغيير أو إلغاء التوقيت (فوري)","Schedule change or cancellation (immediate)"],
-["Absence (parent)","غياب (الولي)","Absence (parent)"],
-["Notifications envoyées par l'école","الإشعارات التي ترسلها المدرسة","Notifications sent by the school"],
-["Chaque famille peut aussi désactiver certains types depuis son profil.","يمكن لكل عائلة أيضًا تعطيل بعض الأنواع من ملفها الشخصي.","Each family can also turn off some types from their profile."],
-["Envoyer aussi par e-mail (quota Google : environ 90 par jour)","إرسال أيضًا بالبريد (حصة Google: حوالي 90 يوميًا)","Also send by e-mail (Google quota: about 90 per day)"],
-["WhatsApp et SMS : les boutons d'invitation et de relance ouvrent WhatsApp ou l'application SMS du téléphone avec le message prêt à envoyer.","واتساب والرسائل النصية: أزرار الدعوة والتذكير تفتح واتساب أو تطبيق الرسائل بالهاتف والرسالة جاهزة للإرسال.","WhatsApp and SMS: the invitation and reminder buttons open WhatsApp or the phone's SMS app with the message ready to send."],
-["Ajouter une période","إضافة فترة","Add a period"],
-["Vacances et jours fériés","العطل والأعياد","Holidays and public holidays"],
-["Aucune séance n'est générée pendant ces périodes (les séances déjà créées ne sont pas supprimées).","لا تُنشأ حصص خلال هذه الفترات (الحصص المنشأة سابقًا لا تُحذف).","No classes are generated during these periods (already created classes are not deleted)."],
-["Lancer les rappels maintenant","تشغيل التذكيرات الآن","Run reminders now"],
-["Génère les séances manquantes, envoie les rappels et relances dus.","ينشئ الحصص الناقصة ويرسل التذكيرات المستحقة.","Generates missing classes and sends due reminders."],
-["{a} rappel(s), {b} relance(s), {c} séance(s) créée(s)","{a} تذكير، {b} متابعة، {c} حصة منشأة","{a} reminder(s), {b} payment reminder(s), {c} class(es) created"],
-["Lancer","تشغيل","Run"],
-["Recalculer les échéances","إعادة حساب الاستحقاقات","Recalculate due dates"],
-["Après un changement de tarif ou de règles.","بعد تغيير الأسعار أو القواعد.","After a change of prices or rules."],
-["Échéances recalculées","تمت إعادة حساب الاستحقاقات","Due dates recalculated"],
-["Recalculer","إعادة الحساب","Recalculate"],
-["Niveaux","المستويات","Levels"],
-["Matières","المواد","Subjects"],
-["Salles","القاعات","Rooms"],
-["places","مقاعد","seats"],
-["Supprimer « {n} » ?","حذف «{n}»؟","Delete \"{n}\"?"],
-["Liste vide","قائمة فارغة","Empty list"],
-["Ordre","الترتيب","Order"],
-["Capacité","السعة","Capacity"],
-["Actif","نشط","Active"],
-["Essai","تجربة","Trial"],
-["Suspendu","موقوف","Suspended"],
-["Mensuel","شهري","Monthly"],
-["Annuel","سنوي","Yearly"],
-["Paiement unique","دفع واحد","One-time payment"],
-["Console da3m","لوحة da3m","da3m console"],
-["{n} école(s) · {e} élèves · {p} professeurs","{n} مدرسة · {e} تلميذ · {p} أستاذ","{n} school(s) · {e} students · {p} teachers"],
-["Écoles actives","مدارس نشطة","Active schools"],
-["En essai","قيد التجربة","On trial"],
-["Suspendues","موقوفة","Suspended"],
-["Revenu mensuel (licences)","المدخول الشهري (التراخيص)","Monthly revenue (licences)"],
-["Ventes à paiement unique","مبيعات الدفع الواحد","One-time sales"],
-["{n} nouvelle(s) demande(s) d'essai","{n} طلب تجربة جديد","{n} new trial request(s)"],
-["Licences à renouveler","تراخيص للتجديد","Licences to renew"],
-["Expirée","منتهية","Expired"],
-["{n} jour(s)","{n} يوم","{n} day(s)"],
-["Vue par école","عرض حسب المدرسة","View by school"],
-["Gérer","تسيير","Manage"],
-["Statut","الحالة","Status"],
-["Aucune école : créez la première.","لا توجد مدارس: أنشئوا الأولى.","No school yet: create the first one."],
-["Écoles clientes","المدارس الزبونة","Client schools"],
-["Nouvelle école","مدرسة جديدة","New school"],
-["école(s)","مدرسة","school(s)"],
-["Jusqu'au {d}","حتى {d}","Until {d}"],
-["Aucune école","لا توجد مدارس","No schools"],
-["2 à 20 caractères : sert de lien et de code de connexion","من 2 إلى 20 حرفًا: يُستعمل كرابط ورمز دخول","2 to 20 characters: used as the link and login code"],
-["Nom du directeur","اسم المدير","Director's name"],
-["E-mail du directeur","بريد المدير","Director's e-mail"],
-["Téléphone du directeur","هاتف المدير","Director's phone"],
-["Essai (30 jours)","تجربة (30 يومًا)","Trial (30 days)"],
-["Formule","الصيغة","Plan"],
-["Mensuelle","شهرية","Monthly"],
-["Annuelle","سنوية","Yearly"],
-["Prix de la licence (DA)","سعر الترخيص (دج)","Licence price (DA)"],
-["Fin de licence (vide = automatique)","نهاية الترخيص (فارغ = تلقائي)","Licence end (empty = automatic)"],
-["École créée","تم إنشاء المدرسة","School created"],
-["Créer l'école","إنشاء المدرسة","Create the school"],
-["Code","الرمز","Code"],
-["Lien","الرابط","Link"],
-["Fin de licence","نهاية الترخيص","Licence end"],
-["Mode gérant (voir comme le directeur)","وضع المسيّر (الرؤية كالمدير)","Manager mode (see as the director)"],
-["Licence prolongée jusqu'au {d}","تم تمديد الترخيص حتى {d}","Licence extended until {d}"],
-["Renouveler la licence","تجديد الترخيص","Renew licence"],
-["Statut modifié","تم تغيير الحالة","Status changed"],
-["Prix (DA)","السعر (دج)","Price (DA)"],
-["Contact","الاتصال","Contact"],
-["Afficher sur la page d'accueil (avec son accord)","العرض في الصفحة الرئيسية (بموافقتها)","Show on the home page (with its consent)"],
-["Directeur(s)","المدير(ون)","Director(s)"],
-["Nouveau mot de passe provisoire : {p}","كلمة سر مؤقتة جديدة: {p}","New temporary password: {p}"],
-["Réinitialiser","إعادة تعيين","Reset"],
-["Supprimer l'école","حذف المدرسة","Delete the school"],
-["Tapez le code {c} pour confirmer (le classeur part à la corbeille Drive)","اكتبوا الرمز {c} للتأكيد (ينتقل الملف إلى سلة Drive)","Type the code {c} to confirm (the workbook goes to the Drive bin)"],
-["École supprimée","تم حذف المدرسة","School deleted"],
-["Classeur accessible : {n} onglets","الملف متاح: {n} ورقة","Workbook reachable: {n} tabs"],
-["Tester","اختبار","Test"],
-["Code (ex. AMAL)","الرمز (مثال AMAL)","Code (e.g. AMAL)"],
-["Essai créé","تم إنشاء التجربة","Trial created"],
-["Créer l'essai","إنشاء التجربة","Create the trial"],
-["Rejeter","رفض","Reject"],
-["Contacté","تم الاتصال","Contacted"],
-["Aucune demande pour l'instant","لا توجد طلبات حاليًا","No requests for now"],
-["Qui est en ligne, dernières connexions","من متصل، آخر الاتصالات","Who is online, latest sign-ins"],
-["Jamais connecté","لم يتصل أبدًا","Never signed in"],
-["Journal des connexions","سجل الاتصالات","Sign-in log"],
-["Nom affiché aux écoles","الاسم المعروض للمدارس","Name shown to schools"],
-["E-mail de contact","بريد الاتصال","Contact e-mail"],
-["Réglages éditeur","إعدادات الناشر","Publisher settings"],
-["Rappels automatiques","التذكيرات التلقائية","Automatic reminders"],
-["Un déclencheur toutes les 15 minutes envoie les rappels de séance (la veille et 1 h avant), les relances de paiement et génère les séances à venir pour toutes les écoles.","مُشغّل كل 15 دقيقة يرسل تذكيرات الحصص (عشية الحصة وقبلها بساعة) وتذكيرات الدفع وينشئ الحصص القادمة لكل المدارس.","A trigger every 15 minutes sends class reminders (the day before and 1 h before), payment reminders and generates upcoming classes for all schools."],
-["Rappels activés","تم تفعيل التذكيرات","Reminders enabled"],
-["Activer les rappels automatiques","تفعيل التذكيرات التلقائية","Enable automatic reminders"],
-["Version","الإصدار","Version"]
+[
+"Difficultés",
+"الصعوبات",
+"Difficulties"
+],
+[
+"Objectifs du mois prochain",
+"أهداف الشهر القادم",
+"Goals for next month"
+],
+[
+"Publier aux parents (ils sont notifiés)",
+"نشر للأولياء (يتم إشعارهم)",
+"Publish to parents (they are notified)"
+],
+[
+"Évaluation mensuelle",
+"التقييم الشهري",
+"Monthly evaluation"
+],
+[
+"Évaluation enregistrée",
+"تم حفظ التقييم",
+"Evaluation saved"
+],
+[
+"Aucun fichier",
+"لا توجد ملفات",
+"No files"
+],
+[
+"Ouvrir",
+"فتح",
+"Open"
+],
+[
+"Supprimer ce fichier ?",
+"حذف هذا الملف؟",
+"Delete this file?"
+],
+[
+"Supprimer",
+"حذف",
+"Delete"
+],
+[
+"Titre",
+"العنوان",
+"Title"
+],
+[
+"Déposer un fichier",
+"رفع ملف",
+"Upload a file"
+],
+[
+"Fichier (8 Mo max)",
+"ملف (8 ميغابايت كحد أقصى)",
+"File (8 MB max)"
+],
+[
+"Les parents des élèves du groupe sont prévenus.",
+"يتم إبلاغ أولياء تلاميذ المجموعة.",
+"Parents of the group's students are notified."
+],
+[
+"Choisissez un fichier",
+"اختاروا ملفًا",
+"Choose a file"
+],
+[
+"Fichier trop volumineux (8 Mo maximum)",
+"الملف كبير جدًا (8 ميغابايت كحد أقصى)",
+"File too large (8 MB maximum)"
+],
+[
+"Fichier déposé",
+"تم رفع الملف",
+"File uploaded"
+],
+[
+"Déposer",
+"رفع",
+"Upload"
+],
+[
+"Votre message…",
+"رسالتكم…",
+"Your message…"
+],
+[
+"Votre message est adressé à l'administration de l'école.",
+"رسالتكم موجّهة إلى إدارة المدرسة.",
+"Your message goes to the school administration."
+],
+[
+"Rendre visible au professeur",
+"جعلها مرئية للأستاذ",
+"Make visible to the teacher"
+],
+[
+"Visibilité mise à jour",
+"تم تحديث الظهور",
+"Visibility updated"
+],
+[
+"visible au prof",
+"مرئي للأستاذ",
+"visible to teacher"
+],
+[
+"Aucun message",
+"لا توجد رسائل",
+"No messages"
+],
+[
+"Nouveau groupe",
+"مجموعة جديدة",
+"New group"
+],
+[
+"groupe(s)",
+"مجموعة",
+"group(s)"
+],
+[
+"élèves",
+"تلاميذ",
+"students"
+],
+[
+"en attente",
+"في الانتظار",
+"waiting"
+],
+[
+"session de {n} séances",
+"حزمة من {n} حصص",
+"session of {n} classes"
+],
+[
+"mois",
+"شهر",
+"month"
+],
+[
+"séance",
+"حصة",
+"class"
+],
+[
+"tarif libre",
+"سعر حرّ",
+"free rate"
+],
+[
+"Ajouter un créneau",
+"إضافة موعد",
+"Add a time slot"
+],
+[
+"Nom du groupe",
+"اسم المجموعة",
+"Group name"
+],
+[
+"Matière",
+"المادة",
+"Subject"
+],
+[
+"Salle par défaut",
+"القاعة الافتراضية",
+"Default room"
+],
+[
+"Type",
+"النوع",
+"Type"
+],
+[
+"Normal",
+"عادي",
+"Normal"
+],
+[
+"Semi-VIP",
+"شبه VIP",
+"Semi-VIP"
+],
+[
+"Capacité (0 = illimitée)",
+"السعة (0 = غير محدودة)",
+"Capacity (0 = unlimited)"
+],
+[
+"Facturation",
+"الفوترة",
+"Billing"
+],
+[
+"Par session (paquet de N séances)",
+"بالحزمة (N حصص)",
+"Per session (pack of N classes)"
+],
+[
+"Par mois",
+"بالشهر",
+"Per month"
+],
+[
+"À la séance",
+"بالحصة",
+"Per class"
+],
+[
+"Tarif libre (gestes ponctuels)",
+"سعر حرّ (مساهمات ظرفية)",
+"Free rate (occasional gestures)"
+],
+[
+"Tarif (DA)",
+"السعر (دج)",
+"Price (DA)"
+],
+[
+"Séances par session",
+"حصص في الحزمة",
+"Classes per session"
+],
+[
+"Début des cours",
+"بداية الدروس",
+"Start of classes"
+],
+[
+"Fin (facultatif)",
+"النهاية (اختياري)",
+"End (optional)"
+],
+[
+"Couleur",
+"اللون",
+"Colour"
+],
+[
+"Groupe actif",
+"مجموعة نشطة",
+"Active group"
+],
+[
+"Créneaux hebdomadaires",
+"المواعيد الأسبوعية",
+"Weekly time slots"
+],
+[
+"Les séances sont créées automatiquement (8 semaines à l'avance) en tenant compte des vacances.",
+"تُنشأ الحصص تلقائيًا (8 أسابيع مسبقًا) مع مراعاة العطل.",
+"Classes are created automatically (8 weeks ahead), skipping holidays."
+],
+[
+"Modifier le groupe",
+"تعديل المجموعة",
+"Edit group"
+],
+[
+"Groupe enregistré",
+"تم حفظ المجموعة",
+"Group saved"
+],
+[
+"{n} séances créées",
+"تم إنشاء {n} حصة",
+"{n} classes created"
+],
+[
+"⚠ {n} conflit(s) de salle ou de professeur à vérifier",
+"⚠ {n} تعارض في القاعة أو الأستاذ للمراجعة",
+"⚠ {n} room or teacher conflict(s) to check"
+],
+[
+"Séances",
+"الحصص",
+"Classes"
+],
+[
+"Contrôles",
+"الاختبارات",
+"Tests"
+],
+[
+"Prochaines séances",
+"الحصص القادمة",
+"Upcoming classes"
+],
+[
+"Aucune séance",
+"لا توجد حصص",
+"No classes"
+],
+[
+"Fichiers du groupe",
+"ملفات المجموعة",
+"Group files"
+],
+[
+"Contrôles et notes",
+"الاختبارات والنقاط",
+"Tests and grades"
+],
+[
+"Saisir des notes",
+"إدخال النقاط",
+"Enter grades"
+],
+[
+"notes",
+"نقاط",
+"grades"
+],
+[
+"Moyenne",
+"المعدل",
+"Average"
+],
+[
+"Aucun contrôle",
+"لا توجد اختبارات",
+"No tests"
+],
+[
+"Intitulé du contrôle",
+"عنوان الاختبار",
+"Test title"
+],
+[
+"Barème (sur)",
+"السلّم (من)",
+"Scale (out of)"
+],
+[
+"Coefficient",
+"المعامل",
+"Coefficient"
+],
+[
+"{n} note(s) enregistrée(s)",
+"تم حفظ {n} نقطة",
+"{n} grade(s) saved"
+],
+[
+"Secrétaires",
+"السكرتيرات",
+"Secretaries"
+],
+[
+"Directeurs",
+"المديرون",
+"Directors"
+],
+[
+"Équipe et comptes",
+"الفريق والحسابات",
+"Team and accounts"
+],
+[
+"Nouveau compte",
+"حساب جديد",
+"New account"
+],
+[
+"Désactivé",
+"معطّل",
+"Disabled"
+],
+[
+"Aucun compte",
+"لا توجد حسابات",
+"No accounts"
+],
+[
+"Planning",
+"التخطيط",
+"Planning"
+],
+[
+"Profs",
+"الأساتذة",
+"Teachers"
+],
+[
+"à l'heure",
+"بالساعة",
+"hourly"
+],
+[
+"forfait par élève",
+"جُزافي لكل تلميذ",
+"flat rate per student"
+],
+[
+"forfait mensuel",
+"جُزافي شهري",
+"monthly flat rate"
+],
+[
+"% des encaissements",
+"% من المحصَّل",
+"% of collections"
+],
+[
+"Nom complet",
+"الاسم الكامل",
+"Full name"
+],
+[
+"E-mail ou téléphone : identifiant de connexion",
+"البريد أو الهاتف: معرّف الدخول",
+"E-mail or phone: login ID"
+],
+[
+"Mode de rémunération",
+"طريقة الأجر",
+"Pay method"
+],
+[
+"À l'heure",
+"بالساعة",
+"Hourly"
+],
+[
+"Forfait par élève et par mois",
+"جُزافي لكل تلميذ في الشهر",
+"Flat rate per student per month"
+],
+[
+"Forfait mensuel fixe",
+"جُزافي شهري ثابت",
+"Fixed monthly flat rate"
+],
+[
+"% des encaissements de ses groupes",
+"% من مداخيل مجموعاته",
+"% of his/her groups' collections"
+],
+[
+"Taux (DA ou %)",
+"المعدل (دج أو %)",
+"Rate (DA or %)"
+],
+[
+"Droits de la secrétaire",
+"صلاحيات السكرتيرة",
+"Secretary permissions"
+],
+[
+"Note interne",
+"ملاحظة داخلية",
+"Internal note"
+],
+[
+"Compte actif",
+"حساب نشط",
+"Active account"
+],
+[
+"Si ce professeur a déjà un compte dans une autre école (même e-mail), il garde son mot de passe : son tableau de bord cumule ses revenus.",
+"إن كان لهذا الأستاذ حساب في مدرسة أخرى (نفس البريد)، يحتفظ بكلمة سره وتُجمع مداخيله في لوحته.",
+"If this teacher already has an account in another school (same e-mail), they keep their password and their dashboard combines their earnings."
+],
+[
+"Modifier le compte",
+"تعديل الحساب",
+"Edit account"
+],
+[
+"Réinitialiser le mot de passe",
+"إعادة تعيين كلمة السر",
+"Reset password"
+],
+[
+"Enregistré",
+"تم الحفظ",
+"Saved"
+],
+[
+"Compte jumelé : ce professeur utilise son mot de passe existant",
+"حساب مزدوج: هذا الأستاذ يستعمل كلمة سره الحالية",
+"Linked account: this teacher uses their existing password"
+],
+[
+"Historique",
+"السجل",
+"History"
+],
+[
+"Relances",
+"التذكيرات",
+"Reminders"
+],
+[
+"Sessions, échéances et reçus numérotés",
+"الحزم والاستحقاقات والوصولات المرقمة",
+"Sessions, due dates and numbered receipts"
+],
+[
+"Rechercher un élève…",
+"ابحثوا عن تلميذ…",
+"Search a student…"
+],
+[
+"Partiels",
+"جزئية",
+"Partial"
+],
+[
+"Payés",
+"مدفوعة",
+"Paid"
+],
+[
+"Tous",
+"الكل",
+"All"
+],
+[
+"échéance(s)",
+"استحقاق",
+"due date(s)"
+],
+[
+"Total",
+"المجموع",
+"Total"
+],
+[
+"Tous les mois",
+"كل الشهور",
+"All months"
+],
+[
+"Les relances automatiques partent aux jours réglés ({j}) : notification + e-mail aux parents. Ici, relancez à la main par WhatsApp ou SMS.",
+"التذكيرات التلقائية تُرسل في الأيام المحددة ({j}): إشعار + بريد للأولياء. هنا يمكنكم التذكير يدويًا عبر واتساب أو رسالة نصية.",
+"Automatic reminders go out on the set days ({j}): notification + e-mail to parents. Here you can remind manually by WhatsApp or SMS."
+],
+[
+"Bonjour, rappel de l'école {ecole} : le paiement de {m} pour {e} ({g}) est attendu depuis le {d}. Merci.",
+"السلام عليكم، تذكير من مدرسة {ecole}: دفع {m} عن {e} ({g}) مستحق منذ {d}. شكرًا.",
+"Hello, a reminder from {ecole}: the payment of {m} for {e} ({g}) has been due since {d}. Thank you."
+],
+[
+"Aucune relance à faire",
+"لا توجد تذكيرات",
+"No reminders to send"
+],
+[
+"Choisir un élève",
+"اختيار تلميذ",
+"Choose a student"
+],
+[
+"Sessions, reçus et échéances de vos enfants",
+"حزم ووصولات واستحقاقات أبنائكم",
+"Your children's sessions, receipts and due dates"
+],
+[
+"Payé au total",
+"المدفوع إجمالًا",
+"Total paid"
+],
+[
+"Le paiement se fait à l'école (espèces, virement, CCP, BaridiMob). Un reçu numéroté est généré à chaque paiement.",
+"الدفع يتم في المدرسة (نقدًا، تحويل، CCP، بريدي موب). يُصدر وصل مرقم عند كل دفع.",
+"Payment is made at the school (cash, transfer, CCP, BaridiMob). A numbered receipt is issued for each payment."
+],
+[
+"Échéances",
+"الاستحقاقات",
+"Due dates"
+],
+[
+"Encaissé",
+"المحصَّل",
+"Collected"
+],
+[
+"Dépenses",
+"المصاريف",
+"Expenses"
+],
+[
+"Paie des profs",
+"أجور الأساتذة",
+"Teacher pay"
+],
+[
+"Résultat",
+"النتيجة",
+"Result"
+],
+[
+"À encaisser (exigible)",
+"للتحصيل (مستحق)",
+"To collect (due)"
+],
+[
+"6 derniers mois",
+"آخر 6 أشهر",
+"Last 6 months"
+],
+[
+"Dépenses et paie",
+"المصاريف والأجور",
+"Expenses and pay"
+],
+[
+"Par mode de paiement",
+"حسب طريقة الدفع",
+"By payment method"
+],
+[
+"Par groupe (échéances du mois)",
+"حسب المجموعة (استحقاقات الشهر)",
+"By group (this month's due dates)"
+],
+[
+"Aucune échéance ce mois",
+"لا توجد استحقاقات هذا الشهر",
+"No due dates this month"
+],
+[
+"Paie des professeurs",
+"أجور الأساتذة",
+"Teacher pay"
+],
+[
+"Heures",
+"الساعات",
+"Hours"
+],
+[
+"Dû",
+"المستحق",
+"Due"
+],
+[
+"Par élève",
+"لكل تلميذ",
+"Per student"
+],
+[
+"Fixe",
+"ثابت",
+"Fixed"
+],
+[
+"Payer {n}",
+"دفع لـ {n}",
+"Pay {n}"
+],
+[
+"Paiement du prof enregistré",
+"تم تسجيل أجر الأستاذ",
+"Teacher payment recorded"
+],
+[
+"Payer",
+"دفع",
+"Pay"
+],
+[
+"Aucun professeur",
+"لا يوجد أساتذة",
+"No teachers"
+],
+[
+"Dépenses de l'école",
+"مصاريف المدرسة",
+"School expenses"
+],
+[
+"Dépense",
+"مصروف",
+"Expense"
+],
+[
+"Supprimer cette dépense ?",
+"حذف هذا المصروف؟",
+"Delete this expense?"
+],
+[
+"Aucune dépense ce mois",
+"لا توجد مصاريف هذا الشهر",
+"No expenses this month"
+],
+[
+"Libellé",
+"البيان",
+"Description"
+],
+[
+"Catégorie",
+"الفئة",
+"Category"
+],
+[
+"Loyer, Électricité, Matériel…",
+"كراء، كهرباء، عتاد…",
+"Rent, Electricity, Supplies…"
+],
+[
+"Modifier la dépense",
+"تعديل المصروف",
+"Edit expense"
+],
+[
+"Nouvelle dépense",
+"مصروف جديد",
+"New expense"
+],
+[
+"Revenu du mois",
+"مدخول الشهر",
+"Month's earnings"
+],
+[
+"Déjà payé",
+"المدفوع سابقًا",
+"Already paid"
+],
+[
+"Reste à recevoir",
+"المتبقي للاستلام",
+"Left to receive"
+],
+[
+"séances",
+"حصص",
+"classes"
+],
+[
+"Tableau de bord jumelé : vos revenus de toutes les écoles où vous enseignez sont cumulés.",
+"لوحة مزدوجة: تُجمع مداخيلكم من كل المدارس التي تدرّسون بها.",
+"Combined dashboard: your earnings from every school where you teach are added up."
+],
+[
+"Détail par école",
+"التفصيل حسب المدرسة",
+"Breakdown by school"
+],
+[
+"Détail",
+"التفصيل",
+"Breakdown"
+],
+[
+"École",
+"المدرسة",
+"School"
+],
+[
+"Revenu",
+"المدخول",
+"Earnings"
+],
+[
+"Supprimer cette annonce ?",
+"حذف هذا الإعلان؟",
+"Delete this announcement?"
+],
+[
+"Tout le monde",
+"الجميع",
+"Everyone"
+],
+[
+"personne(s)",
+"شخص",
+"person(s)"
+],
+[
+"Aucune annonce",
+"لا توجد إعلانات",
+"No announcements"
+],
+[
+"Épingler en haut",
+"تثبيت في الأعلى",
+"Pin to top"
+],
+[
+"Date de l'événement (apparaît dans le calendrier)",
+"تاريخ الحدث (يظهر في الجدول)",
+"Event date (shown in the calendar)"
+],
+[
+"destinataire(s)",
+"مستلم",
+"recipient(s)"
+],
+[
+"Parents / élèves",
+"الأولياء / التلاميذ",
+"Parents / students"
+],
+[
+"Par profil",
+"حسب الصفة",
+"By profile"
+],
+[
+"Par niveau",
+"حسب المستوى",
+"By level"
+],
+[
+"Par groupe",
+"حسب المجموعة",
+"By group"
+],
+[
+"Ajouter une personne…",
+"إضافة شخص…",
+"Add a person…"
+],
+[
+"Personnes précises",
+"أشخاص محدّدون",
+"Specific people"
+],
+[
+"Destinataires",
+"المستلمون",
+"Recipients"
+],
+[
+"Annonce publiée",
+"تم نشر الإعلان",
+"Announcement published"
+],
+[
+"{n} personne(s) notifiée(s)",
+"تم إشعار {n} شخص",
+"{n} person(s) notified"
+],
+[
+"Publier",
+"نشر",
+"Publish"
+],
+[
+"Écrire à l'administration de l'école",
+"مراسلة إدارة المدرسة",
+"Write to the school administration"
+],
+[
+"Aucune conversation",
+"لا توجد محادثات",
+"No conversations"
+],
+[
+"École et apparence",
+"المدرسة والمظهر",
+"School and appearance"
+],
+[
+"Règles",
+"القواعد",
+"Rules"
+],
+[
+"Listes",
+"القوائم",
+"Lists"
+],
+[
+"Outils",
+"أدوات",
+"Tools"
+],
+[
+"Nom de l'école",
+"اسم المدرسة",
+"School name"
+],
+[
+"Ville",
+"المدينة",
+"City"
+],
+[
+"Langue par défaut",
+"اللغة الافتراضية",
+"Default language"
+],
+[
+"Identité",
+"الهوية",
+"Identity"
+],
+[
+"Image trop lourde",
+"الصورة ثقيلة جدًا",
+"Image too large"
+],
+[
+"Logo",
+"الشعار",
+"Logo"
+],
+[
+"Choisir un logo",
+"اختيار شعار",
+"Choose a logo"
+],
+[
+"Revenir au logo Siraj",
+"العودة إلى شعار سراج",
+"Back to the Siraj logo"
+],
+[
+"Par défaut, le logo Siraj est utilisé. « Propulsé par Siraj » reste affiché discrètement en bas.",
+"افتراضيًا يُستعمل شعار سراج. عبارة «بدعم من سراج» تبقى ظاهرة بخفّة في الأسفل.",
+"By default the Siraj logo is used. \"Powered by Siraj\" stays discreetly displayed at the bottom."
+],
+[
+"Thème de couleurs",
+"نمط الألوان",
+"Colour theme"
+],
+[
+"Thème appliqué",
+"تم تطبيق النمط",
+"Theme applied"
+],
+[
+"Les absences consomment-elles une séance de la session ?",
+"هل تستهلك الغيابات حصة من الحزمة؟",
+"Do absences use up a class of the session?"
+],
+[
+"Oui : toute absence compte (la séance est due)",
+"نعم: كل غياب يُحتسب (الحصة مستحقة)",
+"Yes: every absence counts (the class is due)"
+],
+[
+"Les absences justifiées donnent droit à un rattrapage",
+"الغيابات المبرَّرة تمنح حق التعويض",
+"Excused absences entitle to a make-up"
+],
+[
+"Aucune absence n'est due : tout se rattrape",
+"لا غياب مستحق: كل شيء يُعوَّض",
+"No absence is due: everything is made up"
+],
+[
+"L'élève est toujours pointé absent ; ce réglage ne change que le décompte des séances à rattraper.",
+"يُسجَّل التلميذ غائبًا دائمًا؛ هذا الإعداد يغيّر فقط عدّ الحصص المطلوب تعويضها.",
+"The student is always marked absent; this setting only changes the count of classes to make up."
+],
+[
+"Prorata : l'élève qui arrive en cours de session paye les séances restantes seulement",
+"احتساب نسبي: التلميذ الملتحق أثناء الحزمة يدفع الحصص المتبقية فقط",
+"Prorata: a student joining mid-session pays only the remaining classes"
+],
+[
+"Jours de relance (par rapport au début de la session)",
+"أيام التذكير (بالنسبة لبداية الحزمة)",
+"Reminder days (relative to the start of the session)"
+],
+[
+"Ex. -3,0,3,7 : 3 jours avant, le jour même, puis 3 et 7 jours après",
+"مثال -3,0,3,7: قبل 3 أيام، يوم الاستحقاق، ثم بعد 3 و7 أيام",
+"E.g. -3,0,3,7: 3 days before, on the day, then 3 and 7 days after"
+],
+[
+"Autoriser le « tarif libre » (cas spéciaux)",
+"السماح بـ«السعر الحرّ» (حالات خاصة)",
+"Allow \"free rate\" (special cases)"
+],
+[
+"Par défaut, les professeurs voient les messages des parents concernant leurs élèves",
+"افتراضيًا، يرى الأساتذة رسائل الأولياء المتعلقة بتلاميذهم",
+"By default, teachers see parents' messages about their students"
+],
+[
+"Préfixe des reçus",
+"بادئة الوصولات",
+"Receipt prefix"
+],
+[
+"Règles de l'école",
+"قواعد المدرسة",
+"School rules"
+],
+[
+"Rappel la veille de la séance (18 h)",
+"تذكير عشية الحصة (18 سا)",
+"Reminder the evening before the class (6 pm)"
+],
+[
+"Rappel 1 h avant la séance",
+"تذكير قبل الحصة بساعة",
+"Reminder 1 h before the class"
+],
+[
+"Changement ou annulation d'horaire (immédiat)",
+"تغيير أو إلغاء التوقيت (فوري)",
+"Schedule change or cancellation (immediate)"
+],
+[
+"Absence (parent)",
+"غياب (الولي)",
+"Absence (parent)"
+],
+[
+"Notifications envoyées par l'école",
+"الإشعارات التي ترسلها المدرسة",
+"Notifications sent by the school"
+],
+[
+"Chaque famille peut aussi désactiver certains types depuis son profil.",
+"يمكن لكل عائلة أيضًا تعطيل بعض الأنواع من ملفها الشخصي.",
+"Each family can also turn off some types from their profile."
+],
+[
+"Envoyer aussi par e-mail (quota Google : environ 90 par jour)",
+"إرسال أيضًا بالبريد (حصة Google: حوالي 90 يوميًا)",
+"Also send by e-mail (Google quota: about 90 per day)"
+],
+[
+"WhatsApp et SMS : les boutons d'invitation et de relance ouvrent WhatsApp ou l'application SMS du téléphone avec le message prêt à envoyer.",
+"واتساب والرسائل النصية: أزرار الدعوة والتذكير تفتح واتساب أو تطبيق الرسائل بالهاتف والرسالة جاهزة للإرسال.",
+"WhatsApp and SMS: the invitation and reminder buttons open WhatsApp or the phone's SMS app with the message ready to send."
+],
+[
+"Ajouter une période",
+"إضافة فترة",
+"Add a period"
+],
+[
+"Vacances et jours fériés",
+"العطل والأعياد",
+"Holidays and public holidays"
+],
+[
+"Aucune séance n'est générée pendant ces périodes (les séances déjà créées ne sont pas supprimées).",
+"لا تُنشأ حصص خلال هذه الفترات (الحصص المنشأة سابقًا لا تُحذف).",
+"No classes are generated during these periods (already created classes are not deleted)."
+],
+[
+"Lancer les rappels maintenant",
+"تشغيل التذكيرات الآن",
+"Run reminders now"
+],
+[
+"Génère les séances manquantes, envoie les rappels et relances dus.",
+"ينشئ الحصص الناقصة ويرسل التذكيرات المستحقة.",
+"Generates missing classes and sends due reminders."
+],
+[
+"{a} rappel(s), {b} relance(s), {c} séance(s) créée(s)",
+"{a} تذكير، {b} متابعة، {c} حصة منشأة",
+"{a} reminder(s), {b} payment reminder(s), {c} class(es) created"
+],
+[
+"Lancer",
+"تشغيل",
+"Run"
+],
+[
+"Recalculer les échéances",
+"إعادة حساب الاستحقاقات",
+"Recalculate due dates"
+],
+[
+"Après un changement de tarif ou de règles.",
+"بعد تغيير الأسعار أو القواعد.",
+"After a change of prices or rules."
+],
+[
+"Échéances recalculées",
+"تمت إعادة حساب الاستحقاقات",
+"Due dates recalculated"
+],
+[
+"Recalculer",
+"إعادة الحساب",
+"Recalculate"
+],
+[
+"Niveaux",
+"المستويات",
+"Levels"
+],
+[
+"Matières",
+"المواد",
+"Subjects"
+],
+[
+"Salles",
+"القاعات",
+"Rooms"
+],
+[
+"places",
+"مقاعد",
+"seats"
+],
+[
+"Supprimer « {n} » ?",
+"حذف «{n}»؟",
+"Delete \"{n}\"?"
+],
+[
+"Liste vide",
+"قائمة فارغة",
+"Empty list"
+],
+[
+"Ordre",
+"الترتيب",
+"Order"
+],
+[
+"Capacité",
+"السعة",
+"Capacity"
+],
+[
+"Actif",
+"نشط",
+"Active"
+],
+[
+"Essai",
+"تجربة",
+"Trial"
+],
+[
+"Suspendu",
+"موقوف",
+"Suspended"
+],
+[
+"Mensuel",
+"شهري",
+"Monthly"
+],
+[
+"Annuel",
+"سنوي",
+"Yearly"
+],
+[
+"Paiement unique",
+"دفع واحد",
+"One-time payment"
+],
+[
+"Console Siraj",
+"لوحة سراج",
+"Siraj console"
+],
+[
+"{n} école(s) · {e} élèves · {p} professeurs",
+"{n} مدرسة · {e} تلميذ · {p} أستاذ",
+"{n} school(s) · {e} students · {p} teachers"
+],
+[
+"Écoles actives",
+"مدارس نشطة",
+"Active schools"
+],
+[
+"En essai",
+"قيد التجربة",
+"On trial"
+],
+[
+"Suspendues",
+"موقوفة",
+"Suspended"
+],
+[
+"Revenu mensuel (licences)",
+"المدخول الشهري (التراخيص)",
+"Monthly revenue (licences)"
+],
+[
+"Ventes à paiement unique",
+"مبيعات الدفع الواحد",
+"One-time sales"
+],
+[
+"{n} nouvelle(s) demande(s) d'essai",
+"{n} طلب تجربة جديد",
+"{n} new trial request(s)"
+],
+[
+"Licences à renouveler",
+"تراخيص للتجديد",
+"Licences to renew"
+],
+[
+"Expirée",
+"منتهية",
+"Expired"
+],
+[
+"{n} jour(s)",
+"{n} يوم",
+"{n} day(s)"
+],
+[
+"Vue par école",
+"عرض حسب المدرسة",
+"View by school"
+],
+[
+"Gérer",
+"تسيير",
+"Manage"
+],
+[
+"Statut",
+"الحالة",
+"Status"
+],
+[
+"Aucune école : créez la première.",
+"لا توجد مدارس: أنشئوا الأولى.",
+"No school yet: create the first one."
+],
+[
+"Écoles clientes",
+"المدارس الزبونة",
+"Client schools"
+],
+[
+"Nouvelle école",
+"مدرسة جديدة",
+"New school"
+],
+[
+"école(s)",
+"مدرسة",
+"school(s)"
+],
+[
+"Jusqu'au {d}",
+"حتى {d}",
+"Until {d}"
+],
+[
+"Aucune école",
+"لا توجد مدارس",
+"No schools"
+],
+[
+"2 à 20 caractères : sert de lien et de code de connexion",
+"من 2 إلى 20 حرفًا: يُستعمل كرابط ورمز دخول",
+"2 to 20 characters: used as the link and login code"
+],
+[
+"Nom du directeur",
+"اسم المدير",
+"Director's name"
+],
+[
+"E-mail du directeur",
+"بريد المدير",
+"Director's e-mail"
+],
+[
+"Téléphone du directeur",
+"هاتف المدير",
+"Director's phone"
+],
+[
+"Essai (30 jours)",
+"تجربة (30 يومًا)",
+"Trial (30 days)"
+],
+[
+"Formule",
+"الصيغة",
+"Plan"
+],
+[
+"Mensuelle",
+"شهرية",
+"Monthly"
+],
+[
+"Annuelle",
+"سنوية",
+"Yearly"
+],
+[
+"Prix de la licence (DA)",
+"سعر الترخيص (دج)",
+"Licence price (DA)"
+],
+[
+"Fin de licence (vide = automatique)",
+"نهاية الترخيص (فارغ = تلقائي)",
+"Licence end (empty = automatic)"
+],
+[
+"École créée",
+"تم إنشاء المدرسة",
+"School created"
+],
+[
+"Créer l'école",
+"إنشاء المدرسة",
+"Create the school"
+],
+[
+"Code",
+"الرمز",
+"Code"
+],
+[
+"Lien",
+"الرابط",
+"Link"
+],
+[
+"Fin de licence",
+"نهاية الترخيص",
+"Licence end"
+],
+[
+"Mode gérant (voir comme le directeur)",
+"وضع المسيّر (الرؤية كالمدير)",
+"Manager mode (see as the director)"
+],
+[
+"Licence prolongée jusqu'au {d}",
+"تم تمديد الترخيص حتى {d}",
+"Licence extended until {d}"
+],
+[
+"Renouveler la licence",
+"تجديد الترخيص",
+"Renew licence"
+],
+[
+"Statut modifié",
+"تم تغيير الحالة",
+"Status changed"
+],
+[
+"Prix (DA)",
+"السعر (دج)",
+"Price (DA)"
+],
+[
+"Contact",
+"الاتصال",
+"Contact"
+],
+[
+"Afficher sur la page d'accueil (avec son accord)",
+"العرض في الصفحة الرئيسية (بموافقتها)",
+"Show on the home page (with its consent)"
+],
+[
+"Directeur(s)",
+"المدير(ون)",
+"Director(s)"
+],
+[
+"Nouveau mot de passe provisoire : {p}",
+"كلمة سر مؤقتة جديدة: {p}",
+"New temporary password: {p}"
+],
+[
+"Réinitialiser",
+"إعادة تعيين",
+"Reset"
+],
+[
+"Supprimer l'école",
+"حذف المدرسة",
+"Delete the school"
+],
+[
+"Tapez le code {c} pour confirmer (le classeur part à la corbeille Drive)",
+"اكتبوا الرمز {c} للتأكيد (ينتقل الملف إلى سلة Drive)",
+"Type the code {c} to confirm (the workbook goes to the Drive bin)"
+],
+[
+"École supprimée",
+"تم حذف المدرسة",
+"School deleted"
+],
+[
+"Classeur accessible : {n} onglets",
+"الملف متاح: {n} ورقة",
+"Workbook reachable: {n} tabs"
+],
+[
+"Tester",
+"اختبار",
+"Test"
+],
+[
+"Code (ex. AMAL)",
+"الرمز (مثال AMAL)",
+"Code (e.g. AMAL)"
+],
+[
+"Essai créé",
+"تم إنشاء التجربة",
+"Trial created"
+],
+[
+"Créer l'essai",
+"إنشاء التجربة",
+"Create the trial"
+],
+[
+"Rejeter",
+"رفض",
+"Reject"
+],
+[
+"Contacté",
+"تم الاتصال",
+"Contacted"
+],
+[
+"Aucune demande pour l'instant",
+"لا توجد طلبات حاليًا",
+"No requests for now"
+],
+[
+"Qui est en ligne, dernières connexions",
+"من متصل، آخر الاتصالات",
+"Who is online, latest sign-ins"
+],
+[
+"Jamais connecté",
+"لم يتصل أبدًا",
+"Never signed in"
+],
+[
+"Journal des connexions",
+"سجل الاتصالات",
+"Sign-in log"
+],
+[
+"Nom affiché aux écoles",
+"الاسم المعروض للمدارس",
+"Name shown to schools"
+],
+[
+"E-mail de contact",
+"بريد الاتصال",
+"Contact e-mail"
+],
+[
+"Réglages éditeur",
+"إعدادات الناشر",
+"Publisher settings"
+],
+[
+"Rappels automatiques",
+"التذكيرات التلقائية",
+"Automatic reminders"
+],
+[
+"Un déclencheur toutes les 15 minutes envoie les rappels de séance (la veille et 1 h avant), les relances de paiement et génère les séances à venir pour toutes les écoles.",
+"مُشغّل كل 15 دقيقة يرسل تذكيرات الحصص (عشية الحصة وقبلها بساعة) وتذكيرات الدفع وينشئ الحصص القادمة لكل المدارس.",
+"A trigger every 15 minutes sends class reminders (the day before and 1 h before), payment reminders and generates upcoming classes for all schools."
+],
+[
+"Rappels activés",
+"تم تفعيل التذكيرات",
+"Reminders enabled"
+],
+[
+"Activer les rappels automatiques",
+"تفعيل التذكيرات التلقائية",
+"Enable automatic reminders"
+],
+[
+"Version",
+"الإصدار",
+"Version"
+]
 ]

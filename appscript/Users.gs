@@ -22,16 +22,16 @@ var Users = (function () {
     var p = Params.get(); var code = Store.tenantCode(); var l = lang(u); var link = Tenants.lien(code);
     var ident = u.email || (u.tel ? '0' + u.tel : '');
     var T = {
-      fr: 'Bonjour ' + u.nom + ',\nVotre espace « ' + p.nom + ' » est prêt sur da3m.\nLien : ' + link + '\nCode école : ' + code + '\nIdentifiant : ' + ident + '\nMot de passe provisoire : ' + password + '\n(à changer à la première connexion)',
-      ar: 'مرحبا ' + u.nom + '،\nفضاؤكم في « ' + p.nom + ' » جاهز على da3m.\nالرابط: ' + link + '\nرمز المدرسة: ' + code + '\nالمعرّف: ' + ident + '\nكلمة السر المؤقتة: ' + password + '\n(يُرجى تغييرها عند أول دخول)',
-      en: 'Hello ' + u.nom + ',\nYour "' + p.nom + '" space is ready on da3m.\nLink: ' + link + '\nSchool code: ' + code + '\nLogin: ' + ident + '\nTemporary password: ' + password + '\n(change it at first login)'
+      fr: 'Bonjour ' + u.nom + ',\nVotre espace « ' + p.nom + ' » est prêt sur Siraj.\nLien : ' + link + '\nCode école : ' + code + '\nIdentifiant : ' + ident + '\nMot de passe provisoire : ' + password + '\n(à changer à la première connexion)',
+      ar: 'مرحبا ' + u.nom + '،\nفضاؤكم في « ' + p.nom + ' » جاهز على سراج.\nالرابط: ' + link + '\nرمز المدرسة: ' + code + '\nالمعرّف: ' + ident + '\nكلمة السر المؤقتة: ' + password + '\n(يُرجى تغييرها عند أول دخول)',
+      en: 'Hello ' + u.nom + ',\nYour "' + p.nom + '" space is ready on Siraj.\nLink: ' + link + '\nSchool code: ' + code + '\nLogin: ' + ident + '\nTemporary password: ' + password + '\n(change it at first login)'
     };
     return T[l];
   }
   function sendInvite(u, password) {
     var msg = inviteText(u, password); var sent = false;
     if (u.email && Format.allow('INV_' + Store.tenantCode(), 60, 3600)) {
-      try { MailApp.sendEmail({ to: u.email, subject: 'da3m — ' + (Params.get().nom || 'École'), body: msg }); sent = true; } catch (e) { Logger.log('Invitation non envoyée : ' + e.message); }
+      try { MailApp.sendEmail({ to: u.email, subject: 'Siraj — ' + (Params.get().nom || 'École'), body: msg }); sent = true; } catch (e) { Logger.log('Invitation non envoyée : ' + e.message); }
     }
     return { message: msg, email_envoye: sent };
   }

@@ -1,302 +1,1502 @@
 [
-["Connexion impossible. Vérifiez votre réseau.","تعذّر الاتصال. تحقّقوا من الشبكة.","Connection failed. Check your network."],
-["Fermer","إغلاق","Close"],
-["Confirmation","تأكيد","Confirmation"],
-["Annuler","إلغاء","Cancel"],
-["Confirmer","تأكيد","Confirm"],
-["OK","حسنًا","OK"],
-["Copié","تم النسخ","Copied"],
-["Invitation à transmettre","دعوة للإرسال","Invitation to send"],
-["Un e-mail a été envoyé automatiquement.","تم إرسال بريد إلكتروني تلقائيًا.","An e-mail was sent automatically."],
-["Aucun e-mail envoyé : transmettez le message ci-dessous.","لم يُرسل أي بريد: أرسلوا الرسالة أدناه.","No e-mail sent: pass on the message below."],
-["E-mail","البريد الإلكتروني","E-mail"],
-["Copier","نسخ","Copy"],
-["E-mail ou téléphone","البريد الإلكتروني أو الهاتف","E-mail or phone"],
-["Mot de passe","كلمة السر","Password"],
-["Se connecter","تسجيل الدخول","Sign in"],
-["Code de l'école requis","رمز المدرسة مطلوب","School code required"],
-["Code de l'école","رمز المدرسة","School code"],
-["Identifiant","المعرّف","Login"],
-["Rester connecté","البقاء متصلًا","Stay signed in"],
-["Mot de passe oublié ?","نسيتم كلمة السر؟","Forgot your password?"],
-["Changer d'école","تغيير المدرسة","Change school"],
-["Propulsé par","بدعم من","Powered by"],
-["Mode clair / sombre","الوضع الفاتح / الداكن","Light / dark mode"],
-["E-mail du compte","بريد الحساب","Account e-mail"],
-["Mot de passe oublié","نسيان كلمة السر","Forgot password"],
-["Un code à 6 chiffres sera envoyé à votre e-mail. Sans e-mail, demandez à l'école de réinitialiser votre mot de passe.","سيُرسل رمز من 6 أرقام إلى بريدكم. إن لم يكن لديكم بريد، اطلبوا من المدرسة إعادة تعيين كلمة السر.","A 6-digit code will be sent to your e-mail. Without an e-mail, ask the school to reset your password."],
-["Code envoyé (si le compte existe)","تم إرسال الرمز (إن كان الحساب موجودًا)","Code sent (if the account exists)"],
-["Envoyer le code","إرسال الرمز","Send the code"],
-["Code reçu","الرمز المستلم","Code received"],
-["Nouveau mot de passe","كلمة سر جديدة","New password"],
-["6 caractères minimum","6 أحرف على الأقل","6 characters minimum"],
-["Mot de passe modifié","تم تغيير كلمة السر","Password changed"],
-["Valider","تأكيد","Confirm"],
-["Tableau de bord","لوحة القيادة","Dashboard"],
-["Écoles","المدارس","Schools"],
-["Demandes d'essai","طلبات التجربة","Trial requests"],
-["Activité","النشاط","Activity"],
-["Réglages","الإعدادات","Settings"],
-["Accueil","الرئيسية","Home"],
-["Calendrier","الجدول","Calendar"],
-["Mes enfants","أبنائي","My children"],
-["Enfants","الأبناء","Children"],
-["Paiements","المدفوعات","Payments"],
-["Annonces","الإعلانات","Announcements"],
-["Messages","الرسائل","Messages"],
-["Mes groupes","مجموعاتي","My groups"],
-["Groupes","المجموعات","Groups"],
-["Élèves","التلاميذ","Students"],
-["Mes revenus","مداخيلي","My earnings"],
-["Revenus","المداخيل","Earnings"],
-["Comptabilité","المحاسبة","Accounting"],
-["Compta","المحاسبة","Accounts"],
-["Équipe","الفريق","Team"],
-["Bienvenue ! Pensez à changer votre mot de passe (menu profil).","مرحبًا! تذكّروا تغيير كلمة السر (قائمة الملف الشخصي).","Welcome! Remember to change your password (profile menu)."],
-["Console éditeur","لوحة الناشر","Publisher console"],
-["Mode gérant","وضع المسيّر","Manager mode"],
-["Retour à la console","العودة إلى اللوحة","Back to the console"],
-["Notifications","الإشعارات","Notifications"],
-["Profil","الملف الشخصي","Profile"],
-["Plus","المزيد","More"],
-["Directeur","المدير","Director"],
-["Secrétaire","السكرتيرة","Secretary"],
-["Professeur","الأستاذ","Teacher"],
-["Parent / Élève","ولي / تلميذ","Parent / Student"],
-["Éditeur","الناشر","Publisher"],
-["Menu","القائمة","Menu"],
-["Page introuvable","الصفحة غير موجودة","Page not found"],
-["Retour","رجوع","Back"],
-["{n} non lue(s)","{n} غير مقروءة","{n} unread"],
-["Tout marquer comme lu","تعليم الكل كمقروء","Mark all as read"],
-["Nouveau","جديد","New"],
-["Aucune notification","لا توجد إشعارات","No notifications"],
-["Rappel la veille","تذكير في اليوم السابق","Reminder the day before"],
-["Rappel 1 h avant","تذكير قبل ساعة","Reminder 1 h before"],
-["Changement d'horaire","تغيير التوقيت","Schedule change"],
-["Nouvelle annonce","إعلان جديد","New announcement"],
-["Absence","غياب","Absence"],
-["Paiement à venir / en retard","دفع قريب / متأخر","Payment due / overdue"],
-["Paiement reçu","تم استلام الدفع","Payment received"],
-["Nouveau fichier","ملف جديد","New file"],
-["Évaluation publiée","تقييم منشور","Evaluation published"],
-["Message","رسالة","Message"],
-["Nom","الاسم","Name"],
-["Téléphone","الهاتف","Phone"],
-["Langue","اللغة","Language"],
-["Mes notifications","إشعاراتي","My notifications"],
-["Mot de passe actuel","كلمة السر الحالية","Current password"],
-["Mon profil","ملفي الشخصي","My profile"],
-["Mon calendrier","جدولي","My calendar"],
-["Abonnez votre agenda (Google Agenda, Android, iPhone) : vos séances s'affichent avec une alarme 1 h avant.","اشتركوا بهذا الجدول في تقويمكم (Google Agenda، أندرويد، آيفون): تظهر حصصكم مع منبّه قبل ساعة.","Subscribe your calendar (Google Calendar, Android, iPhone): your classes appear with an alarm 1 h before."],
-["Ouvrir dans l'agenda","فتح في التقويم","Open in calendar"],
-["Copier le lien","نسخ الرابط","Copy link"],
-["Obtenir mon lien","الحصول على رابطي","Get my link"],
-["Changer le mot de passe","تغيير كلمة السر","Change password"],
-["À propos et licence","حول التطبيق والترخيص","About and licence"],
-["Déconnexion","تسجيل الخروج","Sign out"],
-["Profil enregistré","تم حفظ الملف الشخصي","Profile saved"],
-["Enregistrer","حفظ","Save"],
-["À propos","حول","About"],
-["Licence","الترخيص","Licence"],
-["Illimitée","غير محدودة","Unlimited"],
-["Expire le {d}","تنتهي في {d}","Expires on {d}"],
-["Contact éditeur","اتصال بالناشر","Publisher contact"],
-["Écrire à l'éditeur","مراسلة الناشر","Write to the publisher"],
-["Sujet","الموضوع","Subject"],
-["Message envoyé","تم إرسال الرسالة","Message sent"],
-["Envoyer","إرسال","Send"],
-["Aujourd'hui","اليوم","Today"],
-["Demain","غدًا","Tomorrow"],
-["Annulée","ملغاة","Cancelled"],
-["Faite","منجزة","Done"],
-["Rattrapage","تعويض","Make-up"],
-["Présent","حاضر","Present"],
-["Absent","غائب","Absent"],
-["Retard","تأخر","Late"],
-["Justifié","مبرَّر","Excused"],
-["Bonjour","مرحبًا","Hello"],
-["Bon après-midi","مساء الخير","Good afternoon"],
-["Bonsoir","مساء الخير","Good evening"],
-["Votre licence a expiré. Contactez l'éditeur.","انتهى ترخيصكم. اتصلوا بالناشر.","Your licence has expired. Contact the publisher."],
-["Votre licence expire dans {n} jour(s).","ينتهي ترخيصكم بعد {n} يوم.","Your licence expires in {n} day(s)."],
-["À encaisser","للتحصيل","To collect"],
-["En retard","متأخر","Overdue"],
-["Encaissé ce mois","المحصَّل هذا الشهر","Collected this month"],
-["Professeurs","الأساتذة","Teachers"],
-["Parents","الأولياء","Parents"],
-["{n} séance(s) sans appel cette semaine","{n} حصة بدون تسجيل حضور هذا الأسبوع","{n} class(es) without attendance this week"],
-["{n} demande(s) de professeur à traiter","{n} طلب من أساتذة في الانتظار","{n} teacher request(s) to handle"],
-["Voir","عرض","View"],
-["{n} compte(s) n'ont pas encore changé leur mot de passe provisoire","{n} حساب لم يغيّر كلمة السر المؤقتة بعد","{n} account(s) have not changed their temporary password yet"],
-["{n} élève(s) en retard de paiement","{n} تلميذ متأخر في الدفع","{n} student(s) overdue on payment"],
-["Relancer","تذكير","Remind"],
-["Reste à payer","المتبقي للدفع","Balance due"],
-["Paiements à jour","المدفوعات محيّنة","Payments up to date"],
-["À payer","للدفع","To pay"],
-["en retard depuis le {d}","متأخر منذ {d}","overdue since {d}"],
-["à payer avant le {d}","يُدفع قبل {d}","due before {d}"],
-["Heures ce mois (toutes écoles)","ساعات هذا الشهر (كل المدارس)","Hours this month (all schools)"],
-["Revenu ce mois (toutes écoles)","مدخول هذا الشهر (كل المدارس)","Earnings this month (all schools)"],
-["Pas de séance aujourd'hui","لا توجد حصص اليوم","No classes today"],
-["À venir","القادمة","Upcoming"],
-["Tout voir","عرض الكل","See all"],
-["Date","التاريخ","Date"],
-["Heure","الوقت","Time"],
-["Salle","القاعة","Room"],
-["Séance annulée","حصة ملغاة","Class cancelled"],
-["Enfants concernés","الأبناء المعنيّون","Children concerned"],
-["Séance","حصة","Class"],
-["Faire l'appel","تسجيل الحضور","Take attendance"],
-["Déplacer","نقل","Move"],
-["Annuler la séance","إلغاء الحصة","Cancel the class"],
-["Motif (les familles seront prévenues)","السبب (سيتم إبلاغ العائلات)","Reason (families will be notified)"],
-["Séance annulée, familles prévenues","أُلغيت الحصة وتم إبلاغ العائلات","Class cancelled, families notified"],
-["Demander un changement","طلب تغيير","Request a change"],
-["Nouvelle date","تاريخ جديد","New date"],
-["Début","البداية","Start"],
-["Fin","النهاية","End"],
-["Déplacer la séance","نقل الحصة","Move the class"],
-["Les familles et le professeur seront prévenus automatiquement.","سيتم إبلاغ العائلات والأستاذ تلقائيًا.","Families and the teacher will be notified automatically."],
-["Séance déplacée","تم نقل الحصة","Class moved"],
-["Déplacer quand même ?","النقل رغم ذلك؟","Move anyway?"],
-["Forcer","إجبار","Force"],
-["Demande","الطلب","Request"],
-["Motif","السبب","Reason"],
-["La direction valide ou refuse ; vous serez prévenu.","الإدارة تقبل أو ترفض؛ سيتم إعلامكم.","The management approves or declines; you will be notified."],
-["Demande envoyée","تم إرسال الطلب","Request sent"],
-["Demandes des professeurs","طلبات الأساتذة","Teacher requests"],
-["Déplacer vers le {d} {h}","نقل إلى {d} {h}","Move to {d} {h}"],
-["Acceptée","مقبول","Accepted"],
-["Accepter","قبول","Accept"],
-["Refuser","رفض","Decline"],
-["Refusée","مرفوض","Declined"],
-["Aucune demande","لا توجد طلبات","No requests"],
-["Appel — {g}","الحضور — {g}","Attendance — {g}"],
-["Appel enregistré","تم تسجيل الحضور","Attendance saved"],
-["{n} absence(s) notifiée(s)","تم إشعار {n} غياب","{n} absence(s) notified"],
-["Aucun élève inscrit","لا يوجد تلاميذ مسجّلون","No students enrolled"],
-["Tous présents","الكل حاضر","All present"],
-["Tous les groupes","كل المجموعات","All groups"],
-["Mon agenda","تقويمي","My agenda"],
-["Semaine","أسبوع","Week"],
-["Mois","شهر","Month"],
-["Aucune séance cette semaine","لا توجد حصص هذا الأسبوع","No classes this week"],
-["Vacances","عطلة","Holidays"],
-["Groupe","المجموعة","Group"],
-["Salle du groupe","قاعة المجموعة","Group's room"],
-["Séance de rattrapage","حصة تعويضية","Make-up class"],
-["Note","ملاحظة","Note"],
-["Nouvelle séance","حصة جديدة","New class"],
-["Séance ajoutée, familles prévenues","أُضيفت الحصة وتم إبلاغ العائلات","Class added, families notified"],
-["Ajouter quand même ?","الإضافة رغم ذلك؟","Add anyway?"],
-["Ajouter","إضافة","Add"],
-["Nouvel élève","تلميذ جديد","New student"],
-["élève(s)","تلميذ","student(s)"],
-["Aucun enfant rattaché à votre compte. Contactez l'école.","لا يوجد أبناء مرتبطون بحسابكم. اتصلوا بالمدرسة.","No child linked to your account. Contact the school."],
-["Rechercher un élève ou un parent…","ابحثوا عن تلميذ أو ولي…","Search a student or parent…"],
-["Tous niveaux","كل المستويات","All levels"],
-["Tous groupes","كل المجموعات","All groups"],
-["Impayés","غير المدفوعة","Unpaid"],
-["Inactif","غير نشط","Inactive"],
-["Aucun élève trouvé","لم يُعثر على تلميذ","No student found"],
-["Prénom","اللقب الأول","First name"],
-["Date de naissance","تاريخ الميلاد","Date of birth"],
-["Niveau","المستوى","Level"],
-["Établissement scolaire","المؤسسة التعليمية","School"],
-["Téléphone de l'élève","هاتف التلميذ","Student's phone"],
-["Adresse","العنوان","Address"],
-["Remise (%)","تخفيض (%)","Discount (%)"],
-["Fratrie, bourse…","إخوة، منحة…","Siblings, scholarship…"],
-["Notes (santé, remarques)","ملاحظات (صحة، توصيات)","Notes (health, remarks)"],
-["➕ Nouveau parent","➕ ولي جديد","➕ New parent"],
-["Nom du parent","اسم الولي","Parent's name"],
-["E-mail du parent","بريد الولي","Parent's e-mail"],
-["Téléphone du parent","هاتف الولي","Parent's phone"],
-["Identifiant de connexion si pas d'e-mail","معرّف الدخول في غياب البريد","Login if no e-mail"],
-["Parent / compte famille","الولي / حساب العائلة","Parent / family account"],
-["Parent existant","ولي موجود","Existing parent"],
-["Inscrire aux groupes","التسجيل في المجموعات","Enrol in groups"],
-["Date de début","تاريخ البداية","Start date"],
-["Si la session est déjà commencée, le tarif est calculé au prorata des séances restantes.","إن كانت الحزمة قد بدأت، يُحتسب السعر نسبيًا للحصص المتبقية.","If the session has already started, the price is prorated for the remaining classes."],
-["Modifier l'élève","تعديل التلميذ","Edit student"],
-["Élève enregistré","تم حفظ التلميذ","Student saved"],
-["Élève","التلميذ","Student"],
-["Modifier","تعديل","Edit"],
-["Pas encore connecté","لم يتصل بعد","Not connected yet"],
-["Renvoyer les accès","إعادة إرسال بيانات الدخول","Resend access"],
-["Présences","الحضور","Attendance"],
-["Suivi","المتابعة","Follow-up"],
-["Fichiers","الملفات","Files"],
-["Inscrire","تسجيل","Enrol"],
-["Depuis le {d}","منذ {d}","Since {d}"],
-["remise {n}%","تخفيض {n}%","{n}% discount"],
-["Liste d'attente","قائمة الانتظار","Waiting list"],
-["Tarif libre","سعر حرّ","Free rate"],
-["Remise sur cette inscription","تخفيض على هذا التسجيل","Discount on this enrolment"],
-["Activer","تفعيل","Activate"],
-["Retirer l'élève de ce groupe ? Les sessions suivantes ne seront plus facturées.","سحب التلميذ من هذه المجموعة؟ لن تُفوتر الحزم القادمة.","Remove the student from this group? Following sessions will no longer be billed."],
-["Retirer","سحب","Remove"],
-["Aucun groupe","لا توجد مجموعات","No group"],
-["Anciens groupes","مجموعات سابقة","Former groups"],
-["Prorata automatique si la session est commencée","احتساب نسبي تلقائي إن بدأت الحزمة","Automatic proration if the session has started"],
-["Tarif libre (cas spécial, jamais d'impayé)","سعر حرّ (حالة خاصة، لا متأخرات أبدًا)","Free rate (special case, never unpaid)"],
-["Inscrire à un groupe","التسجيل في مجموعة","Enrol in a group"],
-["Inscrit","تم التسجيل","Enrolled"],
-["Mettre en liste d'attente ?","وضعه في قائمة الانتظار؟","Put on the waiting list?"],
-["Payé","مدفوع","Paid"],
-["Partiel","جزئي","Partial"],
-["Partiel en retard","جزئي متأخر","Partial, overdue"],
-["{n} séances sur {m}","{n} حصص من {m}","{n} classes of {m}"],
-["Prorata : arrivée en cours de session","احتساب نسبي: التحاق أثناء الحزمة","Prorata: joined mid-session"],
-["payé","مدفوع","paid"],
-["Encaisser","تحصيل","Collect"],
-["Modifier le montant","تعديل المبلغ","Edit the amount"],
-["Montant dû","المبلغ المستحق","Amount due"],
-["Nouveau montant (DA)","المبلغ الجديد (دج)","New amount (DA)"],
-["Séances à rattraper","حصص للتعويض","Classes to make up"],
-["Sessions et échéances","الحزم والاستحقاقات","Sessions and due dates"],
-["Paiement libre","دفع حرّ","Free payment"],
-["Aucune échéance","لا توجد استحقاقات","No due dates"],
-["Historique des paiements","سجل المدفوعات","Payment history"],
-["Aucun paiement","لا توجد مدفوعات","No payments"],
-["Espèces","نقدًا","Cash"],
-["Virement","تحويل","Transfer"],
-["Chèque","شيك","Cheque"],
-["Autre","آخر","Other"],
-["Aucun geste","بدون مساهمة","No gesture"],
-["Annulé","ملغى","Cancelled"],
-["Reçu","وصل","Receipt"],
-["Annuler ce paiement","إلغاء هذا الدفع","Cancel this payment"],
-["Annuler le paiement","إلغاء الدفع","Cancel the payment"],
-["Raison","السبب","Reason"],
-["Paiement annulé","تم إلغاء الدفع","Payment cancelled"],
-["Montant (DA)","المبلغ (دج)","Amount (DA)"],
-["Mode de paiement","طريقة الدفع","Payment method"],
-["Reste","المتبقي","Balance"],
-["Sans échéance choisie, le paiement est affecté à la plus ancienne session impayée.","بدون اختيار استحقاق، يُخصَّص الدفع لأقدم حزمة غير مدفوعة.","With no due date chosen, the payment goes to the oldest unpaid session."],
-["Cas spécial : pas de geste cette fois","حالة خاصة: لا مساهمة هذه المرة","Special case: no gesture this time"],
-["Noté : pas de geste cette fois","تم التسجيل: لا مساهمة هذه المرة","Noted: no gesture this time"],
-["Pas cette fois","ليس هذه المرة","Not this time"],
-["Paiement enregistré","تم تسجيل الدفع","Payment recorded"],
-["REÇU DE PAIEMENT","وصل دفع","PAYMENT RECEIPT"],
-["ANNULÉ","ملغى","CANCELLED"],
-["Parent","الولي","Parent"],
-["Mode","الطريقة","Method"],
-["Montant reçu","المبلغ المستلم","Amount received"],
-["Reste à payer (élève)","المتبقي على التلميذ","Balance due (student)"],
-["Cachet et signature","الختم والتوقيع","Stamp and signature"],
-["Imprimer / PDF","طباعة / PDF","Print / PDF"],
-["Aucun appel enregistré","لا يوجد تسجيل حضور","No attendance recorded"],
-["Évaluations mensuelles","التقييمات الشهرية","Monthly evaluations"],
-["Nouvelle évaluation","تقييم جديد","New evaluation"],
-["Brouillon (non publié)","مسودة (غير منشور)","Draft (not published)"],
-["Aucune évaluation","لا توجد تقييمات","No evaluations"],
-["Notes et progression","النقاط والتقدّم","Grades and progress"],
-["Aucune note","لا توجد نقاط","No grades"],
-["Mois (AAAA-MM)","الشهر (سنة-شهر)","Month (YYYY-MM)"],
-["Note /20","النقطة /20","Grade /20"],
-["Appréciation","التقدير","Remark"],
-["Très bien, Bien, Passable…","ممتاز، جيد، مقبول…","Excellent, Good, Fair…"],
-["Points forts","نقاط القوة","Strengths"]
+[
+"Connexion impossible. Vérifiez votre réseau.",
+"تعذّر الاتصال. تحقّقوا من الشبكة.",
+"Connection failed. Check your network."
+],
+[
+"Fermer",
+"إغلاق",
+"Close"
+],
+[
+"Confirmation",
+"تأكيد",
+"Confirmation"
+],
+[
+"Annuler",
+"إلغاء",
+"Cancel"
+],
+[
+"Confirmer",
+"تأكيد",
+"Confirm"
+],
+[
+"OK",
+"حسنًا",
+"OK"
+],
+[
+"Copié",
+"تم النسخ",
+"Copied"
+],
+[
+"Invitation à transmettre",
+"دعوة للإرسال",
+"Invitation to send"
+],
+[
+"Un e-mail a été envoyé automatiquement.",
+"تم إرسال بريد إلكتروني تلقائيًا.",
+"An e-mail was sent automatically."
+],
+[
+"Aucun e-mail envoyé : transmettez le message ci-dessous.",
+"لم يُرسل أي بريد: أرسلوا الرسالة أدناه.",
+"No e-mail sent: pass on the message below."
+],
+[
+"E-mail",
+"البريد الإلكتروني",
+"E-mail"
+],
+[
+"Copier",
+"نسخ",
+"Copy"
+],
+[
+"E-mail ou téléphone",
+"البريد الإلكتروني أو الهاتف",
+"E-mail or phone"
+],
+[
+"Mot de passe",
+"كلمة السر",
+"Password"
+],
+[
+"Se connecter",
+"تسجيل الدخول",
+"Sign in"
+],
+[
+"Code de l'école requis",
+"رمز المدرسة مطلوب",
+"School code required"
+],
+[
+"Code de l'école",
+"رمز المدرسة",
+"School code"
+],
+[
+"Identifiant",
+"المعرّف",
+"Login"
+],
+[
+"Rester connecté",
+"البقاء متصلًا",
+"Stay signed in"
+],
+[
+"Mot de passe oublié ?",
+"نسيتم كلمة السر؟",
+"Forgot your password?"
+],
+[
+"Changer d'école",
+"تغيير المدرسة",
+"Change school"
+],
+[
+"Propulsé par",
+"بدعم من",
+"Powered by"
+],
+[
+"Mode clair / sombre",
+"الوضع الفاتح / الداكن",
+"Light / dark mode"
+],
+[
+"E-mail du compte",
+"بريد الحساب",
+"Account e-mail"
+],
+[
+"Mot de passe oublié",
+"نسيان كلمة السر",
+"Forgot password"
+],
+[
+"Un code à 6 chiffres sera envoyé à votre e-mail. Sans e-mail, demandez à l'école de réinitialiser votre mot de passe.",
+"سيُرسل رمز من 6 أرقام إلى بريدكم. إن لم يكن لديكم بريد، اطلبوا من المدرسة إعادة تعيين كلمة السر.",
+"A 6-digit code will be sent to your e-mail. Without an e-mail, ask the school to reset your password."
+],
+[
+"Code envoyé (si le compte existe)",
+"تم إرسال الرمز (إن كان الحساب موجودًا)",
+"Code sent (if the account exists)"
+],
+[
+"Envoyer le code",
+"إرسال الرمز",
+"Send the code"
+],
+[
+"Code reçu",
+"الرمز المستلم",
+"Code received"
+],
+[
+"Nouveau mot de passe",
+"كلمة سر جديدة",
+"New password"
+],
+[
+"6 caractères minimum",
+"6 أحرف على الأقل",
+"6 characters minimum"
+],
+[
+"Mot de passe modifié",
+"تم تغيير كلمة السر",
+"Password changed"
+],
+[
+"Valider",
+"تأكيد",
+"Confirm"
+],
+[
+"Tableau de bord",
+"لوحة القيادة",
+"Dashboard"
+],
+[
+"Écoles",
+"المدارس",
+"Schools"
+],
+[
+"Demandes d'essai",
+"طلبات التجربة",
+"Trial requests"
+],
+[
+"Activité",
+"النشاط",
+"Activity"
+],
+[
+"Réglages",
+"الإعدادات",
+"Settings"
+],
+[
+"Accueil",
+"الرئيسية",
+"Home"
+],
+[
+"Calendrier",
+"الجدول",
+"Calendar"
+],
+[
+"Mes enfants",
+"أبنائي",
+"My children"
+],
+[
+"Enfants",
+"الأبناء",
+"Children"
+],
+[
+"Paiements",
+"المدفوعات",
+"Payments"
+],
+[
+"Annonces",
+"الإعلانات",
+"Announcements"
+],
+[
+"Messages",
+"الرسائل",
+"Messages"
+],
+[
+"Mes groupes",
+"مجموعاتي",
+"My groups"
+],
+[
+"Groupes",
+"المجموعات",
+"Groups"
+],
+[
+"Élèves",
+"التلاميذ",
+"Students"
+],
+[
+"Mes revenus",
+"مداخيلي",
+"My earnings"
+],
+[
+"Revenus",
+"المداخيل",
+"Earnings"
+],
+[
+"Comptabilité",
+"المحاسبة",
+"Accounting"
+],
+[
+"Compta",
+"المحاسبة",
+"Accounts"
+],
+[
+"Équipe",
+"الفريق",
+"Team"
+],
+[
+"Bienvenue ! Pensez à changer votre mot de passe (menu profil).",
+"مرحبًا! تذكّروا تغيير كلمة السر (قائمة الملف الشخصي).",
+"Welcome! Remember to change your password (profile menu)."
+],
+[
+"Console éditeur",
+"لوحة الناشر",
+"Publisher console"
+],
+[
+"Mode gérant",
+"وضع المسيّر",
+"Manager mode"
+],
+[
+"Retour à la console",
+"العودة إلى اللوحة",
+"Back to the console"
+],
+[
+"Notifications",
+"الإشعارات",
+"Notifications"
+],
+[
+"Profil",
+"الملف الشخصي",
+"Profile"
+],
+[
+"Plus",
+"المزيد",
+"More"
+],
+[
+"Directeur",
+"المدير",
+"Director"
+],
+[
+"Secrétaire",
+"السكرتيرة",
+"Secretary"
+],
+[
+"Professeur",
+"الأستاذ",
+"Teacher"
+],
+[
+"Parent / Élève",
+"ولي / تلميذ",
+"Parent / Student"
+],
+[
+"Éditeur",
+"الناشر",
+"Publisher"
+],
+[
+"Menu",
+"القائمة",
+"Menu"
+],
+[
+"Page introuvable",
+"الصفحة غير موجودة",
+"Page not found"
+],
+[
+"Retour",
+"رجوع",
+"Back"
+],
+[
+"{n} non lue(s)",
+"{n} غير مقروءة",
+"{n} unread"
+],
+[
+"Tout marquer comme lu",
+"تعليم الكل كمقروء",
+"Mark all as read"
+],
+[
+"Nouveau",
+"جديد",
+"New"
+],
+[
+"Aucune notification",
+"لا توجد إشعارات",
+"No notifications"
+],
+[
+"Rappel la veille",
+"تذكير في اليوم السابق",
+"Reminder the day before"
+],
+[
+"Rappel 1 h avant",
+"تذكير قبل ساعة",
+"Reminder 1 h before"
+],
+[
+"Changement d'horaire",
+"تغيير التوقيت",
+"Schedule change"
+],
+[
+"Nouvelle annonce",
+"إعلان جديد",
+"New announcement"
+],
+[
+"Absence",
+"غياب",
+"Absence"
+],
+[
+"Paiement à venir / en retard",
+"دفع قريب / متأخر",
+"Payment due / overdue"
+],
+[
+"Paiement reçu",
+"تم استلام الدفع",
+"Payment received"
+],
+[
+"Nouveau fichier",
+"ملف جديد",
+"New file"
+],
+[
+"Évaluation publiée",
+"تقييم منشور",
+"Evaluation published"
+],
+[
+"Message",
+"رسالة",
+"Message"
+],
+[
+"Nom",
+"الاسم",
+"Name"
+],
+[
+"Téléphone",
+"الهاتف",
+"Phone"
+],
+[
+"Langue",
+"اللغة",
+"Language"
+],
+[
+"Mes notifications",
+"إشعاراتي",
+"My notifications"
+],
+[
+"Mot de passe actuel",
+"كلمة السر الحالية",
+"Current password"
+],
+[
+"Mon profil",
+"ملفي الشخصي",
+"My profile"
+],
+[
+"Mon calendrier",
+"جدولي",
+"My calendar"
+],
+[
+"Abonnez votre agenda (Google Agenda, Android, iPhone) : vos séances s'affichent avec une alarme 1 h avant.",
+"اشتركوا بهذا الجدول في تقويمكم (Google Agenda، أندرويد، آيفون): تظهر حصصكم مع منبّه قبل ساعة.",
+"Subscribe your calendar (Google Calendar, Android, iPhone): your classes appear with an alarm 1 h before."
+],
+[
+"Ouvrir dans l'agenda",
+"فتح في التقويم",
+"Open in calendar"
+],
+[
+"Copier le lien",
+"نسخ الرابط",
+"Copy link"
+],
+[
+"Obtenir mon lien",
+"الحصول على رابطي",
+"Get my link"
+],
+[
+"Changer le mot de passe",
+"تغيير كلمة السر",
+"Change password"
+],
+[
+"À propos et licence",
+"حول التطبيق والترخيص",
+"About and licence"
+],
+[
+"Déconnexion",
+"تسجيل الخروج",
+"Sign out"
+],
+[
+"Profil enregistré",
+"تم حفظ الملف الشخصي",
+"Profile saved"
+],
+[
+"Enregistrer",
+"حفظ",
+"Save"
+],
+[
+"À propos",
+"حول",
+"About"
+],
+[
+"Licence",
+"الترخيص",
+"Licence"
+],
+[
+"Illimitée",
+"غير محدودة",
+"Unlimited"
+],
+[
+"Expire le {d}",
+"تنتهي في {d}",
+"Expires on {d}"
+],
+[
+"Contact éditeur",
+"اتصال بالناشر",
+"Publisher contact"
+],
+[
+"Écrire à l'éditeur",
+"مراسلة الناشر",
+"Write to the publisher"
+],
+[
+"Sujet",
+"الموضوع",
+"Subject"
+],
+[
+"Message envoyé",
+"تم إرسال الرسالة",
+"Message sent"
+],
+[
+"Envoyer",
+"إرسال",
+"Send"
+],
+[
+"Aujourd'hui",
+"اليوم",
+"Today"
+],
+[
+"Demain",
+"غدًا",
+"Tomorrow"
+],
+[
+"Annulée",
+"ملغاة",
+"Cancelled"
+],
+[
+"Faite",
+"منجزة",
+"Done"
+],
+[
+"Rattrapage",
+"تعويض",
+"Make-up"
+],
+[
+"Présent",
+"حاضر",
+"Present"
+],
+[
+"Absent",
+"غائب",
+"Absent"
+],
+[
+"Retard",
+"تأخر",
+"Late"
+],
+[
+"Justifié",
+"مبرَّر",
+"Excused"
+],
+[
+"Bonjour",
+"مرحبًا",
+"Hello"
+],
+[
+"Bon après-midi",
+"مساء الخير",
+"Good afternoon"
+],
+[
+"Bonsoir",
+"مساء الخير",
+"Good evening"
+],
+[
+"Votre licence a expiré. Contactez l'éditeur.",
+"انتهى ترخيصكم. اتصلوا بالناشر.",
+"Your licence has expired. Contact the publisher."
+],
+[
+"Votre licence expire dans {n} jour(s).",
+"ينتهي ترخيصكم بعد {n} يوم.",
+"Your licence expires in {n} day(s)."
+],
+[
+"À encaisser",
+"للتحصيل",
+"To collect"
+],
+[
+"En retard",
+"متأخر",
+"Overdue"
+],
+[
+"Encaissé ce mois",
+"المحصَّل هذا الشهر",
+"Collected this month"
+],
+[
+"Professeurs",
+"الأساتذة",
+"Teachers"
+],
+[
+"Parents",
+"الأولياء",
+"Parents"
+],
+[
+"{n} séance(s) sans appel cette semaine",
+"{n} حصة بدون تسجيل حضور هذا الأسبوع",
+"{n} class(es) without attendance this week"
+],
+[
+"{n} demande(s) de professeur à traiter",
+"{n} طلب من أساتذة في الانتظار",
+"{n} teacher request(s) to handle"
+],
+[
+"Voir",
+"عرض",
+"View"
+],
+[
+"{n} compte(s) n'ont pas encore changé leur mot de passe provisoire",
+"{n} حساب لم يغيّر كلمة السر المؤقتة بعد",
+"{n} account(s) have not changed their temporary password yet"
+],
+[
+"{n} élève(s) en retard de paiement",
+"{n} تلميذ متأخر في الدفع",
+"{n} student(s) overdue on payment"
+],
+[
+"Relancer",
+"تذكير",
+"Remind"
+],
+[
+"Reste à payer",
+"المتبقي للدفع",
+"Balance due"
+],
+[
+"Paiements à jour",
+"المدفوعات محيّنة",
+"Payments up to date"
+],
+[
+"À payer",
+"للدفع",
+"To pay"
+],
+[
+"en retard depuis le {d}",
+"متأخر منذ {d}",
+"overdue since {d}"
+],
+[
+"à payer avant le {d}",
+"يُدفع قبل {d}",
+"due before {d}"
+],
+[
+"Heures ce mois (toutes écoles)",
+"ساعات هذا الشهر (كل المدارس)",
+"Hours this month (all schools)"
+],
+[
+"Revenu ce mois (toutes écoles)",
+"مدخول هذا الشهر (كل المدارس)",
+"Earnings this month (all schools)"
+],
+[
+"Pas de séance aujourd'hui",
+"لا توجد حصص اليوم",
+"No classes today"
+],
+[
+"À venir",
+"القادمة",
+"Upcoming"
+],
+[
+"Tout voir",
+"عرض الكل",
+"See all"
+],
+[
+"Date",
+"التاريخ",
+"Date"
+],
+[
+"Heure",
+"الوقت",
+"Time"
+],
+[
+"Salle",
+"القاعة",
+"Room"
+],
+[
+"Séance annulée",
+"حصة ملغاة",
+"Class cancelled"
+],
+[
+"Enfants concernés",
+"الأبناء المعنيّون",
+"Children concerned"
+],
+[
+"Séance",
+"حصة",
+"Class"
+],
+[
+"Faire l'appel",
+"تسجيل الحضور",
+"Take attendance"
+],
+[
+"Déplacer",
+"نقل",
+"Move"
+],
+[
+"Annuler la séance",
+"إلغاء الحصة",
+"Cancel the class"
+],
+[
+"Motif (les familles seront prévenues)",
+"السبب (سيتم إبلاغ العائلات)",
+"Reason (families will be notified)"
+],
+[
+"Séance annulée, familles prévenues",
+"أُلغيت الحصة وتم إبلاغ العائلات",
+"Class cancelled, families notified"
+],
+[
+"Demander un changement",
+"طلب تغيير",
+"Request a change"
+],
+[
+"Nouvelle date",
+"تاريخ جديد",
+"New date"
+],
+[
+"Début",
+"البداية",
+"Start"
+],
+[
+"Fin",
+"النهاية",
+"End"
+],
+[
+"Déplacer la séance",
+"نقل الحصة",
+"Move the class"
+],
+[
+"Les familles et le professeur seront prévenus automatiquement.",
+"سيتم إبلاغ العائلات والأستاذ تلقائيًا.",
+"Families and the teacher will be notified automatically."
+],
+[
+"Séance déplacée",
+"تم نقل الحصة",
+"Class moved"
+],
+[
+"Déplacer quand même ?",
+"النقل رغم ذلك؟",
+"Move anyway?"
+],
+[
+"Forcer",
+"إجبار",
+"Force"
+],
+[
+"Demande",
+"الطلب",
+"Request"
+],
+[
+"Motif",
+"السبب",
+"Reason"
+],
+[
+"La direction valide ou refuse ; vous serez prévenu.",
+"الإدارة تقبل أو ترفض؛ سيتم إعلامكم.",
+"The management approves or declines; you will be notified."
+],
+[
+"Demande envoyée",
+"تم إرسال الطلب",
+"Request sent"
+],
+[
+"Demandes des professeurs",
+"طلبات الأساتذة",
+"Teacher requests"
+],
+[
+"Déplacer vers le {d} {h}",
+"نقل إلى {d} {h}",
+"Move to {d} {h}"
+],
+[
+"Acceptée",
+"مقبول",
+"Accepted"
+],
+[
+"Accepter",
+"قبول",
+"Accept"
+],
+[
+"Refuser",
+"رفض",
+"Decline"
+],
+[
+"Refusée",
+"مرفوض",
+"Declined"
+],
+[
+"Aucune demande",
+"لا توجد طلبات",
+"No requests"
+],
+[
+"Appel — {g}",
+"الحضور — {g}",
+"Attendance — {g}"
+],
+[
+"Appel enregistré",
+"تم تسجيل الحضور",
+"Attendance saved"
+],
+[
+"{n} absence(s) notifiée(s)",
+"تم إشعار {n} غياب",
+"{n} absence(s) notified"
+],
+[
+"Aucun élève inscrit",
+"لا يوجد تلاميذ مسجّلون",
+"No students enrolled"
+],
+[
+"Tous présents",
+"الكل حاضر",
+"All present"
+],
+[
+"Tous les groupes",
+"كل المجموعات",
+"All groups"
+],
+[
+"Mon agenda",
+"تقويمي",
+"My agenda"
+],
+[
+"Semaine",
+"أسبوع",
+"Week"
+],
+[
+"Mois",
+"شهر",
+"Month"
+],
+[
+"Aucune séance cette semaine",
+"لا توجد حصص هذا الأسبوع",
+"No classes this week"
+],
+[
+"Vacances",
+"عطلة",
+"Holidays"
+],
+[
+"Groupe",
+"المجموعة",
+"Group"
+],
+[
+"Salle du groupe",
+"قاعة المجموعة",
+"Group's room"
+],
+[
+"Séance de rattrapage",
+"حصة تعويضية",
+"Make-up class"
+],
+[
+"Note",
+"ملاحظة",
+"Note"
+],
+[
+"Nouvelle séance",
+"حصة جديدة",
+"New class"
+],
+[
+"Séance ajoutée, familles prévenues",
+"أُضيفت الحصة وتم إبلاغ العائلات",
+"Class added, families notified"
+],
+[
+"Ajouter quand même ?",
+"الإضافة رغم ذلك؟",
+"Add anyway?"
+],
+[
+"Ajouter",
+"إضافة",
+"Add"
+],
+[
+"Nouvel élève",
+"تلميذ جديد",
+"New student"
+],
+[
+"élève(s)",
+"تلميذ",
+"student(s)"
+],
+[
+"Aucun enfant rattaché à votre compte. Contactez l'école.",
+"لا يوجد أبناء مرتبطون بحسابكم. اتصلوا بالمدرسة.",
+"No child linked to your account. Contact the school."
+],
+[
+"Rechercher un élève ou un parent…",
+"ابحثوا عن تلميذ أو ولي…",
+"Search a student or parent…"
+],
+[
+"Tous niveaux",
+"كل المستويات",
+"All levels"
+],
+[
+"Tous groupes",
+"كل المجموعات",
+"All groups"
+],
+[
+"Impayés",
+"غير المدفوعة",
+"Unpaid"
+],
+[
+"Inactif",
+"غير نشط",
+"Inactive"
+],
+[
+"Aucun élève trouvé",
+"لم يُعثر على تلميذ",
+"No student found"
+],
+[
+"Prénom",
+"اللقب الأول",
+"First name"
+],
+[
+"Date de naissance",
+"تاريخ الميلاد",
+"Date of birth"
+],
+[
+"Niveau",
+"المستوى",
+"Level"
+],
+[
+"Établissement scolaire",
+"المؤسسة التعليمية",
+"School"
+],
+[
+"Téléphone de l'élève",
+"هاتف التلميذ",
+"Student's phone"
+],
+[
+"Adresse",
+"العنوان",
+"Address"
+],
+[
+"Remise (%)",
+"تخفيض (%)",
+"Discount (%)"
+],
+[
+"Fratrie, bourse…",
+"إخوة، منحة…",
+"Siblings, scholarship…"
+],
+[
+"Notes (santé, remarques)",
+"ملاحظات (صحة، توصيات)",
+"Notes (health, remarks)"
+],
+[
+"➕ Nouveau parent",
+"➕ ولي جديد",
+"➕ New parent"
+],
+[
+"Nom du parent",
+"اسم الولي",
+"Parent's name"
+],
+[
+"E-mail du parent",
+"بريد الولي",
+"Parent's e-mail"
+],
+[
+"Téléphone du parent",
+"هاتف الولي",
+"Parent's phone"
+],
+[
+"Identifiant de connexion si pas d'e-mail",
+"معرّف الدخول في غياب البريد",
+"Login if no e-mail"
+],
+[
+"Parent / compte famille",
+"الولي / حساب العائلة",
+"Parent / family account"
+],
+[
+"Parent existant",
+"ولي موجود",
+"Existing parent"
+],
+[
+"Inscrire aux groupes",
+"التسجيل في المجموعات",
+"Enrol in groups"
+],
+[
+"Date de début",
+"تاريخ البداية",
+"Start date"
+],
+[
+"Si la session est déjà commencée, le tarif est calculé au prorata des séances restantes.",
+"إن كانت الحزمة قد بدأت، يُحتسب السعر نسبيًا للحصص المتبقية.",
+"If the session has already started, the price is prorated for the remaining classes."
+],
+[
+"Modifier l'élève",
+"تعديل التلميذ",
+"Edit student"
+],
+[
+"Élève enregistré",
+"تم حفظ التلميذ",
+"Student saved"
+],
+[
+"Élève",
+"التلميذ",
+"Student"
+],
+[
+"Modifier",
+"تعديل",
+"Edit"
+],
+[
+"Pas encore connecté",
+"لم يتصل بعد",
+"Not connected yet"
+],
+[
+"Renvoyer les accès",
+"إعادة إرسال بيانات الدخول",
+"Resend access"
+],
+[
+"Présences",
+"الحضور",
+"Attendance"
+],
+[
+"Suivi",
+"المتابعة",
+"Follow-up"
+],
+[
+"Fichiers",
+"الملفات",
+"Files"
+],
+[
+"Inscrire",
+"تسجيل",
+"Enrol"
+],
+[
+"Depuis le {d}",
+"منذ {d}",
+"Since {d}"
+],
+[
+"remise {n}%",
+"تخفيض {n}%",
+"{n}% discount"
+],
+[
+"Liste d'attente",
+"قائمة الانتظار",
+"Waiting list"
+],
+[
+"Tarif libre",
+"سعر حرّ",
+"Free rate"
+],
+[
+"Remise sur cette inscription",
+"تخفيض على هذا التسجيل",
+"Discount on this enrolment"
+],
+[
+"Activer",
+"تفعيل",
+"Activate"
+],
+[
+"Retirer l'élève de ce groupe ? Les sessions suivantes ne seront plus facturées.",
+"سحب التلميذ من هذه المجموعة؟ لن تُفوتر الحزم القادمة.",
+"Remove the student from this group? Following sessions will no longer be billed."
+],
+[
+"Retirer",
+"سحب",
+"Remove"
+],
+[
+"Aucun groupe",
+"لا توجد مجموعات",
+"No group"
+],
+[
+"Anciens groupes",
+"مجموعات سابقة",
+"Former groups"
+],
+[
+"Prorata automatique si la session est commencée",
+"احتساب نسبي تلقائي إن بدأت الحزمة",
+"Automatic proration if the session has started"
+],
+[
+"Tarif libre (cas spécial, jamais d'impayé)",
+"سعر حرّ (حالة خاصة، لا متأخرات أبدًا)",
+"Free rate (special case, never unpaid)"
+],
+[
+"Inscrire à un groupe",
+"التسجيل في مجموعة",
+"Enrol in a group"
+],
+[
+"Inscrit",
+"تم التسجيل",
+"Enrolled"
+],
+[
+"Mettre en liste d'attente ?",
+"وضعه في قائمة الانتظار؟",
+"Put on the waiting list?"
+],
+[
+"Payé",
+"مدفوع",
+"Paid"
+],
+[
+"Partiel",
+"جزئي",
+"Partial"
+],
+[
+"Partiel en retard",
+"جزئي متأخر",
+"Partial, overdue"
+],
+[
+"{n} séances sur {m}",
+"{n} حصص من {m}",
+"{n} classes of {m}"
+],
+[
+"Prorata : arrivée en cours de session",
+"احتساب نسبي: التحاق أثناء الحزمة",
+"Prorata: joined mid-session"
+],
+[
+"payé",
+"مدفوع",
+"paid"
+],
+[
+"Encaisser",
+"تحصيل",
+"Collect"
+],
+[
+"Modifier le montant",
+"تعديل المبلغ",
+"Edit the amount"
+],
+[
+"Montant dû",
+"المبلغ المستحق",
+"Amount due"
+],
+[
+"Nouveau montant (DA)",
+"المبلغ الجديد (دج)",
+"New amount (DA)"
+],
+[
+"Séances à rattraper",
+"حصص للتعويض",
+"Classes to make up"
+],
+[
+"Sessions et échéances",
+"الحزم والاستحقاقات",
+"Sessions and due dates"
+],
+[
+"Paiement libre",
+"دفع حرّ",
+"Free payment"
+],
+[
+"Aucune échéance",
+"لا توجد استحقاقات",
+"No due dates"
+],
+[
+"Historique des paiements",
+"سجل المدفوعات",
+"Payment history"
+],
+[
+"Aucun paiement",
+"لا توجد مدفوعات",
+"No payments"
+],
+[
+"Espèces",
+"نقدًا",
+"Cash"
+],
+[
+"Virement",
+"تحويل",
+"Transfer"
+],
+[
+"Chèque",
+"شيك",
+"Cheque"
+],
+[
+"Autre",
+"آخر",
+"Other"
+],
+[
+"Aucun geste",
+"بدون مساهمة",
+"No gesture"
+],
+[
+"Annulé",
+"ملغى",
+"Cancelled"
+],
+[
+"Reçu",
+"وصل",
+"Receipt"
+],
+[
+"Annuler ce paiement",
+"إلغاء هذا الدفع",
+"Cancel this payment"
+],
+[
+"Annuler le paiement",
+"إلغاء الدفع",
+"Cancel the payment"
+],
+[
+"Raison",
+"السبب",
+"Reason"
+],
+[
+"Paiement annulé",
+"تم إلغاء الدفع",
+"Payment cancelled"
+],
+[
+"Montant (DA)",
+"المبلغ (دج)",
+"Amount (DA)"
+],
+[
+"Mode de paiement",
+"طريقة الدفع",
+"Payment method"
+],
+[
+"Reste",
+"المتبقي",
+"Balance"
+],
+[
+"Sans échéance choisie, le paiement est affecté à la plus ancienne session impayée.",
+"بدون اختيار استحقاق، يُخصَّص الدفع لأقدم حزمة غير مدفوعة.",
+"With no due date chosen, the payment goes to the oldest unpaid session."
+],
+[
+"Cas spécial : pas de geste cette fois",
+"حالة خاصة: لا مساهمة هذه المرة",
+"Special case: no gesture this time"
+],
+[
+"Noté : pas de geste cette fois",
+"تم التسجيل: لا مساهمة هذه المرة",
+"Noted: no gesture this time"
+],
+[
+"Pas cette fois",
+"ليس هذه المرة",
+"Not this time"
+],
+[
+"Paiement enregistré",
+"تم تسجيل الدفع",
+"Payment recorded"
+],
+[
+"REÇU DE PAIEMENT",
+"وصل دفع",
+"PAYMENT RECEIPT"
+],
+[
+"ANNULÉ",
+"ملغى",
+"CANCELLED"
+],
+[
+"Parent",
+"الولي",
+"Parent"
+],
+[
+"Mode",
+"الطريقة",
+"Method"
+],
+[
+"Montant reçu",
+"المبلغ المستلم",
+"Amount received"
+],
+[
+"Reste à payer (élève)",
+"المتبقي على التلميذ",
+"Balance due (student)"
+],
+[
+"Cachet et signature",
+"الختم والتوقيع",
+"Stamp and signature"
+],
+[
+"Imprimer / PDF",
+"طباعة / PDF",
+"Print / PDF"
+],
+[
+"Aucun appel enregistré",
+"لا يوجد تسجيل حضور",
+"No attendance recorded"
+],
+[
+"Évaluations mensuelles",
+"التقييمات الشهرية",
+"Monthly evaluations"
+],
+[
+"Nouvelle évaluation",
+"تقييم جديد",
+"New evaluation"
+],
+[
+"Brouillon (non publié)",
+"مسودة (غير منشور)",
+"Draft (not published)"
+],
+[
+"Aucune évaluation",
+"لا توجد تقييمات",
+"No evaluations"
+],
+[
+"Notes et progression",
+"النقاط والتقدّم",
+"Grades and progress"
+],
+[
+"Aucune note",
+"لا توجد نقاط",
+"No grades"
+],
+[
+"Mois (AAAA-MM)",
+"الشهر (سنة-شهر)",
+"Month (YYYY-MM)"
+],
+[
+"Note /20",
+"النقطة /20",
+"Grade /20"
+],
+[
+"Appréciation",
+"التقدير",
+"Remark"
+],
+[
+"Très bien, Bien, Passable…",
+"ممتاز، جيد، مقبول…",
+"Excellent, Good, Fair…"
+],
+[
+"Points forts",
+"نقاط القوة",
+"Strengths"
+]
 ]

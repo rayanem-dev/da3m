@@ -333,7 +333,7 @@ test('conditions d’utilisation : tout est bloqué tant qu’elles ne sont pas 
   ok(app.call(t.token, 'boot')); // l'écran d'acceptation a besoin de boot
   const u = ok(app.call(t.token, 'cguAccept')); assert.strictEqual(u.cgu_ok, true); assert.ok(u.cgu_date);
   ok(app.call(t.token, 'dashboard'));
-  const adm = ok(app.call(s.owner, 'ecoleAdmins', 'NEUF'))[0]; assert.ok(adm.cgu_date && adm.cgu_version === '2026-10-1'); // visible par l'éditeur
+  const adm = ok(app.call(s.owner, 'ecoleAdmins', 'NEUF'))[0]; assert.ok(adm.cgu_date && adm.cgu_version === '2026-10-2'); // visible par l'éditeur
   // le support de l'éditeur n'accepte pas à la place de l'utilisateur et n'est pas bloqué
   const t2 = ok(app.call(null, 'login', 'lina@amal.dz', 'demo1234', 'AMAL')); ok(app.call(t2.token, 'cguAccept'));
   app.run("CFG.CGU_VERSION = '2099-01-1'");

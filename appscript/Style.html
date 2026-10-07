@@ -1,5 +1,5 @@
 <style>
-/* ===== da3m — thèmes : chaque école choisit le sien (variables CSS) ===== */
+/* ===== Siraj — thèmes : chaque école choisit le sien (variables CSS) ===== */
 :root, :root[data-skin="nuit"] { --p:#0E1B40; --p2:#1F3470; --a:#E8B84A; --a-ink:#3a2a05; --bg:#F5F1E6; }
 :root[data-skin="emeraude"] { --p:#0B3D2E; --p2:#1A7557; --a:#E0B84C; --a-ink:#3a2a05; --bg:#F1F5EC; }
 :root[data-skin="sahara"]   { --p:#7A3E12; --p2:#B8681F; --a:#F2C14E; --a-ink:#3d2a05; --bg:#FBF3E4; }
@@ -94,9 +94,13 @@ table.t { width: 100%; border-collapse: collapse; font-size: .9rem; } table.t th
 .skel { height: 64px; border-radius: 14px; background: linear-gradient(90deg, var(--ln), transparent, var(--ln)); background-size: 200% 100%; animation: sh 1.2s infinite; margin-bottom: 10px; opacity: .6; } @keyframes sh { to { background-position: -200% 0; } }
 
 /* ----- connexion ----- */
-#login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 20% 10%, rgba(232,184,74,.28), transparent 40%), radial-gradient(circle at 90% 90%, rgba(255,255,255,.08), transparent 40%), linear-gradient(150deg, var(--p), var(--p2)); }
-#login .box { width: 100%; max-width: 400px; background: var(--card); border-radius: 26px; padding: 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+#login { position: relative; overflow: hidden; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 12% 18%, #fff 0 1px, transparent 2px), radial-gradient(circle at 30% 8%, #E8B84A 0 1.5px, transparent 2.5px), radial-gradient(circle at 78% 14%, #fff 0 1px, transparent 2px), radial-gradient(circle at 92% 40%, #E8B84A 0 1.5px, transparent 2.5px), radial-gradient(circle at 8% 70%, #E8B84A 0 1.5px, transparent 2.5px), radial-gradient(circle at 86% 82%, #fff 0 1px, transparent 2px), radial-gradient(circle at 44% 92%, #fff 0 1px, transparent 2px), radial-gradient(circle at 20% 10%, rgba(232,184,74,.28), transparent 40%), radial-gradient(circle at 90% 90%, rgba(255,255,255,.08), transparent 40%), linear-gradient(150deg, var(--p), var(--p2)); }
+#login::before, #login::after { content: ''; position: absolute; top: 0; bottom: 0; width: min(26vw, 260px); background-size: cover; background-position: center; opacity: .5; pointer-events: none; }
+#login::before { left: 0; background-image: var(--bg-left, none); -webkit-mask-image: linear-gradient(to right, #000 35%, transparent); mask-image: linear-gradient(to right, #000 35%, transparent); }
+#login::after { right: 0; background-image: var(--bg-right, none); -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); }
+#login .box { position: relative; z-index: 1; width: 100%; max-width: 400px; background: var(--card); border-radius: 26px; padding: 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 #login .logo { display: block; margin: 0 auto 6px; max-width: 120px; max-height: 90px; border-radius: 18px; } #login .school { text-align: center; font-weight: 700; font-size: 1.15rem; margin-bottom: 2px; } #login .sub { text-align: center; color: var(--mu); font-size: .88rem; margin-bottom: 16px; }
+#login a { color: var(--p2); } :root[data-theme="dark"] #login a { color: var(--a); }
 #login .field { margin-bottom: 12px; } .err { color: var(--bad); font-size: .88rem; min-height: 1.3em; margin: 6px 0; }
 
 /* ----- calendrier ----- */
