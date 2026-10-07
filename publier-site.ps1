@@ -10,7 +10,10 @@ $dest = Join-Path (Split-Path $src -Parent) "da3m-site"
 # version.json = CFG.VERSION (le pied de page de l'editeur compare les deux : coche verte si identiques)
 $cfg = Get-Content (Join-Path $src "appscript\Config.gs") -Raw
 if ($cfg -match "VERSION:\s*'([^']+)'") { $version = $Matches[1] } else { throw "VERSION introuvable dans appscript\Config.gs" }
-Set-Content -Path (Join-Path $src "version.json") -Value ('{"version":"' + $version + '"}') -NoNewline -Encoding ascii
+# N'ecrit version.json que s'il differe (sinon git signale une modification locale qui bloque ensuite "git pull")
+$vf = Join-Path $src "version.json"; $vnew = '{"version":"' + $version + '"}'
+$vold = ""; if (Test-Path $vf) { $vold = (Get-Content $vf -Raw).Trim() }
+if ($vold -ne $vnew) { Set-Content -Path $vf -Value $vnew -Encoding ascii }
 Write-Host "Version : $version"
 
 if (-not (Test-Path (Join-Path $dest ".git"))) { git clone $Repo $dest; if ($LASTEXITCODE -ne 0) { throw "git clone a echoue" } }
