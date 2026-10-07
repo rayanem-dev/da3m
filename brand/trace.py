@@ -4,10 +4,14 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'reference-login.webp')
 im=Image.open(SRC).convert('RGB')
-def gold_mask(box, scale=6, thr=42):
+def gold_mask(box, scale=6, thr=42, grid=None):
     c=im.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.LANCZOS).filter(ImageFilter.GaussianBlur(scale*0.22))
     a=np.asarray(c).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
     m=((r-b)>thr)&(r>110)
+    if grid:  # grille du calendrier : traits gris clair (peu saturés), dessinés en or comme le reste du logo
+        gx0,gy0,gx1,gy1=[(v-o)*scale for v,o in zip(grid,(box[0],box[1],box[0],box[1]))]
+        sub=np.zeros_like(m); sub[gy0:gy1,gx0:gx1]=(r[gy0:gy1,gx0:gx1]>105)
+        m=m|sub
     return m
 def keep_big(m, min_area):
     lab,n=ndi.label(m,structure=np.ones((3,3)))
@@ -28,7 +32,7 @@ def trace(m):
     return ' '.join(d)
 out={}
 for name,box,minarea in [('mark',(415,30,625,235),6*6*30),('word',(380,228,650,292),6*6*20)]:
-    m=keep_big(gold_mask(box),minarea); h,w=m.shape
+    m=keep_big(gold_mask(box,grid=(508,128,582,188) if name=='mark' else None),minarea); h,w=m.shape
     ys,xs=np.where(m); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
     m=m[y0:y1+1,x0:x1+1]
     out[name]={'d':trace(m),'w':int(m.shape[1]),'h':int(m.shape[0])}
