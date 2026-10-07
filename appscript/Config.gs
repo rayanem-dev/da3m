@@ -4,7 +4,7 @@ var CFG = {
   CODE_EDITEUR: 'ADMIN', // code réservé : console de l'éditeur (gestion des écoles)
   APP_SHELL_URL: 'https://rayanem-dev.github.io/da3m-site/', // page d'accueil installable (liens d'invitation ?c=CODE)
   COPYRIGHT: '© 2026 Rayane M. — Tous droits réservés',
-  VERSION: '2026.10.07.11',
+  VERSION: '2026.10.07.12',
   CGU_VERSION: '2026-10-2', // version des conditions d'utilisation (legal/conditions.json) : changer = nouvelle acceptation demandée à tous
   TABLES: {
     Params: ['cle', 'valeur'],
