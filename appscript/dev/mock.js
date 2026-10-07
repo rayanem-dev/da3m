@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const noop = () => new Proxy(function () {}, { get: (t, p) => (p === 'then' ? undefined : noop()), apply: () => noop() });
 
 function makeEnv() {
-  const env = { mails: [], files: {}, fetches: [], props: {}, cache: {}, books: {}, badFormulas: [], formulaCells: [], triggers: [] };
+  const env = { mails: [], files: {}, fetches: [], fetchCalls: [], props: {}, cache: {}, books: {}, badFormulas: [], formulaCells: [], triggers: [] };
 
   // Feuille simulée avec les limites de grille de Google (26 colonnes × 1000 lignes par défaut) :
   // setValues agrandit la grille, mais régler la largeur / masquer / fusionner hors grille lève une erreur comme chez Google.
@@ -134,7 +134,7 @@ function makeEnv() {
     ScriptApp: { getProjectTriggers: () => env.triggers.map((fn) => ({ getHandlerFunction: () => fn })), newTrigger: (fn) => ({ timeBased() { return { everyMinutes: () => ({ create: () => { if (env.triggerRefuse) throw new Error('autorisation refusée'); env.triggers.push(fn); } }) }; } }), getScriptId: () => 'SCRIPT123', getOAuthToken: () => 'token', getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/X/exec' }) },
     UrlFetchApp: {
       fetch: (url, opts) => {
-        env.fetches.push(url);
+        env.fetches.push(url); env.fetchCalls.push({ url, opts: opts || {} });
         if (env.fetchHandler) { const r = env.fetchHandler(url, opts || {}); if (r) return { getResponseCode: () => r.code, getContentText: () => r.body, getBlob: () => mkBlob(Buffer.from(r.body), 'x', 'x') }; }
         return { getResponseCode: () => 200, getContentText: () => '', getBlob: () => mkBlob(Buffer.from(url.includes('format=pdf') ? '%PDF-fake' : 'PK-fake'), 'x', 'x') };
       },

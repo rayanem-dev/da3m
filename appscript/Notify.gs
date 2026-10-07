@@ -76,9 +76,10 @@ var Notify = (function () {
       if (opts.cle && have[opts.cle + '|' + id]) return;
       var msg = render(type, Users.lang(u), ctx);
       rows.push({ id: newId_('T'), user_id: id, type: type, titre: msg.t, corps: msg.b, date: Dates.now(), lu: '0', cle: opts.cle || '' }); n += 1;
-      if (p.email_notifs === '1' && u.email && !opts.sans_email && mailAllowed()) {
+      if (p.email_notifs === '1' && u.email && !opts.sans_email && Users.canal(u, 'email') && mailAllowed()) {
         try { MailApp.sendEmail({ to: u.email, subject: (p.nom || 'Siraj') + ' — ' + msg.t, body: msg.b + '\n\n— ' + (p.nom || 'Siraj') + '\n' + Tenants.lien(Store.tenantCode()) }); } catch (e) { Logger.log('E-mail non envoyé : ' + e.message); }
       }
+      if (!opts.sans_sms) Sms.notify(u, type, msg); // SMS : type coché par le directeur ET canal choisi par la personne
     });
     if (n) { if (rows.length > 4000) rows = rows.slice(rows.length - 3000); Store.writeTable('Notifs', rows); }
     return n;

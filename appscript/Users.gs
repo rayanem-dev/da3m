@@ -9,8 +9,11 @@ var Users = (function () {
   function pub(u) {
     return { id: u.id, nom: u.nom, email: u.email, tel: u.tel, role: u.role, droits: u.role === 'admin' || u.role === 'owner' ? CFG.DROITS.slice() : droitsOf(u), actif: u.actif, cree_le: u.cree_le,
       cgu_ok: u.role === 'owner' || u.cgu_version === CFG.CGU_VERSION, cgu_doc: u.role === 'admin' ? 'ecole' : (u.role === 'parent' ? 'parent' : 'utilisateur'), cgu_date: u.cgu_date || '',
-      mode_paie: u.mode_paie, taux: u.taux, notif_off: String(u.notif_off || '').split(',').filter(Boolean), langue: u.langue || '', invite: u.invite === '1', note: u.note };
+      mode_paie: u.mode_paie, taux: u.taux, notif_off: String(u.notif_off || '').split(',').filter(Boolean), canaux: canaux(u), langue: u.langue || '', invite: u.invite === '1', note: u.note };
   }
+  // Canaux choisis par la personne : e-mail et / ou SMS (la boîte de l'application est toujours active). Vide = e-mail (comportement d'origine), « aucun » = ni l'un ni l'autre.
+  function canaux(u) { var v = String(u.canaux || ''); if (!v) return ['email']; return v.split(',').filter(function (x) { return x === 'email' || x === 'sms'; }); }
+  function canal(u, c) { return canaux(u).indexOf(c) >= 0; }
   function find(ident) {
     ident = String(ident || '').trim().toLowerCase(); if (!ident) return null;
     var ph = ident.indexOf('@') < 0 ? Format.phone(ident) : '';
@@ -33,7 +36,7 @@ var Users = (function () {
     if (u.email && Format.allow('INV_' + Store.tenantCode(), 60, 3600)) {
       try { MailApp.sendEmail({ to: u.email, subject: 'Siraj — ' + (Params.get().nom || 'École'), body: msg }); sent = true; } catch (e) { Logger.log('Invitation non envoyée : ' + e.message); }
     }
-    return { message: msg, email_envoye: sent };
+    return { message: msg, email_envoye: sent, sms_envoye: Sms.invitation(u, msg) };
   }
   function canCreate(actor, role) {
     if (actor.role === 'admin') return true;
@@ -63,7 +66,7 @@ var Users = (function () {
       mode_paie: role === 'prof' ? (CFG.MODES_PAIE.indexOf(o.mode_paie) >= 0 ? o.mode_paie : 'heure') : '', taux: role === 'prof' ? String(Format.num(o.taux, 0)) : '', notif_off: '', langue: CFG.LANGUES.indexOf(o.langue) >= 0 ? o.langue : '', ical: '', note: Format.clip(o.note, 300), invite: jumele ? '0' : '1', cgu_version: '', cgu_date: '' };
     all.push(u); Store.writeTable('Users', all);
     var out = { user: pub(u), jumele: jumele, password: password };
-    if (!jumele) { var inv = sendInvite(u, password); out.message = inv.message; out.email_envoye = inv.email_envoye; }
+    if (!jumele) { var inv = sendInvite(u, password); out.message = inv.message; out.email_envoye = inv.email_envoye; out.sms_envoye = inv.sms_envoye; }
     else out.message = '';
     return out;
   }
@@ -85,6 +88,7 @@ var Users = (function () {
     }
     if (!u.email && !u.tel) throw httpErr_('Indiquez un e-mail ou un téléphone');
     if (patch.langue !== undefined && (CFG.LANGUES.indexOf(patch.langue) >= 0 || patch.langue === '')) u.langue = patch.langue;
+    if (patch.canaux !== undefined) { var cs = (Array.isArray(patch.canaux) ? patch.canaux : String(patch.canaux).split(',')).filter(function (x) { return x === 'email' || x === 'sms'; }); u.canaux = cs.length ? cs.join(',') : 'aucun'; }
     if (patch.notif_off !== undefined) u.notif_off = (Array.isArray(patch.notif_off) ? patch.notif_off : String(patch.notif_off).split(',')).filter(function (x) { return CFG.NOTIF_TYPES.indexOf(x) >= 0; }).join(',');
     if (actor.role === 'admin' || (!own && canCreate(actor, u.role))) {
       if (patch.note !== undefined) u.note = Format.clip(patch.note, 300);
@@ -114,7 +118,7 @@ var Users = (function () {
     u.password_hash = cred.password_hash; u.salt = cred.salt; if (temp) u.invite = '1'; else if (actor.id === id) u.invite = '0';
     Store.writeTable('Users', all); Auth.revokeAll(Store.tenantCode(), id);
     var out = { password: temp ? pw : '' };
-    if (temp) { var inv = sendInvite(u, pw); out.message = inv.message; out.email_envoye = inv.email_envoye; }
+    if (temp) { var inv = sendInvite(u, pw); out.message = inv.message; out.email_envoye = inv.email_envoye; out.sms_envoye = inv.sms_envoye; }
     return out;
   }
   function changeOwnPassword(user, oldPw, newPw) {
@@ -149,5 +153,5 @@ var Users = (function () {
     Store.writeTable('Users', all);
   }
   return { list: list, get: get, has: has, require_: require_, isStaff: isStaff, pub: pub, find: find, create: create, update: update, setPassword: setPassword, changeOwnPassword: changeOwnPassword, setInvited: setInvited, accept: accept,
-    icalToken: icalToken, byIcal: byIcal, ensureAdmin: ensureAdmin, ensureOwner: ensureOwner, lang: lang, droitsOf: droitsOf, sendInvite: sendInvite, inviteText: inviteText };
+    icalToken: icalToken, byIcal: byIcal, ensureAdmin: ensureAdmin, ensureOwner: ensureOwner, lang: lang, droitsOf: droitsOf, sendInvite: sendInvite, canaux: canaux, canal: canal, inviteText: inviteText };
 })();

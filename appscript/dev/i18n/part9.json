@@ -1,0 +1,142 @@
+[
+[
+"Un SMS a été envoyé automatiquement.",
+"تم إرسال رسالة نصية تلقائياً.",
+"An SMS was sent automatically."
+],
+[
+"Mes canaux de notification",
+"قنوات الإشعار الخاصة بي",
+"My notification channels"
+],
+[
+"La cloche de l'application est toujours active.",
+"جرس التطبيق مفعّل دائماً.",
+"The app bell is always on."
+],
+[
+"Recevoir aussi par e-mail",
+"استلام أيضاً بالبريد الإلكتروني",
+"Also receive by e-mail"
+],
+[
+"Recevoir aussi par SMS (sur le téléphone de mon profil)",
+"استلام أيضاً برسالة نصية (على هاتف ملفي)",
+"Also receive by SMS (on the phone in my profile)"
+],
+[
+"Les SMS ne sont pas activés par votre école.",
+"الرسائل النصية غير مفعّلة من طرف مدرستكم.",
+"SMS is not enabled by your school."
+],
+[
+"Invitation (identifiants d'un nouveau compte)",
+"الدعوة (معرّفات حساب جديد)",
+"Invitation (login details of a new account)"
+],
+[
+"Adresse de la passerelle (https)",
+"عنوان البوابة (https)",
+"Gateway address (https)"
+],
+[
+"Indiquée par l'application de passerelle en mode « serveur cloud ». Exemple : https://api.sms-gate.app/3rdparty/v1/message",
+"يظهر في تطبيق البوابة بوضع «الخادم السحابي». مثال: https://api.sms-gate.app/3rdparty/v1/message",
+"Shown by the gateway app in “cloud server” mode. Example: https://api.sms-gate.app/3rdparty/v1/message"
+],
+[
+"Identifiant de la passerelle",
+"معرّف البوابة",
+"Gateway username"
+],
+[
+"Mot de passe de la passerelle",
+"كلمة سر البوابة",
+"Gateway password"
+],
+[
+"Déjà enregistré : laissez vide pour le conserver",
+"محفوظة مسبقاً: اتركها فارغة للإبقاء عليها",
+"Already saved: leave empty to keep it"
+],
+[
+"Maximum de SMS par tranche de 6 heures",
+"الحد الأقصى للرسائل كل 6 ساعات",
+"Maximum SMS per 6-hour period"
+],
+[
+"Dernier envoi réussi",
+"آخر إرسال ناجح",
+"Last send succeeded"
+],
+[
+"Dernier envoi refusé ou bloqué",
+"آخر إرسال مرفوض أو محجوب",
+"Last send refused or blocked"
+],
+[
+"Aucun envoi récent",
+"لا إرسال حديث",
+"No recent send"
+],
+[
+"SMS automatiques",
+"رسائل نصية تلقائية",
+"Automatic SMS"
+],
+[
+"Un téléphone Android de l'école, avec une application de passerelle SMS, envoie les messages avec sa carte SIM. Chaque personne choisit ensuite ses canaux (e-mail, SMS) dans son profil. Le forfait SMS est à la charge de l'école.",
+"هاتف أندرويد تابع للمدرسة، عليه تطبيق بوابة رسائل نصية، يرسل الرسائل بشريحته. ثم يختار كل شخص قنواته (بريد، رسائل نصية) في ملفه. باقة الرسائل على نفقة المدرسة.",
+"An Android phone owned by the school, running an SMS gateway app, sends the messages with its SIM card. Each person then picks their channels (e-mail, SMS) in their profile. The SMS plan is paid by the school."
+],
+[
+"Activer les SMS automatiques",
+"تفعيل الرسائل النصية التلقائية",
+"Enable automatic SMS"
+],
+[
+"Messages envoyés par SMS",
+"الرسائل المرسلة بالنص",
+"Messages sent by SMS"
+],
+[
+"Seuls les types cochés ici ET aussi activés dans la liste ci-dessus sont envoyés, et seulement aux personnes qui ont choisi le canal SMS. L'invitation contient le mot de passe provisoire : cochez-la si vous l'acceptez.",
+"تُرسل فقط الأنواع المحددة هنا والمفعّلة أيضاً في القائمة أعلاه، ولمن اختار قناة الرسائل النصية فقط. الدعوة تتضمن كلمة السر المؤقتة: حدّدوها إن كنتم توافقون.",
+"Only the types ticked here AND also enabled in the list above are sent, and only to people who chose the SMS channel. The invitation contains the temporary password: tick it only if you accept that."
+],
+[
+"SMS de test envoyé à votre téléphone",
+"أُرسلت رسالة تجريبية إلى هاتفكم",
+"Test SMS sent to your phone"
+],
+[
+"Envoyer un SMS de test",
+"إرسال رسالة نصية تجريبية",
+"Send a test SMS"
+],
+[
+"Guide d'installation",
+"دليل التثبيت",
+"Installation guide"
+],
+[
+"Passerelle SMS : adresse https publique requise",
+"بوابة الرسائل: يجب عنوان https عمومي",
+"SMS gateway: a public https address is required"
+],
+[
+"SMS non configuré",
+"الرسائل النصية غير مهيّأة",
+"SMS is not configured"
+],
+[
+"Ajoutez votre téléphone dans votre profil pour tester",
+"أضيفوا هاتفكم في ملفكم للتجربة",
+"Add your phone to your profile to test"
+],
+[
+"Envoi SMS refusé par la passerelle",
+"رفضت البوابة إرسال الرسالة",
+"The gateway refused to send the SMS"
+]
+]

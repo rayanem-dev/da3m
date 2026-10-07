@@ -64,6 +64,22 @@ VIEWS.reglages = { fn: function (box) {
     add(box, h('div', { class: 'card' }, h('h2', null, t('Notifications envoyées par l\'école')), h('p', { class: 'small muted' }, t("Chaque famille peut aussi désactiver certains types depuis son profil.")), rows.map(function (r) { var c = h('input', { type: 'checkbox', id: 'n_' + r[0], checked: st[r[0]], onchange: function () { st[r[0]] = c.checked; } }); return h('div', { class: 'chk' }, c, h('label', { for: 'n_' + r[0] }, t(r[1]))); }),
       h('div', { class: 'chk mt' }, h('input', { type: 'checkbox', id: 'n_email', checked: em, onchange: function (e) { em = e.target.checked; } }), h('label', { for: 'n_email' }, t('Envoyer aussi par e-mail (quota Google : environ 90 par jour)'))),
       h('div', { class: 'row mt' }, h('button', { class: 'btn', onclick: function () { var v = { email_notifs: em ? '1' : '0' }; rows.forEach(function (r) { v['notif_' + r[0]] = st[r[0]] ? '1' : '0'; }); v.rappel_veille = st.rappel_veille ? '1' : '0'; v.rappel_1h = st.rappel_1h ? '1' : '0'; save(v).then(render); } }, t('Enregistrer')))));
+    // ----- SMS automatiques par téléphone passerelle (désactivés par défaut) -----
+    var smsTypes = [['invitation', _('Invitation (identifiants d\'un nouveau compte)')]].concat(rows); var smsSel = {}; String(p.sms_types || '').split(',').forEach(function (x) { if (x) smsSel[x] = 1; });
+    var smsOn = p.sms_actif === '1'; var sf = makeForm([{ k: 'sms_url', label: t('Adresse de la passerelle (https)'), def: p.sms_url, full: true, hint: t('Indiquée par l\'application de passerelle en mode « serveur cloud ». Exemple : https://api.sms-gate.app/3rdparty/v1/message') },
+      { k: 'sms_user', label: t('Identifiant de la passerelle'), def: p.sms_user }, { k: 'sms_pass', label: t('Mot de passe de la passerelle'), type: 'password', def: '', hint: p.sms_pass_defini === '1' ? t('Déjà enregistré : laissez vide pour le conserver') : '' },
+      { k: 'sms_plafond', label: t('Maximum de SMS par tranche de 6 heures'), type: 'number', def: p.sms_plafond }], {});
+    var smsState = h('div', { class: 'small muted mt' });
+    call('smsStatus').then(function (st) { mount(smsState, st.dernier ? (st.dernier.ok ? t('Dernier envoi réussi') : t('Dernier envoi refusé ou bloqué')) + ' — ' + st.dernier.date.replace('T', ' ').slice(0, 16) : t('Aucun envoi récent')); });
+    add(box, h('div', { class: 'card' }, h('h2', null, ic('sms'), ' ', t('SMS automatiques')),
+      h('p', { class: 'small muted' }, t("Un téléphone Android de l'école, avec une application de passerelle SMS, envoie les messages avec sa carte SIM. Chaque personne choisit ensuite ses canaux (e-mail, SMS) dans son profil. Le forfait SMS est à la charge de l'école.")),
+      h('div', { class: 'chk' }, h('input', { type: 'checkbox', id: 'sms_actif', checked: smsOn, onchange: function (e) { smsOn = e.target.checked; } }), h('label', { for: 'sms_actif' }, t('Activer les SMS automatiques'))),
+      sf.node, h('h3', { class: 'mt mb' }, t('Messages envoyés par SMS')),
+      smsTypes.map(function (r) { var c = h('input', { type: 'checkbox', id: 'sm_' + r[0], checked: !!smsSel[r[0]], onchange: function () { if (c.checked) smsSel[r[0]] = 1; else delete smsSel[r[0]]; } }); return h('div', { class: 'chk' }, c, h('label', { for: 'sm_' + r[0] }, t(r[1]))); }),
+      h('p', { class: 'small muted' }, t("Seuls les types cochés ici ET aussi activés dans la liste ci-dessus sont envoyés, et seulement aux personnes qui ont choisi le canal SMS. L'invitation contient le mot de passe provisoire : cochez-la si vous l'acceptez.")), smsState,
+      h('div', { class: 'row mt' }, h('button', { class: 'btn', onclick: function (ev) { var v = sf.values(); v.sms_actif = smsOn ? '1' : '0'; v.sms_types = Object.keys(smsSel).join(','); save(v).then(render); } }, t('Enregistrer')),
+        h('button', { class: 'btn ghost', onclick: function (ev) { guard(call('smsTest'), ev.currentTarget).then(function () { toast(t('SMS de test envoyé à votre téléphone'), 'ok'); render(); }); } }, ic('send'), t('Envoyer un SMS de test')),
+        h('button', { class: 'btn ghost', onclick: function () { go('aide'); } }, ic('help'), t("Guide d'installation")))));
     add(box, h('div', { class: 'alert info' }, ic('phone'), t("WhatsApp et SMS : les boutons d'invitation et de relance ouvrent WhatsApp ou l'application SMS du téléphone avec le message prêt à envoyer.")));
   }
   if (RG.tab === 'listes') { ['niveaux', 'matieres', 'salles'].forEach(function (k) { add(box, catalogCard(k)); }); }

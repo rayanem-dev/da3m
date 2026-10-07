@@ -50,7 +50,7 @@ function dashboard_(u) {
 function boot_(u) {
   var p = Params.pub(Params.get());
   var cat = u.role === 'owner' ? { niveaux: [], matieres: [], salles: [] } : Catalog.all();
-  return { user: Users.pub(u), owner: Tenants.isOwner(u), code: Store.tenantCode(), ecole: { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }, params: u.role === 'owner' ? {} : (Users.isStaff(u) ? p : { relance_jours: p.relance_jours, absence_regle: p.absence_regle, vacances_liste: p.vacances_liste, mode_libre: p.mode_libre }),
+  return { user: Users.pub(u), owner: Tenants.isOwner(u), code: Store.tenantCode(), ecole: { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }, params: u.role === 'owner' ? {} : (Users.isStaff(u) ? p : { relance_jours: p.relance_jours, absence_regle: p.absence_regle, vacances_liste: p.vacances_liste, mode_libre: p.mode_libre, sms_actif: p.sms_actif, sms_types: p.sms_types }),
     catalog: cat, version: CFG.VERSION, copyright: CFG.COPYRIGHT, shell: CFG.APP_SHELL_URL, non_lues: u.role === 'owner' ? 0 : Notify.unread(u), messages_non_lus: u.role === 'owner' ? 0 : Messages.unread(u), licence: Tenants.licenceAlerte(), droits_liste: CFG.DROITS };
 }
 
@@ -76,7 +76,7 @@ var HANDLERS = {
   boot: { fn: function (u) { return boot_(u); } },
   dashboard: { roles: ALL, fn: function (u) { return dashboard_(u); } },
   passwordOwn: { write: true, fn: function (u, a) { Users.changeOwnPassword(u, a[0], a[1]); return true; } },
-  profileUpdate: { write: true, fn: function (u, a) { var o = a[0] || {}; var patch = {}; ['nom', 'email', 'tel', 'langue', 'notif_off'].forEach(function (k) { if (o[k] !== undefined) patch[k] = o[k]; }); return Users.update(u, u.id, patch); } },
+  profileUpdate: { write: true, fn: function (u, a) { var o = a[0] || {}; var patch = {}; ['nom', 'email', 'tel', 'langue', 'notif_off', 'canaux'].forEach(function (k) { if (o[k] !== undefined) patch[k] = o[k]; }); return Users.update(u, u.id, patch); } },
   icalLink: { roles: ALL, fn: function (u) { return { token: Users.icalToken(u), url: ScriptApp.getService().getUrl() + '?ical=' + encodeURIComponent(Users.icalToken(u)) }; } },
   apropos: { fn: function (u) { return Tenants.apropos(u); } },
   commentaire: { write: true, fn: function (u, a) { return Tenants.commentaire(u, a[0]); } },
@@ -109,6 +109,8 @@ var HANDLERS = {
     return { actif: true };
   } },
   // ----- réglages de l'école -----
+  smsTest: { roles: ['admin'], fn: function (u) { return Sms.test(u); } },
+  smsStatus: { roles: ['admin'], fn: function () { return Sms.status(); } },
   paramsSet: { roles: STAFF, write: true, fn: function (u, a) { Users.require_(u, 'reglages'); return Params.pub(Params.set(a[0] || {})); } },
   catalogSave: { roles: STAFF, write: true, fn: function (u, a) { Catalog.save(u, a[0], a[1]); return Catalog.all(); } },
   catalogRemove: { roles: STAFF, write: true, fn: function (u, a) { Catalog.remove(u, a[0], a[1]); return Catalog.all(); } },

@@ -14,6 +14,7 @@ var Params = (function () {
     horizon_semaines: '8',
     prof_voit_messages: '1', prof_voit_compta: '0',
     wa_indicatif: '213',
+    sms_actif: '0', sms_types: 'invitation', sms_url: '', sms_user: '', sms_pass: '', sms_plafond: '40',   // passerelle SMS (Sms.gs) : désactivée par défaut
     mode_libre: '1'
   };
   var HIDDEN_FOR_PUBLIC = [];
@@ -33,7 +34,12 @@ var Params = (function () {
       if (k === 'absence_regle' && ['compte', 'justifiee_credit', 'jamais'].indexOf(v) < 0) throw httpErr_("Règle d'absence inconnue");
       if (k === 'relance_jours' && !/^\s*-?\d{1,3}(\s*,\s*-?\d{1,3})*\s*$|^\s*$/.test(v)) throw httpErr_('Relances : jours séparés par des virgules (ex. -3,0,3,7)');
       if (k === 'vacances') { try { var a = JSON.parse(v); if (!Array.isArray(a)) throw 0; v = JSON.stringify(a.filter(function (x) { return Dates.isDate(x.du) && Dates.isDate(x.au); }).map(function (x) { return { du: x.du, au: x.au, nom: Format.clip(x.nom, 60) }; })); } catch (e) { throw httpErr_('Vacances invalides'); } }
-      if (/^(rappel_|notif_|email_notifs|prorata|prof_voit|mode_libre)/.test(k)) v = v === '1' || v === 'true' ? '1' : '0';
+      if (k === 'sms_url') v = Sms.checkUrl(v);
+      if (k === 'sms_types') v = v.split(',').filter(function (x) { return Sms.TYPES.indexOf(x) >= 0; }).join(',');
+      if (k === 'sms_user') v = Format.clip(v, 80);
+      if (k === 'sms_pass') { if (!v) return; v = Format.clip(v, 120); }
+      if (k === 'sms_plafond') v = String(Math.max(1, Math.min(500, Math.round(Format.num(v, 40)))));
+      if (/^(rappel_|notif_|email_notifs|prorata|prof_voit|mode_libre|sms_actif)/.test(k)) v = v === '1' || v === 'true' ? '1' : '0';
       if (['nom', 'ville', 'tel', 'email', 'adresse'].indexOf(k) >= 0) v = Format.clip(v, 120);
       if (by[k]) by[k].valeur = v; else { by[k] = { cle: k, valeur: v }; rows.push(by[k]); }
     });
@@ -42,6 +48,7 @@ var Params = (function () {
   }
   function pub(p) {
     p = p || get(); var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; });
+    o.sms_pass_defini = p.sms_pass ? '1' : '0'; delete o.sms_pass; // le secret de la passerelle ne quitte jamais le serveur
     o.vacances_liste = []; try { o.vacances_liste = JSON.parse(p.vacances || '[]'); } catch (e) { /* ignore */ }
     return o;
   }
