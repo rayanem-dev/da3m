@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.10.07.16 — marges d'impression garanties
+- Les marges du document sont désormais dessinées par le document lui-même (cadre à haut et bas répétés sur chaque page, 12 mm sur les côtés) : elles tiennent même si la boîte d'impression du navigateur est réglée sur « Marges : Aucune » ou sur un autre format de papier ; plus d'en-têtes / pieds de page du navigateur.
+
 ## 2026.10.07.15 — contrôle de l'argent
 - Accueil du directeur : « Santé financière » (jour et mois, résultat, taux d'encaissement, alertes) avec graphiques : encaissements par jour, encaissé / sorties sur 6 mois, répartition par mode, taux d'encaissement par groupe.
 - Comptabilité → Journal de caisse (qui a encaissé, qui a dépensé, solde, espèces à retrouver, clôtures) et État de la période ; impression / PDF et Excel ; bilan de caisse envoyé chaque soir à 19 h à la direction.
