@@ -106,7 +106,7 @@ function receiptSheet(id) {
       h('div', { class: 'line' }, h('span', null, t('Date')), h('b', null, fmtDate(r.date))), h('div', { class: 'line' }, h('span', null, t('Élève')), h('b', null, r.eleve)), r.parent ? h('div', { class: 'line' }, h('span', null, t('Parent')), h('b', null, r.parent)) : null,
       r.lignes.map(function (l) { return h('div', { class: 'line' }, h('span', null, l.libelle), h('span', null, money(l.du))); }), h('div', { class: 'line' }, h('span', null, t('Mode')), h('b', null, t(MODE_LABEL[r.mode] || r.mode))),
       h('div', { class: 'line big' }, h('span', null, t('Montant reçu')), h('span', null, money(r.montant))), h('div', { class: 'line' }, h('span', null, t('Reste à payer (élève)')), h('b', null, money(r.reste))), h('div', { class: 'center small', style: 'margin-top:18px' }, t('Cachet et signature')));
-    sheet(t('Reçu'), doc, { wide: true, foot: function (close) { return [h('button', { class: 'btn ghost', onclick: close }, t('Fermer')), h('button', { class: 'btn', onclick: function () { printReceipt(r); } }, ic('print'), t('Imprimer / PDF'))]; } });
+    sheet(t('Reçu'), doc, { wide: true, foot: function (close) { return [h('button', { class: 'btn ghost', onclick: close }, t('Fermer')), h('button', { class: 'btn', onclick: function () { openPrintWin(); printReceipt(r); } }, ic('print'), t('Imprimer / PDF'))]; } });
   });
 }
 ELTABS.presences = function (box, d) {

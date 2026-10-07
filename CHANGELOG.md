@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.10.07.14 — impression maîtrisée
+- Les documents s'ouvrent dans un onglet dédié (aperçu blanc, barre « Imprimer / PDF » / « Fermer », marges de 12 mm fixées par la page elle-même) au lieu d'imprimer depuis l'application ; reçu et fiche de paie sur A4 (moitié haute, trait de coupe), plus de dépendance à une imprimante A5.
+
 ## 2026.10.07.13 — pied de page pour tous, copyright JawlaDev
 - ✓ / ⚠ / ? affichés pour tout le monde (corrige : le symbole était ignoré quand la version n'était pas un lien, et la comparaison ne lisait que 3 nombres sur 4). basdepage mis à jour dans la bibliothèque `rayanem-dev/lib` (3.32.2).
 - Copyright « © 2026 JawlaDev » avec lien vers le portfolio (application, accueil, conditions, confidentialité, kit).
