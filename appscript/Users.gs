@@ -8,6 +8,7 @@ var Users = (function () {
   function isStaff(u) { return u.role === 'admin' || u.role === 'secretaire' || u.role === 'owner'; }
   function pub(u) {
     return { id: u.id, nom: u.nom, email: u.email, tel: u.tel, role: u.role, droits: u.role === 'admin' || u.role === 'owner' ? CFG.DROITS.slice() : droitsOf(u), actif: u.actif, cree_le: u.cree_le,
+      cgu_ok: u.role === 'owner' || u.cgu_version === CFG.CGU_VERSION, cgu_doc: u.role === 'admin' ? 'ecole' : (u.role === 'parent' ? 'parent' : 'utilisateur'), cgu_date: u.cgu_date || '',
       mode_paie: u.mode_paie, taux: u.taux, notif_off: String(u.notif_off || '').split(',').filter(Boolean), langue: u.langue || '', invite: u.invite === '1', note: u.note };
   }
   function find(ident) {
@@ -59,7 +60,7 @@ var Users = (function () {
     if (!cred) cred = Auth.makeCredentials(password);
     var droits = role === 'secretaire' ? (Array.isArray(o.droits) ? o.droits : String(o.droits || '').split(',')).filter(function (d) { return CFG.DROITS.indexOf(d) >= 0; }).join(',') : '';
     var u = { id: newId_('U'), nom: nom, email: email, tel: tel, role: role, droits: droits, actif: '1', password_hash: cred.password_hash, salt: cred.salt, cree_le: Dates.today(),
-      mode_paie: role === 'prof' ? (CFG.MODES_PAIE.indexOf(o.mode_paie) >= 0 ? o.mode_paie : 'heure') : '', taux: role === 'prof' ? String(Format.num(o.taux, 0)) : '', notif_off: '', langue: CFG.LANGUES.indexOf(o.langue) >= 0 ? o.langue : '', ical: '', note: Format.clip(o.note, 300), invite: jumele ? '0' : '1' };
+      mode_paie: role === 'prof' ? (CFG.MODES_PAIE.indexOf(o.mode_paie) >= 0 ? o.mode_paie : 'heure') : '', taux: role === 'prof' ? String(Format.num(o.taux, 0)) : '', notif_off: '', langue: CFG.LANGUES.indexOf(o.langue) >= 0 ? o.langue : '', ical: '', note: Format.clip(o.note, 300), invite: jumele ? '0' : '1', cgu_version: '', cgu_date: '' };
     all.push(u); Store.writeTable('Users', all);
     var out = { user: pub(u), jumele: jumele, password: password };
     if (!jumele) { var inv = sendInvite(u, password); out.message = inv.message; out.email_envoye = inv.email_envoye; }
@@ -121,6 +122,11 @@ var Users = (function () {
     setPassword(user, user.id, newPw); return true;
   }
   function setInvited(id) { var all = list(); var u = all.filter(function (x) { return x.id === id; })[0]; if (u && u.invite === '1') { u.invite = '0'; Store.writeTable('Users', all); } }
+  // Acceptation des conditions d'utilisation (date et version conservées comme preuve).
+  function accept(user) {
+    var all = list(); var u = all.filter(function (x) { return x.id === user.id; })[0]; if (!u) throw httpErr_('Compte introuvable');
+    u.cgu_version = CFG.CGU_VERSION; u.cgu_date = Dates.now(); Store.writeTable('Users', all); return pub(u);
+  }
   function icalToken(user) {
     var all = list(); var u = all.filter(function (x) { return x.id === user.id; })[0];
     if (!u.ical) { u.ical = Utilities.getUuid().replace(/-/g, '').slice(0, 24); Store.writeTable('Users', all); }
@@ -142,6 +148,6 @@ var Users = (function () {
     else all.push({ id: newId_('U'), nom: nom || 'Éditeur', email: e, tel: '', role: 'owner', droits: '', actif: '1', password_hash: cred.password_hash, salt: cred.salt, cree_le: Dates.today(), mode_paie: '', taux: '', notif_off: '', langue: '', ical: '', note: '', invite: '0' });
     Store.writeTable('Users', all);
   }
-  return { list: list, get: get, has: has, require_: require_, isStaff: isStaff, pub: pub, find: find, create: create, update: update, setPassword: setPassword, changeOwnPassword: changeOwnPassword, setInvited: setInvited,
+  return { list: list, get: get, has: has, require_: require_, isStaff: isStaff, pub: pub, find: find, create: create, update: update, setPassword: setPassword, changeOwnPassword: changeOwnPassword, setInvited: setInvited, accept: accept,
     icalToken: icalToken, byIcal: byIcal, ensureAdmin: ensureAdmin, ensureOwner: ensureOwner, lang: lang, droitsOf: droitsOf, sendInvite: sendInvite, inviteText: inviteText };
 })();

@@ -1,0 +1,100 @@
+{
+  "version": "2026-10-1",
+  "labels": {
+    "fr": { "titre": "Conditions d'utilisation", "intro": "Veuillez lire et accepter pour continuer.", "ok_ecole": "Je suis habilité(e) à engager l'école, j'ai lu et j'accepte les conditions d'utilisation et de licence.", "ok_utilisateur": "J'ai lu et j'accepte les conditions d'utilisation et la politique de confidentialité.", "ok_parent": "Je confirme être le parent ou le tuteur légal des enfants rattachés à ce compte, j'ai lu et j'accepte ces conditions et je consens au traitement de leurs données par l'école.", "accepter": "Accepter et continuer", "refuser": "Refuser et me déconnecter", "version": "Version", "ouvrir": "Ouvrir dans une page" },
+    "ar": { "titre": "شروط الاستعمال", "intro": "المرجو القراءة والموافقة للمتابعة.", "ok_ecole": "أنا مخوَّل(ة) بإلزام المدرسة، وقد قرأتُ شروط الاستعمال والترخيص وأوافق عليها.", "ok_utilisateur": "قرأتُ شروط الاستعمال وسياسة الخصوصية وأوافق عليها.", "ok_parent": "أؤكد أنني ولي الأمر أو الوصي القانوني على الأبناء المرتبطين بهذا الحساب، وقد قرأتُ هذه الشروط وأوافق عليها، وأوافق على معالجة المدرسة لبياناتهم.", "accepter": "موافقة ومتابعة", "refuser": "رفض وتسجيل الخروج", "version": "الإصدار", "ouvrir": "فتح في صفحة" },
+    "en": { "titre": "Terms of use", "intro": "Please read and accept to continue.", "ok_ecole": "I am authorised to bind the school, I have read and accept the terms of use and licence.", "ok_utilisateur": "I have read and accept the terms of use and the privacy policy.", "ok_parent": "I confirm that I am the parent or legal guardian of the children linked to this account, I have read and accept these terms, and I consent to the school processing their data.", "accepter": "Accept and continue", "refuser": "Decline and sign out", "version": "Version", "ouvrir": "Open as a page" }
+  },
+  "docs": {
+    "ecole": {
+      "fr": { "titre": "Conditions d'utilisation et de licence — École", "sections": [
+        ["Objet", "da3m est un service en ligne de gestion d'école de soutien, fourni par Rayane M. (« l'éditeur ») à l'école (« l'école ») dans le cadre de la licence choisie (mensuelle, annuelle ou paiement unique)."],
+        ["Licence", "L'éditeur concède à l'école un droit personnel, non exclusif et non cessible d'utiliser da3m pour ses besoins propres, pendant la durée de la licence. Il est interdit de revendre le service, de le copier, de le décompiler ou de partager les accès en dehors de l'école."],
+        ["Rôles et données", "L'école est responsable des données qu'elle saisit (élèves, parents, professeurs). L'éditeur agit comme prestataire technique : il ne traite ces données que pour fournir le service et ne les utilise pour aucune autre finalité."],
+        ["Obligations de l'école", "L'école s'engage à : obtenir, avant toute saisie de données concernant un enfant, le consentement écrit de son parent ou tuteur (par exemple la fiche d'inscription signée) ; informer les familles de l'utilisation de da3m et des notifications (application, e-mail, WhatsApp, SMS) ; respecter la législation applicable en matière de protection des données personnelles, y compris les déclarations ou autorisations éventuellement requises ; garder ses identifiants confidentiels ; ne saisir que les données nécessaires."],
+        ["Paiements", "da3m enregistre des paiements effectués hors ligne. L'éditeur n'encaisse aucune somme pour le compte de l'école et n'est pas responsable des montants saisis, des reçus émis ni des litiges de paiement entre l'école et les familles."],
+        ["Hébergement et disponibilité", "Les données sont hébergées sur les services Google (Sheets, Drive). Pendant la phase bêta, le service est fourni « en l'état », sans garantie de disponibilité continue ni d'absence d'erreur. L'école conserve ses propres justificatifs (fiches d'inscription, reçus) et peut exporter ses données depuis l'application."],
+        ["Responsabilité", "Dans la limite permise par la loi, la responsabilité de l'éditeur est limitée au montant de la licence payée au cours des 12 derniers mois. L'éditeur n'est pas responsable des pertes indirectes (perte d'élèves, de clientèle ou de revenus)."],
+        ["Support", "L'éditeur peut accéder à l'espace de l'école en « mode gérant » pour le support ; chaque accès est journalisé."],
+        ["Suspension et fin", "L'éditeur peut suspendre l'accès en cas de non-paiement de la licence ou de violation des présentes conditions. À la fin de la licence, l'école peut exporter ses données pendant 30 jours ; elles peuvent ensuite être supprimées."],
+        ["Évolution et droit applicable", "Ces conditions peuvent évoluer ; une nouvelle acceptation sera alors demandée. Elles sont soumises au droit algérien ; les parties recherchent d'abord une solution amiable."]
+      ] },
+      "ar": { "titre": "شروط الاستعمال والترخيص — المدرسة", "sections": [
+        ["الموضوع", "da3m خدمة إلكترونية لتسيير مدارس الدعم، يقدّمها Rayane M. («الناشر») للمدرسة («المدرسة») في إطار الترخيص المختار (شهري أو سنوي أو دفعة واحدة)."],
+        ["الترخيص", "يمنح الناشر المدرسة حقًّا شخصيًّا غير حصري وغير قابل للتنازل لاستعمال da3m لحاجاتها الخاصة طوال مدة الترخيص. يُمنع إعادة بيع الخدمة أو نسخها أو تفكيكها أو مشاركة الحسابات خارج المدرسة."],
+        ["الأدوار والبيانات", "المدرسة مسؤولة عن البيانات التي تدخلها (التلاميذ، الأولياء، الأساتذة). ويعمل الناشر كمزوّد تقني: لا يعالج هذه البيانات إلا لتقديم الخدمة، ولا يستعملها لأي غرض آخر."],
+        ["التزامات المدرسة", "تلتزم المدرسة بما يلي: الحصول، قبل إدخال أي بيانات تخص طفلًا، على موافقة كتابية من وليّه أو وصيّه (مثل استمارة التسجيل الموقَّعة)؛ إعلام العائلات باستعمال da3m وبالإشعارات (التطبيق، البريد الإلكتروني، واتساب، الرسائل النصية)؛ احترام التشريع المعمول به في حماية المعطيات الشخصية بما فيه التصريحات أو التراخيص المطلوبة عند الاقتضاء؛ الحفاظ على سرية معرّفاتها؛ عدم إدخال إلا البيانات الضرورية."],
+        ["المدفوعات", "يسجّل da3m مدفوعات تتم خارج الإنترنت. لا يحصّل الناشر أي مبلغ لحساب المدرسة، ولا يتحمل مسؤولية المبالغ المدخلة أو الوصولات الصادرة أو النزاعات المالية بين المدرسة والعائلات."],
+        ["الاستضافة والتوفّر", "تُستضاف البيانات على خدمات Google (Sheets وDrive). خلال المرحلة التجريبية تُقدَّم الخدمة «كما هي» دون ضمان للتوفّر المتواصل أو لخلوّها من الأخطاء. تحتفظ المدرسة بوثائقها الخاصة (استمارات التسجيل، الوصولات) ويمكنها تصدير بياناتها من التطبيق."],
+        ["المسؤولية", "في الحدود التي يسمح بها القانون، تقتصر مسؤولية الناشر على مبلغ الترخيص المدفوع خلال الاثني عشر شهرًا الأخيرة. ولا يتحمل الناشر الخسائر غير المباشرة (فقدان تلاميذ أو زبائن أو مداخيل)."],
+        ["الدعم", "يمكن للناشر الدخول إلى فضاء المدرسة في «وضع المسيّر» لأغراض الدعم؛ ويُسجَّل كل دخول."],
+        ["التعليق والإنهاء", "يمكن للناشر تعليق الوصول عند عدم دفع الترخيص أو مخالفة هذه الشروط. عند انتهاء الترخيص يمكن للمدرسة تصدير بياناتها خلال 30 يومًا، وبعدها يجوز حذفها."],
+        ["التعديل والقانون المطبَّق", "قد تتغير هذه الشروط وستُطلب موافقة جديدة عندئذ. وتخضع للقانون الجزائري، ويسعى الطرفان أولًا إلى حل ودّي."]
+      ] },
+      "en": { "titre": "Terms of use and licence — School", "sections": [
+        ["Purpose", "da3m is an online management service for tutoring schools, provided by Rayane M. (the \"publisher\") to the school (the \"school\") under the chosen licence (monthly, yearly or one-time payment)."],
+        ["Licence", "The publisher grants the school a personal, non-exclusive, non-transferable right to use da3m for its own needs for the duration of the licence. Reselling the service, copying it, decompiling it or sharing access outside the school is prohibited."],
+        ["Roles and data", "The school is responsible for the data it enters (students, parents, teachers). The publisher acts as a technical provider: it processes this data only to deliver the service and uses it for no other purpose."],
+        ["School obligations", "The school undertakes to: obtain, before entering any data about a child, the written consent of the child's parent or guardian (for example a signed enrolment form); inform families about the use of da3m and notifications (app, e-mail, WhatsApp, SMS); comply with the applicable personal-data protection law, including any required declarations or authorisations; keep its credentials confidential; enter only necessary data."],
+        ["Payments", "da3m records payments made offline. The publisher collects no money on behalf of the school and is not responsible for the amounts entered, the receipts issued or payment disputes between the school and families."],
+        ["Hosting and availability", "Data is hosted on Google services (Sheets, Drive). During the beta phase the service is provided \"as is\", with no guarantee of continuous availability or freedom from errors. The school keeps its own supporting documents (enrolment forms, receipts) and can export its data from the app."],
+        ["Liability", "To the extent permitted by law, the publisher's liability is limited to the licence fee paid over the previous 12 months. The publisher is not liable for indirect losses (loss of students, customers or revenue)."],
+        ["Support", "The publisher may access the school's space in \"manager mode\" for support; every access is logged."],
+        ["Suspension and end", "The publisher may suspend access for non-payment of the licence or breach of these terms. When the licence ends, the school may export its data for 30 days; it may then be deleted."],
+        ["Changes and governing law", "These terms may change; new acceptance will then be requested. They are governed by Algerian law; the parties will first seek an amicable solution."]
+      ] }
+    },
+    "utilisateur": {
+      "fr": { "titre": "Conditions d'utilisation — Professeurs et personnel", "sections": [
+        ["Accès personnel", "Votre compte est personnel. Ne partagez pas vos identifiants."],
+        ["Confidentialité", "Les données des élèves et des familles sont confidentielles. Utilisez-les uniquement pour les besoins de l'école ; ne les divulguez pas et ne les exportez pas hors de ce cadre. Cette obligation continue après la fin de votre collaboration."],
+        ["Contenus déposés", "Ne déposez que des contenus dont vous avez le droit de disposer, et aucun contenu illicite ou inapproprié."],
+        ["Responsabilité de l'école", "L'école est responsable du traitement des données ; vos actions dans l'application peuvent être tracées par l'école. Pour accéder à vos propres données ou les corriger, adressez-vous à la direction."],
+        ["Plusieurs écoles", "Si vous enseignez dans plusieurs écoles, vous voyez vos revenus cumulés ; aucune donnée d'une école n'est visible dans une autre."]
+      ] },
+      "ar": { "titre": "شروط الاستعمال — الأساتذة والموظفون", "sections": [
+        ["الدخول الشخصي", "حسابكم شخصي. لا تشاركوا معرّفاتكم."],
+        ["السرّية", "بيانات التلاميذ والعائلات سرّية. استعملوها لحاجات المدرسة فقط، ولا تفشوها ولا تصدّروها خارج هذا الإطار. يستمر هذا الالتزام بعد انتهاء تعاونكم."],
+        ["المحتويات المرفوعة", "لا ترفعوا إلا محتويات يحق لكم التصرف فيها، ولا أي محتوى غير قانوني أو غير لائق."],
+        ["مسؤولية المدرسة", "المدرسة هي المسؤولة عن معالجة البيانات؛ ويمكنها تتبّع أفعالكم في التطبيق. للاطلاع على بياناتكم أو تصحيحها توجّهوا إلى الإدارة."],
+        ["عدة مدارس", "إن كنتم تدرّسون في عدة مدارس فترون مداخيلكم مجمّعة؛ ولا تظهر أي بيانات مدرسة في مدرسة أخرى."]
+      ] },
+      "en": { "titre": "Terms of use — Teachers and staff", "sections": [
+        ["Personal access", "Your account is personal. Do not share your credentials."],
+        ["Confidentiality", "Student and family data is confidential. Use it only for the school's needs; do not disclose it or export it outside that framework. This obligation continues after your collaboration ends."],
+        ["Uploaded content", "Only upload content you have the right to use, and nothing unlawful or inappropriate."],
+        ["School responsibility", "The school is responsible for processing the data; your actions in the app may be traced by the school. To access or correct your own data, contact the management."],
+        ["Several schools", "If you teach in several schools you see your combined earnings; no school's data is visible in another."]
+      ] }
+    },
+    "parent": {
+      "fr": { "titre": "Conditions d'utilisation et consentement — Parents et élèves", "sections": [
+        ["Qui êtes-vous", "Vous confirmez être le parent ou le tuteur légal des enfants rattachés à ce compte (ou une personne autorisée par lui)."],
+        ["Données traitées", "Celles fournies à l'inscription par l'école (identité, coordonnées, niveau), ainsi que les présences, notes, évaluations, fichiers, messages, paiements et reçus."],
+        ["Finalités et consentement", "Ces données servent à la gestion des cours, au suivi pédagogique, à la communication avec l'école et au suivi des paiements. Vous consentez à leur traitement par l'école via da3m et à recevoir des notifications (application, e-mail, WhatsApp, SMS) ; vous pouvez désactiver certains types depuis votre profil."],
+        ["Responsable et hébergement", "L'école est responsable des données. da3m est son prestataire technique ; les données sont hébergées sur les services Google, hors d'Algérie."],
+        ["Compte personnel", "Ne partagez pas vos identifiants. Les messages adressés à l'école doivent rester respectueux."],
+        ["Paiements", "Les paiements sont enregistrés par l'école, qui émet un reçu numéroté. da3m ne traite aucun paiement en ligne."],
+        ["Vos droits", "Pour consulter, corriger ou supprimer des données, ou retirer votre consentement, adressez-vous à la direction de l'école."]
+      ] },
+      "ar": { "titre": "شروط الاستعمال والموافقة — الأولياء والتلاميذ", "sections": [
+        ["من أنتم", "تؤكدون أنكم ولي الأمر أو الوصي القانوني على الأبناء المرتبطين بهذا الحساب (أو شخص مفوَّض من طرفه)."],
+        ["البيانات المعالَجة", "البيانات التي أدخلتها المدرسة عند التسجيل (الهوية، معلومات الاتصال، المستوى)، إضافة إلى الحضور والنقاط والتقييمات والملفات والرسائل والمدفوعات والوصولات."],
+        ["الأغراض والموافقة", "تُستعمل هذه البيانات لتسيير الدروس والمتابعة البيداغوجية والتواصل مع المدرسة ومتابعة المدفوعات. وتوافقون على معالجة المدرسة لها عبر da3m وعلى تلقي الإشعارات (التطبيق، البريد الإلكتروني، واتساب، الرسائل النصية)؛ ويمكنكم تعطيل بعض الأنواع من ملفكم الشخصي."],
+        ["المسؤول والاستضافة", "المدرسة هي المسؤولة عن البيانات. و da3m مزوّدها التقني؛ وتُستضاف البيانات على خدمات Google خارج الجزائر."],
+        ["الحساب الشخصي", "لا تشاركوا معرّفاتكم. ويجب أن تبقى الرسائل الموجّهة إلى المدرسة محترمة."],
+        ["المدفوعات", "تسجّل المدرسة المدفوعات وتصدر وصلًا مرقَّمًا. ولا يعالج da3m أي دفع عبر الإنترنت."],
+        ["حقوقكم", "للاطلاع على البيانات أو تصحيحها أو حذفها أو سحب موافقتكم، توجّهوا إلى إدارة المدرسة."]
+      ] },
+      "en": { "titre": "Terms of use and consent — Parents and students", "sections": [
+        ["Who you are", "You confirm that you are the parent or legal guardian of the children linked to this account (or a person authorised by them)."],
+        ["Data processed", "The data provided by the school at enrolment (identity, contact details, level), as well as attendance, grades, evaluations, files, messages, payments and receipts."],
+        ["Purposes and consent", "This data is used to manage classes, follow learning progress, communicate with the school and track payments. You consent to the school processing it through da3m and to receiving notifications (app, e-mail, WhatsApp, SMS); you can turn off some types from your profile."],
+        ["Controller and hosting", "The school is responsible for the data. da3m is its technical provider; data is hosted on Google services, outside Algeria."],
+        ["Personal account", "Do not share your credentials. Messages to the school must remain respectful."],
+        ["Payments", "Payments are recorded by the school, which issues a numbered receipt. da3m does not process any online payment."],
+        ["Your rights", "To view, correct or delete data, or to withdraw your consent, contact the school's management."]
+      ] }
+    }
+  }
+}

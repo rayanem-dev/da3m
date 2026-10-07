@@ -6,8 +6,8 @@ var Archive = (function () {
       Users.require_(user, 'eleves');
       var niv = Store.readTable('Niveaux').reduce(function (m, n) { m[n.id] = n.nom; return m; }, {}); var par = Users.list().reduce(function (m, u) { m[u.id] = u; return m; }, {});
       var ins = Store.readTable('Inscriptions').filter(function (i) { return i.statut === 'active'; }); var gr = Groups.list().reduce(function (m, g) { m[g.id] = g.nom; return m; }, {});
-      head = ['Nom', 'Prénom', 'Naissance', 'Niveau', 'Établissement', 'Parent', 'Téléphone parent', 'E-mail parent', 'Téléphone élève', 'Groupes', 'Remise %', 'Actif'];
-      rows = Students.list().map(function (e) { var p = par[e.parent_id] || {}; return [e.nom, e.prenom, e.naissance, niv[e.niveau_id] || '', e.etablissement, p.nom || '', p.tel || '', p.email || '', e.tel, ins.filter(function (i) { return i.eleve_id === e.id; }).map(function (i) { return gr[i.groupe_id]; }).join(' + '), e.remise, e.actif === '1' ? 'oui' : 'non']; });
+      head = ['Nom', 'Prénom', 'Naissance', 'Niveau', 'Établissement', 'Parent', 'Téléphone parent', 'E-mail parent', 'Téléphone élève', 'Groupes', 'Remise %', 'Consentement parental', 'Actif'];
+      rows = Students.list().map(function (e) { var p = par[e.parent_id] || {}; return [e.nom, e.prenom, e.naissance, niv[e.niveau_id] || '', e.etablissement, p.nom || '', p.tel || '', p.email || '', e.tel, ins.filter(function (i) { return i.eleve_id === e.id; }).map(function (i) { return gr[i.groupe_id]; }).join(' + '), e.remise, e.consentement, e.actif === '1' ? 'oui' : 'non']; });
     } else if (kind === 'paiements') {
       Users.require_(user, 'paiements');
       head = ['Reçu', 'Date', 'Élève', 'Montant', 'Mode', 'Annulé', 'Note'];

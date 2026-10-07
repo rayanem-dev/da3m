@@ -28,6 +28,7 @@ var Students = (function () {
     e.naissance = Dates.isDate(o.naissance) ? o.naissance : (o.naissance ? (function () { throw httpErr_('Date de naissance : AAAA-MM-JJ'); })() : '');
     e.niveau_id = o.niveau_id || ''; e.etablissement = Format.clip(o.etablissement, 80); e.tel = Format.phone(o.tel); e.adresse = Format.clip(o.adresse, 160); e.notes = Format.clip(o.notes, 400);
     e.remise = String(Math.min(100, Math.max(0, Format.num(o.remise, 0))));
+    if (o.consentement !== undefined) { if (o.consentement && !Dates.isDate(o.consentement)) throw httpErr_('Date du consentement : AAAA-MM-JJ'); e.consentement = o.consentement || ''; }
     if (o.parent_id !== undefined) { if (o.parent_id && !Users.get(o.parent_id)) throw httpErr_('Parent introuvable'); e.parent_id = o.parent_id || ''; }
     if (o.actif !== undefined) e.actif = o.actif === true || o.actif === '1' || o.actif === 1 ? '1' : '0';
     e.parent_id = e.parent_id || ''; e.actif = e.actif || '1';

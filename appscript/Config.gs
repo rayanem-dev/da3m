@@ -4,14 +4,15 @@ var CFG = {
   CODE_EDITEUR: 'ADMIN', // code réservé : console de l'éditeur (gestion des écoles)
   APP_SHELL_URL: 'https://rayanem-dev.github.io/da3m-site/', // page d'accueil installable (liens d'invitation ?c=CODE)
   COPYRIGHT: '© 2026 Rayane M. — Tous droits réservés',
-  VERSION: '2026.10.06.5',
+  VERSION: '2026.10.07.1',
+  CGU_VERSION: '2026-10-1', // version des conditions d'utilisation (legal/conditions.json) : changer = nouvelle acceptation demandée à tous
   TABLES: {
     Params: ['cle', 'valeur'],
-    Users: ['id', 'nom', 'email', 'tel', 'role', 'droits', 'actif', 'password_hash', 'salt', 'cree_le', 'mode_paie', 'taux', 'notif_off', 'langue', 'ical', 'note', 'invite'],
+    Users: ['id', 'nom', 'email', 'tel', 'role', 'droits', 'actif', 'password_hash', 'salt', 'cree_le', 'mode_paie', 'taux', 'notif_off', 'langue', 'ical', 'note', 'invite', 'cgu_version', 'cgu_date'],
     Niveaux: ['id', 'nom', 'ordre'],
     Matieres: ['id', 'nom', 'couleur'],
     Salles: ['id', 'nom', 'capacite'],
-    Eleves: ['id', 'nom', 'prenom', 'naissance', 'niveau_id', 'etablissement', 'parent_id', 'tel', 'adresse', 'notes', 'remise', 'actif', 'cree_le'],
+    Eleves: ['id', 'nom', 'prenom', 'naissance', 'niveau_id', 'etablissement', 'parent_id', 'tel', 'adresse', 'notes', 'remise', 'actif', 'cree_le', 'consentement'],
     Groupes: ['id', 'nom', 'matiere_id', 'niveau_id', 'prof_id', 'salle_id', 'type', 'capacite', 'tarif', 'seances_session', 'facturation', 'creneaux', 'debut', 'fin', 'actif', 'couleur'],
     Inscriptions: ['id', 'eleve_id', 'groupe_id', 'debut', 'fin', 'statut', 'remise', 'libre'],
     Seances: ['id', 'groupe_id', 'date', 'debut', 'fin', 'salle_id', 'prof_id', 'statut', 'motif', 'rattrapage', 'note'],

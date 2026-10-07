@@ -30,12 +30,12 @@ var LOC = { fr: 'fr-DZ', ar: 'ar-DZ-u-nu-latn', en: 'en-GB' };
 // Couleurs de l'école : attribut data-skin (le mode clair / sombre est réglé par la bibliothèque basdepage : data-theme).
 function applyTheme(name) { document.documentElement.setAttribute('data-skin', name || 'nuit'); }
 // Pied de page + langue + thème clair / sombre : bibliothèque basdepage (copie de rayanem-dev/lib), clés de stockage d3-lang / d3-theme.
-var FOOT_I18N = [_('version'), _('nouveautés'), _('Actualiser'), _('Confidentialité'), _('✓ Tout est à jour'), _('⚠ Le serveur est en retard : à déployer'), _('⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)'), _('Relire les données depuis le serveur'), _('Mode sombre'), _('Langue'), _('Mode clair / sombre')];
+var FOOT_I18N = [_("Conditions d'utilisation"), _('version'), _('nouveautés'), _('Actualiser'), _('Confidentialité'), _('✓ Tout est à jour'), _('⚠ Le serveur est en retard : à déployer'), _('⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)'), _('Relire les données depuis le serveur'), _('Mode sombre'), _('Langue'), _('Mode clair / sombre')];
 function mountFooter() {
   if (!window.BasDePage) return; var owner = !!(S.user && S.user.role === 'owner'); var shell = (S.boot && S.boot.shell) || (S.info && S.info.shell) || '';
   BasDePage.monter({ cle: 'd3', nom: t('Propulsé par') + ' da3m', version: (S.boot && S.boot.version) || (S.info && S.info.version) || '', copyright: (S.boot && S.boot.copyright) || (S.info && S.info.copyright) || '© 2026 Rayane M. — Tous droits réservés',
     comparer: owner && shell ? { urlSite: shell + 'version.json' } : null,
-    liens: shell ? [{ label: 'Confidentialité', href: shell + 'confidentialite.html', surClic: function () { window.open(shell + 'confidentialite.html?l=' + S.lang, '_blank', 'noopener'); } }] : [],
+    liens: shell ? [{ label: 'Conditions d\'utilisation', href: shell + 'conditions.html', surClic: function () { window.open(shell + 'conditions.html?l=' + S.lang, '_blank', 'noopener'); } }, { label: 'Confidentialité', href: shell + 'confidentialite.html', surClic: function () { window.open(shell + 'confidentialite.html?l=' + S.lang, '_blank', 'noopener'); } }] : [],
     actualiser: function () { if (S.user) render(); else loadInfo().then(function () { showLogin(); }); },
     langue: S.lang, t: function (x) { return t(x); }, surLangue: function (code) { setLang(code, false, true); if (!S.user) showLogin(); } });
 }
@@ -92,6 +92,7 @@ function call(name) {
     var run = google.script.run.withSuccessHandler(function (r) {
       if (r && r.ok) return resolve(r.data);
       var e = new Error(tr(r && r.error || 'Erreur')); e.code = r && r.code; e.raw = r && r.error;
+      if (e.code === 'CGU' && S.user) { S.user.cgu_ok = false; cguSheet(); }
       if (e.code === 'SESSION' || e.code === 'SUSPENDU') { if (S.token) { S.token = ''; sstore.del('d3-tk'); showLogin(e.code === 'SUSPENDU' ? e.message : ''); } }
       reject(e);
     }).withFailureHandler(function (err) { reject(new Error(tr('Connexion impossible. Vérifiez votre réseau.') + (err && err.message ? ' (' + String(err.message).slice(0, 60) + ')' : ''))); });
@@ -227,7 +228,7 @@ function startApp() {
   call('boot').then(function (b) {
     S.boot = b; S.user = b.user; var u = b.user; var stored = langStored(); applyTheme(b.ecole.theme); LOGO = b.ecole.logo || '';
     setLang(stored || u.langue || b.ecole.langue || 'fr'); document.title = (b.ecole.nom || 'da3m'); S.route = 'home'; S.params = {}; S.stack = [];
-    buildShell(); render(); mountFooter(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
+    buildShell(); if (u.cgu_ok || S.support) render(); mountFooter(); if (!u.cgu_ok && !S.support) cguSheet(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
     clearInterval(S.poll); S.poll = setInterval(refreshBadges, 60000);
   }).catch(function (e) { showLogin(e.message); });
 }
@@ -261,6 +262,25 @@ function render() {
 }
 function pageHead(title, actions, sub) { return h('div', { class: 'row sp mb' }, h('div', null, h('h1', null, title), sub ? h('div', { class: 'muted small' }, sub) : null), h('div', { class: 'row' }, actions)); }
 function backBtn() { return h('button', { class: 'btn ghost sm', onclick: back }, ic(S.lang === 'ar' ? 'chevR' : 'chevL'), t('Retour')); }
+
+/* ---------- conditions d'utilisation (acceptation obligatoire, date et version conservées) ---------- */
+function cguSheet() {
+  var L = window.LEGAL; var u = S.user; if (!L || !u || !L.docs[u.cgu_doc] || S.cguOpen) return; S.cguOpen = true;
+  var doc = u.cgu_doc; var body = h('div'); var accept = h('button', { class: 'btn gold', disabled: true }, ''); var refuse = h('button', { class: 'btn ghost' }, '');
+  var chk = h('input', { type: 'checkbox', id: 'cgu-ok', onchange: function () { accept.disabled = !chk.checked; } }); var lab = h('label', { for: 'cgu-ok' }, '');
+  var s = sheet('', body, { wide: true, sticky: true, noFocus: true, foot: function () { return [refuse, accept]; } });
+  s.box.querySelector('.x').hidden = true;
+  var paint = function () {
+    var d = L.docs[doc][S.lang] || L.docs[doc].fr; var lb = L.labels[S.lang] || L.labels.fr; s.box.querySelector('.head h2').textContent = lb.titre;
+    lab.textContent = lb['ok_' + doc]; accept.textContent = lb.accepter; refuse.textContent = lb.refuser;
+    mount(body, [h('div', { class: 'row sp mb' }, h('span', { class: 'muted small' }, lb.intro + ' · ' + lb.version + ' ', h('bdi', null, L.version)), h('div', { class: 'chips' }, [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(function (l) { return h('span', { class: 'chip' + (S.lang === l[0] ? ' on' : ''), onclick: function () { setLang(l[0]); paint(); } }, l[1]); }))),
+      h('h3', { class: 'mb' }, d.titre), h('div', { style: 'max-height:40vh;overflow:auto;padding:4px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)' }, h('ol', { style: 'padding-inline-start:20px' }, d.sections.map(function (x) { return h('li', { style: 'margin:.5em 0' }, h('b', null, x[0] + '. '), x[1]); }))),
+      h('div', { class: 'chk mt', style: 'align-items:flex-start' }, chk, lab)]);
+  };
+  accept.addEventListener('click', function () { guard(call('cguAccept'), accept).then(function (user) { S.user = user; if (S.boot) S.boot.user = user; S.cguOpen = false; s.close(); toast(t('Conditions acceptées'), 'ok'); render(); }); });
+  refuse.addEventListener('click', function () { S.cguOpen = false; s.close(); logout(); });
+  paint();
+}
 
 /* ---------- notifications, profil ---------- */
 function notifSheet() {

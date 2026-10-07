@@ -145,7 +145,7 @@ var Auth = (function () {
   }
   function openSession(code, user) {
     var token = newToken();
-    CacheService.getScriptCache().put('S_' + token, code + '|' + user.id, CFG.SESSION_SECONDS);
+    CacheService.getScriptCache().put('S_' + token, code + '|' + user.id + '|S', CFG.SESSION_SECONDS); // « |S » : session de support (l'éditeur ne peut pas accepter les conditions à la place de l'utilisateur)
     return { token: token, user: Users.pub(user) };
   }
   function logout(token) { CacheService.getScriptCache().remove('S_' + token); }
@@ -154,11 +154,11 @@ var Auth = (function () {
     var v = CacheService.getScriptCache().get('S_' + token);
     var i = v ? v.indexOf('|') : -1;
     if (i < 0) throw httpErr_('Session expirée', 'SESSION');
-    var code = v.slice(0, i); var id = v.slice(i + 1);
+    var code = v.slice(0, i); var rest = v.slice(i + 1).split('|'); var id = rest[0]; var support = rest[1] === 'S';
     Tenants.use(code || CFG.CODE_EDITEUR); // refuse une école suspendue ou à licence expirée
     var user = Users.get(id);
     if (!user || user.actif !== '1') throw httpErr_('Session expirée', 'SESSION');
-    touch(code, user.id);
+    touch(code, user.id); if (support) user._support = true;
     return user;
   }
   return { journalSupport: journalSupport, journal: journal, activity: activity, forgot: forgot, resetPassword: resetPassword, resume: resume, forget: forget, revokeAll: revokeAll, openSession: openSession, makeCredentials: makeCredentials, check: check, login: login, logout: logout, userFromToken: userFromToken };

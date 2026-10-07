@@ -171,7 +171,7 @@ var Tenants = (function () {
   }
   function admins(user, code) {
     requireOwner(user);
-    return inClient(mustFind(code), function () { return Store.readTable('Users').filter(function (a) { return a.role === 'admin'; }).map(function (a) { return { id: a.id, nom: a.nom, email: a.email, tel: a.tel, actif: a.actif }; }); });
+    return inClient(mustFind(code), function () { return Store.readTable('Users').filter(function (a) { return a.role === 'admin'; }).map(function (a) { return { id: a.id, nom: a.nom, email: a.email, tel: a.tel, actif: a.actif, cgu_version: a.cgu_version, cgu_date: a.cgu_date }; }); });
   }
   function adminUpdate(user, code, o) {
     requireOwner(user); o = o || {};

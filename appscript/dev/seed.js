@@ -11,6 +11,7 @@ function seed(app) {
   ok(call(owner, 'contactSet', { nom: 'Rayane M.', email: 'contact@da3m.dz', tel: '0555000000' }));
   const created = ok(call(owner, 'ecoleCreate', { code: 'AMAL', nom: 'École Al Amal', ville: 'Alger', admin_email: 'directeur@amal.dz', admin_nom: 'Mme Benali', admin_password: 'admin1234', plan: 'annuel', prix: 120000, statut: 'actif' }));
   const admin = ok(call(null, 'login', 'directeur@amal.dz', 'admin1234', 'AMAL')).token;
+  ok(call(admin, 'cguAccept'));
   const cat = ok(call(admin, 'boot')).catalog;
   const niv = (n) => cat.niveaux.find((x) => x.nom === n).id;
   const mat = (n) => cat.matieres.find((x) => x.nom === n).id;
@@ -40,6 +41,10 @@ function seed(app) {
       eleves[prenom] = r.eleve; if (r.parent) { parents[pnom] = r.parent; ok(call(admin, 'userPassword', r.parent.user.id, 'demo1234')); r.parent.password = 'demo1234'; }
     }
   }
+  // Démo et tests : les comptes de l'école ont déjà accepté les conditions d'utilisation (sinon l'écran d'acceptation s'affiche à la première connexion).
+  const accepter = (id, pw) => { const t = ok(call(null, 'login', id, pw, 'AMAL')).token; ok(call(t, 'cguAccept')); };
+  accepter('lina@amal.dz', 'demo1234'); ['karim', 'samira', 'nadia'].forEach((k) => accepter(k + '@amal.dz', 'demo1234'));
+  Object.values(parents).forEach((p) => accepter(p.user.email || p.user.tel, 'demo1234'));
   return { owner, admin, secr, profs, G, eleves, parents, created, base };
 }
 // Activité de démonstration (serveur de dev seulement) : paiements, appels, annonces, évaluations, messages.

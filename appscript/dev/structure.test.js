@@ -44,3 +44,12 @@ test('version.json (publié avec la page d’accueil) = CFG.VERSION ; basdepage 
   assert.match(app, /BasDePage\.monter/); assert.doesNotMatch(app, /langPicker|modeButton|class: 'powered'/);
   assert.ok(fs.existsSync(path.join(DIR, 'BasDePage.html')));
 });
+
+test('conditions d’utilisation : Legal.html et conditions.html sont à jour, version alignée, trois publics × trois langues', () => {
+  const { source, legalHtml, publicPage } = require('./gen-legal'); const d = source();
+  assert.strictEqual(fs.readFileSync(path.join(DIR, 'Legal.html'), 'utf8'), legalHtml(d), 'lancez : node dev/gen-legal.js');
+  assert.strictEqual(fs.readFileSync(path.join(DIR, '..', 'conditions.html'), 'utf8'), publicPage(d), 'lancez : node dev/gen-legal.js');
+  assert.match(fs.readFileSync(path.join(DIR, 'Config.gs'), 'utf8'), new RegExp("CGU_VERSION: '" + d.version + "'"));
+  for (const k of ['ecole', 'utilisateur', 'parent']) { const n = d.docs[k].fr.sections.length; for (const l of ['fr', 'ar', 'en']) assert.strictEqual(d.docs[k][l].sections.length, n, k + '/' + l); }
+  for (const l of ['fr', 'ar', 'en']) for (const k of ['ok_ecole', 'ok_utilisateur', 'ok_parent', 'accepter', 'refuser']) assert.ok(d.labels[l][k], l + k);
+});

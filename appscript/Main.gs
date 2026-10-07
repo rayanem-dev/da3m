@@ -54,6 +54,8 @@ function boot_(u) {
     catalog: cat, version: CFG.VERSION, copyright: CFG.COPYRIGHT, shell: CFG.APP_SHELL_URL, non_lues: u.role === 'owner' ? 0 : Notify.unread(u), messages_non_lus: u.role === 'owner' ? 0 : Messages.unread(u), licence: Tenants.licenceAlerte(), droits_liste: CFG.DROITS };
 }
 
+// Tant que les conditions d'utilisation ne sont pas acceptées, seules ces actions sont permises.
+var CGU_LIBRES = ['boot', 'cguAccept', 'logout', 'appInfo', 'apropos', 'passwordOwn', 'profileUpdate'];
 var HANDLERS = {
   // ----- public -----
   appInfo: { pub: true, fn: function (u, a) {
@@ -69,6 +71,7 @@ var HANDLERS = {
   passwordForgot: { pub: true, fn: function (u, a) { return Auth.forgot(a[0], a[1]); } },
   passwordReset: { pub: true, write: true, fn: function (u, a) { return Auth.resetPassword(a[0], a[1], a[2], a[3]); } },
   // ----- tout utilisateur connecté -----
+  cguAccept: { roles: ALL, write: true, fn: function (u) { if (u._support) throw httpErr_('Accès refusé', 'FORBIDDEN'); return Users.accept(u); } },
   logout: { fn: function (u, a, token) { Auth.logout(token); return true; } },
   boot: { fn: function (u) { return boot_(u); } },
   dashboard: { roles: ALL, fn: function (u) { return dashboard_(u); } },
@@ -182,6 +185,7 @@ function rpc(token, name, args) {
     if (!h) throw httpErr_('Fonction inconnue : ' + name);
     var user = h.pub ? null : Auth.userFromToken(token);
     if (h.roles && h.roles.indexOf(user.role) < 0) throw httpErr_('Accès refusé', 'FORBIDDEN');
+    if (user && user.role !== 'owner' && !user._support && user.cgu_version !== CFG.CGU_VERSION && CGU_LIBRES.indexOf(name) < 0) throw httpErr_("Conditions d'utilisation à accepter", 'CGU');
     var run = function () { return h.fn(user, args || [], token); };
     return { ok: true, data: h.write ? Store.withLock(run) : run() };
   } catch (e) {

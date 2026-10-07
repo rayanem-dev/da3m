@@ -5,7 +5,7 @@ const { seed, ok } = require('./seed');
 
 function fresh(clock) { const app = loadApp(); app.env.clock = clock || '2026-10-06T10:00:00Z'; const s = seed(app); return { app, s, call: app.call, run: app.run }; }
 const fail = (r, re) => { assert.strictEqual(r.ok, false, 'devait échouer'); if (re) assert.match(r.error, re); return r; };
-const login = (app, id, pw, code) => ok(app.call(null, 'login', id, pw, code || 'AMAL')).token;
+const login = (app, id, pw, code) => { const t = ok(app.call(null, 'login', id, pw, code || 'AMAL')).token; app.call(t, 'cguAccept'); return t; };
 
 test('compte suprême, écoles, licence, statuts', () => {
   const { app, s } = fresh();
@@ -322,4 +322,32 @@ test('logo : seuls les formats image sûrs sont acceptés (pas de SVG ni de scri
   fail(app.call(s.admin, 'paramsSet', { logo: 'data:image/svg+xml;base64,PHN2Zz4=' }), /invalide/);
   ok(app.call(s.admin, 'paramsSet', { logo: 'data:image/png;base64,iVBORw0KGgo=' }));
   assert.match(ok(app.call(null, 'appInfo', 'AMAL')).ecole.logo, /^data:image\/png/);
+});
+
+test('conditions d’utilisation : tout est bloqué tant qu’elles ne sont pas acceptées ; date et version conservées ; nouvelle version = nouvelle acceptation', () => {
+  const { app, s } = fresh();
+  const o = ok(app.call(s.owner, 'ecoleCreate', { code: 'NEUF', nom: 'École Neuve', admin_email: 'dir@neuve.dz', admin_password: 'admin1234' }));
+  const t = ok(app.call(null, 'login', 'dir@neuve.dz', 'admin1234', 'NEUF')); assert.strictEqual(t.user.cgu_ok, false); assert.strictEqual(t.user.cgu_doc, 'ecole');
+  const r = app.call(t.token, 'dashboard'); assert.strictEqual(r.ok, false); assert.strictEqual(r.code, 'CGU');
+  assert.strictEqual(app.call(t.token, 'eleveSave', { nom: 'X' }).code, 'CGU'); // aucune écriture possible non plus
+  ok(app.call(t.token, 'boot')); // l'écran d'acceptation a besoin de boot
+  const u = ok(app.call(t.token, 'cguAccept')); assert.strictEqual(u.cgu_ok, true); assert.ok(u.cgu_date);
+  ok(app.call(t.token, 'dashboard'));
+  const adm = ok(app.call(s.owner, 'ecoleAdmins', 'NEUF'))[0]; assert.ok(adm.cgu_date && adm.cgu_version === '2026-10-1'); // visible par l'éditeur
+  // le support de l'éditeur n'accepte pas à la place de l'utilisateur et n'est pas bloqué
+  const t2 = ok(app.call(null, 'login', 'lina@amal.dz', 'demo1234', 'AMAL')); ok(app.call(t2.token, 'cguAccept'));
+  app.run("CFG.CGU_VERSION = '2099-01-1'");
+  assert.strictEqual(app.call(t2.token, 'dashboard').code, 'CGU'); // nouvelle version : à nouveau demandé
+  const sup = ok(app.call(s.owner, 'ecoleAccess', 'AMAL')); ok(app.call(sup.token, 'dashboard')); assert.strictEqual(app.call(sup.token, 'cguAccept').ok, false);
+  ok(app.call(t2.token, 'cguAccept')); ok(app.call(t2.token, 'dashboard'));
+  // documents selon le rôle
+  assert.deepStrictEqual([['karim@amal.dz', 'utilisateur'], ['farid@famille.dz', 'parent'], ['lina@amal.dz', 'utilisateur']].map(([i]) => ok(app.call(null, 'login', i, 'demo1234', 'AMAL')).user.cgu_doc), ['utilisateur', 'parent', 'utilisateur']);
+});
+
+test('consentement parental : date enregistrée sur la fiche élève et exportée', () => {
+  const { app, s } = fresh();
+  ok(app.call(s.admin, 'eleveSave', { id: s.eleves.Yacine.id, nom: 'Rahmani', prenom: 'Yacine', consentement: '2026-09-18' }));
+  assert.strictEqual(ok(app.call(s.admin, 'eleveDetail', s.eleves.Yacine.id)).eleve.consentement, '2026-09-18');
+  fail(app.call(s.admin, 'eleveSave', { id: s.eleves.Yacine.id, nom: 'Rahmani', consentement: '18/09/2026' }), /AAAA-MM-JJ/);
+  const ex = ok(app.call(s.admin, 'exportData', 'eleves')); assert.ok(ex.rows[0].includes('Consentement parental')); assert.ok(ex.rows.some((r) => r.includes('2026-09-18')));
 });
