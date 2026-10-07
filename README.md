@@ -33,4 +33,4 @@ node --test dev/*.test.js      # tests
 2. **Page d'accueil** (dépôt privé : GitHub Pages gratuit exige un dépôt public) : créez un dépôt public `da3m-site` contenant seulement `index.html`, `manifest.json`, `sw.js`, `exec.json`, `confidentialite.html`, `conditions.html` et les icônes (`icon-*.png`, `apple-touch-icon.png`, `favicon-32.png`), puis *Settings → Pages* → « Deploy from a branch » `main`, dossier `/ (root)`. Renseignez l'adresse `/exec` dans `exec.json` (`{ "url": "https://script.google.com/macros/s/…/exec" }`) ; `CFG.APP_SHELL_URL` (`appscript/Config.gs`) doit être l'adresse Pages (`https://<compte>.github.io/da3m-site/`).
 3. Créez votre première école depuis la console (code `ADMIN`), partagez le lien d'invitation `…/da3m-site/?c=CODE&go`.
 
-© 2026 Rayane M. — Tous droits réservés.
+© 2026 [JawlaDev](https://rayanem-dev.github.io/JawlaDev/) — Tous droits réservés.

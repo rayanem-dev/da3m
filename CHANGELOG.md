@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 2026.10.07.13 — pied de page pour tous, copyright JawlaDev
+- ✓ / ⚠ / ? affichés pour tout le monde (corrige : le symbole était ignoré quand la version n'était pas un lien, et la comparaison ne lisait que 3 nombres sur 4). basdepage mis à jour dans la bibliothèque `rayanem-dev/lib` (3.32.2).
+- Copyright « © 2026 JawlaDev » avec lien vers le portfolio (application, accueil, conditions, confidentialité, kit).
+- Règle « kitcom » enregistrée dans la bibliothèque.
+
 ## 2026.10.07.10 — état de la version et guide de la passerelle SMS
 - Pied de page : le ✓ (à jour) / ⚠ (à déployer) s'affiche aussi pour l'éditeur connecté dans une école ou en mode gérant ; « ? » si version.json est illisible (basdepage mis à jour, correctif à reporter dans la bibliothèque : `brand/basdepage-comparer.patch`).
 - Guide détaillé d'installation du téléphone passerelle SMS : `kit/guide-passerelle-sms.md`.

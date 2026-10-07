@@ -26,7 +26,7 @@ details{background:#fff;border-radius:14px;padding:10px 16px;margin:10px 0;box-s
 <body>
 <div class="top"><a href="./" id="back" class="back">← Retour</a><div class="langs"><a href="#" data-l="fr">Français</a><a href="#" data-l="ar">العربية</a><a href="#" data-l="en">English</a></div></div>
 ${sections}
-<p><small>© 2026 Rayane M. — Tous droits réservés. · <a href="confidentialite.html" id="priv">Confidentialité</a></small></p>
+<p><small>© 2026 <a href="https://rayanem-dev.github.io/JawlaDev/" target="_blank" rel="noopener">JawlaDev</a> — Tous droits réservés. · <a href="confidentialite.html" id="priv">Confidentialité</a></small></p>
 <script>
 (function () {
   var q = (/[?&]l=(fr|ar|en)\\b/.exec(location.search) || [])[1]; var saved = ''; try { saved = localStorage.getItem('d3-lang') || ''; } catch (e) { /* ignore */ }

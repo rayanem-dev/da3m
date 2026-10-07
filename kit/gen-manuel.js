@@ -50,7 +50,7 @@ h1{font-size:22pt;color:#0E1B40;margin:0 0 6mm}h2{font-size:15pt;color:#1F3470;m
 .shots{display:flex;flex-direction:column;gap:4mm;align-items:center}.shots.m{flex-direction:row;flex-wrap:wrap;justify-content:center}figure{margin:0;border:1px solid #d9d3c0;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.15)}.shots img{display:block;width:100%}.shots figure{max-width:112mm}.shots.m figure{width:52mm}
 .intro p{margin:0 0 4mm}.intro{page-break-after:always}.help{break-inside:avoid;margin-top:10mm;padding:6mm;background:#F5F1E6;border-radius:8px}
 </style></head><body>
-<div class="cover"><img class="m" src="${logo}"><img class="w" src="${word}"><h1>${esc(T.titre)}</h1><p>${esc(T.sous)}</p><small>${T.ver} ${VERSION} · © 2026 Rayane M.</small></div>
+<div class="cover"><img class="m" src="${logo}"><img class="w" src="${word}"><h1>${esc(T.titre)}</h1><p>${esc(T.sous)}</p><small>${T.ver} ${VERSION} · © 2026 JawlaDev</small></div>
 <div class="toc"><h1>${T.sommaire}</h1>${toc.map(([x, l]) => `<div class="l${l}">${esc(x)}</div>`).join('')}</div>
 <div class="intro"><h1>${T.intro}</h1>${T.introP.map((p) => `<p>${p}</p>`).join('')}</div>
 ${body}

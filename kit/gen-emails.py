@@ -103,7 +103,7 @@ def render(m):
 <tr><td style="padding:18px 32px 8px;text-align:{al}">{ask}<p style="margin:0 0 4px;font-size:16px;color:#1B2233;text-align:{al}">{e(m['bye'])}</p></td></tr>
 <tr><td style="padding:4px 32px 28px;text-align:{al}"><div style="font-size:17px;font-weight:bold;color:{NAVY}">{e(m['name'])}</div><div style="font-size:14.5px;color:#4a5164;margin:2px 0 6px">{e(m['alias'])}</div>
  <div style="font-size:15px;color:#1B2233" dir="ltr">&#128222; <a href="tel:{TEL}" style="color:{DEEP};text-decoration:none">{TEL}</a> &nbsp;·&nbsp; &#9993; <a href="mailto:{MAIL}" style="color:{DEEP};text-decoration:none">{MAIL}</a></div></td></tr>
-<tr><td align="center" style="background:{NAVY};border-radius:0 0 14px 14px;padding:14px 20px;font-size:12px;color:#9FB4FF" dir="ltr">© 2026 Rayane M. — Siraj سراج</td></tr>
+<tr><td align="center" style="background:{NAVY};border-radius:0 0 14px 14px;padding:14px 20px;font-size:12px;color:#9FB4FF" dir="ltr">© 2026 JawlaDev — Siraj سراج</td></tr>
 </table></td></tr></table></body></html>'''
 
 
