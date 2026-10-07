@@ -23,6 +23,14 @@ foreach ($f in $files) {
   Copy-Item $from (Join-Path $dest $f) -Force
 }
 
+# Captures de l'aide integree (appscript/ViewsHelp.html) : dossier aide/<langue>/*.webp
+$aideSrc = Join-Path $src "aide"
+if (Test-Path $aideSrc) {
+  $aideDest = Join-Path $dest "aide"
+  if (Test-Path $aideDest) { Remove-Item $aideDest -Recurse -Force }
+  Copy-Item $aideSrc $aideDest -Recurse -Force
+}
+
 git -C $dest add -A
 $status = git -C $dest status --porcelain
 if (-not $status) { Write-Host "Rien a publier : le site est deja a jour."; exit 0 }

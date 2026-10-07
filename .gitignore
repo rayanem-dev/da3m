@@ -3,3 +3,5 @@ node_modules/
 .deployment-id
 *.log
 __pycache__/
+kit/captures/
+kit/.manuel-*.html

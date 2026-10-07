@@ -35,6 +35,8 @@
  "ViewsHome.html",
  "ViewsMoney.html",
  "ViewsOwner.html",
+ "ViewsHelp.html",
+ "Aide.html",
  "ViewsPeople.html",
  "appsscript.json"
 ]

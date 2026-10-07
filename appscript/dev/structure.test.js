@@ -54,10 +54,15 @@ test('conditions d’utilisation : Legal.html et conditions.html sont à jour, v
   for (const l of ['fr', 'ar', 'en']) for (const k of ['ok_ecole', 'ok_utilisateur', 'ok_parent', 'accepter', 'refuser']) assert.ok(d.labels[l][k], l + k);
 });
 
+test('l\'aide intégrée est à jour avec kit/aide.json', () => {
+  const { source, aideHtml } = require('./gen-aide');
+  assert.strictEqual(fs.readFileSync(path.join(DIR, 'Aide.html'), 'utf8'), aideHtml(source()), 'lancez : node dev/gen-aide.js');
+});
+
 test('identité Siraj : logos, icônes et fonds présents ; plus de trace de l’ancien nom dans l’interface', () => {
   for (const f of ['siraj-mark.svg', 'siraj-word.svg', 'bg-left.webp', 'bg-right.webp', 'icon-512.png', 'icon-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png']) assert.ok(fs.existsSync(path.join(DIR, '..', f)), f);
   assert.ok(fs.existsSync(path.join(DIR, 'Brand.html')));
-  const ui = ['App.html', 'ViewsHome.html', 'ViewsPeople.html', 'ViewsMoney.html', 'ViewsComm.html', 'ViewsOwner.html', 'Index.html'].map((f) => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n');
+  const ui = ['App.html', 'ViewsHome.html', 'ViewsPeople.html', 'ViewsMoney.html', 'ViewsComm.html', 'ViewsOwner.html', 'ViewsHelp.html', 'Index.html'].map((f) => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n');
   assert.doesNotMatch(ui, /da3m(?!-site)/i);
   assert.match(fs.readFileSync(path.join(DIR, '..', 'manifest.json'), 'utf8'), /"name": "Siraj/);
 });

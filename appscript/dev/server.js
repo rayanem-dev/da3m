@@ -24,7 +24,7 @@ function start(port, opts) {
       req.on('end', () => { const { args } = JSON.parse(body); res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(app.ctx.rpc(...args))); });
       return;
     }
-    if (req.url.startsWith('/brand/') || /\.(png|svg)$/.test(req.url)) { const f = path.join(DIR, '..', req.url.split('?')[0]); if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.svg') ? 'image/svg+xml' : 'image/png'); return res.end(fs.readFileSync(f)); } }
+    if (req.url.startsWith('/brand/') || /\.(png|svg|webp)$/.test(req.url)) { const f = path.join(DIR, '..', req.url.split('?')[0]); if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.webp') ? 'image/webp' : 'image/png'); return res.end(fs.readFileSync(f)); } }
     res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(page((/[?&]c=([\w-]+)/.exec(req.url) || [])[1]));
   });
   return new Promise((r) => server.listen(port, () => r(server)));

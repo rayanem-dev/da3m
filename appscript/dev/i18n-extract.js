@@ -1,6 +1,6 @@
 // Extrait toutes les phrases françaises passées à t('…') / tr('…') dans l'interface (pour le dictionnaire AR / EN).
 const fs = require('fs'); const path = require('path');
-const FILES = ['App', 'ViewsHome', 'ViewsPeople', 'ViewsMoney', 'ViewsComm', 'ViewsOwner'];
+const FILES = ['App', 'ViewsHome', 'ViewsPeople', 'ViewsMoney', 'ViewsComm', 'ViewsOwner', 'ViewsHelp'];
 function extract() {
   const out = new Set();
   for (const f of FILES) {

@@ -1,0 +1,23 @@
+<script>
+/* =====================================================================
+   Aide intégrée : guides pas à pas illustrés par rôle. Les textes viennent de kit/aide.json (généré dans Aide.html par dev/gen-aide.js),
+   les captures sont publiées avec la page d'accueil (dossier aide/<langue>/). Aucune donnée n'est injectée dans du HTML : tout passe par h().
+   ===================================================================== */
+function aideRole() { var r = S.user.role; return r === 'secretaire' ? 'admin' : r; }
+function aideImg(name) { return (S.boot.shell || '') + 'aide/' + (S.lang || 'fr') + '/' + name + '.webp'; }
+function aideTr(a) { return a[{ fr: 0, ar: 1, en: 2 }[S.lang] || 0]; }
+VIEWS.aide = { title: _('Aide'), fn: function (box) {
+  var topics = (window.AIDE && window.AIDE.roles[aideRole()]) || [];
+  add(box, pageHead(t('Aide'), backBtn(), t('Guides pas à pas, avec captures d\'écran')));
+  if (!topics.length) { add(box, empty(t('Aucun guide disponible'))); return; }
+  add(box, h('div', { class: 'alert info mb' }, ic('info'), t('Touchez un sujet pour afficher les étapes. Besoin d\'un coup de main ? Contactez votre école ou l\'éditeur.')));
+  topics.forEach(function (tp, i) {
+    var body = h('div', { class: 'aide-body', hidden: true });
+    var head = h('button', { class: 'aide-head', type: 'button', 'aria-expanded': 'false', onclick: function () { var open = body.hidden; body.hidden = !open; head.setAttribute('aria-expanded', open ? 'true' : 'false'); head.classList.toggle('on', open); } },
+      h('span', { class: 'aide-n' }, String(i + 1)), h('span', { class: 'grow' }, aideTr(tp.t)), ic('chevD'));
+    body.appendChild(h('ol', { class: 'aide-steps' }, tp.steps.map(function (s) { return h('li', null, aideTr(s)); })));
+    tp.img.forEach(function (n) { body.appendChild(h('img', { class: 'aide-shot', src: aideImg(n), alt: aideTr(tp.t), loading: 'lazy', onerror: function () { this.style.display = 'none'; } })); });
+    add(box, h('div', { class: 'card aide' }, head, body));
+  });
+} };
+</script>

@@ -55,7 +55,7 @@ function demoActivity(app, s) {
   ok(call(A, 'pay', { eleve_id: E.Yacine.id, montant: 6000, mode: 'virement', date: s.base }));
   ok(call(A, 'pay', { eleve_id: E.Sofiane.id, montant: 2000, mode: 'especes', date: s.base }));
   ok(call(A, 'pay', { eleve_id: E.Meriem.id, montant: 4000, mode: 'ccp', date: s.base }));
-  ok(call(A, 'depenseSave', { libelle: 'Loyer du local', categorie: 'Loyer', montant: 50000, date: today.slice(0, 8) + '02' }));
+  ok(call(A, 'depenseSave', { libelle: 'Loyer du local', categorie: 'Loyer', montant: 8000, date: today.slice(0, 8) + '02' }));
   ok(call(A, 'depenseSave', { libelle: 'Marqueurs et photocopies', categorie: 'Matériel', montant: 6500, date: today.slice(0, 8) + '03' }));
   const past = ok(call(A, 'calendar', s.base, today)).seances.filter((x) => x.date < today && x.statut === 'prevue');
   for (const x of past) {
