@@ -81,5 +81,53 @@ var Accounting = (function () {
       par_groupe: Object.keys(parGroupe).map(function (k) { var x = parGroupe[k]; return { groupe_id: k, groupe: x.groupe, du: x.du, paye: x.paye }; }), depenses: sum(deps, 'montant'), depenses_par_categorie: parCat,
       paie_profs: paie, paie_profs_due: sum(paie, 'montant'), paie_profs_payee: sum(payeProfsMois, 'montant'), benefice: sum(inMonth, 'montant') - sum(deps, 'montant') - sum(payeProfsMois, 'montant'), serie: serie };
   }
-  return { computeProf: computeProf, payroll: payroll, payProf: payProf, profView: profView, depenses: depenses, depenseSave: depenseSave, depenseRemove: depenseRemove, overview: overview };
+
+  // ----- Journal de caisse du jour, état d'une période, santé financière (direction absente : qui a encaissé, qui a dépensé) -----
+  function nameMap() { return Users.list().reduce(function (m, u) { m[u.id] = u.nom; return m; }, {}); }
+  function sumBy(rows, f) { return rows.reduce(function (t, x) { return t + (Number(f ? x[f] : x) || 0); }, 0); }
+  function personnes(rows, nm, field) { var by = {}; rows.forEach(function (r) { var k = r.par || '?'; var x = by[k] = by[k] || { id: k, nom: nm[k] || '—', nb: 0, total: 0, par_mode: {} }; x.nb += 1; x.total += Number(r[field || 'montant']) || 0; if (r.mode) x.par_mode[r.mode] = (x.par_mode[r.mode] || 0) + Number(r.montant); }); return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.total - a.total; }); }
+  function journal(user, date) {
+    Users.require_(user, 'compta'); date = Dates.isDate(date) ? date : Dates.today(); var nm = nameMap();
+    var el = Students.list().reduce(function (m, e) { m[e.id] = Students.full(e); return m; }, {});
+    var pays = Store.readTable('Paiements').filter(function (p) { return p.date === date; });
+    var ops = pays.map(function (p) { return { id: p.id, recu: p.recu, eleve: el[p.eleve_id] || '?', montant: Number(p.montant), mode: p.mode, par: p.par, par_nom: nm[p.par] || '—', annule: p.annule === '1', note: p.note || '' }; });
+    var valides = pays.filter(function (p) { return p.annule !== '1'; }); var annules = pays.filter(function (p) { return p.annule === '1'; });
+    var deps = Store.readTable('Depenses').filter(function (d) { return d.date === date; }).map(function (d) { return { id: d.id, categorie: d.categorie, libelle: d.libelle, montant: Number(d.montant), par: d.par, par_nom: nm[d.par] || '—' }; });
+    var paies = Store.readTable('PayeProfs').filter(function (r) { return r.date_paiement === date; }).map(function (r) { return { id: r.id, prof: nm[r.prof_id] || '?', montant: Number(r.montant), par: r.par, par_nom: nm[r.par] || '—' }; });
+    var parMode = {}; valides.forEach(function (p) { parMode[p.mode] = (parMode[p.mode] || 0) + Number(p.montant); });
+    var enc = sumBy(valides, 'montant'); var dep = sumBy(deps, 'montant'); var paie = sumBy(paies, 'montant');
+    return { date: date, operations: ops, depenses: deps, paies_profs: paies, par_encaisseur: personnes(valides, nm), par_depenseur: personnes(deps.map(function (d) { return { par: d.par, montant: d.montant }; }).concat(paies.map(function (d) { return { par: d.par, montant: d.montant }; })), nm),
+      par_mode: parMode, encaisse: enc, nb_encaisse: valides.length, annules: annules.length, montant_annules: sumBy(annules, 'montant'), depenses_total: dep, paie_profs_total: paie, sorties: dep + paie, solde: enc - dep - paie, especes: parMode.especes || 0, solde_especes: (parMode.especes || 0) - dep - paie };
+  }
+  function etat(user, du, au) {
+    Users.require_(user, 'compta'); var today = Dates.today(); if (!Dates.isDate(au)) au = today; if (!Dates.isDate(du)) du = au.slice(0, 8) + '01';
+    if (du > au) { var tmp = du; du = au; au = tmp; } if (Dates.diffDays(du, au) > 366) throw httpErr_('Période trop longue');
+    var nm = nameMap(); var inP = function (d) { return d >= du && d <= au; };
+    var pays = Store.readTable('Paiements').filter(function (p) { return p.annule !== '1' && inP(p.date); });
+    var deps = Store.readTable('Depenses').filter(function (d) { return inP(d.date); }); var paies = Store.readTable('PayeProfs').filter(function (r) { return inP(r.date_paiement); });
+    var parMode = {}; pays.forEach(function (p) { parMode[p.mode] = (parMode[p.mode] || 0) + Number(p.montant); }); var parCat = {}; deps.forEach(function (d) { parCat[d.categorie] = (parCat[d.categorie] || 0) + Number(d.montant); });
+    var jours = {}; pays.forEach(function (p) { var x = jours[p.date] = jours[p.date] || { date: p.date, encaisse: 0, sorties: 0 }; x.encaisse += Number(p.montant); });
+    deps.forEach(function (d) { var x = jours[d.date] = jours[d.date] || { date: d.date, encaisse: 0, sorties: 0 }; x.sorties += Number(d.montant); }); paies.forEach(function (r) { var x = jours[r.date_paiement] = jours[r.date_paiement] || { date: r.date_paiement, encaisse: 0, sorties: 0 }; x.sorties += Number(r.montant); });
+    var enc = sumBy(pays, 'montant'); var dep = sumBy(deps, 'montant'); var paie = sumBy(paies, 'montant');
+    return { du: du, au: au, encaisse: enc, nb_paiements: pays.length, depenses: dep, paie_profs: paie, resultat: enc - dep - paie, par_mode: parMode, par_encaisseur: personnes(pays, nm), par_depenseur: personnes(deps.map(function (d) { return { par: d.par, montant: d.montant }; }).concat(paies.map(function (d) { return { par: d.par, montant: d.montant }; })), nm),
+      depenses_par_categorie: Object.keys(parCat).map(function (k) { return { categorie: k, montant: parCat[k] }; }).sort(function (a, b) { return b.montant - a.montant; }),
+      jours: Object.keys(jours).sort().map(function (k) { return jours[k]; }) };
+  }
+  // Santé financière du mois en cours (aperçu du tableau de bord de la direction).
+  function sante(user) {
+    Users.require_(user, 'compta'); var today = Dates.today(); var mois = today.slice(0, 7); var prev = Dates.addMonths(mois, -1);
+    var pays = Store.readTable('Paiements').filter(function (p) { return p.annule !== '1'; }); var deps = Store.readTable('Depenses'); var paies = Store.readTable('PayeProfs');
+    var enc = function (m) { return sumBy(pays.filter(function (p) { return p.date.slice(0, 7) === m; }), 'montant'); };
+    var sor = function (m) { return sumBy(deps.filter(function (d) { return d.date.slice(0, 7) === m; }), 'montant') + sumBy(paies.filter(function (r) { return r.date_paiement.slice(0, 7) === m; }), 'montant'); };
+    var o = overview(user, mois); var du = sumBy(o.par_groupe, 'du'); var paye = sumBy(o.par_groupe, 'paye');
+    var e = enc(mois); var s = sor(mois); var ep = enc(prev); var jour = journal(user, today);
+    var recouvrement = du > 0 ? Math.round(paye / du * 100) : null; var evolution = ep > 0 ? Math.round((e - ep) / ep * 100) : null; var resultat = e - s;
+    var alertes = []; if (resultat < 0) alertes.push('resultat_negatif'); if (recouvrement !== null && recouvrement < 70) alertes.push('recouvrement_faible'); if (o.en_retard > 0 && du > 0 && o.en_retard > du * 0.3) alertes.push('retards_eleves');
+    if (evolution !== null && evolution <= -20) alertes.push('baisse'); if (e > 0 && s > e * 0.9 && resultat >= 0) alertes.push('depenses_elevees'); if (o.paie_profs_due - o.paie_profs_payee > 0 && Number(today.slice(8)) > 25) alertes.push('paie_profs_a_payer');
+    var jours = {}; pays.filter(function (p) { return p.date.slice(0, 7) === mois; }).forEach(function (p) { jours[p.date] = (jours[p.date] || 0) + Number(p.montant); }); var nbj = Number(today.slice(8)); var parJour = []; for (var dj = 1; dj <= nbj; dj += 1) { var kj = mois + '-' + ('0' + dj).slice(-2); parJour.push({ d: kj, e: jours[kj] || 0 }); }
+    var niveau = resultat < 0 ? 'critique' : (alertes.length ? 'attention' : 'bon');
+    return { mois: mois, niveau: niveau, alertes: alertes, encaisse: e, sorties: s, resultat: resultat, recouvrement: recouvrement, evolution: evolution, en_retard: o.en_retard, nb_retards: o.nb_retards, a_encaisser: o.a_encaisser, serie: o.serie, par_jour: parJour, par_mode: o.par_mode, par_groupe: o.par_groupe, depenses_par_categorie: o.depenses_par_categorie,
+      jour: { encaisse: jour.encaisse, nb: jour.nb_encaisse, depenses: jour.sorties, par_encaisseur: jour.par_encaisseur.slice(0, 4), par_depenseur: jour.par_depenseur.slice(0, 4) } };
+  }
+  return { journal: journal, etat: etat, sante: sante, computeProf: computeProf, payroll: payroll, payProf: payProf, profView: profView, depenses: depenses, depenseSave: depenseSave, depenseRemove: depenseRemove, overview: overview };
 })();

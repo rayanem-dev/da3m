@@ -148,9 +148,10 @@ var Billing = (function () {
   }
   function cancelPayment(actor, id, raison) {
     Users.require_(actor, 'paiements');
+    if (actor.role !== 'admin') throw httpErr_("Dérogation de la direction requise : envoyez une demande d'annulation", 'FORBIDDEN'); // seule la direction annule un paiement
     var rows = Store.readTable('Paiements'); var p = rows.filter(function (x) { return x.id === id; })[0];
     if (!p) throw httpErr_('Paiement introuvable');
-    p.annule = '1'; p.note = (p.note ? p.note + ' · ' : '') + 'Annulé : ' + Format.clip(raison, 100); Store.writeTable('Paiements', rows); return p;
+    p.annule = '1'; p.note = (p.note ? p.note + ' · ' : '') + 'Annulé par ' + actor.nom + ' le ' + Dates.today() + ' : ' + Format.clip(raison, 100); Store.writeTable('Paiements', rows); return p;
   }
   function setEcheance(actor, id, patch) {
     Users.require_(actor, 'paiements'); patch = patch || {};

@@ -46,12 +46,13 @@ function parentPayments(box) {
 }
 
 /* ---------- comptabilité ---------- */
-var CP = { mois: '' };
+var CP = { mois: '', tab: 'vue', jour: '', du: '', au: '' };
 VIEWS.compta = { fn: function (box) {
   if (!CP.mois) CP.mois = todayStr().slice(0, 7);
+  if (CP.tab === 'journal') return journalView(box); if (CP.tab === 'periode') return etatView(box);
   return call('compta', CP.mois).then(function (c) {
     var m = h('input', { type: 'month', value: CP.mois, style: 'width:auto', onchange: function () { CP.mois = m.value || CP.mois; render(); } });
-    add(box, pageHead(t('Comptabilité'), [m, printBtn(function () { call('depenses', CP.mois).then(function (deps) { printCompta(c, CP.mois, deps); }); }), exportBtn('compta', function () { return { mois: CP.mois }; })], fmtMonth(CP.mois)));
+    add(box, compTabs()); add(box, pageHead(t('Comptabilité'), [m, printBtn(function () { call('depenses', CP.mois).then(function (deps) { printCompta(c, CP.mois, deps); }); }), exportBtn('compta', function () { return { mois: CP.mois }; })], fmtMonth(CP.mois)));
     add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Encaissé'), money(c.encaisse), 'ok'), kpi(t('Dépenses'), money(c.depenses), ''), kpi(t('Paie des profs'), money(c.paie_profs_payee) + ' / ' + money(c.paie_profs_due), ''), kpi(t('Résultat'), money(c.benefice), c.benefice >= 0 ? 'ok' : 'bad')));
     add(box, h('div', { class: 'grid g3 mb' }, kpi(t('À encaisser (exigible)'), money(c.a_encaisser), ''), kpi(t('En retard'), money(c.en_retard) + ' (' + c.nb_retards + ')', c.en_retard > 0 ? 'bad' : 'ok')));
     var max = Math.max.apply(null, c.serie.map(function (s) { return Math.max(s.encaisse, s.sorties); }).concat([1]));

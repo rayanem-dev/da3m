@@ -49,12 +49,28 @@ var Notify = (function () {
       fr: function (c) { return { t: 'Réponse à votre demande', b: (c.ok ? 'Acceptée' : 'Refusée') + (c.r ? ' — ' + c.r : '') }; },
       ar: function (c) { return { t: 'الرد على طلبكم', b: (c.ok ? 'مقبول' : 'مرفوض') + (c.r ? ' — ' + c.r : '') }; },
       en: function (c) { return { t: 'Reply to your request', b: (c.ok ? 'Accepted' : 'Declined') + (c.r ? ' — ' + c.r : '') }; } },
+    bilan_jour: {
+      fr: function (c) { return { t: 'Bilan de caisse du ' + D(c.d), b: 'Encaissé ' + M(c.e) + ' (' + c.n + ' paiement(s))' + (c.qui ? ' — ' + c.qui : '') + ' · Dépensé ' + M(c.s) + ' · Solde ' + M(c.r) }; },
+      ar: function (c) { return { t: 'حصيلة صندوق ' + D(c.d), b: 'المحصَّل ' + M(c.e) + ' (' + c.n + ' دفعة)' + (c.qui ? ' — ' + c.qui : '') + ' · المصروف ' + M(c.s) + ' · الرصيد ' + M(c.r) }; },
+      en: function (c) { return { t: 'Cash report of ' + D(c.d), b: 'Collected ' + M(c.e) + ' (' + c.n + ' payment(s))' + (c.qui ? ' — ' + c.qui : '') + ' · Spent ' + M(c.s) + ' · Balance ' + M(c.r) }; } },
+    derogation_demande: {
+      fr: function (c) { return { t: 'Demande de dérogation', b: c.p + ' demande l\'annulation du paiement ' + c.r + ' (' + M(c.m) + ') : ' + c.mo }; },
+      ar: function (c) { return { t: 'طلب استثناء', b: c.p + ' يطلب إلغاء الدفعة ' + c.r + ' (' + M(c.m) + ') : ' + c.mo }; },
+      en: function (c) { return { t: 'Exception request', b: c.p + ' asks to cancel payment ' + c.r + ' (' + M(c.m) + '): ' + c.mo }; } },
+    derogation_reponse: {
+      fr: function (c) { return { t: 'Réponse à votre demande de dérogation', b: (c.ok ? 'Accordée' : 'Refusée') + (c.r ? ' — paiement ' + c.r : '') + (c.rep ? ' — ' + c.rep : '') }; },
+      ar: function (c) { return { t: 'الرد على طلب الاستثناء', b: (c.ok ? 'مقبول' : 'مرفوض') + (c.r ? ' — الدفعة ' + c.r : '') + (c.rep ? ' — ' + c.rep : '') }; },
+      en: function (c) { return { t: 'Reply to your exception request', b: (c.ok ? 'Granted' : 'Declined') + (c.r ? ' — payment ' + c.r : '') + (c.rep ? ' — ' + c.rep : '') }; } },
+    cloture_ecart: {
+      fr: function (c) { return { t: 'Écart de caisse', b: c.p + ' : espèces attendues ' + M(c.a) + ', comptées ' + M(c.c) + ' (écart ' + (c.e > 0 ? '+' : '') + M(c.e) + ')' }; },
+      ar: function (c) { return { t: 'فرق في الصندوق', b: c.p + ' : المنتظر ' + M(c.a) + '، المعدود ' + M(c.c) + ' (الفرق ' + (c.e > 0 ? '+' : '') + M(c.e) + ')' }; },
+      en: function (c) { return { t: 'Cash difference', b: c.p + ': expected cash ' + M(c.a) + ', counted ' + M(c.c) + ' (difference ' + (c.e > 0 ? '+' : '') + M(c.e) + ')' }; } },
     licence: {
       fr: function (c) { return { t: 'Licence Siraj', b: c.j < 0 ? 'Votre licence a expiré.' : 'Votre licence expire dans ' + c.j + ' jour(s).' }; },
       ar: function (c) { return { t: 'ترخيص سراج', b: c.j < 0 ? 'انتهى ترخيصكم.' : 'ينتهي ترخيصكم بعد ' + c.j + ' يوم.' }; },
       en: function (c) { return { t: 'Siraj licence', b: c.j < 0 ? 'Your licence has expired.' : 'Your licence expires in ' + c.j + ' day(s).' }; } }
   };
-  var ALWAYS = ['horaire_demande', 'horaire_reponse', 'licence'];
+  var ALWAYS = ['horaire_demande', 'horaire_reponse', 'licence', 'derogation_demande', 'derogation_reponse', 'cloture_ecart'];
 
   function render(type, lang, ctx) { var t = T[type]; if (!t) return { t: type, b: '' }; return (t[lang] || t.fr)(ctx || {}); }
   // Quota d'e-mails : le quota réel du compte Google s'il est lisible, plus un plafond de 40 par école et par tranche de 6 h.
@@ -138,6 +154,11 @@ var Notify = (function () {
       out.relances = Billing.relances(); cache.put(rk, '1', 21600);
       var lic = Tenants.licenceAlerte();
       if (lic) toUsers(Users.list().filter(function (u) { return u.role === 'admin' && u.actif === '1'; }).map(function (u) { return u.id; }), 'licence', { j: lic.jours }, { cle: 'lic_' + today });
+    }
+    var bk = 'BIL_' + Store.tenantCode() + '_' + today;
+    if (hm >= '19:00' && !cache.get(bk)) { // bilan de caisse du jour pour la direction (même absente), si la journée a eu de l'activité
+      cache.put(bk, '1', 21600); var adm = Users.list().filter(function (u) { return u.role === 'admin' && u.actif === '1'; })[0];
+      if (adm) { var j = Accounting.journal(adm, today); if (j.nb_encaisse || j.sorties || j.annules) out.bilan = toStaff('compta', 'bilan_jour', { d: today, e: j.encaisse, n: j.nb_encaisse, s: j.sorties, r: j.solde, qui: j.par_encaisseur.map(function (p) { return p.nom + ' ' + M(p.total); }).join(', ') }, { cle: 'bilan_' + today }); }
     }
     var groupsById = Groups.list().reduce(function (m, g) { m[g.id] = g; return m; }, {});
     var salles = Store.readTable('Salles').reduce(function (m, s) { m[s.id] = s.nom; return m; }, {});

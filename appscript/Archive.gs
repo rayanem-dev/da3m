@@ -49,6 +49,16 @@ var Archive = (function () {
       Users.require_(user, 'eleves'); var gid = String(o.groupe_id || ''); var gr = Groups.detail(user, gid); var ctr = Suivi.notesOfGroup(user, gid);
       head = ['Élève'].concat(ctr.map(function (x) { return x.titre + ' (' + x.date + ', /' + x.sur + ')'; }));
       rows = gr.eleves.map(function (e) { return [e.nom_complet].concat(ctr.map(function (x) { return x.notes[e.id] === undefined ? '' : x.notes[e.id]; })); });
+    } else if (kind === 'journal') {
+      var j = Accounting.journal(user, o.date); head = ['Type', 'Reçu / Catégorie', 'Libellé', 'Mode', 'Montant', 'Saisi par', 'Statut'];
+      rows = j.operations.map(function (p) { return ['Encaissement', p.recu, p.eleve, p.mode, p.montant, p.par_nom, p.annule ? 'annulé' : '']; }).concat(j.depenses.map(function (d) { return ['Dépense', d.categorie, d.libelle, '', -d.montant, d.par_nom, '']; })).concat(j.paies_profs.map(function (d) { return ['Paie professeur', '', d.prof, '', -d.montant, d.par_nom, '']; }));
+      rows.push(['Total encaissé', '', '', '', j.encaisse, '', ''], ['Total sorties', '', '', '', -j.sorties, '', ''], ['Solde du jour', '', '', '', j.solde, '', '']);
+    } else if (kind === 'etat') {
+      var e2 = Accounting.etat(user, o.du, o.au); head = ['Rubrique', 'Détail', 'Montant (DA)', 'Nombre'];
+      rows = [['Période', e2.du + ' → ' + e2.au, '', ''], ['Encaissé', '', e2.encaisse, e2.nb_paiements], ['Dépenses', '', e2.depenses, ''], ['Paie des professeurs', '', e2.paie_profs, ''], ['Résultat', '', e2.resultat, '']];
+      e2.par_encaisseur.forEach(function (p) { rows.push(['Encaissé par', p.nom, p.total, p.nb]); }); e2.par_depenseur.forEach(function (p) { rows.push(['Dépensé par', p.nom, p.total, p.nb]); });
+      Object.keys(e2.par_mode).forEach(function (k) { rows.push(['Encaissé par mode', k, e2.par_mode[k], '']); }); e2.depenses_par_categorie.forEach(function (c) { rows.push(['Dépenses par catégorie', c.categorie, c.montant, '']); });
+      e2.jours.forEach(function (d) { rows.push(['Jour', d.date + ' (encaissé / sorties)', d.encaisse - d.sorties, '']); });
     } else throw httpErr_('Export inconnu');
     return { nom: 'Siraj-' + kind + '-' + Dates.today(), rows: [head].concat(rows) };
   }

@@ -93,7 +93,7 @@ ELTABS.paiements = function (box, d) {
 var MODE_LABEL = { especes: _('Espèces'), virement: _('Virement'), ccp: 'CCP', baridimob: 'BaridiMob', cheque: _('Chèque'), autre: _('Autre'), aucun: _('Aucun geste') };
 function paymentList(pays, staff, showEleve) {
   return h('div', { class: 'list' }, pays.map(function (p) { return h('div', { class: 'item', style: p.annule === '1' ? 'opacity:.5' : '' }, ic('check'), h('div', { class: 'grow' }, h('b', { style: p.annule === '1' ? 'text-decoration:line-through' : '' }, money(p.montant)), h('div', { class: 'small muted' }, [showEleve ? p.eleve : null, fmtDate(p.date), t(MODE_LABEL[p.mode] || p.mode), p.recu].filter(Boolean).join(' · ')), p.note ? h('div', { class: 'tiny muted' }, p.note) : null), p.annule === '1' ? badge(t('Annulé'), 'bad') : null,
-    h('button', { class: 'btn ghost sm', onclick: function () { receiptSheet(p.id); } }, ic('file'), t('Reçu')), staff && p.annule !== '1' ? h('button', { class: 'btn ghost sm', title: t('Annuler ce paiement'), onclick: function () { promptBox(t('Annuler le paiement'), t('Raison'), '').then(function (r) { if (r !== null) guard(call('payCancel', p.id, r)).then(function () { toast(t('Paiement annulé')); render(); }); }); } }, ic('ban')) : null); }));
+    h('button', { class: 'btn ghost sm', onclick: function () { receiptSheet(p.id); } }, ic('file'), t('Reçu')), staff && p.annule !== '1' ? h('button', { class: 'btn ghost sm', title: S.user.role === 'admin' ? t('Annuler ce paiement') : t("Demander l'annulation"), onclick: function () { cancelPaymentFlow(p.id); } }, ic('ban')) : null); }));
 }
 function paySheet(x) {
   var modes = Object.keys(MODE_LABEL).filter(function (m) { return m !== 'aucun'; }).map(function (m) { return { v: m, l: t(MODE_LABEL[m]) }; });

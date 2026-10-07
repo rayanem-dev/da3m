@@ -33,7 +33,9 @@ function dashboard_(u) {
     out.invites_en_attente = Users.list().filter(function (x) { return x.actif === '1' && x.invite === '1' && x.role !== 'admin'; }).length;
     if (Users.has(u, 'planning')) out.demandes_en_attente = Store.readTable('Demandes').filter(function (d) { return d.statut === 'attente'; }).length;
     if (Users.has(u, 'paiements')) { var s = Billing.soldes(); var tot = 0; var ret = 0; var nb = 0; Object.keys(s).forEach(function (k) { tot += s[k].reste; ret += s[k].retard; if (s[k].retard > 0) nb += 1; }); out.a_encaisser = tot; out.en_retard = ret; out.nb_retards = nb; }
-    if (Users.has(u, 'compta')) { var m = Dates.today().slice(0, 7); out.encaisse_mois = Store.readTable('Paiements').filter(function (p) { return p.annule !== '1' && p.date.slice(0, 7) === m; }).reduce(function (t, p) { return t + Number(p.montant); }, 0); }
+    if (Users.has(u, 'compta')) { var m = Dates.today().slice(0, 7); out.finance = Accounting.sante(u); out.encaisse_mois = Store.readTable('Paiements').filter(function (p) { return p.annule !== '1' && p.date.slice(0, 7) === m; }).reduce(function (t, p) { return t + Number(p.montant); }, 0); }
+    if (Users.has(u, 'paiements') && u.role !== 'admin') out.ma_caisse = Caisse.mine(u);
+    out.derogations_en_attente = Caisse.pending(u); out.mes_derogations = u.role === 'admin' ? [] : Caisse.list(u).slice(0, 5);
     out.sans_appel = Seances.list().filter(function (x) { return x.date < today && x.statut === 'prevue' && x.date >= Dates.addDays(today, -7); }).length;
     out.licence = Tenants.licenceAlerte();
   } else if (u.role === 'prof') {
@@ -144,6 +146,12 @@ var HANDLERS = {
   paiements: { roles: ['admin', 'secretaire', 'parent'], fn: function (u, a) { return Billing.payments(u, a[0]); } },
   pay: { roles: STAFF, write: true, fn: function (u, a) { return Billing.pay(u, a[0]); } },
   payCancel: { roles: STAFF, write: true, fn: function (u, a) { return Billing.cancelPayment(u, a[0], a[1]); } },
+  payCancelRequest: { roles: STAFF, write: true, fn: function (u, a) { return Caisse.demandeAnnulation(u, a[0]); } },
+  derogations: { roles: STAFF, fn: function (u) { return Caisse.list(u); } },
+  derogationRepondre: { roles: ['admin'], write: true, fn: function (u, a) { return Caisse.repondre(u, a[0], !!a[1], a[2]); } },
+  maCaisse: { roles: STAFF, fn: function (u, a) { return Caisse.mine(u, a[0]); } },
+  clotureCaisse: { roles: STAFF, write: true, fn: function (u, a) { return Caisse.cloturer(u, a[0]); } },
+  clotures: { roles: STAFF, fn: function (u, a) { return Caisse.clotures(u, a[0]); } },
   echeanceSet: { roles: STAFF, write: true, fn: function (u, a) { return Billing.setEcheance(u, a[0], a[1]); } },
   receipt: { roles: ['admin', 'secretaire', 'parent'], fn: function (u, a) { return Billing.receipt(u, a[0]); } },
   sessionsOf: { roles: ALL, fn: function (u, a) { return Billing.studentSessions(u, a[0]); } },
@@ -151,6 +159,8 @@ var HANDLERS = {
   compta: { roles: STAFF, fn: function (u, a) { return Accounting.overview(u, a[0]); } },
   payProf: { roles: STAFF, write: true, fn: function (u, a) { return Accounting.payProf(u, a[0]); } },
   depenses: { roles: STAFF, fn: function (u, a) { return Accounting.depenses(u, a[0]); } },
+  journal: { roles: STAFF, fn: function (u, a) { return Accounting.journal(u, a[0]); } },
+  etatPeriode: { roles: STAFF, fn: function (u, a) { return Accounting.etat(u, a[0], a[1]); } },
   depenseSave: { roles: STAFF, write: true, fn: function (u, a) { return Accounting.depenseSave(u, a[0]); } },
   depenseRemove: { roles: STAFF, write: true, fn: function (u, a) { return Accounting.depenseRemove(u, a[0]); } },
   profView: { roles: ['prof'], fn: function (u, a) { return Accounting.profView(u, a[0]); } },

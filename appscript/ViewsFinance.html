@@ -1,0 +1,139 @@
+<script>
+/* =====================================================================
+   Argent côté direction : aperçu « santé financière » de l'accueil, journal de caisse du jour (qui a encaissé, qui a dépensé),
+   état d'une période. Réservé au droit « compta » (la direction l'a toujours). Impression / PDF et Excel sur chaque état.
+   ===================================================================== */
+var SANTE_ALERTES = { resultat_negatif: _('Le résultat du mois est négatif : les sorties dépassent les encaissements.'), recouvrement_faible: _('Moins de 70 % des sommes dues ce mois sont encaissées.'), retards_eleves: _('Les retards de paiement dépassent 30 % des sommes dues.'),
+  baisse: _("Les encaissements baissent de 20 % ou plus par rapport au mois dernier."), depenses_elevees: _("Les sorties dépassent 90 % des encaissements du mois."), paie_profs_a_payer: _('La paie des professeurs de ce mois reste à payer.') };
+var SANTE_NIVEAUX = { bon: ['ok', _('Bonne santé financière')], attention: ['warn', _('À surveiller')], critique: ['bad', _('Situation critique')] };
+function personsLine(list) { return list.length ? list.map(function (p) { return p.nom + ' ' + money(p.total); }).join(' · ') : t('Aucune opération'); }
+var SVGNS = 'http://www.w3.org/2000/svg'; var PALETTE = ['#1F3470', '#E8B84A', '#177a4b', '#b3261e', '#7c3aed', '#6B7385'];
+function sv(tag, attrs, kids) { var e = document.createElementNS(SVGNS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); [].concat(kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return e; }
+// Histogramme : list = [{ l: étiquette, v: valeur, v2: valeur facultative (deuxième série) }]
+function chartBars(list, label) {
+  var W = 320, H = 118, pad = 16; var max = Math.max.apply(null, list.map(function (x) { return Math.max(x.v, x.v2 || 0); }).concat([1])); var n = list.length; var bw = (W - 8) / n; var two = list.some(function (x) { return x.v2 !== undefined; });
+  var step = n > 14 ? 5 : 1; var bars = [];
+  list.forEach(function (x, i) {
+    var x0 = 4 + i * bw; var w = two ? bw * 0.38 : bw * 0.72; var off = bw * (two ? 0.08 : 0.14); var hh = Math.max(x.v ? 1.5 : 0, x.v / max * (H - pad - 8));
+    bars.push(sv('rect', { x: x0 + off, y: H - pad - hh, width: w, height: hh, rx: 1.5, fill: 'var(--p)' }, sv('title', {}, x.l + ' : ' + money(x.v))));
+    if (two) { var h2 = Math.max(x.v2 ? 1.5 : 0, x.v2 / max * (H - pad - 8)); bars.push(sv('rect', { x: x0 + off + w + 1, y: H - pad - h2, width: w, height: h2, rx: 1.5, fill: 'var(--a, #E8B84A)' }, sv('title', {}, x.l + ' : ' + money(x.v2)))); }
+    if (i % step === 0 || i === n - 1) bars.push(sv('text', { x: x0 + bw / 2, y: H - 3, 'text-anchor': 'middle', 'font-size': 8, fill: 'currentColor', opacity: .65 }, x.l));
+  });
+  return sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': label, style: 'display:block;max-height:150px' }, [sv('line', { x1: 4, x2: W - 4, y1: H - pad, y2: H - pad, stroke: 'currentColor', opacity: .25 })].concat(bars));
+}
+// Anneau : parts = [{ l, v }] (couleurs de PALETTE)
+function chartDonut(parts, total) {
+  var C = 2 * Math.PI * 38; var off = 0; var circles = parts.map(function (p, i) { var len = total ? p.v / total * C : 0; var c = sv('circle', { cx: 50, cy: 50, r: 38, fill: 'none', stroke: PALETTE[i % PALETTE.length], 'stroke-width': 14, 'stroke-dasharray': len + ' ' + (C - len), 'stroke-dashoffset': -off, transform: 'rotate(-90 50 50)' }, sv('title', {}, p.l + ' : ' + money(p.v))); off += len; return c; });
+  return sv('svg', { viewBox: '0 0 100 100', width: 120, height: 120, role: 'img', 'aria-label': t('Répartition par mode de paiement') }, circles.concat([sv('text', { x: 50, y: 53, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: 'currentColor' }, money(total))]));
+}
+function donutBlock(parMode) {
+  var parts = Object.keys(parMode).map(function (k) { return { l: t(MODE_LABEL[k] || k), v: parMode[k] }; }).sort(function (a, b) { return b.v - a.v; }); var total = parts.reduce(function (a, p) { return a + p.v; }, 0);
+  if (!total) return empty(t('Aucun paiement'), 'wallet');
+  return h('div', { class: 'row nw' }, chartDonut(parts, total), h('div', { class: 'col small' }, parts.map(function (p, i) { return h('div', { class: 'row gap-s' }, h('i', { style: 'width:10px;height:10px;border-radius:50%;background:' + PALETTE[i % PALETTE.length] }), p.l + ' · ' + Math.round(p.v / total * 100) + ' %'); })));
+}
+function groupBars(list) {
+  if (!list.length) return empty(t('Aucune échéance'), 'wallet');
+  return h('div', { class: 'col' }, list.slice().sort(function (a, b) { return (b.du - b.paye) - (a.du - a.paye); }).slice(0, 6).map(function (g) { var pct = g.du ? Math.round(g.paye / g.du * 100) : 0; var cls = pct >= 80 ? 'var(--ok)' : pct >= 50 ? 'var(--warn)' : 'var(--bad)';
+    return h('div', null, h('div', { class: 'row sp small' }, h('b', null, g.groupe), h('span', null, money(g.paye) + ' / ' + money(g.du) + ' · ' + pct + ' %')), h('div', { style: 'height:8px;border-radius:4px;background:var(--ln);overflow:hidden' }, h('div', { style: 'height:100%;width:' + Math.min(100, pct) + '%;background:' + cls }))); }));
+}
+function financeCard(f) {
+  var nv = SANTE_NIVEAUX[f.niveau] || SANTE_NIVEAUX.bon;
+  return h('div', null, h('div', { class: 'card mb' }, h('div', { class: 'row sp' }, h('h2', null, ic('chart'), ' ', t('Santé financière') + ' — ' + fmtMonth(f.mois)), badge(t(nv[1]), nv[0])),
+    h('div', { class: 'grid g4 mb' }, kpi(t("Encaissé aujourd'hui"), money(f.jour.encaisse), f.jour.encaisse ? 'ok' : ''), kpi(t("Dépensé aujourd'hui"), money(f.jour.depenses), ''), kpi(t('Encaissé ce mois'), money(f.encaisse), 'ok'), kpi(t('Résultat du mois'), money(f.resultat), f.resultat >= 0 ? 'ok' : 'bad')),
+    h('div', { class: 'small muted' }, t("Qui a encaissé aujourd'hui")), h('div', null, personsLine(f.jour.par_encaisseur)), h('div', { class: 'small muted mt' }, t("Qui a dépensé aujourd'hui")), h('div', null, personsLine(f.jour.par_depenseur)),
+    h('div', { class: 'row gap-s mt' }, badge(t("Taux d'encaissement du mois") + ' : ' + (f.recouvrement === null ? '—' : f.recouvrement + ' %'), f.recouvrement !== null && f.recouvrement < 70 ? 'warn' : 'ok'), f.evolution === null ? null : badge(t('Évolution des encaissements') + ' : ' + (f.evolution > 0 ? '+' : '') + f.evolution + ' %', f.evolution < 0 ? 'warn' : 'ok'), badge(t('En retard') + ' : ' + money(f.en_retard), f.en_retard > 0 ? 'bad' : 'ok')),
+    f.alertes.length ? h('div', { class: 'mt' }, f.alertes.map(function (a) { return h('div', { class: 'alert ' + (a === 'resultat_negatif' ? 'bad' : 'warn') + ' mb' }, ic('bell'), t(SANTE_ALERTES[a])); })) : h('div', { class: 'alert mt' }, ic('check'), t('Aucune alerte : les chiffres du mois sont sains.')),
+    h('div', { class: 'row mt' }, h('button', { class: 'btn', onclick: function () { CP.tab = 'journal'; CP.jour = ''; go('compta'); } }, ic('wallet'), t('Journal de caisse')), h('button', { class: 'btn ghost', onclick: function () { CP.tab = 'vue'; go('compta'); } }, t('Comptabilité')))),
+    h('div', { class: 'grid g2 mb' },
+      h('div', { class: 'card' }, h('h3', null, t('Encaissements par jour (mois en cours)')), chartBars(f.par_jour.map(function (x) { return { l: x.d.slice(8), v: x.e }; }), t('Encaissements par jour (mois en cours)'))),
+      h('div', { class: 'card' }, h('h3', null, t('Encaissé et sorties — 6 mois')), chartBars(f.serie.map(function (s) { return { l: s.mois.slice(5), v: s.encaisse, v2: s.sorties }; }), t('Encaissé et sorties — 6 mois')), h('div', { class: 'small muted' }, h('i', { style: 'display:inline-block;width:10px;height:10px;background:var(--p);border-radius:2px' }), ' ' + t('Encaissé') + '   ', h('i', { style: 'display:inline-block;width:10px;height:10px;background:var(--a,#E8B84A);border-radius:2px' }), ' ' + t('Sorties (dépenses et paie)')))),
+    h('div', { class: 'grid g2 mb' }, h('div', { class: 'card' }, h('h3', null, t('Par mode de paiement')), donutBlock(f.par_mode)), h('div', { class: 'card' }, h('h3', null, t("Taux d'encaissement par groupe")), groupBars(f.par_groupe))));
+}
+// Caisse personnelle (secrétaire) : ses propres encaissements du jour, clôture, demandes de dérogation.
+function caisseCard(c, mes) {
+  var autres = c.encaisse - c.especes;
+  return h('div', { class: 'card mb' }, h('div', { class: 'row sp' }, h('h2', null, ic('wallet'), ' ', t('Ma caisse du jour')), c.cloture ? badge(t('Clôturée'), 'ok') : badge(t('Ouverte'), 'warn')),
+    h('div', { class: 'grid g3 mb' }, kpi(t('Encaissé'), money(c.encaisse) + ' (' + c.nb + ')', 'ok'), kpi(t('Espèces à remettre'), money(c.especes), ''), kpi(t('Autres modes'), money(autres), '')),
+    c.operations.length ? h('div', { class: 'list' }, c.operations.map(function (p) { return h('div', { class: 'item', style: p.annule ? 'opacity:.5;text-decoration:line-through' : '' }, ic('check'), h('div', { class: 'grow' }, h('b', null, money(p.montant)), h('div', { class: 'small muted' }, p.eleve + ' · ' + t(MODE_LABEL[p.mode] || p.mode) + ' · ' + p.recu)), p.annule ? null : h('button', { class: 'btn ghost sm', title: t('Demander l\'annulation'), onclick: function () { cancelPaymentFlow(p.id); } }, ic('ban'))); })) : empty(t('Aucun encaissement'), 'wallet'),
+    c.cloture ? h('div', { class: 'alert ' + (c.cloture.ecart === 0 ? '' : 'warn') + ' mt' }, ic('check'), t('Caisse clôturée : espèces comptées {c}, attendues {a}, écart {e}', { c: money(c.cloture.compte), a: money(c.cloture.attendu), e: (c.cloture.ecart > 0 ? '+' : '') + money(c.cloture.ecart) })) : null,
+    h('div', { class: 'row mt' }, h('button', { class: 'btn gold', onclick: function () { eleveChooser(function (e) { paySheet({ eleve_id: e.id, eleve: e.nom_complet, reste: 0, id: '' }); }); } }, ic('plus'), t('Encaisser')),
+      c.cloture ? null : h('button', { class: 'btn', onclick: function () { clotureSheet(c); } }, ic('check'), t('Clôturer ma caisse')), printBtn(function () { printMaCaisse(c); })),
+    (mes && mes.length) ? h('div', { class: 'mt' }, h('h3', null, t('Mes demandes de dérogation')), h('div', { class: 'list' }, mes.map(function (d) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, h('b', null, d.recu + ' — ' + money(d.montant)), h('div', { class: 'small muted' }, d.motif + (d.reponse ? ' · ' + d.reponse : ''))), badge(DEROG(d.statut)[1], DEROG(d.statut)[0])); }))) : null);
+}
+function DEROG(s) { return { attente: ['warn', t('En attente')], accordee: ['ok', t('Accordée')], refusee: ['bad', t('Refusée')] }[s] || ['', s]; }
+function clotureSheet(c) {
+  var f = makeForm([{ k: 'compte', label: t('Espèces comptées dans la caisse (DA)'), type: 'number', req: true, hint: t('Espèces attendues : {a}', { a: money(c.especes) }) }, { k: 'note', label: t('Note'), full: true }], {});
+  sheet(t('Clôturer ma caisse'), f.node, { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); guard(call('clotureCaisse', v), b).then(function (r) { close(); toast(r.ecart === 0 ? t('Caisse clôturée : aucun écart') : t('Caisse clôturée : écart de {e}', { e: money(r.ecart) }), r.ecart === 0 ? 'ok' : 'bad'); render(); }); } }, t('Clôturer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
+}
+// Annulation d'un paiement : directement par la direction ; sur demande motivée (dérogation) pour les autres.
+function cancelPaymentFlow(id) {
+  if (S.user.role === 'admin') promptBox(t('Annuler le paiement'), t('Raison'), '').then(function (r) { if (r !== null) guard(call('payCancel', id, r)).then(function () { toast(t('Paiement annulé')); render(); }); });
+  else promptBox(t("Demande d'annulation (dérogation de la direction)"), t('Raison'), '').then(function (r) { if (r !== null) guard(call('payCancelRequest', { paiement_id: id, motif: r })).then(function () { toast(t("Demande envoyée à la direction"), 'ok'); render(); }); });
+}
+function derogationsSheet() {
+  var box = h('div', null, skeleton(2)); sheet(t('Demandes de dérogation'), box, { wide: true });
+  call('derogations').then(function (rows) {
+    mount(box, rows.length ? h('div', { class: 'list' }, rows.map(function (d) { var pend = d.statut === 'attente';
+      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:200px' }, h('b', null, d.recu + ' — ' + money(d.montant) + ' — ' + d.eleve), h('div', { class: 'small' }, t('Demandé par {p} : {m}', { p: d.demandeur, m: d.motif })), d.reponse ? h('div', { class: 'small muted' }, d.reponse) : null),
+        pend ? h('div', { class: 'row gap-s' }, h('button', { class: 'btn ok sm', onclick: function () { promptBox(t('Accorder la dérogation (le paiement sera annulé)'), t('Réponse (facultatif)'), '').then(function (r) { if (r !== null) guard(call('derogationRepondre', d.id, true, r)).then(function () { toast(t('Dérogation accordée : paiement annulé')); derogationsSheetRefresh(); }); }); } }, t('Accorder')), h('button', { class: 'btn bad sm', onclick: function () { promptBox(t('Refuser la demande'), t('Réponse (facultatif)'), '').then(function (r) { if (r !== null) guard(call('derogationRepondre', d.id, false, r)).then(function () { toast(t('Demande refusée')); derogationsSheetRefresh(); }); }); } }, t('Refuser'))) : badge(DEROG(d.statut)[1], DEROG(d.statut)[0])); })) : empty(t('Aucune demande'), 'shield'));
+  });
+}
+function derogationsSheetRefresh() { document.querySelectorAll('.overlay').forEach(function (o) { o.remove(); }); derogationsSheet(); render(); }
+function printMaCaisse(c) {
+  printDoc({ title: t('Ma caisse du jour'), subtitle: fmtDate(c.date) + ' — ' + S.user.nom, ecole: ecoleDoc(), blocks: [{ k: 'kv', rows: [[t('Encaissé'), money(c.encaisse) + ' (' + c.nb + ')'], [t('Espèces à remettre'), money(c.especes)], [t('Autres modes'), money(c.encaisse - c.especes)]] },
+    { k: 'table', head: [t('Reçu'), t('Élève'), t('Mode'), t('Montant')], num: [3], rows: c.operations.map(function (p) { return [p.recu, p.eleve, modeLabel(p.mode), (p.annule ? t('ANNULÉ') + ' ' : '') + money(p.montant)]; }) }, { k: 'sign', labels: [t('Signature'), t('Visa de la direction')] }] });
+}
+function compTabs() {
+  return h('div', { class: 'tabs' }, [['vue', t("Vue d'ensemble")], ['journal', t('Journal de caisse')], ['periode', t('État de la période')]].map(function (x) { return h('a', { class: CP.tab === x[0] ? 'on' : '', onclick: function () { CP.tab = x[0]; render(); } }, x[1]); }));
+}
+function modesText(m) { return Object.keys(m).map(function (k) { return t(MODE_LABEL[k] || k) + ' ' + money(m[k]); }).join(' · '); }
+function personList(list, empt) { return list.length ? h('div', { class: 'list' }, list.map(function (p) { return h('div', { class: 'item' }, h('div', { class: 'avatar' }, initials(p.nom)), h('div', { class: 'grow' }, h('b', null, p.nom), h('div', { class: 'small muted' }, p.nb + ' ' + t('opération(s)') + (Object.keys(p.par_mode || {}).length ? ' · ' + modesText(p.par_mode) : ''))), h('b', null, money(p.total))); })) : empty(empt, 'wallet'); }
+VIEWS.journalCaisse = null;
+function journalView(box) {
+  var day = CP.jour || todayStr(); var di = h('input', { type: 'date', value: day, max: todayStr(), style: 'width:auto', onchange: function () { CP.jour = di.value || todayStr(); render(); } });
+  return call('journal', day).then(function (j) { return call('clotures', day).then(function (cl) { j.clotures = cl;
+    add(box, pageHead(t('Comptabilité'), [h('button', { class: 'btn ghost sm', onclick: function () { CP.jour = addDays(day, -1); render(); } }, ic(S.lang === 'ar' ? 'chevR' : 'chevL')), di, h('button', { class: 'btn ghost sm', disabled: day >= todayStr(), onclick: function () { CP.jour = addDays(day, 1); render(); } }, ic(S.lang === 'ar' ? 'chevL' : 'chevR')),
+      printBtn(function () { printJournal(j); }), exportBtn('journal', { date: day })], fmtDate(day)));
+    add(box, compTabs());
+    add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Encaissé'), money(j.encaisse) + ' (' + j.nb_encaisse + ')', 'ok'), kpi(t('Sorties (dépenses et paie)'), money(j.sorties), ''), kpi(t('Solde du jour'), money(j.solde), j.solde >= 0 ? 'ok' : 'bad'), kpi(t('Espèces à retrouver en caisse'), money(j.solde_especes), '')));
+    if (j.annules) add(box, h('div', { class: 'alert warn mb' }, ic('ban'), t('{n} paiement(s) annulé(s) ce jour-là ({m})', { n: j.annules, m: money(j.montant_annules) })));
+    add(box, h('div', { class: 'grid g2 mb' }, h('div', { class: 'card' }, h('h2', null, t('Qui a encaissé')), personList(j.par_encaisseur, t('Aucun encaissement'))), h('div', { class: 'card' }, h('h2', null, t('Qui a dépensé')), personList(j.par_depenseur, t('Aucune dépense')))));
+    if (j.clotures.length) add(box, h('div', { class: 'card mb' }, h('h2', null, t('Clôtures de caisse')), h('div', { class: 'tablewrap' }, h('table', { class: 't' }, h('thead', null, h('tr', null, [t('Nom'), t('Espèces attendues'), t('Espèces comptées'), t('Écart')].map(function (x) { return h('th', null, x); }))), h('tbody', null, j.clotures.map(function (c) { return h('tr', null, h('td', null, c.nom), h('td', { class: 'num' }, money(c.attendu)), h('td', { class: 'num' }, money(c.compte)), h('td', { class: 'num', style: c.ecart ? 'color:var(--bad);font-weight:700' : '' }, (c.ecart > 0 ? '+' : '') + money(c.ecart))); }))))));
+    add(box, h('div', { class: 'card mb' }, h('h2', null, t('Encaissements')), j.operations.length ? h('div', { class: 'tablewrap' }, h('table', { class: 't' }, h('thead', null, h('tr', null, [t('Reçu'), t('Élève'), t('Mode'), t('Montant'), t('Saisi par')].map(function (x) { return h('th', null, x); }))),
+      h('tbody', null, j.operations.map(function (p) { return h('tr', { style: p.annule ? 'opacity:.5;text-decoration:line-through' : '' }, h('td', null, p.recu), h('td', null, p.eleve), h('td', null, t(MODE_LABEL[p.mode] || p.mode)), h('td', { class: 'num' }, money(p.montant)), h('td', null, p.par_nom)); })))) : empty(t('Aucun encaissement'), 'wallet')));
+    add(box, h('div', { class: 'card' }, h('h2', null, t('Dépenses et paie des professeurs')), (j.depenses.length || j.paies_profs.length) ? h('div', { class: 'tablewrap' }, h('table', { class: 't' }, h('thead', null, h('tr', null, [t('Type'), t('Libellé'), t('Montant'), t('Saisi par')].map(function (x) { return h('th', null, x); }))),
+      h('tbody', null, j.depenses.map(function (d) { return h('tr', null, h('td', null, d.categorie), h('td', null, d.libelle), h('td', { class: 'num' }, money(d.montant)), h('td', null, d.par_nom)); }).concat(j.paies_profs.map(function (d) { return h('tr', null, h('td', null, t('Paie professeur')), h('td', null, d.prof), h('td', { class: 'num' }, money(d.montant)), h('td', null, d.par_nom)); }))))) : empty(t('Aucune dépense'), 'wallet'))); });
+  });
+}
+function etatView(box) {
+  var du = CP.du || todayStr().slice(0, 8) + '01'; var au = CP.au || todayStr();
+  var a = h('input', { type: 'date', value: du, style: 'width:auto', onchange: function () { CP.du = a.value; render(); } }); var b = h('input', { type: 'date', value: au, style: 'width:auto', onchange: function () { CP.au = b.value; render(); } });
+  return call('etatPeriode', du, au).then(function (e) {
+    add(box, pageHead(t('Comptabilité'), [a, b, printBtn(function () { printEtat(e); }), exportBtn('etat', { du: du, au: au })], fmtDate(e.du) + ' → ' + fmtDate(e.au)));
+    add(box, compTabs());
+    add(box, h('div', { class: 'grid g4 mb' }, kpi(t('Encaissé'), money(e.encaisse) + ' (' + e.nb_paiements + ')', 'ok'), kpi(t('Dépenses'), money(e.depenses), ''), kpi(t('Paie des profs'), money(e.paie_profs), ''), kpi(t('Résultat'), money(e.resultat), e.resultat >= 0 ? 'ok' : 'bad')));
+    add(box, h('div', { class: 'grid g2 mb' }, h('div', { class: 'card' }, h('h2', null, t('Qui a encaissé')), personList(e.par_encaisseur, t('Aucun encaissement'))), h('div', { class: 'card' }, h('h2', null, t('Qui a dépensé')), personList(e.par_depenseur, t('Aucune dépense')))));
+    add(box, h('div', { class: 'grid g2' }, h('div', { class: 'card' }, h('h2', null, t('Par mode de paiement')), Object.keys(e.par_mode).length ? h('div', { class: 'list' }, Object.keys(e.par_mode).map(function (k) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, t(MODE_LABEL[k] || k)), h('b', null, money(e.par_mode[k]))); })) : empty(t('Aucun paiement'), 'wallet')),
+      h('div', { class: 'card' }, h('h2', null, t('Dépenses par catégorie')), e.depenses_par_categorie.length ? h('div', { class: 'list' }, e.depenses_par_categorie.map(function (c) { return h('div', { class: 'item' }, h('div', { class: 'grow' }, c.categorie), h('b', null, money(c.montant))); })) : empty(t('Aucune dépense'), 'wallet'))));
+  });
+}
+function printJournal(j) {
+  printDoc({ title: t('Journal de caisse'), subtitle: fmtDate(j.date), ecole: ecoleDoc(), blocks: [
+    { k: 'kv', rows: [[t('Encaissé'), money(j.encaisse) + ' (' + j.nb_encaisse + ')'], [t('Sorties (dépenses et paie)'), money(j.sorties)], [t('Solde du jour'), money(j.solde)], [t('Espèces à retrouver en caisse'), money(j.solde_especes)]].concat(j.annules ? [[t('Paiements annulés'), j.annules + ' (' + money(j.montant_annules) + ')']] : []) },
+    { k: 'h', text: t('Qui a encaissé') }, { k: 'table', head: [t('Nom'), t('Opérations'), t('Total')], num: [1, 2], rows: j.par_encaisseur.map(function (p) { return [p.nom, String(p.nb), money(p.total)]; }) },
+    { k: 'h', text: t('Qui a dépensé') }, { k: 'table', head: [t('Nom'), t('Opérations'), t('Total')], num: [1, 2], rows: j.par_depenseur.map(function (p) { return [p.nom, String(p.nb), money(p.total)]; }) },
+    { k: 'h', text: t('Encaissements') }, { k: 'table', head: [t('Reçu'), t('Élève'), t('Mode'), t('Montant'), t('Saisi par')], num: [3], rows: j.operations.map(function (p) { return [p.recu, p.eleve, modeLabel(p.mode), (p.annule ? t('ANNULÉ') + ' ' : '') + money(p.montant), p.par_nom]; }) },
+    { k: 'h', text: t('Dépenses et paie des professeurs') }, { k: 'table', head: [t('Type'), t('Libellé'), t('Montant'), t('Saisi par')], num: [2], rows: j.depenses.map(function (d) { return [d.categorie, d.libelle, money(d.montant), d.par_nom]; }).concat(j.paies_profs.map(function (d) { return [t('Paie professeur'), d.prof, money(d.montant), d.par_nom]; })) },
+    { k: 'sign', labels: [t('Visa de la direction'), t('Cachet et signature')] }] });
+}
+function printEtat(e) {
+  printDoc({ title: t('État financier'), subtitle: fmtDate(e.du) + ' → ' + fmtDate(e.au), ecole: ecoleDoc(), blocks: [
+    { k: 'kv', rows: [[t('Encaissé'), money(e.encaisse) + ' (' + e.nb_paiements + ')'], [t('Dépenses'), money(e.depenses)], [t('Paie des profs'), money(e.paie_profs)], [t('Résultat'), money(e.resultat)]] },
+    { k: 'h', text: t('Qui a encaissé') }, { k: 'table', head: [t('Nom'), t('Opérations'), t('Total')], num: [1, 2], rows: e.par_encaisseur.map(function (p) { return [p.nom, String(p.nb), money(p.total)]; }) },
+    { k: 'h', text: t('Qui a dépensé') }, { k: 'table', head: [t('Nom'), t('Opérations'), t('Total')], num: [1, 2], rows: e.par_depenseur.map(function (p) { return [p.nom, String(p.nb), money(p.total)]; }) },
+    { k: 'h', text: t('Par mode de paiement') }, { k: 'table', head: [t('Mode'), t('Montant')], num: [1], rows: Object.keys(e.par_mode).map(function (k) { return [modeLabel(k), money(e.par_mode[k])]; }) },
+    { k: 'h', text: t('Dépenses par catégorie') }, { k: 'table', head: [t('Catégorie'), t('Montant')], num: [1], rows: e.depenses_par_categorie.map(function (c) { return [c.categorie, money(c.montant)]; }) },
+    { k: 'h', text: t('Jour par jour') }, { k: 'table', head: [t('Date'), t('Encaissé'), t('Sorties (dépenses et paie)')], num: [1, 2], rows: e.jours.map(function (d) { return [fmtDate(d.date), money(d.encaisse), money(d.sorties)]; }) },
+    { k: 'sign', labels: [t('Visa de la direction'), t('Cachet et signature')] }] });
+}
+</script>

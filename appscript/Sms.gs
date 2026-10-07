@@ -5,7 +5,7 @@
  * Le mot de passe de la passerelle reste côté serveur : il n'est jamais renvoyé à l'interface.
  */
 var Sms = (function () {
-  var TYPES = ['invitation', 'rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'absence', 'paiement_du', 'paiement_recu', 'fichier', 'evaluation', 'message'];
+  var TYPES = ['invitation', 'rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'absence', 'paiement_du', 'paiement_recu', 'fichier', 'evaluation', 'message', 'bilan_jour'];
   var PRIVE = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[|.*\.(local|internal|lan)$)/i;
 
   function checkUrl(v) {

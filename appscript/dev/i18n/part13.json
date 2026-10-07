@@ -1,0 +1,217 @@
+[
+[
+"Bilan de caisse du jour",
+"حصيلة صندوق اليوم",
+"Daily cash report"
+],
+[
+"Bilan de caisse du jour (19 h, pour la direction)",
+"حصيلة صندوق اليوم (19:00، للإدارة)",
+"Daily cash report (7 pm, for management)"
+],
+[
+"Le résultat du mois est négatif : les sorties dépassent les encaissements.",
+"نتيجة الشهر سالبة: المصاريف تفوق المحصَّل.",
+"This month's result is negative: outflows exceed collections."
+],
+[
+"Moins de 70 % des sommes dues ce mois sont encaissées.",
+"أقل من 70 % من المبالغ المستحقة هذا الشهر قد حُصِّلت.",
+"Less than 70% of this month's dues have been collected."
+],
+[
+"Les retards de paiement dépassent 30 % des sommes dues.",
+"متأخرات الدفع تتجاوز 30 % من المبالغ المستحقة.",
+"Late payments exceed 30% of amounts due."
+],
+[
+"Les encaissements baissent de 20 % ou plus par rapport au mois dernier.",
+"المحصَّل ينخفض بـ20 % أو أكثر مقارنة بالشهر الماضي.",
+"Collections are down 20% or more compared with last month."
+],
+[
+"Les sorties dépassent 90 % des encaissements du mois.",
+"المصاريف تتجاوز 90 % من محصَّل الشهر.",
+"Outflows exceed 90% of the month's collections."
+],
+[
+"La paie des professeurs de ce mois reste à payer.",
+"أجور أساتذة هذا الشهر لم تُدفع بعد.",
+"This month's teacher pay is still to be paid."
+],
+[
+"Bonne santé financière",
+"وضع مالي جيد",
+"Good financial health"
+],
+[
+"À surveiller",
+"يستدعي المتابعة",
+"To watch"
+],
+[
+"Situation critique",
+"وضع حرج",
+"Critical situation"
+],
+[
+"Aucune opération",
+"لا عمليات",
+"No operation"
+],
+[
+"Santé financière",
+"الصحة المالية",
+"Financial health"
+],
+[
+"Encaissé aujourd'hui",
+"المحصَّل اليوم",
+"Collected today"
+],
+[
+"Dépensé aujourd'hui",
+"المصروف اليوم",
+"Spent today"
+],
+[
+"Résultat du mois",
+"نتيجة الشهر",
+"Month result"
+],
+[
+"Qui a encaissé aujourd'hui",
+"من حصّل اليوم",
+"Who collected today"
+],
+[
+"Qui a dépensé aujourd'hui",
+"من أنفق اليوم",
+"Who spent today"
+],
+[
+"Taux d'encaissement du mois",
+"نسبة تحصيل الشهر",
+"Collection rate of the month"
+],
+[
+"Évolution des encaissements",
+"تطور المحصَّل",
+"Collections trend"
+],
+[
+"Aucune alerte : les chiffres du mois sont sains.",
+"لا تنبيه: أرقام الشهر سليمة.",
+"No alert: this month's figures are healthy."
+],
+[
+"Journal de caisse",
+"دفتر الصندوق",
+"Cash journal"
+],
+[
+"Vue d'ensemble",
+"نظرة شاملة",
+"Overview"
+],
+[
+"État de la période",
+"حالة الفترة",
+"Period statement"
+],
+[
+"opération(s)",
+"عملية",
+"operation(s)"
+],
+[
+"Sorties (dépenses et paie)",
+"المصاريف (نفقات وأجور)",
+"Outflows (expenses and pay)"
+],
+[
+"Solde du jour",
+"رصيد اليوم",
+"Day balance"
+],
+[
+"Espèces à retrouver en caisse",
+"النقود التي يجب أن توجد في الصندوق",
+"Cash to find in the till"
+],
+[
+"{n} paiement(s) annulé(s) ce jour-là ({m})",
+"{n} دفعة ملغاة ذلك اليوم ({m})",
+"{n} payment(s) cancelled that day ({m})"
+],
+[
+"Qui a encaissé",
+"من حصّل",
+"Who collected"
+],
+[
+"Aucun encaissement",
+"لا تحصيل",
+"No collection"
+],
+[
+"Qui a dépensé",
+"من أنفق",
+"Who spent"
+],
+[
+"Aucune dépense",
+"لا مصاريف",
+"No expense"
+],
+[
+"Encaissements",
+"التحصيلات",
+"Collections"
+],
+[
+"Saisi par",
+"أدخله",
+"Entered by"
+],
+[
+"Dépenses et paie des professeurs",
+"المصاريف وأجور الأساتذة",
+"Expenses and teacher pay"
+],
+[
+"Paie professeur",
+"أجر أستاذ",
+"Teacher pay"
+],
+[
+"Dépenses par catégorie",
+"المصاريف حسب الصنف",
+"Expenses by category"
+],
+[
+"Paiements annulés",
+"دفعات ملغاة",
+"Cancelled payments"
+],
+[
+"Opérations",
+"العمليات",
+"Operations"
+],
+[
+"Visa de la direction",
+"تأشيرة الإدارة",
+"Management sign-off"
+],
+[
+"État financier",
+"الحالة المالية",
+"Financial statement"
+],
+[
+"Jour par jour",
+"يوماً بيوم",
+"Day by day"
+]
+]

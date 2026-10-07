@@ -20,6 +20,8 @@ const CLOSE = () => document.querySelectorAll('.overlay').forEach((o) => o.remov
   ok(app.call(s.admin, 'pay', { eleve_id: s.eleves.Ines.id, montant: 1500, mode: 'ccp', date: today }));
   ok(app.call(s.admin, 'pay', { eleve_id: s.eleves.Sofiane.id, montant: 2000, mode: 'especes', date: today }));
   ok(app.call(s.admin, 'pay', { eleve_id: s.eleves.Meriem.id, montant: 6000, mode: 'virement', date: today }));
+  const lt = ok(app.call(null, 'login', 'lina@amal.dz', 'demo1234', 'AMAL')).token; const pl = ok(app.call(lt, 'pay', { eleve_id: s.eleves.Anis.id, montant: 2500, mode: 'especes', date: today })); ok(app.call(lt, 'pay', { eleve_id: s.eleves.Yacine.id, montant: 4000, mode: 'baridimob', date: today }));
+  ok(app.call(s.admin, 'depenseSave', { libelle: 'Papeterie', categorie: 'Matériel', montant: 1200, date: today })); ok(app.call(lt, 'payCancelRequest', { paiement_id: (pl.paiement || pl).id, motif: 'Montant saisi en double' }));
   const b = await chromium.launch();
   const ctxOpts = (vp) => ({ viewport: vp, deviceScaleFactor: vp === M ? 2 : 1, locale: LANG === 'ar' ? 'ar-DZ' : LANG === 'en' ? 'en-GB' : 'fr-FR' });
   const open = async (vp, code, id, pw, name) => {
@@ -42,6 +44,7 @@ const CLOSE = () => document.querySelectorAll('.overlay').forEach((o) => o.remov
   // ---------- directeur ----------
   await signin(p, 'directeur@amal.dz', 'admin1234');
   await step('accueil', async () => { await cap(p, '10-accueil'); });
+  await step('sante', async () => { await p.evaluate(() => { const c = document.querySelector('.card .badge'); const card = c ? c.closest('.card') : null; if (card) card.scrollIntoView(); }); await cap(p, '15-sante-financiere'); await p.evaluate(() => window.scrollTo(0, 0)); });
   await step('calendrier', async () => { await p.evaluate(() => { CAL.mode = 'week'; CAL.anchor = todayStr(); }); await nav(p, 'calendar'); await p.waitForSelector('.ev'); await cap(p, '11-calendrier-semaine'); });
   await step('seance', async () => { await p.locator('.ev').first().click(); await sheetOpen(p); await cap(p, '12-seance'); });
   await step('appel', async () => { await p.evaluate(CLOSE); await p.evaluate(() => { CAL.mode = 'week'; CAL.anchor = todayStr(); render(); }); await p.waitForTimeout(400); await p.locator('.ev').first().click(); await sheetOpen(p); await p.locator('.sheet .btn', { hasText: /appel|attendance|الحضور|نداء/i }).first().click(); await p.waitForTimeout(600); await cap(p, '13-appel'); });
@@ -61,6 +64,8 @@ const CLOSE = () => document.querySelectorAll('.overlay').forEach((o) => o.remov
   await step('groupe-form', async () => { await p.locator('.btn', { hasText: /Modifier|Edit|تعديل/ }).first().click(); await sheetOpen(p); await cap(p, '32-groupe-form'); });
   await step('paiements', async () => { await nav(p, 'paiements'); await cap(p, '40-paiements'); });
   await step('compta', async () => { await nav(p, 'compta'); await p.waitForSelector('.chart'); await cap(p, '41-comptabilite'); });
+  await step('journal', async () => { await p.evaluate(() => { CP.tab = 'journal'; CP.jour = ''; }); await nav(p, 'compta'); await p.waitForSelector('.tabs'); await cap(p, '16-journal-caisse'); await p.evaluate(() => { CP.tab = 'vue'; }); });
+  await step('derogations', async () => { await nav(p, 'home'); await p.evaluate(() => derogationsSheet()); await p.waitForSelector('.sheet'); await p.waitForTimeout(500); await cap(p, '17-derogations'); await p.evaluate(CLOSE); });
   await step('equipe', async () => { await nav(p, 'equipe'); await p.waitForSelector('.item'); await cap(p, '50-equipe'); });
   await step('annonces', async () => { await nav(p, 'annonces'); await cap(p, '60-annonces'); await p.locator('.btn', { hasText: /Nouvelle annonce|New announcement|إعلان جديد/ }).first().click(); await sheetOpen(p); await cap(p, '61-annonce-form'); });
   await step('messages', async () => { await nav(p, 'messages'); await cap(p, '62-messages'); });
@@ -70,6 +75,9 @@ const CLOSE = () => document.querySelectorAll('.overlay').forEach((o) => o.remov
   await step('sombre', async () => { await p.evaluate(() => { BasDePage.theme('dark'); }); await nav(p, 'home'); await cap(p, '72-mode-sombre'); await p.evaluate(() => { BasDePage.theme('light'); }); });
   await step('aide', async () => { await p.evaluate(() => { S.boot.shell = '/'; }); await nav(p, 'aide'); await p.locator('.aide-head').nth(2).click(); await p.waitForTimeout(900); await cap(p, '74-aide'); });
   await step('notifs', async () => { await p.locator('.topbar .iconbtn').first().click(); await sheetOpen(p); await cap(p, '73-notifications'); });
+  // ---------- secrétaire ----------
+  p = await open(D, 'AMAL', '', '', 'secretaire'); await signin(p, 'lina@amal.dz', 'demo1234');
+  await step('secretaire', async () => { await cap(p, '18-secretaire-accueil'); });
   // ---------- professeur (mobile) ----------
   p = await open(M, 'AMAL', '', '', 'prof'); await signin(p, 'karim@amal.dz', 'demo1234');
   await step('prof', async () => { await cap(p, '80-prof-accueil'); await nav(p, 'groupes'); await cap(p, '81-prof-groupes'); await nav(p, 'revenus'); await cap(p, '82-prof-revenus'); await nav(p, 'calendar'); await cap(p, '83-prof-calendrier'); });

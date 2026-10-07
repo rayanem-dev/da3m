@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 2026.10.07.15 — contrôle de l'argent
+- Accueil du directeur : « Santé financière » (jour et mois, résultat, taux d'encaissement, alertes) avec graphiques : encaissements par jour, encaissé / sorties sur 6 mois, répartition par mode, taux d'encaissement par groupe.
+- Comptabilité → Journal de caisse (qui a encaissé, qui a dépensé, solde, espèces à retrouver, clôtures) et État de la période ; impression / PDF et Excel ; bilan de caisse envoyé chaque soir à 19 h à la direction.
+- Secrétaire : « Ma caisse du jour » (ses seuls encaissements), clôture de caisse avec écart signalé à la direction.
+- Annulation de paiement réservée à la direction ; la secrétaire fait une demande de dérogation motivée (accordée ou refusée par la direction, traçable).
+
 ## 2026.10.07.14 — impression maîtrisée
 - Les documents s'ouvrent dans un onglet dédié (aperçu blanc, barre « Imprimer / PDF » / « Fermer », marges de 12 mm fixées par la page elle-même) au lieu d'imprimer depuis l'application ; reçu et fiche de paie sur A4 (moitié haute, trait de coupe), plus de dépendance à une imprimante A5.
 

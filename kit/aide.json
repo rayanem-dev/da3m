@@ -283,6 +283,47 @@
         ]
       },
       {
+        "id": "argent",
+        "img": [
+          "15-sante-financiere",
+          "16-journal-caisse",
+          "17-derogations",
+          "18-secretaire-accueil"
+        ],
+        "t": [
+          "Contrôler l'argent : caisse, bilans, dérogations",
+          "مراقبة المال: الصندوق والحصائل والاستثناءات",
+          "Controlling money: cash, reports, exceptions"
+        ],
+        "steps": [
+          [
+            "Accueil du directeur : « Santé financière » résume le jour et le mois (encaissé, dépensé, résultat, taux d'encaissement), avec des graphiques et des alertes (résultat négatif, retards élevés, baisse des encaissements).",
+            "الصفحة الرئيسية للمدير: «الصحة المالية» تلخّص اليوم والشهر (المحصَّل والمصروف والنتيجة ونسبة التحصيل) مع رسوم بيانية وتنبيهات (نتيجة سالبة، تأخرات مرتفعة، انخفاض التحصيل).",
+            "Director's home: “Financial health” sums up the day and the month (collected, spent, result, collection rate) with charts and alerts (negative result, high arrears, falling collections)."
+          ],
+          [
+            "Comptabilité → Journal de caisse : pour chaque jour, qui a encaissé (et par quel mode), qui a dépensé, le solde du jour et les espèces à retrouver en caisse. Choisissez la date, imprimez ou exportez en Excel. « État de la période » donne le même détail sur plusieurs jours.",
+            "المحاسبة ← دفتر الصندوق: لكل يوم، من حصّل (وبأي طريقة) ومن أنفق، ورصيد اليوم والنقود التي يجب أن توجد في الصندوق. اختاروا التاريخ واطبعوا أو صدّروا إلى إكسل. و«حالة الفترة» تعطي التفصيل نفسه لعدة أيام.",
+            "Accounting → Cash journal: for each day, who collected (and by which method), who spent, the day's balance and the cash to find in the till. Pick the date, print or export to Excel. “Period statement” gives the same detail over several days."
+          ],
+          [
+            "Si vous êtes absent, un bilan de caisse vous est envoyé chaque soir à 19 h (notification, e-mail, SMS si activé) dès qu'il y a eu des opérations.",
+            "إن كنتم غائبين تصلكم كل مساء في الساعة 19:00 حصيلة الصندوق (إشعار وبريد ورسالة نصية إن فُعّلت) متى وُجدت عمليات.",
+            "If you are away, a cash report reaches you every evening at 7 pm (notification, e-mail, SMS if enabled) whenever there were operations."
+          ],
+          [
+            "Secrétaire : « Ma caisse du jour » montre uniquement ses propres encaissements. En fin de journée, « Clôturer ma caisse » : elle compte les espèces ; un écart avec le montant attendu est signalé tout de suite à la direction.",
+            "السكرتيرة: «صندوقي اليوم» يعرض تحصيلاتها هي فقط. في نهاية اليوم «إغلاق صندوقي»: تعدّ النقود، وأي فرق عن المنتظر يُبلَّغ للإدارة فوراً.",
+            "Secretary: “My cash today” shows only her own collections. At the end of the day, “Close my cash”: she counts the cash; any difference from the expected amount is reported to management immediately."
+          ],
+          [
+            "Annuler un paiement : seule la direction peut le faire. Une secrétaire envoie une demande motivée (bouton « interdit » à côté du paiement) ; la direction l'accorde ou la refuse depuis l'alerte de l'accueil, et la secrétaire est prévenue. Rien n'est supprimé : le paiement reste visible, barré, avec qui l'a annulé.",
+            "إلغاء دفعة: الإدارة وحدها تستطيع ذلك. ترسل السكرتيرة طلباً معلَّلاً (زر «المنع» بجانب الدفعة) وتقبله الإدارة أو ترفضه من تنبيه الصفحة الرئيسية، وتُبلَّغ السكرتيرة. لا شيء يُحذف: تبقى الدفعة ظاهرة مشطوبة مع اسم من ألغاها.",
+            "Cancelling a payment: only management can. A secretary sends a justified request (the “ban” button next to the payment); management grants or declines it from the home alert, and the secretary is notified. Nothing is deleted: the payment stays visible, struck through, with who cancelled it."
+          ]
+        ]
+      },
+      {
         "id": "equipe",
         "img": [
           "50-equipe"

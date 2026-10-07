@@ -4,7 +4,7 @@ var CFG = {
   CODE_EDITEUR: 'ADMIN', // code réservé : console de l'éditeur (gestion des écoles)
   APP_SHELL_URL: 'https://rayanem-dev.github.io/da3m-site/', // page d'accueil installable (liens d'invitation ?c=CODE)
   COPYRIGHT: '© 2026 JawlaDev — Tous droits réservés',
-  VERSION: '2026.10.07.14',
+  VERSION: '2026.10.07.15',
   CGU_VERSION: '2026-10-2', // version des conditions d'utilisation (legal/conditions.json) : changer = nouvelle acceptation demandée à tous
   TABLES: {
     Params: ['cle', 'valeur'],
@@ -28,6 +28,8 @@ var CFG = {
     Suivis: ['id', 'eleve_id', 'groupe_id', 'mois', 'auteur_id', 'note20', 'appreciation', 'forts', 'difficultes', 'objectifs', 'publie', 'date'],
     Notes: ['id', 'groupe_id', 'eleve_id', 'titre', 'date', 'note', 'sur', 'coef', 'auteur_id'],
     Fichiers: ['id', 'groupe_id', 'eleve_id', 'titre', 'file_id', 'nom', 'mime', 'auteur_id', 'date', 'taille'],
+    Derogations: ['id', 'type', 'cible_id', 'demandeur_id', 'motif', 'statut', 'cree_le', 'decideur_id', 'reponse', 'date_decision'],
+    Clotures: ['id', 'date', 'user_id', 'attendu', 'compte', 'ecart', 'note', 'cree_le'],
     // Annuaire des écoles (classeur principal uniquement)
     Clients: ['code', 'nom', 'classeur_id', 'statut', 'plan', 'prix', 'fin_licence', 'contact', 'ville', 'exec_url', 'cree_le', 'note', 'vitrine'],
     Prospects: ['id', 'date', 'ecole', 'nom', 'email', 'tel', 'message', 'statut', 'note', 'client']
@@ -40,7 +42,7 @@ var CFG = {
   MODES_PAIEMENT: ['especes', 'virement', 'ccp', 'baridimob', 'cheque', 'autre'],
   FACTURATIONS: ['session', 'mois', 'seance', 'libre'],
   TYPES_GROUPE: ['normal', 'semivip'],
-  NOTIF_TYPES: ['rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'absence', 'paiement_du', 'paiement_recu', 'fichier', 'evaluation', 'message'],
+  NOTIF_TYPES: ['rappel_veille', 'rappel_1h', 'horaire', 'annonce', 'absence', 'paiement_du', 'paiement_recu', 'fichier', 'evaluation', 'message', 'bilan_jour'],
   LANGUES: ['fr', 'ar', 'en'],
   SESSION_SECONDS: 21600,
   REMEMBER_DAYS: 30,

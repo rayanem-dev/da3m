@@ -31,10 +31,11 @@ VIEWS.home = { fn: function (box) {
       kp(t('Élèves'), d.eleves, '', can('eleves') ? 'eleves' : null); kp(t('Groupes'), d.groupes, '', can('groupes') ? 'groupes' : null);
       if (d.a_encaisser !== undefined) { kp(t('À encaisser'), money(d.a_encaisser), '', 'paiements'); kp(t('En retard'), money(d.en_retard), d.en_retard > 0 ? 'bad' : 'ok', 'paiements'); }
       if (d.encaisse_mois !== undefined) kp(t('Encaissé ce mois'), money(d.encaisse_mois), 'ok', 'compta'); kp(t('Professeurs'), d.profs, '', null); kp(t('Parents'), d.parents, '', null);
-      add(box, k);
+      add(box, k); if (d.finance) add(box, financeCard(d.finance)); else if (d.ma_caisse) add(box, caisseCard(d.ma_caisse, d.mes_derogations));
       var al = h('div', { class: 'mb' });
       if (d.sans_appel) al.appendChild(h('div', { class: 'alert warn' }, ic('clock'), t("{n} séance(s) sans appel cette semaine", { n: d.sans_appel })));
       if (d.demandes_en_attente) al.appendChild(h('div', { class: 'alert info click', onclick: function () { demandesSheet(); } }, ic('calendar'), h('div', { class: 'grow' }, t('{n} demande(s) de professeur à traiter', { n: d.demandes_en_attente })), h('span', { class: 'btn sm' }, t('Voir'))));
+      if (d.derogations_en_attente) al.appendChild(h('div', { class: 'alert warn click', onclick: derogationsSheet }, ic('shield'), h('div', { class: 'grow' }, t('{n} demande(s) de dérogation à traiter', { n: d.derogations_en_attente })), h('span', { class: 'btn sm' }, t('Voir'))));
       if (d.invites_en_attente) al.appendChild(h('div', { class: 'alert' }, ic('key'), t("{n} compte(s) n'ont pas encore changé leur mot de passe provisoire", { n: d.invites_en_attente })));
       if (d.nb_retards) al.appendChild(h('div', { class: 'alert bad' }, ic('wallet'), h('div', { class: 'grow' }, t('{n} élève(s) en retard de paiement', { n: d.nb_retards })), h('button', { class: 'btn sm', onclick: function () { go('paiements', { tab: 'relances' }); } }, t('Relancer'))));
       add(box, al);

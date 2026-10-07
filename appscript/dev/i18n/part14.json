@@ -1,0 +1,207 @@
+[
+[
+"{n} demande(s) de dérogation à traiter",
+"{n} طلب(ات) استثناء للمعالجة",
+"{n} exception request(s) to handle"
+],
+[
+"Demander l'annulation",
+"طلب الإلغاء",
+"Request cancellation"
+],
+[
+"Répartition par mode de paiement",
+"التوزيع حسب طريقة الدفع",
+"Breakdown by payment method"
+],
+[
+"Encaissements par jour (mois en cours)",
+"التحصيلات اليومية (الشهر الجاري)",
+"Daily collections (current month)"
+],
+[
+"Encaissé et sorties — 6 mois",
+"المحصَّل والمصاريف — 6 أشهر",
+"Collected and outflows — 6 months"
+],
+[
+"Taux d'encaissement par groupe",
+"نسبة التحصيل حسب الفوج",
+"Collection rate by group"
+],
+[
+"Ma caisse du jour",
+"صندوقي اليوم",
+"My cash today"
+],
+[
+"Clôturée",
+"مغلق",
+"Closed"
+],
+[
+"Ouverte",
+"مفتوح",
+"Open"
+],
+[
+"Espèces à remettre",
+"النقود المراد تسليمها",
+"Cash to hand over"
+],
+[
+"Autres modes",
+"طرق أخرى",
+"Other methods"
+],
+[
+"Caisse clôturée : espèces comptées {c}, attendues {a}, écart {e}",
+"الصندوق مغلق: المعدود {c}، المنتظر {a}، الفرق {e}",
+"Cash closed: counted {c}, expected {a}, difference {e}"
+],
+[
+"Clôturer ma caisse",
+"إغلاق صندوقي",
+"Close my cash"
+],
+[
+"Mes demandes de dérogation",
+"طلبات الاستثناء الخاصة بي",
+"My exception requests"
+],
+[
+"En attente",
+"قيد الانتظار",
+"Pending"
+],
+[
+"Accordée",
+"مقبول",
+"Granted"
+],
+[
+"Espèces comptées dans la caisse (DA)",
+"النقود المعدودة في الصندوق (دج)",
+"Cash counted in the till (DA)"
+],
+[
+"Espèces attendues : {a}",
+"النقود المنتظرة: {a}",
+"Expected cash: {a}"
+],
+[
+"Caisse clôturée : aucun écart",
+"الصندوق مغلق: لا فرق",
+"Cash closed: no difference"
+],
+[
+"Caisse clôturée : écart de {e}",
+"الصندوق مغلق: فرق {e}",
+"Cash closed: difference of {e}"
+],
+[
+"Clôturer",
+"إغلاق",
+"Close"
+],
+[
+"Demande d'annulation (dérogation de la direction)",
+"طلب إلغاء (استثناء من الإدارة)",
+"Cancellation request (management exception)"
+],
+[
+"Demande envoyée à la direction",
+"أُرسل الطلب إلى الإدارة",
+"Request sent to management"
+],
+[
+"Demandes de dérogation",
+"طلبات الاستثناء",
+"Exception requests"
+],
+[
+"Demandé par {p} : {m}",
+"طلب من {p} : {m}",
+"Requested by {p}: {m}"
+],
+[
+"Accorder la dérogation (le paiement sera annulé)",
+"منح الاستثناء (سيُلغى الدفع)",
+"Grant the exception (the payment will be cancelled)"
+],
+[
+"Réponse (facultatif)",
+"الرد (اختياري)",
+"Reply (optional)"
+],
+[
+"Dérogation accordée : paiement annulé",
+"مُنح الاستثناء: أُلغي الدفع",
+"Exception granted: payment cancelled"
+],
+[
+"Accorder",
+"منح",
+"Grant"
+],
+[
+"Refuser la demande",
+"رفض الطلب",
+"Decline the request"
+],
+[
+"Demande refusée",
+"رُفض الطلب",
+"Request declined"
+],
+[
+"Signature",
+"التوقيع",
+"Signature"
+],
+[
+"Clôtures de caisse",
+"إغلاقات الصندوق",
+"Cash closings"
+],
+[
+"Espèces attendues",
+"النقود المنتظرة",
+"Expected cash"
+],
+[
+"Espèces comptées",
+"النقود المعدودة",
+"Counted cash"
+],
+[
+"Écart",
+"الفرق",
+"Difference"
+],
+[
+"Dérogation de la direction requise : envoyez une demande d'annulation",
+"يلزم استثناء من الإدارة: أرسلوا طلب إلغاء",
+"Management exception required: send a cancellation request"
+],
+[
+"Caisse déjà clôturée pour aujourd'hui",
+"الصندوق مغلق مسبقاً لهذا اليوم",
+"Cash already closed for today"
+],
+[
+"Paiement déjà annulé",
+"الدفع ملغى مسبقاً",
+"Payment already cancelled"
+],
+[
+"Expliquez la raison (5 caractères minimum)",
+"اشرحوا السبب (5 أحرف على الأقل)",
+"Explain the reason (5 characters minimum)"
+],
+[
+"Une demande est déjà en attente pour ce paiement",
+"يوجد طلب قيد الانتظار لهذا الدفع",
+"A request is already pending for this payment"
+]
+]

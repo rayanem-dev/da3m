@@ -7,7 +7,7 @@ var Params = (function () {
     prorata: '1',               // 1 : l'élève qui arrive en cours de session paye au prorata des séances restantes
     relance_jours: '-3,0,3,7',  // jours par rapport à l'échéance (négatif = avant)
     rappel_veille: '1', rappel_1h: '1',
-    notif_rappel_veille: '1', notif_rappel_1h: '1', notif_horaire: '1', notif_annonce: '1', notif_absence: '1', notif_paiement_du: '1', notif_paiement_recu: '1', notif_fichier: '1', notif_evaluation: '1', notif_message: '1',
+    notif_rappel_veille: '1', notif_rappel_1h: '1', notif_horaire: '1', notif_annonce: '1', notif_absence: '1', notif_paiement_du: '1', notif_paiement_recu: '1', notif_fichier: '1', notif_evaluation: '1', notif_message: '1', notif_bilan_jour: '1',
     email_notifs: '1',
     vacances: '[]',            // [{du, au, nom}] : aucune séance générée pendant ces périodes
     recu_compteur: '0', recu_prefixe: 'R',
