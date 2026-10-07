@@ -1,10 +1,10 @@
-# Vectorise le logo « سراج / SIRAJ » depuis brand/reference-login.webp (flamme + livre + mot) -> siraj-paths.json. Usage : python3 -I trace.py  (pip install pillow numpy scipy potracer)
+# Vectorise le logo « سراج / SIRAJ » depuis brand/reference-login-hd.jpg (flamme + livre + mot) -> siraj-paths.json. Usage : python3 -I trace.py  (pip install pillow numpy scipy potracer)
 import os, numpy as np, potrace, json
 from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'reference-login.webp')
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'reference-login-hd.jpg')
 im=Image.open(SRC).convert('RGB')
-def gold_mask(box, scale=6, thr=42, grid=None):
+def gold_mask(box, scale=5, thr=42, grid=None):
     c=im.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.LANCZOS).filter(ImageFilter.GaussianBlur(scale*0.22))
     a=np.asarray(c).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
     m=((r-b)>thr)&(r>110)
@@ -31,8 +31,8 @@ def trace(m):
         d.append('Z')
     return ' '.join(d)
 out={}
-for name,box,minarea in [('mark',(415,30,625,235),6*6*30),('word',(380,228,650,292),6*6*20)]:
-    m=keep_big(gold_mask(box,grid=(508,128,582,188) if name=='mark' else None),minarea); h,w=m.shape
+for name,box,minarea in [('mark',(500,30,740,275),5*5*40),('word',(430,272,800,360),5*5*25)]:
+    m=keep_big(gold_mask(box,grid=(622,163,688,219) if name=='mark' else None),minarea); h,w=m.shape
     ys,xs=np.where(m); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
     m=m[y0:y1+1,x0:x1+1]
     out[name]={'d':trace(m),'w':int(m.shape[1]),'h':int(m.shape[0])}
