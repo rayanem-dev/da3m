@@ -3,10 +3,10 @@
 | Étape | Livrable | Commande |
 |---|---|---|
 | 0 | Démonstration simulée + captures (`kit/captures/<langue>/`, non versionnées) | `cd appscript && node dev/kit-shots.js fr` (puis `ar`, `en`) |
-| 1 | Aide dans l'application (bouton « ? ») | `node dev/gen-aide.js`, images : voir ci-dessous |
+| 1 | Aide dans l'application (bouton « ? ») | `node dev/gen-aide.js` puis `python3 -I kit/gen-aide-images.py` |
 | 2 | Manuels PDF `Siraj-manuel-fr/ar/en.pdf` | `node kit/gen-manuel.js` |
-| 3 | `Siraj-presentation.pptx` | `python3 -I kit/gen-presentation.py` |
-| 4 | `mail-prospect.md` (fr / ar / en, relance, message court) | — |
+| 3 | `Siraj-presentation-fr.pptx` et `-ar.pptx` | `python3 -I kit/gen-presentation.py` |
+| 4 | E-mails HTML prêts à envoyer : `emails/index.html` (+ `mail-prospect.md` en texte) | `python3 -I kit/gen-emails.py` |
+| 5 | Flyer A5 recto fr / verso ar : `Siraj-flyer.pdf` | `node kit/gen-flyer.js` |
 
-Source unique des textes d'aide et du manuel : `aide.json` (triplets `[français, arabe, anglais]`).
-Images de l'aide : après `kit-shots.js`, `aide/<langue>/<capture>.webp` (largeur 900 px, 560 px pour le mobile) est généré par `python3 -I kit/gen-aide-images.py` ; `publier-site.ps1` copie le dossier `aide/` avec la page d'accueil.
+Source unique des textes d'aide et du manuel : `aide.json` (triplets `[français, arabe, anglais]`). Les images des e-mails (`mail/`) et de l'aide (`aide/`) sont publiées avec la page d'accueil par `publier-site.ps1`.

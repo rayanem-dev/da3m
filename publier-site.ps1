@@ -23,6 +23,14 @@ foreach ($f in $files) {
   Copy-Item $from (Join-Path $dest $f) -Force
 }
 
+# Images des e-mails commerciaux (kit/emails) : dossier mail/
+$mailSrc = Join-Path $src "mail"
+if (Test-Path $mailSrc) {
+  $mailDest = Join-Path $dest "mail"
+  if (Test-Path $mailDest) { Remove-Item $mailDest -Recurse -Force }
+  Copy-Item $mailSrc $mailDest -Recurse -Force
+}
+
 # Captures de l'aide integree (appscript/ViewsHelp.html) : dossier aide/<langue>/*.webp
 $aideSrc = Join-Path $src "aide"
 if (Test-Path $aideSrc) {
