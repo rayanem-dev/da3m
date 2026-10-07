@@ -9,6 +9,24 @@
 </head>
 <body>
   <div id="root"><p class="center muted" style="padding:40px">…</p></div>
+  <script>
+  /* Filet de sécurité : si l'application ne s'affiche pas (erreur de script, chargement bloqué), un message lisible remplace l'écran noir. */
+  (function () {
+    var errs = []; window.__errs = errs;
+    window.addEventListener('error', function (e) { errs.push((e.message || 'Erreur') + (e.filename ? ' — ' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); });
+    window.addEventListener('unhandledrejection', function (e) { errs.push('Promesse rejetée : ' + ((e.reason && e.reason.message) || e.reason)); });
+    function show() {
+      if (document.getElementById('login') || document.getElementById('shell')) return;
+      var root = document.getElementById('root'); if (!root) return; while (root.firstChild) root.removeChild(root.firstChild);
+      var box = document.createElement('div'); box.style.cssText = 'max-width:520px;margin:12vh auto;padding:22px;border-radius:16px;background:#fff;color:#1b2233;font:15px/1.6 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)';
+      var h = document.createElement('b'); h.style.fontSize = '1.1rem'; h.textContent = 'Siraj ne s\u2019est pas ouvert / لم يُفتح سراج'; box.appendChild(h);
+      var p = document.createElement('p'); p.textContent = 'Rechargez la page (Ctrl+F5). Si le problème continue, envoyez ce message à l\u2019éditeur :'; box.appendChild(p);
+      var pre = document.createElement('pre'); pre.style.cssText = 'text-align:start;white-space:pre-wrap;background:#f5f1e6;border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto'; pre.textContent = (errs.length ? errs.join('\n') : 'Aucune erreur détectée (chargement trop long ?)') + '\n' + navigator.userAgent; box.appendChild(pre);
+      var b = document.createElement('button'); b.textContent = 'Recharger / إعادة التحميل'; b.style.cssText = 'padding:10px 22px;border:0;border-radius:20px;background:#E8B84A;color:#0E1B40;font:700 15px system-ui;cursor:pointer'; b.onclick = function () { location.reload(); }; box.appendChild(b); root.appendChild(box);
+    }
+    setTimeout(show, 12000);
+  })();
+  </script>
   <div id="toast" role="status" aria-live="polite"></div>
   <?!= include('I18n'); ?>
   <?!= include('BasDePage'); ?>

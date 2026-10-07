@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.10.07.17 — filet de sécurité contre l'écran noir
+- Si l'application ne s'affiche pas (erreur de script ou chargement bloqué), un message lisible avec le détail de l'erreur et un bouton « Recharger » remplace l'écran noir après 12 secondes.
+
 ## 2026.10.07.16 — marges d'impression garanties
 - Les marges du document sont désormais dessinées par le document lui-même (cadre à haut et bas répétés sur chaque page, 12 mm sur les côtés) : elles tiennent même si la boîte d'impression du navigateur est réglée sur « Marges : Aucune » ou sur un autre format de papier ; plus d'en-têtes / pieds de page du navigateur.
 
