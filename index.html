@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Siraj — سراج</title>
-  <meta name="description" content="Siraj : la gestion simple et élégante des écoles de soutien (séances, élèves, paiements, calendrier partagé).">
+  <meta name="description" content="Siraj سراج : Gestion intelligente et simple pour les écoles de soutien : cours, séances, élèves, paiements, évaluation et calendriers partagés.">
 
   <!-- PWA : installation sur l'écran d'accueil -->
   <link rel="manifest" href="manifest.json">
@@ -103,7 +103,7 @@ body.bdp-avec-prefs { padding-bottom: 46px; } /* évite que les préférences ma
       <div class="hero">
         <img class="flame" src="siraj-mark.svg" alt="">
         <img class="wordm" src="siraj-word.svg" alt="Siraj سراج">
-        <p data-t="tag">Gestion intelligente et simple : cours, évaluation et emplois du temps.</p>
+        <p data-t="tag">Gestion intelligente et simple pour les écoles de soutien : cours, séances, élèves, paiements, évaluation et calendriers partagés.</p>
       </div>
 
       <div class="panel" id="p-open">
@@ -263,13 +263,13 @@ body.bdp-avec-prefs { padding-bottom: 46px; } /* évite que les préférences ma
   <script>
   (function () {
     var D = {
-      fr: { tag: "Gestion intelligente et simple : cours, évaluation et emplois du temps.", open: 'Ouvrir mon espace', code: "Code de l'école", openbtn: 'Ouvrir', trialLink: 'Vous dirigez une école ? Demandez un essai gratuit', adv: 'Avancé', url: "Adresse de l'application (…/exec)", save: 'Enregistrer', trialTitle: 'Demander un essai gratuit', tSchool: "Nom de l'école", tName: 'Votre nom', tMail: 'E-mail', tTel: 'Téléphone', tMsg: 'Message (facultatif)', send: 'Envoyer la demande', back: '← Retour',
+      fr: { tag: "Gestion intelligente et simple pour les écoles de soutien : cours, séances, élèves, paiements, évaluation et calendriers partagés.", open: 'Ouvrir mon espace', code: "Code de l'école", openbtn: 'Ouvrir', trialLink: 'Vous dirigez une école ? Demandez un essai gratuit', adv: 'Avancé', url: "Adresse de l'application (…/exec)", save: 'Enregistrer', trialTitle: 'Demander un essai gratuit', tSchool: "Nom de l'école", tName: 'Votre nom', tMail: 'E-mail', tTel: 'Téléphone', tMsg: 'Message (facultatif)', send: 'Envoyer la demande', back: '← Retour',
         f1t: "📅 Un calendrier pour toute l'école", f1: "Élèves, parents et professeurs voient les séances ; changement d'horaire = notification immédiate.", f2t: '💳 Paiements par sessions', f2: 'Prorata automatique, reçus numérotés, relances avant et après l\'échéance.', f3t: '🎓 Suivi pédagogique', f3: 'Appel, notes, évaluations mensuelles, fichiers et messages aux parents.', f4t: '🌍 FR · العربية · EN', f4: "Interface complète en trois langues, thèmes de couleurs au choix de l'école.", trust: 'Elles nous font confiance', privacy: 'Confidentialité', launch: 'Ouverture de votre espace…',
         needCode: "Saisissez le code de votre école.", needUrl: "Adresse de l'application indisponible : réessayez dans un instant.", sent: 'Merci ! Nous vous recontactons très vite.', needMail: "Indiquez l'école et une adresse e-mail valide.", installT: 'Installer Siraj', installS: "Accès direct depuis l'écran d'accueil.", installB: 'Installer', installIos: "Dans Safari : Partager → « Sur l'écran d'accueil »." },
-      ar: { tag: 'إدارة ذكية وبسيطة: الدروس، التقييم، والجداول الزمنية', open: 'فتح فضائي', code: 'رمز المدرسة', openbtn: 'فتح', trialLink: 'تديرون مدرسة؟ اطلبوا تجربة مجانية', adv: 'خيارات متقدمة', url: 'عنوان التطبيق (…/exec)', save: 'حفظ', trialTitle: 'طلب تجربة مجانية', tSchool: 'اسم المدرسة', tName: 'اسمكم', tMail: 'البريد الإلكتروني', tTel: 'الهاتف', tMsg: 'رسالة (اختياري)', send: 'إرسال الطلب', back: 'رجوع →',
+      ar: { tag: 'إدارة ذكية وبسيطة لمدارس الدعم: الدروس، الحصص، التلاميذ، المدفوعات، التقييم، والجداول الزمنية المشتركة', open: 'فتح فضائي', code: 'رمز المدرسة', openbtn: 'فتح', trialLink: 'تديرون مدرسة؟ اطلبوا تجربة مجانية', adv: 'خيارات متقدمة', url: 'عنوان التطبيق (…/exec)', save: 'حفظ', trialTitle: 'طلب تجربة مجانية', tSchool: 'اسم المدرسة', tName: 'اسمكم', tMail: 'البريد الإلكتروني', tTel: 'الهاتف', tMsg: 'رسالة (اختياري)', send: 'إرسال الطلب', back: 'رجوع →',
         f1t: '📅 جدول واحد للمدرسة', f1: 'التلاميذ والأولياء والأساتذة يرون الحصص؛ تغيير التوقيت = إشعار فوري.', f2t: '💳 مدفوعات بالحزم', f2: 'احتساب نسبي تلقائي، وصولات مرقمة، وتذكيرات قبل الاستحقاق وبعده.', f3t: '🎓 المتابعة البيداغوجية', f3: 'تسجيل الحضور، النقاط، التقييم الشهري، الملفات ورسائل للأولياء.', f4t: '🌍 FR · العربية · EN', f4: 'واجهة كاملة بثلاث لغات وألوان تختارها المدرسة.', trust: 'مدارس تثق بنا', privacy: 'الخصوصية', launch: 'جارٍ فتح فضائكم…',
         needCode: 'أدخلوا رمز مدرستكم.', needUrl: 'عنوان التطبيق غير متاح: أعيدوا المحاولة بعد قليل.', sent: 'شكرًا! سنتصل بكم قريبًا.', needMail: 'أدخلوا اسم المدرسة وبريدًا إلكترونيًا صحيحًا.', installT: 'تثبيت سراج', installS: 'وصول مباشر من الشاشة الرئيسية.', installB: 'تثبيت', installIos: 'في Safari: مشاركة ← «إضافة إلى الشاشة الرئيسية».' },
-      en: { tag: 'Smart, simple management: lessons, assessments and schedules.', open: 'Open my space', code: 'School code', openbtn: 'Open', trialLink: 'Run a school? Request a free trial', adv: 'Advanced', url: 'App address (…/exec)', save: 'Save', trialTitle: 'Request a free trial', tSchool: 'School name', tName: 'Your name', tMail: 'E-mail', tTel: 'Phone', tMsg: 'Message (optional)', send: 'Send request', back: '← Back',
+      en: { tag: 'Smart, simple management for tutoring schools: lessons, classes, students, payments, assessments and shared schedules.', open: 'Open my space', code: 'School code', openbtn: 'Open', trialLink: 'Run a school? Request a free trial', adv: 'Advanced', url: 'App address (…/exec)', save: 'Save', trialTitle: 'Request a free trial', tSchool: 'School name', tName: 'Your name', tMail: 'E-mail', tTel: 'Phone', tMsg: 'Message (optional)', send: 'Send request', back: '← Back',
         f1t: '📅 One calendar for the whole school', f1: 'Students, parents and teachers see the classes; a schedule change = instant notification.', f2t: '💳 Session-based payments', f2: 'Automatic proration, numbered receipts, reminders before and after the due date.', f3t: '🎓 Learning follow-up', f3: 'Attendance, grades, monthly evaluations, files and messages to parents.', f4t: '🌍 FR · العربية · EN', f4: 'Fully translated interface, colour themes chosen by each school.', trust: 'Trusted by', privacy: 'Privacy', launch: 'Opening your space…',
         needCode: 'Enter your school code.', needUrl: 'App address unavailable: please try again shortly.', sent: 'Thank you! We will contact you shortly.', needMail: 'Enter the school and a valid e-mail.', installT: 'Install Siraj', installS: 'Direct access from your home screen.', installB: 'Install', installIos: 'In Safari: Share → "Add to Home Screen".' }
     };
