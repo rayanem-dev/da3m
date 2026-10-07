@@ -36,6 +36,13 @@ var Tenants = (function () {
     return c;
   }
   function isOwner(user) { return !!user && user.role === 'owner' && !Store.tenantId(); }
+  // Éditeur du logiciel, même connecté dans une école (compte directeur / parent portant son adresse) : voit l'état de la version dans le pied de page.
+  function isPublisher(user) {
+    if (!user) return false; if (isOwner(user)) return true;
+    var e = String(user.email || '').toLowerCase(); if (!e) return false; if (ownerEmails().indexOf(e) >= 0) return true;
+    var code = Store.tenantCode(); var id = Store.tenantId();
+    try { Store.setTenant('', ''); return Users.list().some(function (u) { return u.role === 'owner' && String(u.email || '').toLowerCase() === e; }); } catch (x) { return false; } finally { Store.setTenant(code, id); }
+  }
   function requireOwner(user) { if (!isOwner(user)) throw httpErr_("Réservé à l'éditeur", 'FORBIDDEN'); }
   function ownerEmails() { return String(PropertiesService.getScriptProperties().getProperty('OWNER_EMAILS') || '').toLowerCase().split(/[\s,;]+/).filter(Boolean); }
 
@@ -279,6 +286,6 @@ var Tenants = (function () {
     });
     return out;
   }
-  return { jumelles: jumelles, findProfElsewhere: findProfElsewhere, list: list, find: find, use: use, normCode: normCode, lien: lien, isOwner: isOwner, requireOwner: requireOwner, dashboard: dashboard, clients: clients, create: create, update: update, renew: renew, remove: remove, test: test, activityAll: activityAll,
+  return { jumelles: jumelles, findProfElsewhere: findProfElsewhere, list: list, find: find, use: use, normCode: normCode, lien: lien, isOwner: isOwner, isPublisher: isPublisher, requireOwner: requireOwner, dashboard: dashboard, clients: clients, create: create, update: update, renew: renew, remove: remove, test: test, activityAll: activityAll,
     admins: admins, adminUpdate: adminUpdate, access: access, users: users, contact: contact, setContact: setContact, apropos: apropos, licenceAlerte: licenceAlerte, commentaire: commentaire, envoyerMessage: envoyerMessage, vitrine: vitrine, resolve: resolve, inClient: inClient, ownerEmails: ownerEmails, view: view, checkLicense: checkLicense };
 })();

@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 2026.10.07.10 — état de la version et guide de la passerelle SMS
+- Pied de page : le ✓ (à jour) / ⚠ (à déployer) s'affiche aussi pour l'éditeur connecté dans une école ou en mode gérant ; « ? » si version.json est illisible (basdepage mis à jour, correctif à reporter dans la bibliothèque : `brand/basdepage-comparer.patch`).
+- Guide détaillé d'installation du téléphone passerelle SMS : `kit/guide-passerelle-sms.md`.
+
+## 2026.10.07.9 — impressions propres et exports Excel
+- Impression / PDF réécrits : document dédié (iframe), A5 pour le reçu, A4 pour les listes, texte arabe de droite à gauche, fond blanc ; reçu, relevé d'élève, échéances, historique des paiements, feuille de présence, emploi du temps, comptabilité du mois, fiche de paie du professeur.
+- Exports Excel (.xlsx) réels (en-têtes traduits, RTL en arabe) : élèves, paiements, échéances, présences, comptabilité, dépenses, paie, séances, élèves d'un groupe, notes ; CSV conservé dans Réglages → Outils.
+
 ## 2026.10.07.8 — SMS automatiques par téléphone passerelle
 - Réglages → Notifications → SMS automatiques (désactivés par défaut) : adresse / identifiant / mot de passe de la passerelle (secret jamais renvoyé à l'interface), types de messages choisis par le directeur, plafond par tranche de 6 h, SMS de test.
 - Chaque personne choisit ses canaux (e-mail, SMS) dans son profil ; la cloche reste toujours active.

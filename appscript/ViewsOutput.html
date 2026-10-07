@@ -1,0 +1,159 @@
+<script>
+/* =====================================================================
+   Sorties : documents imprimables / PDF (reçu, relevé élève, listes, feuille de présence, planning, comptabilité, fiche de paie)
+   et exports Excel (.xlsx) ou CSV. Un document d'impression est construit dans une iframe cachée (jamais d'innerHTML avec des données :
+   tout passe par textContent) puis imprimé : « Enregistrer au format PDF » dans la boîte d'impression donne le PDF.
+   ===================================================================== */
+var PRINT_CSS = "*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#111}body{font:11pt/1.5 'Segoe UI',Tahoma,'Noto Sans Arabic','Noto Sans',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+  ".hd{display:flex;align-items:center;gap:12px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}.hd img{max-height:56px;max-width:90px;object-fit:contain}.hd .nm{font-size:16pt;font-weight:700;line-height:1.2}.hd .sb{font-size:9.5pt;color:#444}" +
+  "h1{font-size:15pt;text-align:center;margin:8px 0 4px}.sub{text-align:center;color:#444;font-size:10pt;margin-bottom:10px}h2{font-size:12pt;margin:14px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}p{margin:4px 0}" +
+  "table.kv{width:100%;border-collapse:collapse;margin:0 0 8px}.kv td{padding:5px 2px;border-bottom:1px dotted #888;vertical-align:top}.kv td:first-child{color:#444;width:38%}.kv td:last-child{font-weight:700;text-align:end}" +
+  "table.t{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:10pt}.t th{background:#e9e9e9;text-align:start;border:1px solid #888;padding:4px 6px}.t td{border:1px solid #aaa;padding:4px 6px;vertical-align:top}.t .n{text-align:end;white-space:nowrap}.t .c{text-align:center}.t tfoot td{font-weight:700;background:#f3f3f3}.t.grid td{height:9mm}" +
+  "thead{display:table-header-group}tr{page-break-inside:avoid}.big{border:2px solid #111;border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:15pt;font-weight:700;margin:12px 0}" +
+  ".sign{display:flex;gap:24px;margin-top:26px}.sign div{flex:1;border-top:1px solid #111;padding-top:4px;text-align:center;font-size:9.5pt;min-height:48px}.stamp{position:fixed;top:38%;left:0;right:0;text-align:center;font-size:56pt;font-weight:800;color:rgba(179,38,30,.22);transform:rotate(-18deg)}" +
+  ".ft{margin-top:14px;font-size:8pt;color:#666;text-align:center;border-top:1px solid #ccc;padding-top:4px}.cols{display:flex;gap:16px}.cols>div{flex:1}";
+
+// Construit un nœud dans le document cible, sans HTML : attributs et enfants (texte ou nœuds).
+function pnode(d, tag, attrs, kids) {
+  var e = d.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] != null && attrs[k] !== false) e.setAttribute(k, attrs[k]); });
+  [].concat(kids == null ? [] : kids).forEach(function (c) { if (c == null || c === false) return; e.appendChild(typeof c === 'object' ? c : d.createTextNode(String(c))); });
+  return e;
+}
+// spec : { title, subtitle, paper: 'A4'|'A5', landscape, ecole: {nom, logo, ligne}, stamp, blocks: [ {k:'kv',rows:[[l,v]]} | {k:'table',head:[],rows:[[]],num:[i],center:[i],foot:[[]],grid:true} | {k:'h',text} | {k:'p',text} | {k:'big',label,value} | {k:'sign',labels:[]} | {k:'cols',blocks:[[...],[...]]} ] }
+function printDoc(spec) {
+  var rtl = S.lang === 'ar'; var fr = document.createElement('iframe'); fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('title', 'print'); fr.style.cssText = 'position:fixed;inset-inline-end:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(fr); var d = fr.contentWindow.document; d.open();
+  d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title></title><style></style></head><body></body></html>'); d.close();
+  d.documentElement.setAttribute('lang', S.lang); d.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr'); d.title = spec.title || 'Siraj';
+  d.querySelector('style').textContent = PRINT_CSS + '@page{size:' + (spec.paper || 'A4') + (spec.landscape ? ' landscape' : '') + ';margin:' + (spec.paper === 'A5' ? '10mm' : '12mm') + '}';
+  var eco = spec.ecole || {}; var body = d.body;
+  body.appendChild(pnode(d, 'div', { class: 'hd' }, [eco.logo ? pnode(d, 'img', { src: eco.logo, alt: '' }) : null, pnode(d, 'div', null, [pnode(d, 'div', { class: 'nm' }, eco.nom || (S.boot && S.boot.ecole.nom) || 'Siraj'), eco.ligne ? pnode(d, 'div', { class: 'sb' }, eco.ligne) : null])]));
+  if (spec.stamp) body.appendChild(pnode(d, 'div', { class: 'stamp' }, spec.stamp));
+  body.appendChild(pnode(d, 'h1', null, spec.title)); if (spec.subtitle) body.appendChild(pnode(d, 'div', { class: 'sub' }, spec.subtitle));
+  var build = function (b) {
+    if (b.k === 'kv') return pnode(d, 'table', { class: 'kv' }, pnode(d, 'tbody', null, b.rows.map(function (r) { return pnode(d, 'tr', null, [pnode(d, 'td', null, r[0]), pnode(d, 'td', null, r[1])]); })));
+    if (b.k === 'table') {
+      var cls = function (i) { return (b.num || []).indexOf(i) >= 0 ? 'n' : (b.center || []).indexOf(i) >= 0 ? 'c' : ''; };
+      return pnode(d, 'table', { class: 't' + (b.grid ? ' grid' : '') }, [pnode(d, 'thead', null, pnode(d, 'tr', null, b.head.map(function (x, i) { return pnode(d, 'th', { class: cls(i) }, x); }))),
+        pnode(d, 'tbody', null, b.rows.map(function (r) { return pnode(d, 'tr', null, r.map(function (x, i) { return pnode(d, 'td', { class: cls(i) }, x); })); })), b.foot ? pnode(d, 'tfoot', null, b.foot.map(function (r) { return pnode(d, 'tr', null, r.map(function (x, i) { return pnode(d, 'td', { class: cls(i) }, x); })); })) : null]);
+    }
+    if (b.k === 'h') return pnode(d, 'h2', null, b.text); if (b.k === 'p') return pnode(d, 'p', null, b.text);
+    if (b.k === 'big') return pnode(d, 'div', { class: 'big' }, [pnode(d, 'span', null, b.label), pnode(d, 'span', null, b.value)]);
+    if (b.k === 'sign') return pnode(d, 'div', { class: 'sign' }, b.labels.map(function (x) { return pnode(d, 'div', null, x); }));
+    if (b.k === 'cols') return pnode(d, 'div', { class: 'cols' }, b.blocks.map(function (col) { return pnode(d, 'div', null, col.map(build)); }));
+    return null;
+  };
+  spec.blocks.forEach(function (b) { var n = build(b); if (n) body.appendChild(n); });
+  body.appendChild(pnode(d, 'div', { class: 'ft' }, t('Document édité par Siraj le {d}', { d: fmtDate(todayStr()) })));
+  if (typeof window.__printCapture === 'function') { window.__printCapture(d.documentElement.outerHTML); fr.remove(); return; }
+  var go = function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(t("L'impression n'est pas disponible ici : ouvrez l'application dans le navigateur."), 'bad'); } setTimeout(function () { fr.remove(); }, 120000); };
+  var imgs = [].slice.call(d.images); var left = imgs.filter(function (i) { return !i.complete; }).length; if (!left) setTimeout(go, 150); else { var n = left; imgs.forEach(function (i) { if (!i.complete) { var ok = function () { n -= 1; if (!n) setTimeout(go, 100); }; i.addEventListener('load', ok); i.addEventListener('error', ok); } }); }
+}
+function ecoleDoc() { var e = S.boot.ecole; var p = S.boot.params || {}; return { nom: e.nom, logo: e.logo, ligne: [p.adresse, e.ville, p.tel].filter(Boolean).join(' · ') }; }
+function modeLabel(m) { return t(MODE_LABEL[m] || m); }
+function statutLabel(s) { return STATUT_ECH[s] ? t(STATUT_ECH[s][1]) : (s || ''); }
+
+/* ----- documents ----- */
+function printReceipt(r) {
+  var e = r.ecole;
+  printDoc({ title: t('REÇU DE PAIEMENT') + ' ' + r.numero, paper: 'A5', ecole: { nom: e.nom, logo: e.logo, ligne: [e.adresse, e.ville, e.tel].filter(Boolean).join(' · ') }, stamp: r.annule ? t('ANNULÉ') : '',
+    blocks: [{ k: 'kv', rows: [[t('Date'), fmtDate(r.date)], [t('Élève'), r.eleve]].concat(r.parent ? [[t('Parent'), r.parent]] : []).concat(r.lignes.map(function (l) { return [t('Désignation'), l.libelle + ' — ' + money(l.du)]; })).concat([[t('Mode'), modeLabel(r.mode)]]) },
+      { k: 'big', label: t('Montant reçu'), value: money(r.montant) }, { k: 'kv', rows: [[t('Reste à payer (élève)'), money(r.reste)]] }, { k: 'sign', labels: [t('Cachet et signature')] }] });
+}
+function printStatement(eleveId) {
+  Promise.all([call('eleveDetail', eleveId), call('echeances', { eleve_id: eleveId }), call('paiements', { eleve_id: eleveId })]).then(function (rs) {
+    var d = rs[0]; var ech = rs[1]; var pays = rs[2].filter(function (p) { return p.annule !== '1'; });
+    var du = ech.reduce(function (a, x) { return a + x.du; }, 0); var paye = ech.reduce(function (a, x) { return a + x.paye; }, 0); var reste = ech.reduce(function (a, x) { return a + x.reste; }, 0);
+    printDoc({ title: t("Relevé de l'élève"), subtitle: d.nom_complet, ecole: ecoleDoc(),
+      blocks: [{ k: 'kv', rows: [[t('Élève'), d.nom_complet], [t('Niveau'), d.niveau || ''], [t('Parent'), d.parent ? d.parent.nom : ''], [t('Date'), fmtDate(todayStr())]] },
+        { k: 'h', text: t('Sessions et échéances') }, { k: 'table', head: [t('Groupe'), t('Période'), t('Séances'), t('Dû'), t('Payé'), t('Reste')], num: [3, 4, 5], center: [2],
+          rows: ech.map(function (x) { return [x.groupe, fmtDate(x.debut) + ' → ' + fmtDate(x.fin), x.nb + '/' + x.nb_total, money(x.du), money(x.paye), money(x.reste)]; }), foot: [[t('Total'), '', '', money(du), money(paye), money(reste)]] },
+        { k: 'h', text: t('Historique des paiements') }, { k: 'table', head: [t('Date'), t('Reçu'), t('Mode'), t('Montant')], num: [3], rows: pays.map(function (p) { return [fmtDate(p.date), p.recu, modeLabel(p.mode), money(p.montant)]; }), foot: [[t('Total'), '', '', money(pays.reduce(function (a, p) { return a + p.montant; }, 0))]] },
+        { k: 'sign', labels: [t('Cachet et signature')] }] });
+  });
+}
+function printDues(rows, titre, sub) {
+  var tot = rows.reduce(function (a, x) { return a + x.reste; }, 0);
+  printDoc({ title: titre, subtitle: sub, paper: 'A4', landscape: true, ecole: ecoleDoc(), blocks: [{ k: 'table', head: [t('Élève'), t('Groupe'), t('Début'), t('Séances'), t('Dû'), t('Payé'), t('Reste'), t('Statut')], num: [4, 5, 6], center: [3],
+    rows: rows.map(function (x) { return [x.eleve, x.groupe, fmtDate(x.debut), x.nb + '/' + x.nb_total, money(x.du), money(x.paye), money(x.reste), statutLabel(x.statut)]; }), foot: [[t('Total'), '', '', '', '', '', money(tot), '']] }] });
+}
+function printPayments(rows, titre, sub) {
+  var tot = rows.filter(function (p) { return p.annule !== '1'; }).reduce(function (a, p) { return a + p.montant; }, 0);
+  printDoc({ title: titre, subtitle: sub, ecole: ecoleDoc(), blocks: [{ k: 'table', head: [t('Date'), t('Reçu'), t('Élève'), t('Mode'), t('Montant')], num: [4], rows: rows.map(function (p) { return [fmtDate(p.date), p.recu, p.eleve, modeLabel(p.mode), (p.annule === '1' ? t('ANNULÉ') + ' ' : '') + money(p.montant)]; }), foot: [[t('Total'), '', '', '', money(tot)]] }] });
+}
+function printGroupSheet(groupeId) {
+  var from = todayStr();
+  Promise.all([call('groupeDetail', groupeId), call('calendar', from, addDays(from, 56))]).then(function (rs) {
+    var g = rs[0]; var dates = rs[1].seances.filter(function (s) { return s.groupe_id === groupeId && s.statut !== 'annulee'; }).slice(0, 8);
+    printDoc({ title: t('Feuille de présence'), subtitle: g.groupe.nom, paper: 'A4', landscape: true, ecole: ecoleDoc(),
+      blocks: [{ k: 'table', grid: true, head: ['#', t('Élève')].concat(dates.map(function (s) { return fmtDate(s.date).replace(/ \d{4}$/, '') + ' ' + s.debut; })).concat(dates.length ? [] : ['', '', '', '', '', '']), center: [0],
+        rows: g.eleves.filter(function (e) { return e.statut === 'active'; }).map(function (e, i) { var r = [String(i + 1), e.nom_complet]; (dates.length ? dates : [1, 2, 3, 4, 5, 6]).forEach(function () { r.push(''); }); return r; }) }, { k: 'sign', labels: [t('Signature du professeur')] }] });
+  });
+}
+function printSchedule(from, to, rows, titre) {
+  var by = {}; rows.forEach(function (s) { (by[s.date] = by[s.date] || []).push(s); });
+  var blocks = Object.keys(by).sort().map(function (dt) { return [{ k: 'h', text: fmtDate(dt) }, { k: 'table', head: [t('Heure'), t('Groupe'), t('Salle'), t('Professeur'), t('Statut')], rows: by[dt].map(function (s) { return [s.debut + ' – ' + s.fin, s.groupe, s.salle, s.prof, s.statut === 'annulee' ? t('Annulée') : '']; }) }]; });
+  printDoc({ title: titre || t('Emploi du temps'), subtitle: fmtDate(from) + ' → ' + fmtDate(to), ecole: ecoleDoc(), blocks: [].concat.apply([], blocks).concat(rows.length ? [] : [{ k: 'p', text: t('Aucune séance') }]) });
+}
+function printCompta(c, mois, deps) {
+  var modes = Object.keys(c.par_mode);
+  printDoc({ title: t('Comptabilité'), subtitle: fmtMonth(mois), ecole: ecoleDoc(), blocks: [
+    { k: 'kv', rows: [[t('Encaissé'), money(c.encaisse)], [t('Dépenses'), money(c.depenses)], [t('Paie des profs') + ' (' + t('Dû') + ')', money(c.paie_profs_due)], [t('Paie des profs') + ' (' + t('Payé') + ')', money(c.paie_profs_payee)], [t('Résultat'), money(c.benefice)], [t('À encaisser (exigible)'), money(c.a_encaisser)], [t('En retard'), money(c.en_retard) + ' (' + c.nb_retards + ')']] },
+    { k: 'h', text: t('Par mode de paiement') }, { k: 'table', head: [t('Mode'), t('Montant')], num: [1], rows: modes.map(function (k) { return [modeLabel(k), money(c.par_mode[k])]; }) },
+    { k: 'h', text: t('Par groupe (échéances du mois)') }, { k: 'table', head: [t('Groupe'), t('Dû'), t('Payé')], num: [1, 2], rows: c.par_groupe.map(function (g) { return [g.groupe, money(g.du), money(g.paye)]; }) },
+    { k: 'h', text: t('Paie des professeurs') }, { k: 'table', head: [t('Professeur'), t('Séances'), t('Heures'), t('Dû'), t('Payé'), t('Reste')], num: [1, 2, 3, 4, 5], rows: c.paie_profs.map(function (p) { return [p.nom, p.seances, p.heures, money(p.montant), money(p.paye), money(p.reste)]; }) },
+    { k: 'h', text: t("Dépenses de l'école") }, { k: 'table', head: [t('Date'), t('Catégorie'), t('Libellé'), t('Montant')], num: [3], rows: deps.map(function (x) { return [fmtDate(x.date), x.categorie, x.libelle, money(x.montant)]; }), foot: [[t('Total'), '', '', money(c.depenses)]] }, { k: 'sign', labels: [t('Cachet et signature')] }] });
+}
+function printPayslip(c, nom, mois) {
+  printDoc({ title: t('Fiche de paie du professeur'), subtitle: nom + ' — ' + fmtMonth(mois), paper: 'A5', ecole: ecoleDoc(), blocks: [{ k: 'kv', rows: [[t('Séances'), String(c.seances)], [t('Heures'), String(c.heures)], [t('Élèves'), String(c.eleves)], [t('Mode'), c.mode ? ({ heure: t("À l'heure"), forfait_eleve: t('Par élève'), fixe: t('Fixe'), pourcent: '%' }[c.mode] || c.mode) + ' ' + c.taux : '—'], [t('Payé'), money(c.paye)]] },
+    { k: 'big', label: t('Reste à recevoir'), value: money(c.reste) }, { k: 'kv', rows: [[t('Revenu du mois'), money(c.montant)]] }, { k: 'sign', labels: [t('Signature du professeur'), t('Cachet et signature')] }] });
+}
+
+/* ----- export Excel (.xlsx) sans bibliothèque : archive ZIP « stockée » + XML minimal ----- */
+var CRC_T = null;
+function crc32(b) { if (!CRC_T) { CRC_T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } } var crc = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) crc = CRC_T[(crc ^ b[i]) & 255] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files : [{name, data:Uint8Array}]
+  var enc = new TextEncoder(); var chunks = []; var central = []; var off = 0;
+  var u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }; var u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+  files.forEach(function (f) {
+    var nm = enc.encode(f.name); var crc = crc32(f.data); var sz = f.data.length;
+    var lh = [0x50, 0x4b, 3, 4].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(sz), u32(sz), u16(nm.length), u16(0));
+    chunks.push(new Uint8Array(lh), nm, f.data);
+    central.push({ nm: nm, hdr: [0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(sz), u32(sz), u16(nm.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off)) });
+    off += lh.length + nm.length + sz;
+  });
+  var cs = 0; central.forEach(function (c) { chunks.push(new Uint8Array(c.hdr), c.nm); cs += c.hdr.length + c.nm.length; });
+  chunks.push(new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(files.length), u16(files.length), u32(cs), u32(off), u16(0))));
+  var total = chunks.reduce(function (a, c) { return a + c.length; }, 0); var out = new Uint8Array(total); var p = 0; chunks.forEach(function (c) { out.set(c, p); p += c.length; }); return out;
+}
+function xmlEsc(s) { return String(s).replace(/[^\u0009\u000A\u000D -퟿-�]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function colName(i) { var s = ''; i += 1; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xlsxBytes(rows, opt) {
+  opt = opt || {}; var enc = new TextEncoder(); var ncol = rows.reduce(function (a, r) { return Math.max(a, r.length); }, 1);
+  var widths = []; for (var c = 0; c < ncol; c++) { var w = 8; rows.slice(0, 200).forEach(function (r) { var v = r[c]; if (v != null) w = Math.max(w, Math.min(60, String(v).length + 2)); }); widths.push(w); }
+  var data = rows.map(function (r, ri) { var cells = ''; for (var c2 = 0; c2 < ncol; c2++) { var v = r[c2]; var ref = colName(c2) + (ri + 1); var st = ri === 0 && opt.header !== false ? ' s="1"' : '';
+      if (v == null || v === '') cells += '<c r="' + ref + '"' + st + '/>'; else if (typeof v === 'number' && isFinite(v)) cells += '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>'; else cells += '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>'; }
+    return '<row r="' + (ri + 1) + '">' + cells + '</row>'; }).join('');
+  var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'; var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  var sheet = head + '<worksheet xmlns="' + NS + '"><sheetViews><sheetView workbookViewId="0"' + (opt.rtl ? ' rightToLeft="1"' : '') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+    widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + data + '</sheetData></worksheet>';
+  var styles = head + '<styleSheet xmlns="' + NS + '"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE9E9E9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var sn = xmlEsc(String(opt.sheet || 'Siraj').replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Siraj');
+  var files = [
+    { name: '[Content_Types].xml', data: enc.encode(head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>') },
+    { name: '_rels/.rels', data: enc.encode(head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') },
+    { name: 'xl/workbook.xml', data: enc.encode(head + '<workbook xmlns="' + NS + '" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + sn + '" sheetId="1" r:id="rId1"/></sheets></workbook>') },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>') },
+    { name: 'xl/styles.xml', data: enc.encode(styles) }, { name: 'xl/worksheets/sheet1.xml', data: enc.encode(sheet) }];
+  return zipStore(files);
+}
+function saveBlob(name, blob) { var url = URL.createObjectURL(blob); var a = h('a', { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 20000); }
+// En-têtes traduits (le français sert de clé) ; colonnes « Statut » et « Mode » : codes remplacés par leur libellé.
+function exportRows(rows) {
+  var head = rows[0] || []; var iSt = head.indexOf('Statut'); var iMo = head.indexOf('Mode');
+  return rows.map(function (r, i) { if (i === 0) return r.map(function (x) { return t(x); }); return r.map(function (x, c) { if (c === iSt && STATUT_ECH[x]) return t(STATUT_ECH[x][1]); if (c === iMo && MODE_LABEL[x]) return t(MODE_LABEL[x]); return x; }); });
+}
+function downloadXlsx(name, rows) { saveBlob(name + '.xlsx', new Blob([xlsxBytes(exportRows(rows), { rtl: S.lang === 'ar', sheet: name.replace(/^Siraj-/, '') })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); }
+function exportBtn(kind, opts, label, csv) { return h('button', { class: 'btn ghost sm', onclick: function (ev) { guard(call('exportData', kind, typeof opts === 'function' ? opts() : opts), ev.currentTarget).then(function (r) { if (csv) downloadCsv(r.nom, exportRows(r.rows)); else downloadXlsx(r.nom, r.rows); }); } }, ic('download'), label || 'Excel'); }
+function printBtn(fn, label) { return h('button', { class: 'btn ghost sm', onclick: fn }, ic('print'), label || t('Imprimer / PDF')); }
+</script>

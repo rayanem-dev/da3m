@@ -445,6 +445,37 @@
             "Limits: one phone per school, Android only; if it is off, SMS wait or are lost. A cap per 6-hour period prevents bursts."
           ]
         ]
+      },
+      {
+        "id": "sorties",
+        "img": [],
+        "t": [
+          "Imprimer, PDF et exports Excel",
+          "الطباعة وPDF وتصدير إكسل",
+          "Printing, PDF and Excel exports"
+        ],
+        "steps": [
+          [
+            "Reçu : dans l'historique des paiements, touchez « Reçu » puis « Imprimer / PDF ». Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » pour obtenir un fichier.",
+            "الوصل: في سجل المدفوعات اضغطوا «وصل» ثم «طباعة / PDF». في نافذة الطباعة اختاروا «حفظ بصيغة PDF» للحصول على ملف.",
+            "Receipt: in the payment history tap “Receipt” then “Print / PDF”. In the print window choose “Save as PDF” to get a file."
+          ],
+          [
+            "Autres documents imprimables : relevé d'un élève (fiche élève → Paiements → Relevé), liste des échéances et historique (Paiements), feuille de présence d'un groupe, emploi du temps (Calendrier → Imprimer), comptabilité du mois et fiche de paie d'un professeur (Comptabilité).",
+            "مستندات أخرى للطباعة: كشف التلميذ (ملف التلميذ ← المدفوعات ← كشف)، قائمة الاستحقاقات والسجل (المدفوعات)، ورقة حضور الفوج، جدول التوقيت (التقويم ← طباعة)، محاسبة الشهر وكشف أجر الأستاذ (المحاسبة).",
+            "Other printable documents: a student's statement (student file → Payments → Statement), dues list and history (Payments), a group's attendance sheet, timetable (Calendar → Print), the month's accounting and a teacher's pay slip (Accounting)."
+          ],
+          [
+            "Exports Excel (.xlsx) : boutons « Excel » dans Paiements, Comptabilité, Calendrier, groupes (élèves, notes) et Réglages → Outils (élèves, paiements, échéances, présences, comptabilité, dépenses, paie). Un format CSV est aussi proposé dans Outils.",
+            "تصدير إكسل (xlsx): أزرار «Excel» في المدفوعات والمحاسبة والتقويم والأفواج (التلاميذ والنقاط) والإعدادات ← أدوات (التلاميذ، المدفوعات، الاستحقاقات، الحضور، المحاسبة، المصاريف، الأجور). وتتوفر صيغة CSV أيضاً في الأدوات.",
+            "Excel exports (.xlsx): “Excel” buttons in Payments, Accounting, Calendar, groups (students, marks) and Settings → Tools (students, payments, dues, attendance, accounting, expenses, pay). CSV is also offered in Tools."
+          ],
+          [
+            "Les en-têtes des fichiers sont dans votre langue ; en arabe, la feuille Excel s'ouvre de droite à gauche.",
+            "عناوين الملفات بلغتكم؛ وباللغة العربية تُفتح ورقة إكسل من اليمين إلى اليسار.",
+            "File headings use your language; in Arabic the Excel sheet opens right to left."
+          ]
+        ]
       }
     ],
     "prof": [

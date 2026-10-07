@@ -1,7 +1,7 @@
 /** Exports (CSV côté interface) et passage de fin d'année : niveau supérieur pour tous les élèves actifs. */
 var Archive = (function () {
-  function exportData(user, kind) {
-    var rows; var head;
+  function exportData(user, kind, o) {
+    var rows; var head; o = o || {};
     if (kind === 'eleves') {
       Users.require_(user, 'eleves');
       var niv = Store.readTable('Niveaux').reduce(function (m, n) { m[n.id] = n.nom; return m; }, {}); var par = Users.list().reduce(function (m, u) { m[u.id] = u; return m; }, {});
@@ -11,16 +11,44 @@ var Archive = (function () {
     } else if (kind === 'paiements') {
       Users.require_(user, 'paiements');
       head = ['Reçu', 'Date', 'Élève', 'Montant', 'Mode', 'Annulé', 'Note'];
-      rows = Billing.payments(user, {}).map(function (p) { return [p.recu, p.date, p.eleve, p.montant, p.mode, p.annule === '1' ? 'oui' : '', p.note]; });
+      rows = Billing.payments(user, { mois: Dates.isMonthKey(o.mois) ? o.mois : '' }).map(function (p) { return [p.recu, p.date, p.eleve, p.montant, p.mode, p.annule === '1' ? 'oui' : '', p.note]; });
     } else if (kind === 'echeances') {
       Users.require_(user, 'paiements');
       head = ['Élève', 'Groupe', 'Début', 'Fin', 'Séances', 'Dû', 'Payé', 'Reste', 'Statut'];
-      rows = Billing.echeances(user, {}).map(function (d) { return [d.eleve, d.groupe, d.debut, d.fin, d.nb + '/' + d.nb_total, d.du, d.paye, d.reste, d.statut]; });
+      rows = Billing.echeances(user, { statut: String(o.statut || ''), groupe_id: String(o.groupe_id || ''), mois: Dates.isMonthKey(o.mois) ? o.mois : '' }).map(function (d) { return [d.eleve, d.groupe, d.debut, d.fin, d.nb + '/' + d.nb_total, d.du, d.paye, d.reste, d.statut]; });
     } else if (kind === 'presences') {
       Users.require_(user, 'eleves');
       var el = Students.list().reduce(function (m, e) { m[e.id] = Students.full(e); return m; }, {}); var se = Seances.list().reduce(function (m, s) { m[s.id] = s; return m; }, {}); var g2 = Groups.list().reduce(function (m, g) { m[g.id] = g.nom; return m; }, {});
       head = ['Date', 'Heure', 'Groupe', 'Élève', 'Statut', 'Note'];
       rows = Store.readTable('Presences').filter(function (p) { return se[p.seance_id]; }).map(function (p) { var s = se[p.seance_id]; return [s.date, s.debut, g2[s.groupe_id] || '', el[p.eleve_id] || '', p.statut, p.note]; }).sort(function (a, b) { return a[0] < b[0] ? 1 : -1; });
+    } else if (kind === 'depenses') {
+      Users.require_(user, 'compta'); var m1 = Dates.isMonthKey(o.mois) ? o.mois : Dates.today().slice(0, 7);
+      head = ['Date', 'Catégorie', 'Libellé', 'Montant'];
+      rows = Accounting.depenses(user, m1).map(function (d) { return [d.date, d.categorie, d.libelle, d.montant]; });
+    } else if (kind === 'paie') {
+      Users.require_(user, 'compta'); var m2 = Dates.isMonthKey(o.mois) ? o.mois : Dates.today().slice(0, 7);
+      head = ['Professeur', 'Mode', 'Taux', 'Séances', 'Heures', 'Élèves', 'Dû', 'Payé', 'Reste'];
+      rows = Accounting.overview(user, m2).paie_profs.map(function (p) { return [p.nom, p.mode, p.taux, p.seances, p.heures, p.eleves, p.montant, p.paye, p.reste]; });
+    } else if (kind === 'compta') {
+      Users.require_(user, 'compta'); var m3 = Dates.isMonthKey(o.mois) ? o.mois : Dates.today().slice(0, 7); var c = Accounting.overview(user, m3);
+      head = ['Rubrique', 'Détail', 'Montant (DA)'];
+      rows = [['Mois', m3, ''], ['Encaissé', '', c.encaisse], ['Dépenses', '', c.depenses], ['Paie des professeurs (due)', '', c.paie_profs_due], ['Paie des professeurs (payée)', '', c.paie_profs_payee], ['Résultat', '', c.benefice], ['À encaisser (exigible)', '', c.a_encaisser], ['En retard', c.nb_retards + ' échéance(s)', c.en_retard]];
+      Object.keys(c.par_mode || {}).forEach(function (k) { rows.push(['Encaissé par mode', k, c.par_mode[k]]); });
+      (c.par_groupe || []).forEach(function (g) { rows.push(['Échéances du mois par groupe', g.groupe + ' (payé ' + g.paye + ' / dû ' + g.du + ')', g.paye]); });
+      (c.paie_profs || []).forEach(function (p) { rows.push(['Paie professeur', p.nom, p.montant]); });
+      Accounting.depenses(user, m3).forEach(function (d) { rows.push(['Dépense', d.date + ' — ' + d.categorie + ' — ' + d.libelle, d.montant]); });
+    } else if (kind === 'seances') {
+      var du = Dates.isDate(o.du) ? o.du : Dates.today(); var au = Dates.isDate(o.au) ? o.au : Dates.addDays(du, 6);
+      head = ['Date', 'Début', 'Fin', 'Groupe', 'Salle', 'Professeur', 'Statut'];
+      rows = Seances.calendar(user, du, au).seances.filter(function (s) { return !o.groupe_id || s.groupe_id === o.groupe_id; }).map(function (s) { return [s.date, s.debut, s.fin, s.groupe, s.salle || '', s.prof || '', s.statut]; });
+    } else if (kind === 'groupe') {
+      var gd = Groups.detail(user, String(o.groupe_id || '')); Users.require_(user, 'groupes');
+      head = ['Nom', 'Téléphone', 'Depuis', 'Statut'];
+      rows = gd.eleves.map(function (e) { return [e.nom_complet, e.tel || '', e.debut || '', e.statut]; });
+    } else if (kind === 'notes') {
+      Users.require_(user, 'eleves'); var gid = String(o.groupe_id || ''); var gr = Groups.detail(user, gid); var ctr = Suivi.notesOfGroup(user, gid);
+      head = ['Élève'].concat(ctr.map(function (x) { return x.titre + ' (' + x.date + ', /' + x.sur + ')'; }));
+      rows = gr.eleves.map(function (e) { return [e.nom_complet].concat(ctr.map(function (x) { return x.notes[e.id] === undefined ? '' : x.notes[e.id]; })); });
     } else throw httpErr_('Export inconnu');
     return { nom: 'Siraj-' + kind + '-' + Dates.today(), rows: [head].concat(rows) };
   }

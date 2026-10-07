@@ -86,7 +86,7 @@ function echeanceRow(x, withPay, hideName) {
 ELTABS.paiements = function (box, d) {
   return call('sessionsOf', d.eleve.id).then(function (r) { var staff = can('paiements'); var rows = r.echeances;
     var cred = Object.keys(r.credits).length ? h('div', { class: 'alert info mb' }, ic('refresh'), t('Séances à rattraper') + ' : ' + Object.keys(r.credits).map(function (g) { var gn = (d.inscriptions.filter(function (i) { return i.groupe_id === g; })[0] || {}).groupe_nom; return (gn || '') + ' × ' + r.credits[g]; }).join(', ')) : null;
-    add(box, cred); add(box, h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h2', null, t('Sessions et échéances')), staff ? h('button', { class: 'btn sm', onclick: function () { paySheet({ eleve_id: d.eleve.id, eleve: d.nom_complet, reste: 0, id: '' }); } }, ic('plus'), t('Paiement libre')) : null), rows.length ? h('div', { class: 'list' }, rows.map(function (x) { return echeanceRow(x, staff, true); })) : empty(t('Aucune échéance'), 'wallet')));
+    add(box, cred); add(box, h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h2', null, t('Sessions et échéances')), h('div', { class: 'row gap-s' }, printBtn(function () { printStatement(d.eleve.id); }, t('Relevé')), staff ? h('button', { class: 'btn sm', onclick: function () { paySheet({ eleve_id: d.eleve.id, eleve: d.nom_complet, reste: 0, id: '' }); } }, ic('plus'), t('Paiement libre')) : null)), rows.length ? h('div', { class: 'list' }, rows.map(function (x) { return echeanceRow(x, staff, true); })) : empty(t('Aucune échéance'), 'wallet')));
     return call('paiements', { eleve_id: d.eleve.id }).then(function (pays) { add(box, h('div', { class: 'card' }, h('h2', null, t('Historique des paiements')), pays.length ? paymentList(pays, staff) : empty(t('Aucun paiement'), 'wallet'))); });
   });
 };
@@ -106,7 +106,7 @@ function receiptSheet(id) {
       h('div', { class: 'line' }, h('span', null, t('Date')), h('b', null, fmtDate(r.date))), h('div', { class: 'line' }, h('span', null, t('Élève')), h('b', null, r.eleve)), r.parent ? h('div', { class: 'line' }, h('span', null, t('Parent')), h('b', null, r.parent)) : null,
       r.lignes.map(function (l) { return h('div', { class: 'line' }, h('span', null, l.libelle), h('span', null, money(l.du))); }), h('div', { class: 'line' }, h('span', null, t('Mode')), h('b', null, t(MODE_LABEL[r.mode] || r.mode))),
       h('div', { class: 'line big' }, h('span', null, t('Montant reçu')), h('span', null, money(r.montant))), h('div', { class: 'line' }, h('span', null, t('Reste à payer (élève)')), h('b', null, money(r.reste))), h('div', { class: 'center small', style: 'margin-top:18px' }, t('Cachet et signature')));
-    sheet(t('Reçu'), doc, { wide: true, foot: function (close) { return [h('button', { class: 'btn ghost', onclick: close }, t('Fermer')), h('button', { class: 'btn', onclick: function () { window.print(); } }, ic('print'), t('Imprimer / PDF'))]; } });
+    sheet(t('Reçu'), doc, { wide: true, foot: function (close) { return [h('button', { class: 'btn ghost', onclick: close }, t('Fermer')), h('button', { class: 'btn', onclick: function () { printReceipt(r); } }, ic('print'), t('Imprimer / PDF'))]; } });
   });
 }
 ELTABS.presences = function (box, d) {
@@ -188,6 +188,7 @@ VIEWS.groupe = { title: _('Groupe'), fn: function (box, p) {
     var g = d.groupe; var staff = isStaff(); var prof = S.user.role === 'prof'; var m = S.boot.catalog.matieres.filter(function (x) { return x.id === g.matiere_id; })[0] || {};
     add(box, h('div', { class: 'mb' }, backBtn()));
     add(box, h('div', { class: 'hero mb' }, h('div', { class: 'row sp nw' }, h('div', null, h('h1', null, g.nom, g.type === 'semivip' ? ' ★' : ''), h('p', null, [m.nom, '🗓 ' + slotText(d.creneaux)].filter(Boolean).join(' · '))), staff && can('groupes') ? h('button', { class: 'btn gold sm', onclick: function () { groupeFormSheet(Object.assign({}, g, { creneaux: d.creneaux }), function () { render(); }); } }, ic('edit'), t('Modifier')) : null)));
+    add(box, h('div', { class: 'row gap-s mb' }, printBtn(function () { printGroupSheet(g.id); }, t('Feuille de présence')), staff && can('groupes') ? exportBtn('groupe', { groupe_id: g.id }, t('Élèves') + ' (Excel)') : null, staff && can('eleves') ? exportBtn('notes', { groupe_id: g.id }, t('Notes') + ' (Excel)') : null));
     var tabs = [['eleves', t('Élèves')], ['seances', t('Séances')], ['fichiers', t('Fichiers')], ['notes', t('Contrôles')]];
     var body = h('div'); add(box, h('div', { class: 'tabs' }, tabs.map(function (x) { return h('a', { class: GT.tab === x[0] ? 'on' : '', onclick: function () { GT.tab = x[0]; render(); } }, x[1]); }))); add(box, body);
     if (GT.tab === 'eleves') add(body, h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h2', null, t('Élèves') + ' (' + d.eleves.length + ')'), staff && can('eleves') ? h('button', { class: 'btn sm', onclick: function () { eleveFormSheet(null); } }, ic('plus'), t('Nouvel élève')) : null),

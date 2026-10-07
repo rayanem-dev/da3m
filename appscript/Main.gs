@@ -50,7 +50,7 @@ function dashboard_(u) {
 function boot_(u) {
   var p = Params.pub(Params.get());
   var cat = u.role === 'owner' ? { niveaux: [], matieres: [], salles: [] } : Catalog.all();
-  return { user: Users.pub(u), owner: Tenants.isOwner(u), code: Store.tenantCode(), ecole: { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }, params: u.role === 'owner' ? {} : (Users.isStaff(u) ? p : { relance_jours: p.relance_jours, absence_regle: p.absence_regle, vacances_liste: p.vacances_liste, mode_libre: p.mode_libre, sms_actif: p.sms_actif, sms_types: p.sms_types }),
+  return { user: Users.pub(u), owner: Tenants.isOwner(u), editeur: Tenants.isPublisher(u), code: Store.tenantCode(), ecole: { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }, params: u.role === 'owner' ? {} : (Users.isStaff(u) ? p : { relance_jours: p.relance_jours, absence_regle: p.absence_regle, vacances_liste: p.vacances_liste, mode_libre: p.mode_libre, sms_actif: p.sms_actif, sms_types: p.sms_types }),
     catalog: cat, version: CFG.VERSION, copyright: CFG.COPYRIGHT, shell: CFG.APP_SHELL_URL, non_lues: u.role === 'owner' ? 0 : Notify.unread(u), messages_non_lus: u.role === 'owner' ? 0 : Messages.unread(u), licence: Tenants.licenceAlerte(), droits_liste: CFG.DROITS };
 }
 
@@ -173,7 +173,7 @@ var HANDLERS = {
   files: { roles: ALL, fn: function (u, a) { return Files.list(u, a[0]); } },
   fileDownload: { roles: ALL, fn: function (u, a) { return Files.download(u, a[0]); } },
   fileRemove: { roles: ['prof', 'admin', 'secretaire'], write: true, fn: function (u, a) { return Files.remove(u, a[0]); } },
-  exportData: { roles: STAFF, fn: function (u, a) { return Archive.exportData(u, a[0]); } },
+  exportData: { roles: STAFF, fn: function (u, a) { return Archive.exportData(u, a[0], a[1]); } },
   promoteLevels: { roles: ['admin'], write: true, fn: function (u) { return Archive.promote(u); } },
   // ----- maintenance manuelle (direction) -----
   rappelsRun: { roles: ['admin'], write: true, fn: function () { return Notify.tick(); } },

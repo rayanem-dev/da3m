@@ -1,0 +1,8 @@
+66c66
+<     titres: { aJour: '✓ Tout est à jour', retardServeur: '⚠ Le serveur est en retard : à déployer', retardSite: '⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)', actualiser: 'Relire les données depuis le serveur', langue: 'Langue', theme: 'Mode clair / sombre', sombre: 'Mode sombre' }
+---
+>     titres: { aJour: '✓ Tout est à jour', retardServeur: '⚠ Le serveur est en retard : à déployer', retardSite: '⚠ Le site est en retard : à publier (patienter 1 à 2 minutes)', inconnu: '? Version du site illisible (fichier version.json absent ou hors ligne)', actualiser: 'Relire les données depuis le serveur', langue: 'Langue', theme: 'Mode clair / sombre', sombre: 'Mode sombre' }
+120c120
+<     }).catch(function () { /* hors ligne ou fichier absent : aucun symbole */ });
+---
+>     }).catch(function () { lien.textContent += ' ?'; lien.title = tr(opt.titres.inconnu); lien.className = 'bdp-etat'; /* hors ligne ou fichier absent : « ? » plutôt que rien */ });
