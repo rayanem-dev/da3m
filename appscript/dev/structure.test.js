@@ -66,3 +66,10 @@ test('identité Siraj : logos, icônes et fonds présents ; plus de trace de l�
   assert.doesNotMatch(ui, /da3m(?!-site)/i);
   assert.match(fs.readFileSync(path.join(DIR, '..', 'manifest.json'), 'utf8'), /"name": "Siraj/);
 });
+
+test('aucun « <? » littéral dans les fichiers HTML (Apps Script les prend pour des scriptlets), hors inclusions de Index.html', () => {
+  for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html'))) {
+    const s = fs.readFileSync(path.join(DIR, f), 'utf8').replace(/<\?!= include\('\w+'\); \?>/g, '');
+    assert.ok(!s.includes('<?'), f + ' contient « <? »'); assert.ok(!s.includes('?>'), f + ' contient « ?> »');
+  }
+});

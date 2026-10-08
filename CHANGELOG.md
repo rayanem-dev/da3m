@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.10.08.1 — écran noir à l'ouverture
+- Plus aucune séquence « <? » dans les fichiers HTML (le générateur .xlsx en contenait une, que le moteur d'Apps Script peut prendre pour un scriptlet) ; un test le vérifie.
+- Le message de secours s'affiche après 8 secondes au lieu de 12.
+
 ## 2026.10.07.17 — filet de sécurité contre l'écran noir
 - Si l'application ne s'affiche pas (erreur de script ou chargement bloqué), un message lisible avec le détail de l'erreur et un bouton « Recharger » remplace l'écran noir après 12 secondes.
 

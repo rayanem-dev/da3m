@@ -24,7 +24,7 @@
       var pre = document.createElement('pre'); pre.style.cssText = 'text-align:start;white-space:pre-wrap;background:#f5f1e6;border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto'; pre.textContent = (errs.length ? errs.join('\n') : 'Aucune erreur détectée (chargement trop long ?)') + '\n' + navigator.userAgent; box.appendChild(pre);
       var b = document.createElement('button'); b.textContent = 'Recharger / إعادة التحميل'; b.style.cssText = 'padding:10px 22px;border:0;border-radius:20px;background:#E8B84A;color:#0E1B40;font:700 15px system-ui;cursor:pointer'; b.onclick = function () { location.reload(); }; box.appendChild(b); root.appendChild(box);
     }
-    setTimeout(show, 12000);
+    setTimeout(show, 8000);
   })();
   </script>
   <div id="toast" role="status" aria-live="polite"></div>
