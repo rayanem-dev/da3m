@@ -351,3 +351,17 @@ test('consentement parental : date enregistrée sur la fiche élève et exporté
   fail(app.call(s.admin, 'eleveSave', { id: s.eleves.Yacine.id, nom: 'Rahmani', consentement: '18/09/2026' }), /AAAA-MM-JJ/);
   const ex = ok(app.call(s.admin, 'exportData', 'eleves')); assert.ok(ex.rows[0].includes('Consentement parental')); assert.ok(ex.rows.some((r) => r.includes('2026-09-18')));
 });
+
+test('chercherEmail / remplacerEmail : retrouver et remplacer une adresse partout', () => {
+  const { app } = fresh();
+  const r = app.run("chercherEmail('directeur@amal.dz')");
+  assert.ok(r.length >= 1 && Array.prototype.some.call(r, (x) => /École AMAL/.test(x)), 'le directeur de l\u2019école est retrouvé');
+  const inconnu = app.run("chercherEmail('personne@nulle-part.dz')");
+  assert.strictEqual(inconnu.length, 0);
+  assert.throws(() => app.run("remplacerEmail('directeur@amal.dz', 'pas-un-mail')"), /invalide/);
+  const r2 = app.run("remplacerEmail('directeur@amal.dz', 'nouveau@amal.dz')");
+  assert.ok(r2.length >= 1);
+  assert.strictEqual(app.run("chercherEmail('directeur@amal.dz')").length, 0, 'plus aucune trace de l\u2019ancienne adresse');
+  assert.ok(login(app, 'nouveau@amal.dz', 'admin1234'), 'la nouvelle adresse sert d\u2019identifiant');
+  fail(app.call(null, 'login', 'directeur@amal.dz', 'admin1234', 'AMAL'), /incorrect|inconnu|invalide/i);
+});

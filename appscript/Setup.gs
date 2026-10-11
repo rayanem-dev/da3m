@@ -49,6 +49,42 @@ function installDa3m() {
 }
 function activerRappels() { if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'tickAll'; })) ScriptApp.newTrigger('tickAll').timeBased().everyMinutes(15).create(); }
 
+// ----- Retrouver (et remplacer) une adresse e-mail partout où Siraj la garde -----
+// Propriétés du script, compte principal, annuaire des écoles, utilisateurs et réglages de chaque école.
+// Utile quand des e-mails partent encore vers une ancienne adresse : l'adresse est souvent gardée à plusieurs endroits
+// (changer un utilisateur ne change ni les propriétés du script ni les autres écoles).
+// Depuis l'éditeur Apps Script : chercherEmail('ancienne@gmail.com') puis, si besoin, remplacerEmail('ancienne@gmail.com', 'nouvelle@gmail.com').
+function emailPartout_(ancien, nouveau) {
+  var a = String(ancien || '').trim().toLowerCase(); if (!a) throw new Error('Indiquez l\'adresse à chercher.');
+  var n = null; if (nouveau !== undefined) { n = Format.email(nouveau); if (!n) throw new Error('La nouvelle adresse est invalide.'); }
+  var trouve = []; var p = PropertiesService.getScriptProperties();
+  var motif = new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+  ['OWNER_EMAIL', 'OWNER_EMAILS', 'EDITEUR_EMAIL'].forEach(function (k) {
+    var v = p.getProperty(k);
+    if (v && v.toLowerCase().indexOf(a) >= 0) { trouve.push('Propriété du script ' + k + ' = ' + v); if (n) p.setProperty(k, v.replace(motif, n)); }
+  });
+  function users(lieu) {
+    var all = Users.list(), ch = false;
+    all.forEach(function (u) { if (String(u.email || '').toLowerCase() === a) { trouve.push(lieu + ' : utilisateur « ' + u.nom + ' » (' + u.role + (u.actif === '1' ? '' : ', inactif') + ')'); if (n) { u.email = n; ch = true; } } });
+    if (ch) Store.writeTable('Users', all);
+    var prm = Params.get(), patch = {}, cp = false;
+    Object.keys(prm).forEach(function (k) { if (typeof prm[k] === 'string' && prm[k].toLowerCase() === a) { trouve.push(lieu + ' : réglage « ' + k + ' »'); if (n) { patch[k] = n; cp = true; } } });
+    if (cp) Params.set(patch);
+  }
+  Store.setTenant('', ''); users('Classeur principal');
+  var rows = Tenants.list(), chc = false;
+  rows.forEach(function (c) { Object.keys(c).forEach(function (k) { if (typeof c[k] === 'string' && c[k].toLowerCase() === a) { trouve.push('Annuaire des écoles : ' + c.code + ' → ' + k); if (n) { c[k] = n; chc = true; } } }); });
+  if (chc) Tenants.save(rows);
+  rows.forEach(function (c) {
+    try { Tenants.use(c.code); users('École ' + c.code); } catch (e) { trouve.push('École ' + c.code + ' non lue (' + e.message + ') : à vérifier à la main'); }
+  });
+  Store.setTenant('', '');
+  Logger.log(trouve.length ? (n ? 'Remplacé par ' + n + ' :\n' : 'Trouvé :\n') + trouve.join('\n') : 'Adresse introuvable (rien à changer).');
+  return trouve;
+}
+function chercherEmail(adresse) { return emailPartout_(adresse); }
+function remplacerEmail(ancien, nouveau) { return emailPartout_(ancien, nouveau); }
+
 // Test d'envoi d'e-mail : à lancer depuis l'éditeur Apps Script (journal d'exécution). Envoie un message à OWNER_EMAIL et affiche le quota restant.
 function testerEmail() {
   var to = PropertiesService.getScriptProperties().getProperty('OWNER_EMAIL') || Session.getEffectiveUser().getEmail();
