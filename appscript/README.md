@@ -23,6 +23,17 @@
 
 **Mises à jour** : `git pull` puis `.\deploy.ps1` (Windows) ou `./deploy.sh` (l'adresse `/exec` ne change pas ; les données ne sont pas touchées). Les colonnes ajoutées par une nouvelle version sont créées au besoin (`Setup.repairStructure`).
 
+## Déploiement automatique (GitHub → Apps Script)
+
+À chaque mise à jour de `appscript/` sur la branche principale, le workflow `.github/workflows/deploy.yml` lance les tests, envoie le code dans Apps Script (`clasp push`) et publie une nouvelle version du déploiement existant : **l'adresse `/exec` ne change pas** et `deploy.ps1` n'est plus nécessaire. Si un test échoue, rien n'est envoyé.
+
+Configuration, une seule fois (Settings → Secrets and variables → Actions → New repository secret) :
+- `CLASPRC_JSON` : contenu de `~/.clasprc.json` (le même que pour Darsy+ si c'est le même compte Google) ;
+- `SIRAJ_SCRIPT_ID` : ID du script (Apps Script → Paramètres du projet) ;
+- `SIRAJ_DEPLOYMENT_ID` : ID du déploiement (fichier `appscript/.deployment-id`, ou Déployer → Gérer les déploiements).
+
+Sans ces trois secrets, le workflow fait les tests et ignore l'envoi, avec un avertissement.
+
 ## Limites Google à connaître
 
 * E-mails : ~100/jour (compte gratuit) — Siraj s'arrête à 90/jour et par école ; les notifications dans l'application ne sont pas limitées.

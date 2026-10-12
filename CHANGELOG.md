@@ -1,5 +1,8 @@
 # Journal des versions
 
+## Déploiement automatique
+- Nouveau workflow GitHub `deploy.yml` : tests puis envoi dans Apps Script et nouvelle version du déploiement existant, à chaque mise à jour de `appscript/` (secrets `CLASPRC_JSON`, `SIRAJ_SCRIPT_ID`, `SIRAJ_DEPLOYMENT_ID`, voir `appscript/README.md`). `deploy.ps1` reste disponible.
+
 ## 2026.10.11.1 — retrouver une adresse e-mail partout
 - Nouvelles fonctions à lancer depuis l'éditeur Apps Script : `chercherEmail('adresse')` (liste tous les endroits où l'adresse est gardée : propriétés du script, compte principal, annuaire des écoles, utilisateurs et réglages de chaque école) et `remplacerEmail('ancienne', 'nouvelle')`. Utile quand des e-mails partent encore vers une ancienne adresse.
 
