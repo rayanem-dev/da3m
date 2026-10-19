@@ -24,7 +24,7 @@ require('fs').mkdirSync(OUT, { recursive: true }); const errors = [];
     await p.locator('.sheet label:has-text("Nom du parent") + input').fill('M. Omar Bensaid');
     await p.locator('.sheet label:has-text("Téléphone du parent") + input').fill('0661234567');
     await p.locator('.sheet .chip').first().click();
-    await p.click('.sheet .foot .btn:not(.ghost)'); await p.waitForSelector('text=Invitation à transmettre', { timeout: 6000 }); await shot(p, 'a-invite');
+    await p.click('.sheet .foot .btn:not(.ghost)'); await p.waitForSelector('text=Élève enregistré', { timeout: 6000 }); await shot(p, 'a-invite');
   });
   await step('eleve-detail', async () => { await p.keyboard.press('Escape'); await p.evaluate(() => document.querySelectorAll('.overlay').forEach((o) => o.remove())); await p.waitForTimeout(400); await shot(p, 'a-eleve'); });
   await step('pay', async () => {
