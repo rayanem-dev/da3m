@@ -1,0 +1,22 @@
+<?php
+// Page de l'application (interface générée depuis la version Apps Script : voir README).
+declare(strict_types=1);
+$f = __DIR__ . '/app.html';
+if (!is_file($f)) { http_response_code(500); echo 'app.html manquant : lancez « node appscript/dev/gen-php.js ».'; exit; }
+header('Content-Type: text/html; charset=utf-8');
+header('X-Frame-Options: SAMEORIGIN');
+header("Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'");
+header('X-Content-Type-Options: nosniff');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') header('Strict-Transport-Security: max-age=31536000');
+header('Referrer-Policy: same-origin');
+// Code école du lien d'invitation (?c=CODE) : transmis à la page, qui le propose à la connexion
+$code = preg_replace('/[^A-Z0-9_-]/', '', strtoupper((string)($_GET['c'] ?? '')));
+$html = str_replace('window.__CODE = "";', 'window.__CODE = ' . json_encode($code) . ';', (string)file_get_contents($f));
+$pwa = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E1B40">'
+     . '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">'
+     . '<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
+     . '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Siraj">';
+$i = strpos($html, '</head>'); if ($i !== false) $html = substr_replace($html, $pwa, $i, 0); // première occurrence seulement
+$i = strrpos($html, '</body>'); if ($i !== false) $html = substr_replace($html, '<script src="pwa-install.js"></script>', $i, 0); // la dernière : le texte du script contient d'autres </body>
+echo $html;

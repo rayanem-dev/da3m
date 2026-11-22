@@ -1,0 +1,112 @@
+# Envoi de la version PHP / MySQL de Siraj sur l'hébergement (jawladev.com/siraj), par FTPS.
+#
+# Lancement : à la main (Actions → « Déployer Siraj (PHP / FTP) » → Run workflow).
+# Envoi automatique à chaque mise à jour de php/ sur main : créer la VARIABLE du dépôt SIRAJ_PHP_AUTO = 1.
+#
+# SECRETS du dépôt (Settings → Secrets and variables → Actions) — jamais dans la conversation :
+#   FTP_HOST          serveur FTP, ex. ftp.jawladev.com (sans ftp://, sans dossier)
+#   FTP_USER          identifiant FTP
+#   FTP_PASSWORD      mot de passe FTP
+#   FTP_PUBLIC_DIR    dossier PUBLIÉ de Siraj vu depuis le FTP, ex. /siraj
+#   FTP_APP_DIR       dossier PRIVÉ (code + données), ex. /siraj/app
+#   SERVER_APP_PATH   le même dossier privé vu par PHP : chemin absolu, ou RELATIF au dossier publié (ex. « app »)
+# VARIABLE facultative : FTP_SECURE = 0 si le serveur refuse le FTP chiffré (déconseillé).
+#
+# L'envoi ne touche JAMAIS config.php ni le contenu de data/ ; rien n'est supprimé sur le serveur.
+# install.php n'est envoyé que sur demande (première installation), puis il faut le supprimer.
+name: Déployer Siraj (PHP / FTP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      avec_install:
+        description: "Première installation : envoyer aussi install.php (à supprimer ensuite)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['php/**']
+
+concurrency:
+  group: deploy-php-siraj
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.SIRAJ_PHP_AUTO == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier les accès et le code
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PUBLIC_DIR: ${{ secrets.FTP_PUBLIC_DIR }}
+          FTP_APP_DIR: ${{ secrets.FTP_APP_DIR }}
+          SERVER_APP_PATH: ${{ secrets.SERVER_APP_PATH }}
+        run: |
+          for v in FTP_HOST FTP_USER FTP_PASSWORD FTP_PUBLIC_DIR FTP_APP_DIR SERVER_APP_PATH; do
+            eval "x=\${$v}"; [ -n "$x" ] || { echo "::error::Secret manquant : $v (voir l'en-tête de .github/workflows/deploy-php.yml)"; exit 1; }
+          done
+          case "$FTP_PUBLIC_DIR$FTP_APP_DIR$SERVER_APP_PATH" in *[!A-Za-z0-9/._~-]*) echo "::error::Les dossiers ne doivent contenir que lettres, chiffres, / . _ ~ -"; exit 1;; esac
+          for f in $(find php -name '*.php'); do php -l "$f" > /dev/null || { echo "::error::Erreur de syntaxe PHP : $f"; exit 1; }; done
+          # l'interface générée doit correspondre au code Apps Script
+          node appscript/dev/gen-php.js > /dev/null
+          git diff --quiet -- php/public/app.html php/src/Generated.php || { echo "::error::php/public/app.html ou Generated.php n'est pas à jour : lancez « node appscript/dev/gen-php.js » et commitez."; exit 1; }
+          echo "Code PHP vérifié."
+
+      - name: Préparer les fichiers
+        env:
+          SERVER_APP_PATH: ${{ secrets.SERVER_APP_PATH }}
+          AVEC_INSTALL: ${{ inputs.avec_install }}
+        run: |
+          mkdir -p out/app/data out/public
+          cp -r php/src out/app/src
+          cp php/cron.php php/config.sample.php out/app/
+          cp php/data/.htaccess out/app/data/.htaccess
+          cp php/public/.htaccess php/public/_boot.php php/public/api.php php/public/app.html php/public/index.php out/public/
+          # PWA : manifeste, service worker, bande « Installer », icônes
+          cp php/public/manifest.webmanifest php/public/sw.js php/public/pwa-install.js php/public/*.png out/public/
+          # ressources que l'interface lit à côté d'elle (fonds, conditions, version, aide illustrée)
+          cp bg-left.webp bg-right.webp conditions.html confidentialite.html version.json out/public/
+          cp -r aide out/public/aide
+          [ "$AVEC_INSTALL" = "true" ] && cp php/public/install.php out/public/ || true
+          printf '%s' "${SERVER_APP_PATH%/}" > out/public/base.txt
+          printf 'Require all denied\n' > out/app/.htaccess
+          find out -type f | sort | head -80
+
+      - name: Envoyer par FTP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PUBLIC_DIR: ${{ secrets.FTP_PUBLIC_DIR }}
+          FTP_APP_DIR: ${{ secrets.FTP_APP_DIR }}
+          FTP_SECURE: ${{ vars.FTP_SECURE }}
+        run: |
+          sudo apt-get install -y -q lftp > /dev/null
+          HOTE=$(printf '%s' "$FTP_HOST" | tr -d ' \t\r\n' | sed -E 's#^[a-zA-Z]+://##; s#/.*$##')
+          NOM=${HOTE%%:*}
+          getent hosts "$NOM" > /dev/null || { echo "::error::Le secret FTP_HOST ne correspond à aucun serveur connu : mettez seulement le nom du serveur (ex. ftp.jawladev.com), sans ftp://, sans dossier."; exit 1; }
+          FTP_HOST="$HOTE"
+          if [ "$FTP_SECURE" = "0" ]; then SSL="set ftp:ssl-allow no"; echo "::warning::FTP non chiffré (FTP_SECURE=0)."; else SSL="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"; fi
+          LFTP_PASSWORD="$FTP_PASSWORD" lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "
+            set cmd:fail-exit yes; set net:max-retries 3; set net:timeout 30; $SSL;
+            mkdir -p -f $FTP_APP_DIR; mkdir -p -f $FTP_PUBLIC_DIR;
+            mirror --reverse --verbose --no-perms --exclude-glob config.php out/app $FTP_APP_DIR;
+            mirror --reverse --verbose --no-perms out/public $FTP_PUBLIC_DIR;
+            bye"
+          echo "Envoi terminé."
+
+      - name: Suite
+        env:
+          AVEC_INSTALL: ${{ inputs.avec_install }}
+        run: |
+          echo "### Siraj (PHP) envoyé" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Première fois : créez \`config.php\` dans le dossier privé (modèle : \`config.sample.php\`, \`table_prefix\` = siraj_), ouvrez \`install.php\`, puis supprimez-le." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Tâche cron du serveur : \`*/15 * * * * php <dossier privé>/cron.php\`." >> "$GITHUB_STEP_SUMMARY"

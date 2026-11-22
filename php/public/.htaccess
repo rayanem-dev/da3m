@@ -1,0 +1,17 @@
+# Siraj (PHP / MySQL) : Apache
+DirectoryIndex index.php
+Options -Indexes
+AddType application/manifest+json .webmanifest
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.json$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(version|exec)\.json$">
+  Require all granted
+</FilesMatch>
+<Files "_boot.php">
+  Require all denied
+</Files>
+Require all granted
