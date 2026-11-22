@@ -334,7 +334,7 @@ body.bdp-avec-prefs { padding-bottom: 46px; } /* évite que les préférences ma
     var TXT_AR = { "Conditions d'utilisation": 'شروط الاستعمال', 'Confidentialité': D.ar.privacy, 'Langue': 'اللغة', 'Mode clair / sombre': 'الوضع الفاتح / الداكن', 'Mode sombre': 'الوضع الداكن' };
     var TXT_EN = { "Conditions d'utilisation": 'Terms of use', 'Confidentialité': D.en.privacy, 'Langue': 'Language', 'Mode clair / sombre': 'Light / dark mode', 'Mode sombre': 'Dark mode' };
     // Pied de page, langue et thème clair / sombre : bibliothèque basdepage (copie de rayanem-dev/lib), clés de stockage d3-lang / d3-theme.
-    BasDePage.monter({ cible: '#foot-slot', cle: 'd3', langue: LANG, nom: 'Propulsé par Siraj', copyright: '© 2026 JawlaDev — Tous droits réservés', copyrightLien: { texte: 'JawlaDev', href: 'https://rayanem-dev.github.io/JawlaDev/' }, liens: [{ label: "Conditions d'utilisation", href: 'conditions.html' }, { label: 'Confidentialité', href: 'confidentialite.html' }],
+    BasDePage.monter({ cible: '#foot-slot', cle: 'd3', langue: LANG, nom: 'Propulsé par Siraj', copyright: '© 2026 JawlaDev — Tous droits réservés', copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: "Conditions d'utilisation", href: 'conditions.html' }, { label: 'Confidentialité', href: 'confidentialite.html' }],
       t: function (x) { return ((LANG === 'ar' ? TXT_AR : LANG === 'en' ? TXT_EN : TXT)[x]) || x; }, surLangue: function (code) { setLang(code); } });
     LANG = BasDePage.langue();
     paint();
