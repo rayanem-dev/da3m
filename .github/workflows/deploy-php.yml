@@ -8,7 +8,7 @@
 #   FTP_USER          identifiant FTP
 #   FTP_PASSWORD      mot de passe FTP
 #   FTP_PUBLIC_DIR    dossier PUBLIÉ de Siraj vu depuis le FTP, ex. /siraj.jawladev.com (racine du sous-domaine, voir l'hébergeur)
-#   FTP_APP_DIR       dossier PRIVÉ (code + données), ex. /siraj.jawladev.com (racine du sous-domaine, voir l'hébergeur).jawladev.com/app (dossier du sous-domaine)
+#   FTP_APP_DIR       dossier PRIVÉ (code + données), ex. /siraj.jawladev.com/app
 #   SERVER_APP_PATH   le même dossier privé vu par PHP : chemin absolu, ou RELATIF au dossier publié (ex. « app »)
 # VARIABLE facultative : FTP_SECURE = 0 si le serveur refuse le FTP chiffré (déconseillé).
 #
