@@ -1,4 +1,4 @@
-# Envoi de la version PHP / MySQL de Siraj sur l'hébergement (jawladev.com/siraj), par FTPS.
+# Envoi de la version PHP / MySQL de Siraj sur l'hébergement (siraj.jawladev.com), par FTPS.
 #
 # Lancement : à la main (Actions → « Déployer Siraj (PHP / FTP) » → Run workflow).
 # Envoi automatique à chaque mise à jour de php/ sur la branche par défaut : créer la VARIABLE du dépôt SIRAJ_PHP_AUTO = 1.
@@ -7,8 +7,8 @@
 #   FTP_HOST          serveur FTP, ex. ftp.jawladev.com (sans ftp://, sans dossier)
 #   FTP_USER          identifiant FTP
 #   FTP_PASSWORD      mot de passe FTP
-#   FTP_PUBLIC_DIR    dossier PUBLIÉ de Siraj vu depuis le FTP, ex. /siraj
-#   FTP_APP_DIR       dossier PRIVÉ (code + données), ex. /siraj/app
+#   FTP_PUBLIC_DIR    dossier PUBLIÉ de Siraj vu depuis le FTP, ex. /siraj.jawladev.com (racine du sous-domaine, voir l'hébergeur)
+#   FTP_APP_DIR       dossier PRIVÉ (code + données), ex. /siraj.jawladev.com (racine du sous-domaine, voir l'hébergeur).jawladev.com/app (dossier du sous-domaine)
 #   SERVER_APP_PATH   le même dossier privé vu par PHP : chemin absolu, ou RELATIF au dossier publié (ex. « app »)
 # VARIABLE facultative : FTP_SECURE = 0 si le serveur refuse le FTP chiffré (déconseillé).
 #

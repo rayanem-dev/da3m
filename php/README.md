@@ -1,4 +1,4 @@
-# Siraj — version PHP / MySQL (jawladev.com/siraj)
+# Siraj — version PHP / MySQL (siraj.jawladev.com)
 
 Miroir de la version Apps Script : mêmes écrans (`public/app.html`, généré), même logique métier (`src/*.php`, un fichier par module `.gs`).
 
