@@ -1,4 +1,4 @@
-/* Sijil (PHP) : service worker + bande « Installer Sijil » (même comportement que la page d'accueil de la version Google).
+/* Siraj (PHP) : service worker + bande « Installer Siraj » (même comportement que la page d'accueil de la version Google).
    Chrome / Edge / Android : bouton Installer ; iPhone / iPad : consigne Safari. La bande ne revient qu'après 7 jours si on la ferme.
    Nécessite HTTPS pour l'installation. Le fichier est chargé par index.php : app.html (généré) n'est pas modifié. */
 (function () {
@@ -42,7 +42,7 @@
   banner.setAttribute('aria-label', "Installer l'application");
   banner.innerHTML =
     '<img class="install-icon" src="icon-192.png" alt="">' +
-    '<div class="install-text"><strong>Installer Sijil</strong>' +
+    '<div class="install-text"><strong>Installer Siraj</strong>' +
     '<span class="install-sub">Accès direct depuis votre écran d\'accueil, en plein écran.</span>' +
     '<span class="install-ios" hidden>Touchez <b>Partager</b> <span aria-hidden="true">⬆️</span> puis <b>« Sur l\'écran d\'accueil »</b>.</span></div>' +
     '<button id="install-btn" type="button">Installer</button>' +
