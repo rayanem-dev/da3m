@@ -1,7 +1,7 @@
 # Envoi de la version PHP / MySQL de Siraj sur l'hébergement (jawladev.com/siraj), par FTPS.
 #
 # Lancement : à la main (Actions → « Déployer Siraj (PHP / FTP) » → Run workflow).
-# Envoi automatique à chaque mise à jour de php/ sur main : créer la VARIABLE du dépôt SIRAJ_PHP_AUTO = 1.
+# Envoi automatique à chaque mise à jour de php/ sur la branche par défaut : créer la VARIABLE du dépôt SIRAJ_PHP_AUTO = 1.
 #
 # SECRETS du dépôt (Settings → Secrets and variables → Actions) — jamais dans la conversation :
 #   FTP_HOST          serveur FTP, ex. ftp.jawladev.com (sans ftp://, sans dossier)
@@ -24,7 +24,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [claude/nice-edison-6j9blo, main]
     paths: ['php/**']
 
 concurrency:
