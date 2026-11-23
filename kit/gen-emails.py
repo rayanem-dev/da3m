@@ -1,6 +1,6 @@
 """Kit commercial : e-mails vendeur en HTML (prêts à envoyer) -> kit/emails/*.html + index.html.
 Mode d'emploi : ouvrir le fichier dans Chrome, Ctrl+A, Ctrl+C, puis coller dans un nouveau message Gmail / Outlook ; l'objet se copie depuis index.html.
-Images hébergées sur le site public (dossier mail/ + icon-192.png, publiés par publier-site.ps1).
+Images hébergées sur le site public (dossier mail/ + icon-192.png, publiés par deploy-php.yml).
 Usage : python3 -I kit/gen-emails.py"""
 import html, os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
