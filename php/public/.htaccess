@@ -20,7 +20,7 @@ Options -Indexes
     Header set Access-Control-Allow-Origin "https://jawladev.com"
   </FilesMatch>
 </IfModule>
-AddType application/manifest+json .webmanifest
+AddType application/manifest+json .webmanifest .json
 <FilesMatch "\.(sql|md)$">
   Require all denied
 </FilesMatch>

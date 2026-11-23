@@ -14,7 +14,7 @@ header('Referrer-Policy: same-origin');
 $code = preg_replace('/[^A-Z0-9_-]/', '', strtoupper((string)($_GET['c'] ?? '')));
 $demo = (string)($_GET['demo'] ?? ''); $demo = $demo === '' ? '' : (in_array($demo, ['directeur', 'secretaire', 'prof', 'parent'], true) ? $demo : 'directeur'); // ?demo=… : ouvre directement la démonstration
 $html = str_replace('window.__CODE = "";', 'window.__CODE = ' . json_encode($code) . ';' . ($demo !== '' ? ' window.__DEMO = ' . json_encode($demo) . ';' : ''), (string)file_get_contents($f));
-$pwa = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E1B40">'
+$pwa = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E1B40">'
      . '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">'
      . '<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
      . '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Siraj">';
