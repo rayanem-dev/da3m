@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siraj — Essai gratuit</title>
+<meta name="description" content="Siraj : la gestion des écoles de soutien. Essayez la démonstration en un clic ou demandez un essai gratuit.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F5F1E6;--card:#fff;--ink:#1b2233;--muted:#5b6478;--navy:#0E1B40;--gold:#E8B84A;--gold-d:#C9962B;--line:#d9d3c0;--ok:#1f7a4d;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1330;--card:#14204a;--ink:#eef1f8;--muted:#a9b3cc;--line:#2b3a6b}}
+:root[data-theme=dark]{--bg:#0b1330;--card:#14204a;--ink:#eef1f8;--muted:#a9b3cc;--line:#2b3a6b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,'Noto Sans Arabic','Segoe UI',Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#0E1B40,#1F3470);color:#fff;padding:18px 0 40px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar img{height:34px}
+.lang{display:flex;gap:6px}.lang button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:16px;padding:3px 12px;font:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2;margin:28px 0 10px}
+header p{margin:0 0 22px;max-width:620px;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:24px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--gold);color:var(--navy)}
+.btn:hover{background:#f0c565}.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-weight:600;padding:8px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:.9rem}.muted{color:var(--muted)}header .muted{color:rgba(255,255,255,.75)}
+main{padding:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card b{display:block;margin-bottom:4px}
+h2{font-size:1.35rem;margin:6px 0 12px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:3px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:1.4em;font-weight:600}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+footer{padding:26px 0 40px;text-align:center}footer a{color:inherit}
+[dir=rtl] .bar,[dir=rtl] .row{direction:rtl}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar"><img src="siraj-word.svg" alt="Siraj سراج"><div class="lang" id="lang"></div></div>
+    <h1 data-t="h1"></h1>
+    <p data-t="sub"></p>
+    <div class="row">
+      <a class="btn" id="demo" href="./?demo=directeur" data-t="demo"></a>
+      <a class="btn ghost" href="#essai" data-t="trial"></a>
+    </div>
+    <p class="small muted" style="margin:14px 0 0" data-t="demoNote"></p>
+  </div>
+</header>
+<main class="wrap">
+  <h2 data-t="whyT"></h2>
+  <div class="grid">
+    <div class="card"><b data-t="p1t"></b><span class="muted" data-t="p1"></span></div>
+    <div class="card"><b data-t="p2t"></b><span class="muted" data-t="p2"></span></div>
+    <div class="card"><b data-t="p3t"></b><span class="muted" data-t="p3"></span></div>
+    <div class="card"><b data-t="p4t"></b><span class="muted" data-t="p4"></span></div>
+  </div>
+  <h2 id="essai" data-t="formT"></h2>
+  <p class="muted" data-t="formP"></p>
+  <form id="f" novalidate>
+    <div><label for="ecole" data-t="fEcole"></label><input id="ecole" autocomplete="organization" maxlength="80" required></div>
+    <div><label for="nom" data-t="fNom"></label><input id="nom" autocomplete="name" maxlength="80"></div>
+    <div><label for="email" data-t="fEmail"></label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>
+    <div><label for="tel" data-t="fTel"></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
+    <div><label for="message" data-t="fMsg"></label><textarea id="message" rows="3" maxlength="1000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <button class="btn" id="send" type="submit" data-t="send"></button>
+  </form>
+</main>
+<footer class="wrap small muted">
+  <div data-t="contact"></div>
+  <div style="margin-top:6px"><a href="conditions.html" data-t="cgu"></a> · <a href="confidentialite.html" data-t="priv"></a></div>
+  <div style="margin-top:6px">© 2026 <a href="https://jawladev.com/" target="_blank" rel="noopener">JawlaDev</a> — <span data-t="rights"></span></div>
+</footer>
+<script>
+(function () {
+  var T = {
+    fr: { h1: 'Siraj : la gestion de votre école de soutien, simplement', sub: 'Séances, appel, paiements par session avec reçus et relances, évaluations, calendrier partagé et messages aux parents : tout au même endroit, en français, en arabe et en anglais.', demo: 'Essayer la démo en un clic', trial: 'Demander un essai gratuit', demoNote: 'Aucune inscription : une école fictive est prête, remise à zéro chaque nuit (identifiant demo, mot de passe demo).',
+      whyT: 'Ce que Siraj change pour vous', p1t: 'Calendrier et appel', p1: 'Emploi du temps par groupe, salles sans conflit, appel en quelques secondes, notifications aux familles.', p2t: 'Paiements sous contrôle', p2: 'Encaissements, reçus, relances automatiques, caisse du jour et situation financière toujours claires.', p3t: 'Suivi pédagogique', p3: 'Évaluations, notes, appréciations et fichiers de cours partagés avec les parents.', p4t: 'Sur tous vos écrans', p4: 'Téléphone, tablette ou ordinateur, clair ou sombre, et installable comme une application.',
+      formT: 'Demander un essai gratuit', formP: 'Sans engagement : nous créons votre école, puis nous vous montrons comment l’utiliser sur vos groupes et vos tarifs (15 minutes).', fEcole: 'Nom de l’école', fNom: 'Votre nom', fEmail: 'Adresse e-mail', fTel: 'Téléphone / WhatsApp', fMsg: 'Message (facultatif)', send: 'Envoyer la demande',
+      ok: 'Merci ! Votre demande est bien reçue, nous vous répondons très vite.', errEcole: 'Indiquez le nom de votre école.', errEmail: 'Adresse e-mail invalide.', errNet: 'Envoi impossible. Vérifiez votre connexion et réessayez.', contact: 'Rayane Redha Madani — 0670779792 — rayanem@gmail.com', cgu: 'Conditions d’utilisation', priv: 'Confidentialité', rights: 'Tous droits réservés' },
+    ar: { h1: 'سراج: تسيير مدرسة الدعم بكل بساطة', sub: 'الحصص، تسجيل الحضور، المدفوعات بالدورات مع الوصولات والتذكيرات، التقييم، التقويم المشترك والرسائل إلى الأولياء: كل شيء في مكان واحد، بالعربية والفرنسية والإنجليزية.', demo: 'جرّب النسخة التجريبية بنقرة واحدة', trial: 'اطلب تجربة مجانية', demoNote: 'دون تسجيل: مدرسة افتراضية جاهزة، تُعاد إلى الصفر كل ليلة (المعرّف demo وكلمة السر demo).',
+      whyT: 'ماذا يغيّر سراج في عملكم', p1t: 'التقويم والحضور', p1: 'جدول لكل فوج، قاعات دون تعارض، تسجيل الحضور في ثوانٍ، وإشعارات للعائلات.', p2t: 'مدفوعات تحت المراقبة', p2: 'تحصيلات ووصولات وتذكيرات تلقائية، وصندوق اليوم والوضعية المالية واضحة دائماً.', p3t: 'المتابعة البيداغوجية', p3: 'تقييمات وعلامات وملاحظات وملفات دروس مشتركة مع الأولياء.', p4t: 'على كل أجهزتكم', p4: 'هاتف أو لوحة أو حاسوب، وضع فاتح أو داكن، ويُثبَّت كتطبيق.',
+      formT: 'اطلب تجربة مجانية', formP: 'دون أي التزام: ننشئ مدرستكم ثم نعرض عليكم طريقة الاستعمال على أفواجكم وتعريفاتكم (15 دقيقة).', fEcole: 'اسم المدرسة', fNom: 'اسمكم', fEmail: 'البريد الإلكتروني', fTel: 'الهاتف / واتساب', fMsg: 'رسالة (اختياري)', send: 'إرسال الطلب',
+      ok: 'شكراً! تم استلام طلبكم وسنردّ عليكم قريباً جداً.', errEcole: 'أدخلوا اسم المدرسة.', errEmail: 'البريد الإلكتروني غير صالح.', errNet: 'تعذّر الإرسال. تحققوا من الاتصال وأعيدوا المحاولة.', contact: 'ريان رضا مداني — 0670779792 — rayanem@gmail.com', cgu: 'شروط الاستخدام', priv: 'الخصوصية', rights: 'جميع الحقوق محفوظة' },
+    en: { h1: 'Siraj: run your tutoring school, simply', sub: 'Classes, attendance, per-session payments with receipts and reminders, assessments, a shared calendar and messages to parents: everything in one place, in French, Arabic and English.', demo: 'Try the demo in one click', trial: 'Request a free trial', demoNote: 'No sign-up: a fictional school is ready, reset every night (login demo, password demo).',
+      whyT: 'What Siraj changes for you', p1t: 'Calendar and attendance', p1: 'A timetable per group, conflict-free rooms, attendance in seconds and notifications to families.', p2t: 'Payments under control', p2: 'Collections, receipts, automatic reminders, the daily cash and your financial position always clear.', p3t: 'Learning follow-up', p3: 'Assessments, marks, comments and course files shared with parents.', p4t: 'On every screen', p4: 'Phone, tablet or computer, light or dark, and installable like an app.',
+      formT: 'Request a free trial', formP: 'No commitment: we set up your school, then show you how to use it with your groups and your fees (15 minutes).', fEcole: 'School name', fNom: 'Your name', fEmail: 'E-mail address', fTel: 'Phone / WhatsApp', fMsg: 'Message (optional)', send: 'Send the request',
+      ok: 'Thank you! Your request has been received, we will get back to you very soon.', errEcole: 'Enter your school name.', errEmail: 'Invalid e-mail address.', errNet: 'Could not send. Check your connection and try again.', contact: 'Rayane Redha Madani — 0670779792 — rayanem@gmail.com', cgu: 'Terms of use', priv: 'Privacy', rights: 'All rights reserved' }
+  };
+  var L = { fr: 'Français', ar: 'العربية', en: 'English' }, cur = 'fr', S = null;
+  try { S = window.localStorage; } catch (e) { S = null; }
+  function get(k) { try { return S && S.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (S) S.setItem(k, v); } catch (e) { /* ignore */ } }
+  var q = /[?&]l=(fr|ar|en)\b/.exec(location.search);
+  cur = (q && q[1]) || get('d3-lang') || ((navigator.language || 'fr').slice(0, 2));
+  if (!T[cur]) cur = 'fr';
+  var th = get('d3-theme'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+  var msg = document.getElementById('msg');
+  function apply() {
+    var d = T[cur]; document.documentElement.lang = cur; document.documentElement.dir = cur === 'ar' ? 'rtl' : 'ltr';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = d[n.getAttribute('data-t')]; });
+    var box = document.getElementById('lang'); while (box.firstChild) box.removeChild(box.firstChild);
+    Object.keys(L).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = L[k]; b.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); b.addEventListener('click', function () { cur = k; set('d3-lang', k); apply(); }); box.appendChild(b); });
+    document.getElementById('demo').setAttribute('href', './?demo=directeur');
+    document.title = 'Siraj — ' + d.trial;
+  }
+  apply();
+  function b64url(o) { var s = unescape(encodeURIComponent(JSON.stringify(o))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault(); var d = T[cur]; msg.className = 'msg'; msg.textContent = '';
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    if (v('ecole').length < 2) { msg.className = 'msg err'; msg.textContent = d.errEcole; return; }
+    if (!/^\S+@\S+\.\S+$/.test(v('email'))) { msg.className = 'msg err'; msg.textContent = d.errEmail; return; }
+    var btn = document.getElementById('send'); btn.disabled = true;
+    var data = { ecole: v('ecole'), nom: v('nom'), email: v('email'), tel: v('tel'), message: v('message'), site: v('site') };
+    fetch('api.php?prospect=' + b64url(data), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) {
+      btn.disabled = false;
+      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = d.ok; document.getElementById('f').reset(); }
+      else { msg.className = 'msg err'; msg.textContent = (r && r.error) || d.errNet; }
+    }).catch(function () { btn.disabled = false; msg.className = 'msg err'; msg.textContent = d.errNet; });
+  });
+})();
+</script>
+</body>
+</html>

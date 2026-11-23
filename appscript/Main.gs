@@ -67,6 +67,8 @@ var HANDLERS = {
     if (t.master) { base.ecole = { nom: 'Siraj', theme: 'nuit', logo: '', langue: 'fr' }; base.master = true; return base; }
     var p = Params.get(); base.ecole = { nom: p.nom, theme: p.theme, logo: p.logo, langue: p.langue, ville: p.ville }; base.code = t.code; return base;
   } },
+  // La démonstration en un clic n'existe que dans la version en ligne (PHP / MySQL, siraj.jawladev.com) ; ici l'action est refusée proprement.
+  demoStart: { pub: true, fn: function () { throw httpErr_('Démonstration disponible sur siraj.jawladev.com'); } },
   login: { pub: true, fn: function (u, a) { return Auth.login(a[0], a[1], a[2], a[3]); } },
   resume: { pub: true, fn: function (u, a) { return Auth.resume(a[0]); } },
   forget: { pub: true, fn: function (u, a) { return Auth.forget(a[0]); } },

@@ -7,6 +7,7 @@ final class Mail {
     public static function shellUrl(): string { return rtrim((string)conf('app_url', ''), '/') . '/'; }
     public static function from(): string { return (string)conf('mail_from', 'noreply@localhost'); }
     public static function send(array $o): bool {
+        if (Demo::actif()) return true; // démonstration : aucun message réel
         if (conf('mail_capture')) { self::$sent[] = $o; return true; }
         $from = self::from(); $name = 'Siraj';
         $headers = ['MIME-Version: 1.0', 'From: =?UTF-8?B?' . base64_encode($name) . '?= <' . $from . '>', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64'];

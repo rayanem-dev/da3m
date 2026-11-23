@@ -53,6 +53,7 @@ final class Auth {
 
     public static function login($ident, $password, $code, $remember): array {
         $ident = strtolower(trim((string)($ident ?? ''))); if ($ident === '') throw httpErr('Identifiant ou mot de passe incorrect');
+        if (Tenants::normCode($code) === Demo::CODE) Demo::ensureFresh();
         $tenant = Tenants::use($code);
         $key = 'L_' . ($tenant['code'] ?? '') . '_' . preg_replace('/\s/', '', $ident); $tries = (int)(Cache::get($key) ?? 0);
         if ($tries >= 8) throw httpErr('Trop de tentatives, réessayez dans 15 minutes');

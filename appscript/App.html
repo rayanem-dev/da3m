@@ -194,8 +194,27 @@ function showLogin(msg) {
     h('div', { class: 'chk' }, rem, h('label', { for: 'rem' }, t('Rester connecté'))), err, btn,
     h('p', { class: 'center small mt' }, h('a', { href: '#', onclick: function (e) { e.preventDefault(); forgotSheet(code.value); } }, t('Mot de passe oublié ?')), ' · ', h('a', { href: '#', onclick: function (e) { e.preventDefault(); S.code = ''; store.del('d3-code'); S.info = null; showLogin(); } }, t("Changer d'école"))));
   var logo = h('img', { class: 'logo', src: ecole && ecole.logo ? ecole.logo : LOGO_URL(), alt: '' });
-  mount(root, h('div', { id: 'login' }, h('div', { class: 'box' }, logo, ecole && ecole.nom ? h('div', { class: 'school' }, ecole.nom) : h('img', { src: svgUri(BRAND.word), alt: 'Siraj سراج', style: 'display:block;height:34px;margin:6px auto 10px' }), h('div', { class: 'sub' }, t(ecole && ecole.nom ? 'Espace de gestion' : 'Gestion d\'école de soutien')), form,
+  mount(root, h('div', { id: 'login' }, h('div', { class: 'box' }, logo, ecole && ecole.nom ? h('div', { class: 'school' }, ecole.nom) : h('img', { src: svgUri(BRAND.word), alt: 'Siraj سراج', style: 'display:block;height:34px;margin:6px auto 10px' }), h('div', { class: 'sub' }, t(ecole && ecole.nom ? 'Espace de gestion' : 'Gestion d\'école de soutien')), form, window.__PHP ? demoBox() : null,
     h('div', { style: 'height:6px' }))));
+}
+/* ---------- démonstration en un clic (version en ligne seulement) : école fictive remise à zéro chaque nuit ---------- */
+function demoGo(role, btn) {
+  guard(call('demoStart', role), btn).then(function (r) { S.token = r.token; sstore.set('d3-tk', r.token); store.del('d3-rm'); S.code = 'DEMO'; store.set('d3-code', 'DEMO'); startApp(); });
+}
+function demoBox() {
+  var go = function (role) { return function (e) { demoGo(role, e.currentTarget); }; };
+  return h('div', { class: 'demo-box', style: 'margin-top:16px;padding-top:14px;border-top:1px solid var(--line,rgba(128,128,128,.3));text-align:center' },
+    h('p', { class: 'small muted', style: 'margin:0 0 10px' }, t('Essayez Siraj sans rien créer : une école fictive est prête.')),
+    h('button', { class: 'btn block', type: 'button', onclick: go('directeur') }, ic('eye'), t('Essayer la démo en un clic')),
+    h('div', { class: 'row', style: 'justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap' }, [['secretaire', 'Secrétaire'], ['prof', 'Professeur'], ['parent', 'Parent / Élève']].map(function (x) { return h('button', { class: 'btn ghost sm', type: 'button', onclick: go(x[0]) }, t(x[1])); })),
+    h('p', { class: 'small', style: 'margin:10px 0 0' }, h('a', { href: 'essai.html' }, t('Demander un essai gratuit'))));
+}
+function demoBar() {
+  if (!S.boot || !S.boot.demo) return null;
+  var go = function (role) { return function (e) { var b = e.currentTarget; call('logout').catch(function () { /* ignore */ }).then(function () { sstore.del('d3-tk'); S.token = ''; demoGo(role, b); }); }; };
+  return h('div', { class: 'install', style: 'border-radius:0;justify-content:center;flex-wrap:wrap;gap:6px' }, ic('eye'), h('b', null, t('Démonstration')), ' — ', t('données fictives, remises à zéro chaque nuit'),
+    h('span', { class: 'small' }, t('Voir en tant que :')), [['directeur', 'Directeur'], ['secretaire', 'Secrétaire'], ['prof', 'Professeur'], ['parent', 'Parent / Élève']].map(function (x) { return h('button', { class: 'btn ghost sm', onclick: go(x[0]) }, t(x[1])); }),
+    h('a', { class: 'btn gold sm', href: 'essai.html#essai' }, t('Demander un essai gratuit')));
 }
 var LOGO = '';
 function svgUri(svg) { return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg); }
@@ -228,7 +247,7 @@ function back() { var p = S.stack.pop(); if (p) { S.route = p.route; S.params = 
 function badgeFor(route) { if (route === 'messages') return S.boot.messages_non_lus || 0; if (route === 'home') return 0; return 0; }
 function startApp() {
   call('boot').then(function (b) {
-    S.boot = b; S.user = b.user; var u = b.user; var stored = langStored(); applyTheme(b.ecole.theme); LOGO = b.ecole.logo || '';
+    S.route = 'home'; S.params = {}; S.stack = []; S.boot = b; S.user = b.user; var u = b.user; var stored = langStored(); // l'écran de départ est fixé AVANT setLang : sinon, en changeant de profil (démo), l'ancien écran se redessine avec le nouvel utilisateur applyTheme(b.ecole.theme); LOGO = b.ecole.logo || '';
     setLang(stored || u.langue || b.ecole.langue || 'fr'); document.title = (b.ecole.nom || 'Siraj'); S.route = 'home'; S.params = {}; S.stack = [];
     buildShell(); if (u.cgu_ok || S.support) render(); mountFooter(); if (!u.cgu_ok && !S.support) cguSheet(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
     clearInterval(S.poll); S.poll = setInterval(refreshBadges, 60000);
@@ -242,7 +261,7 @@ function buildShell() {
   var side = h('nav', { id: 'side', class: 'nav', 'aria-label': 'Menu' }, h('div', { class: 'brand' }, h('img', { src: eco.logo || LOGO_URL(), alt: '' }), h('div', null, h('b', null, isOwner ? 'Siraj' : eco.nom), h('small', null, isOwner ? t('Console éditeur') : roleLabel(u.role)))),
     items.map(function (it) { return h('a', { 'data-r': it[0], onclick: function () { S.stack = []; go(it[0], {}, true); } }, ic(it[1]), t(it[2]), it[0] === 'messages' ? h('span', { class: 'dot', 'data-badge': 'messages', hidden: !S.boot.messages_non_lus }, S.boot.messages_non_lus) : null); }));
   var support = S.support ? h('div', { class: 'install', style: 'border-radius:0;justify-content:center' }, ic('eye'), h('b', null, t('Mode gérant')), ' — ', S.support.ecole, h('button', { class: 'btn gold sm', onclick: leaveSupport }, t('Retour à la console'))) : null;
-  var main = h('div', { id: 'main' }, support,
+  var main = h('div', { id: 'main' }, support, demoBar(),
     h('header', { class: 'topbar' }, h('img', { class: 'logo mob', src: eco.logo || LOGO_URL(), alt: '' }), h('div', { class: 'title', id: 'ttl' }, ''),
       isOwner ? null : h('button', { class: 'iconbtn', 'aria-label': t('Notifications'), onclick: notifSheet }, ic('bell'), h('span', { class: 'dot', id: 'bell-dot', hidden: !S.boot.non_lues }, S.boot.non_lues)),
       h('button', { class: 'iconbtn', 'aria-label': t('Aide'), onclick: function () { go('aide'); } }, ic('help')),
@@ -331,7 +350,7 @@ function boot() {
   readLocation(function (c, l) {
     S.code = c || store.get('d3-code') || ''; setLang(l || langStored() || 'fr', true); if (S.code) store.set('d3-code', S.code);
     S.token = sstore.get('d3-tk') || ''; var rm = store.get('d3-rm') || '';
-    var go2 = function () { if (S.token) return startApp(); loadInfo().then(function () { showLogin(); }); };
+    var go2 = function () { if (window.__DEMO) { S.token = ''; sstore.del('d3-tk'); S.code = 'DEMO'; return loadInfo().then(function () { showLogin(); demoGo(window.__DEMO); }); } if (S.token) return startApp(); loadInfo().then(function () { showLogin(); }); };
     if (!S.token && rm) { call('resume', rm).then(function (r) { S.token = r.token; sstore.set('d3-tk', r.token); if (r.remember) store.set('d3-rm', r.remember); if (r.code !== undefined) { S.code = r.code || S.code; } }).catch(function () { store.del('d3-rm'); }).then(go2); } else go2();
   });
 }

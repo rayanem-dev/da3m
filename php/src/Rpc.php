@@ -11,7 +11,7 @@ final class Rpc {
         $p = Params::pub(Params::get()); $own = $u['role'] === 'owner';
         $cat = $own ? ['niveaux' => [], 'matieres' => [], 'salles' => []] : Catalog::all();
         $params = $own ? (object)[] : (Users::isStaff($u) ? $p : array_intersect_key($p, array_flip(['relance_jours', 'absence_regle', 'vacances_liste', 'mode_libre', 'sms_actif', 'sms_types'])));
-        return ['user' => Users::pub($u), 'owner' => Tenants::isOwner($u), 'editeur' => Tenants::isPublisher($u), 'code' => Store::tenantCode(),
+        return ['user' => Users::pub($u), 'owner' => Tenants::isOwner($u), 'editeur' => Tenants::isPublisher($u), 'code' => Store::tenantCode(), 'demo' => Demo::actif(),
             'ecole' => ['nom' => $p['nom'], 'theme' => $p['theme'], 'logo' => $p['logo'], 'langue' => $p['langue'], 'ville' => $p['ville']], 'params' => $params, 'catalog' => $cat,
             'version' => CFG()['VERSION'], 'copyright' => CFG()['COPYRIGHT'], 'shell' => CFG()['APP_SHELL_URL'], 'non_lues' => $own ? 0 : Notify::unread($u), 'messages_non_lus' => $own ? 0 : Messages::unread($u),
             'licence' => Tenants::licenceAlerte(), 'droits_liste' => CFG()['DROITS']];
@@ -74,6 +74,7 @@ final class Rpc {
                 if (!empty($t['master'])) { $base['ecole'] = ['nom' => 'Siraj', 'theme' => 'nuit', 'logo' => '', 'langue' => 'fr']; $base['master'] = true; return $base; }
                 $p = Params::get(); $base['ecole'] = ['nom' => $p['nom'], 'theme' => $p['theme'], 'logo' => $p['logo'], 'langue' => $p['langue'], 'ville' => $p['ville']]; $base['code'] = $t['code']; return $base;
             }],
+            'demoStart' => ['pub' => true, 'fn' => fn($u, $a) => Demo::start($a[0] ?? null)],
             'login' => ['pub' => true, 'fn' => fn($u, $a) => Auth::login($a[0] ?? null, $a[1] ?? null, $a[2] ?? null, $a[3] ?? null)],
             'resume' => ['pub' => true, 'fn' => fn($u, $a) => Auth::resume($a[0] ?? null)],
             'forget' => ['pub' => true, 'fn' => fn($u, $a) => Auth::forget($a[0] ?? null)],
@@ -204,7 +205,8 @@ final class Rpc {
             $user = !empty($h['pub']) ? null : Auth::userFromToken($token);
             if (!empty($h['roles']) && !in_array($user['role'], $h['roles'], true)) throw httpErr('Accès refusé', 'FORBIDDEN');
             if ($user && $user['role'] !== 'owner' && empty($user['_support']) && $user['cgu_version'] !== CFG()['CGU_VERSION'] && !in_array($name, self::CGU_LIBRES, true)) throw httpErr("Conditions d'utilisation à accepter", 'CGU');
-            $run = fn() => $h['fn']($user, is_array($args) ? $args : [], $token);
+            $args = Demo::filtrer($name, is_array($args) ? $args : []);
+            $run = fn() => $h['fn']($user, $args, $token);
             return ['ok' => true, 'data' => !empty($h['write']) ? Store::withLock($run) : $run()];
         } catch (SirajError $e) {
             return ['ok' => false, 'error' => $e->getMessage(), 'code' => $e->errCode];

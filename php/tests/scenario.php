@@ -58,4 +58,22 @@ Store::setTenant('', ''); Cache::purge();
 data(rpc($ad, 'logout'), 'logout'); $r = rpc($ad, 'dashboard'); ok('session fermée', empty($r['ok']));
 // suppression
 data(rpc($tk, 'ecoleRemove', ['AMAL', 'AMAL']), 'suppression école');
+// démonstration en un clic : profils, actions bloquées, remise à zéro à la nouvelle journée
+foreach (['directeur' => 'admin', 'secretaire' => 'secretaire', 'prof' => 'prof', 'parent' => 'parent'] as $profil => $role) {
+    $d = rpc(null, 'demoStart', [$profil]); ok("démo $profil", !empty($d['ok']) && ($d['data']['user']['role'] ?? '') === $role, $d);
+    $dt = $d['data']['token'] ?? null; $b = data(rpc($dt, 'boot'), "boot démo $profil"); ok("démo $profil : drapeau demo", ($b['demo'] ?? false) === true);
+    data(rpc($dt, 'dashboard'), "dashboard démo $profil");
+}
+$dd = rpc(null, 'demoStart', ['directeur'])['data']['token'] ?? null;
+foreach (['passwordOwn', 'fileUpload', 'commentaire', 'smsTest'] as $bloquee) { $r = rpc($dd, $bloquee, ['x', 'y']); ok("démo : $bloquee refusé", empty($r['ok']) && ($r['error'] ?? '') === 'Action indisponible dans la démonstration', $r); }
+ok('démo : identifiants demo / demo', !empty(rpc(null, 'login', ['demo', 'demo', 'DEMO', false])['ok']));
+ok('démo : mauvais mot de passe', empty(rpc(null, 'login', ['demo', 'autre', 'DEMO', false])['ok']));
+$avant = rpc($dd, 'eleves'); $nb = count($avant['data'] ?? []); ok('démo : élèves présents', $nb >= 5, $nb);
+data(rpc($dd, 'annonceCreate', [['titre' => 'Test visiteur', 'texte' => 'À effacer cette nuit', 'cible' => ['tous' => true]]]), 'annonce dans la démo');
+putenv('SIRAJ_TODAY=2026-10-16'); // nouvelle journée : l'école de démonstration repart de zéro
+$apres = rpc(null, 'demoStart', ['directeur']); $tk2 = $apres['data']['token'] ?? null;
+ok('démo : remise à zéro de nuit', !empty($apres['ok']) && Props::get('DEMO_DATE') === '2026-10-16', $apres);
+$an = rpc($tk2, 'annonces')['data'] ?? []; ok('démo : annonce du visiteur effacée', count(array_filter($an, fn($x) => $x['titre'] === 'Test visiteur')) === 0, $an);
+$st = rpc($tk, 'ownerDashboard')['data'] ?? []; ok('démo : hors statistiques éditeur', empty(array_filter($st['par_ecole'] ?? [], fn($x) => $x['code'] === 'DEMO')), $st['par_ecole'] ?? []);
+data(rpc($tk, 'ecoleRemove', ['DEMO', 'DEMO']), 'suppression démo');
 echo ($ko ? "$ko échec(s) sur $n\n" : "OK : $n vérifications\n"); exit($ko ? 1 : 0);

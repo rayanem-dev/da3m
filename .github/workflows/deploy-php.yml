@@ -72,6 +72,8 @@ jobs:
           cp php/public/.htaccess php/public/_boot.php php/public/api.php php/public/app.html php/public/index.php out/public/
           # PWA : manifeste, service worker, bande « Installer », icônes
           cp php/public/manifest.webmanifest php/public/sw.js php/public/pwa-install.js php/public/*.png out/public/
+          # page publique « essai gratuit » et logos qu'elle affiche
+          cp php/public/essai.html php/public/siraj-mark.svg php/public/siraj-word.svg out/public/
           # ressources que l'interface lit à côté d'elle (fonds, conditions, version, aide illustrée)
           cp bg-left.webp bg-right.webp conditions.html confidentialite.html version.json out/public/
           cp -r aide out/public/aide

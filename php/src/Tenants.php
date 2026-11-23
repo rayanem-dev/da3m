@@ -66,6 +66,7 @@ final class Tenants {
         self::requireOwner($u); $rows = self::list();
         $out = ['ecoles' => count($rows), 'actives' => 0, 'essais' => 0, 'suspendues' => 0, 'expirent_bientot' => [], 'eleves' => 0, 'profs' => 0, 'parents' => 0, 'revenu_mensuel' => 0, 'revenu_unique' => 0, 'par_ecole' => [], 'prospects_nouveaux' => 0];
         foreach ($rows as $c) {
+            if ($c['code'] === Demo::CODE) continue; // démonstration publique : hors statistiques
             if ($c['statut'] === 'actif') $out['actives']++; elseif ($c['statut'] === 'essai') $out['essais']++; else $out['suspendues']++;
             $j = self::jours($c); if ($c['statut'] !== 'suspendu' && $j !== null && $j <= 15) $out['expirent_bientot'][] = ['code' => $c['code'], 'nom' => $c['nom'], 'jours' => $j];
             $prix = (float)$c['prix'];

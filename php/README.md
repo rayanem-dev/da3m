@@ -7,3 +7,11 @@ Miroir de la version Apps Script : mêmes écrans (`public/app.html`, généré)
 - **Installation** : déposer (workflow `deploy-php.yml`), créer `config.php` (modèle `config.sample.php`), ouvrir `install.php` (crée les tables communes et le compte éditeur, code `ADMIN`), le supprimer. Cron : `*/15 * * * * php …/cron.php` (rappels et notifications).
 - **Après chaque évolution de `appscript/`** : `node appscript/dev/gen-php.js`, reporter la logique dans `src/`, puis `SIRAJ_CONFIG=/tmp/siraj_test_config.php php php/tests/scenario.php` (MariaDB local).
 - Différences : déclencheurs Apps Script remplacés par le cron ; lien d'agenda `api.php?ical=…` ; e-mail par `mail()` ou SMTP (`config.php`).
+
+## Démonstration en un clic et page d'essai
+- **Démo** : école fictive `DEMO` (comptes `demo` / `demo`, `demo-secretaire`, `demo-prof`, `demo-parent`, tous avec le mot de passe `demo`), données relatives à la date du jour (`src/Demo.php`). Bouton « Essayer la démo en un clic » sur l'écran de connexion, ou lien direct `https://siraj.jawladev.com/?demo=directeur` (`secretaire`, `prof`, `parent`). Bandeau « Démonstration » avec changement de profil.
+- **Remise à zéro chaque nuit** : au premier accès de la journée (`demoStart`, connexion `DEMO`) et par `cron.php`.
+- **Garde-fous** : aucun e-mail ni SMS ne part de l'école `DEMO` ; pas de dépôt de fichiers, de changement de mot de passe, de message à l'éditeur ni de réglage SMS ; limite de 60 démarrages par heure et par adresse IP ; l'école est exclue des statistiques de la console éditeur.
+- **Page « essai gratuit »** : `essai.html` (FR / AR / EN) : bouton démo + formulaire de demande d'essai (reçue dans la console éditeur, « Demandes d'essai »).
+- **Tests** : `SIRAJ_CONFIG=… php php/tests/scenario.php` (démo comprise) puis, serveur lancé (`php -S localhost:8099 -t php/public`), `node php/tests/demo-e2e.js` (4 profils, tous les écrans, FR / AR / EN, clair / sombre, mobile).
+
