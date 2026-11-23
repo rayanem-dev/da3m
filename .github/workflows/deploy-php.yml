@@ -25,7 +25,7 @@ on:
         default: false
   push:
     branches: [claude/nice-edison-6j9blo, main]
-    paths: ['php/**', 'appscript/**', 'aide/**', 'legal/**', 'conditions.html', 'confidentialite.html', 'version.json', 'bg-left.webp', 'bg-right.webp']
+    paths: ['php/**']
 
 concurrency:
   group: deploy-php-siraj
@@ -60,7 +60,7 @@ jobs:
           for f in $(find php -name '*.php'); do php -l "$f" > /dev/null || { echo "::error::Erreur de syntaxe PHP : $f"; exit 1; }; done
           # l'interface générée doit correspondre au code Apps Script
           node appscript/dev/gen-php.js > /dev/null
-          git diff --quiet -- php/public/app.html php/src/Generated.php || echo "::warning::php/public/app.html ou Generated.php n'était pas à jour dans le dépôt : ils sont régénérés ici pour l'envoi (pensez à lancer « node appscript/dev/gen-php.js » et à les commiter)."
+          git diff --quiet -- php/public/app.html php/src/Generated.php || { echo "::error::php/public/app.html ou Generated.php n'est pas à jour : lancez « node appscript/dev/gen-php.js » et commitez."; exit 1; }
           echo "Code PHP vérifié."
 
       - name: Préparer les fichiers
