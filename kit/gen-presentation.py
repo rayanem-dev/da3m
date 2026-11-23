@@ -169,7 +169,7 @@ def build(lang):
     # 13 — contact
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, NAVY)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Siraj dans votre école', 'جرّبوا سراج في مدرستكم'), size=44, bold=True, color=GOLD, font=HEAD)
-    text(s, 0.9, 3.1, 11.5, 0.6, L('Page d\'accueil et demande d\'essai : rayanem-dev.github.io/da3m-site', 'الصفحة الرئيسية وطلب التجربة: rayanem-dev.github.io/da3m-site'), size=22, color=WHITE)
+    text(s, 0.9, 3.1, 11.5, 0.6, L('Page d\'accueil et demande d\'essai : siraj.jawladev.com', 'الصفحة الرئيسية وطلب التجربة: siraj.jawladev.com'), size=22, color=WHITE)
     text(s, 0.9, 4.0, 11.5, 0.6, L('Rayane Redha Madani — Rayane M., éditeur de Siraj', 'رايان رضا مداني — Rayane M.، ناشر سراج'), size=20, color=PALE)
     text(s, 0.9, 4.7, 11.5, 0.6, '0670779792  ·  rayanem@gmail.com', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
     text(s, 0.9, 5.7, 11.5, 0.6, 'سراج — إدارة ذكية وبسيطة لمدارس الدعم', size=22, color=GOLD)

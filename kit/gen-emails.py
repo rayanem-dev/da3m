@@ -4,7 +4,7 @@ Images hébergées sur le site public (dossier mail/ + icon-192.png, publiés pa
 Usage : python3 -I kit/gen-emails.py"""
 import html, os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
-SITE = 'https://rayanem-dev.github.io/da3m-site/'; TEL = '0670779792'; MAIL = 'rayanem@gmail.com'
+SITE = 'https://siraj.jawladev.com/'; TEL = '0670779792'; MAIL = 'rayanem@gmail.com'
 NAVY, DEEP, GOLD, CREAM = '#0E1B40', '#1F3470', '#E8B84A', '#F5F1E6'
 e = html.escape
 

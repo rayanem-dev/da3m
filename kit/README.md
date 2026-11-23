@@ -9,5 +9,5 @@
 | 4 | E-mails HTML prêts à envoyer : `emails/index.html` (+ `mail-prospect.md` en texte) | `python3 -I kit/gen-emails.py` |
 | 5 | Flyer A5 recto fr / verso ar : `Siraj-flyer.pdf` | `node kit/gen-flyer.js` |
 
-Source unique des textes d'aide et du manuel : `aide.json` (triplets `[français, arabe, anglais]`). Les images des e-mails (`mail/`) et de l'aide (`aide/`) sont publiées avec la page d'accueil par `publier-site.ps1`.
+Source unique des textes d'aide et du manuel : `aide.json` (triplets `[français, arabe, anglais]`). Les images des e-mails (`mail/`) et de l'aide (`aide/`) sont publiées avec la page d'accueil par le workflow `deploy-php.yml` (dossier `aide/`).
 | 5b | Dépliant A4 à deux plis (6 volets) : `Siraj-depliant-fr.pdf`, `-ar.pdf` — recto-verso, retournement bord court | `node kit/gen-depliant.js` |

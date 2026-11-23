@@ -1,6 +1,25 @@
 # Siraj (PHP / MySQL) : Apache
 DirectoryIndex index.php
 Options -Indexes
+
+# HTTPS obligatoire
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Jamais de cache sur ce qui annonce la version ou démarre l'application
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.php|api\.php|sw\.js|version\.json|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # La vitrine (jawladev.com) lit la version pour l'afficher
+  <FilesMatch "^version\.json$">
+    Header set Access-Control-Allow-Origin "https://jawladev.com"
+  </FilesMatch>
+</IfModule>
 AddType application/manifest+json .webmanifest
 <FilesMatch "\.(sql|md)$">
   Require all denied

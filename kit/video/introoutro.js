@@ -24,7 +24,7 @@ const OUTRO = BASE + `<div class=ring style="top:640px"></div><div class=ring st
 <div class=c style="top:1250px;font-size:60px;font-weight:800;color:#CADCFC;animation:up .5s 1.1s both">دون التزام · عرض مباشر في 15 دقيقة</div>
 <div class=c style="top:1390px;animation:up .5s 1.7s both"><div style="display:inline-flex;align-items:center;gap:26px;background:linear-gradient(180deg,#34D058,#1DA851);border-radius:90px;padding:30px 70px;font-size:76px;font-weight:900;box-shadow:0 14px 50px rgba(37,211,102,.45);animation:beat 1.1s 2.4s infinite"><span style="font-size:84px">📲</span>راسلونا الآن</div></div>
 <div class=c style="top:1580px;font-size:96px;font-weight:900;direction:ltr;letter-spacing:3px;animation:up .5s 2.1s both">0670 77 97 92</div>
-<div class=c style="top:1720px;font-size:46px;font-weight:800;color:#E8B84A;direction:ltr;animation:up .5s 2.5s both">rayanem-dev.github.io/da3m-site</div>
+<div class=c style="top:1720px;font-size:46px;font-weight:800;color:#E8B84A;direction:ltr;animation:up .5s 2.5s both">siraj.jawladev.com</div>
 <div class=c style="top:1800px;font-size:44px;font-weight:800;color:#CADCFC;animation:up .5s 2.9s both">شاهدوا البرنامج مباشرة · سراج — إدارة ذكية وبسيطة</div>`;
 (async () => { const b = await chromium.launch();
   for (const [name, html, dur] of [['00-intro', INTRO, 3.9], ['99-outro', OUTRO, 7.0]]) {

@@ -4,7 +4,7 @@
 // Usage : node kit/gen-depliant.js   (captures : kit/captures/fr|ar ; Python segno pour le QR)
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const ROOT = path.join(__dirname, '..'); const SITE = 'https://rayanem-dev.github.io/da3m-site/';
+const ROOT = path.join(__dirname, '..'); const SITE = 'https://siraj.jawladev.com/';
 const qr = execFileSync('python3', ['-I', '-c', `import segno,io;b=io.BytesIO();segno.make('${SITE}',error='m').save(b,kind='svg',scale=8,border=1,dark='#0E1B40',light='#ffffff',xmldecl=False,svgns=True);print(b.getvalue().decode())`]).toString();
 const TAG_AR = 'إدارة ذكية وبسيطة لمدارس الدعم : الدروس، الحصص، التلاميذ، المدفوعات، التقييم، والجداول الزمنية المشتركة';
 const T = {
@@ -29,7 +29,7 @@ function doc(l) {
   const rows = (arr) => arr.map((x) => `<li><i>✓</i><span><b>${x[0]}</b><br>${x[1]}</span></li>`).join('');
   const outside = `<section class="pg" dir="${t.dir}">
  <div class="pn flap" style="width:97mm"><h2>${t.flap.h}</h2><ol>${t.flap.steps.map((s, i) => `<li><em>${i + 1}</em><span><b>${s[0]}</b><br>${s[1]}</span></li>`).join('')}</ol><div class="note"><b>${t.flap.note}</b><br>${t.flap.note2}</div></div>
- <div class="pn back" style="width:100mm"><div class="bk"><h2>${t.back.h}</h2><p>${t.back.p}</p><div class="qr">${qr}<div>${t.back.scan}</div><small dir="ltr">rayanem-dev.github.io/da3m-site</small></div>
+ <div class="pn back" style="width:100mm"><div class="bk"><h2>${t.back.h}</h2><p>${t.back.p}</p><div class="qr">${qr}<div>${t.back.scan}</div><small dir="ltr">siraj.jawladev.com</small></div>
   <div class="who"><b>${t.back.who}</b><br><bdi>${t.back.alias}</bdi><div dir="ltr" class="ct">☎ 0670779792<br>✉ rayanem@gmail.com</div></div></div></div>
  <div class="pn front" style="width:100mm"><img class="lg" src="${ic('icon-512.png')}"><div class="nm">SIRAJ <span>سراج</span></div><h1>${t.front.h}</h1><div class="sub">${t.front.sub}</div>${A ? '' : `<div class="tgar" dir="rtl">${TAG_AR}</div>`}<div class="badge">${t.front.badge}</div></div></section>`;
   const inside = `<section class="pg in" dir="${t.dir}">

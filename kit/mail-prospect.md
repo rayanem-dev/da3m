@@ -2,7 +2,7 @@
 
 Coordonnées de signature : **Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.com**
 Pièces jointes conseillées : la présentation (`Siraj-presentation-fr.pptx` ou `-ar.pptx`), le manuel PDF (FR ou AR) et le flyer (`Siraj-flyer.pdf`).
-Lien d'essai gratuit : https://rayanem-dev.github.io/da3m-site/
+Lien d'essai gratuit : https://siraj.jawladev.com/
 
 ---
 
@@ -27,7 +27,7 @@ Je vous présente Siraj, une application qui réunit tout, de l'inscription au r
 
 Rien à installer : Siraj s'ouvre dans le navigateur et s'ajoute à l'écran d'accueil du téléphone comme une vraie application. La mise en service se fait en une journée.
 
-**Je vous propose un essai gratuit, sans engagement**, avec une démonstration de 15 minutes sur vos groupes et vos tarifs. Vous pouvez aussi demander l'essai directement : https://rayanem-dev.github.io/da3m-site/
+**Je vous propose un essai gratuit, sans engagement**, avec une démonstration de 15 minutes sur vos groupes et vos tarifs. Vous pouvez aussi demander l'essai directement : https://siraj.jawladev.com/
 
 Quand êtes-vous disponible cette semaine ?
 
@@ -58,7 +58,7 @@ Siraj donne cette vue chaque jour :
 
 Elle fonctionne sur ordinateur et téléphone, sans serveur ni matériel à acheter.
 
-Puis-je vous la montrer sur un cas concret de votre école ? La démonstration dure 15 minutes, et l'essai est gratuit et sans engagement : https://rayanem-dev.github.io/da3m-site/
+Puis-je vous la montrer sur un cas concret de votre école ? La démonstration dure 15 minutes, et l'essai est gratuit et sans engagement : https://siraj.jawladev.com/
 
 Bien cordialement,
 
@@ -88,7 +88,7 @@ Rayane Redha Madani — Rayane M.
 
 ## 4. Message court (WhatsApp / SMS / LinkedIn)
 
-Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles de soutien : calendrier partagé avec notifications, appel, paiements par session avec reçus et relances, comptabilité, espace parents, en français / arabe / anglais, installable sur téléphone. Essai gratuit sans engagement : https://rayanem-dev.github.io/da3m-site/ — je vous fais une démo de 15 min quand vous voulez ? — Rayane M. · 0670779792
+Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles de soutien : calendrier partagé avec notifications, appel, paiements par session avec reçus et relances, comptabilité, espace parents, en français / arabe / anglais, installable sur téléphone. Essai gratuit sans engagement : https://siraj.jawladev.com/ — je vous fais une démo de 15 min quand vous voulez ? — Rayane M. · 0670779792
 
 ---
 
@@ -113,7 +113,7 @@ Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles
 
 لا حاجة لتثبيت أي شيء: يُفتح «سراج» في المتصفح ويُضاف إلى شاشة الهاتف كتطبيق حقيقي. ويتم التشغيل في يوم واحد.
 
-**أقترح عليكم تجربة مجانية دون أي التزام**، مع عرض مدته 15 دقيقة على أفواجكم وتعريفاتكم. ويمكنكم طلب التجربة مباشرة هنا: https://rayanem-dev.github.io/da3m-site/
+**أقترح عليكم تجربة مجانية دون أي التزام**، مع عرض مدته 15 دقيقة على أفواجكم وتعريفاتكم. ويمكنكم طلب التجربة مباشرة هنا: https://siraj.jawladev.com/
 
 متى تكونون متفرغين هذا الأسبوع؟
 
@@ -144,7 +144,7 @@ Rayane M.
 
 يعمل على الحاسوب والهاتف، دون خادم ولا عتاد للشراء.
 
-هل يمكنني عرضه عليكم على حالة حقيقية من مدرستكم؟ مدة العرض 15 دقيقة، والتجربة مجانية ودون التزام: https://rayanem-dev.github.io/da3m-site/
+هل يمكنني عرضه عليكم على حالة حقيقية من مدرستكم؟ مدة العرض 15 دقيقة، والتجربة مجانية ودون التزام: https://siraj.jawladev.com/
 
 مع خالص التحية،
 
@@ -174,7 +174,7 @@ Rayane M.
 
 ## 8. رسالة قصيرة (واتساب / رسالة نصية)
 
-السلام عليكم [الاسم]، أقترح «سراج»: تطبيق لتسيير مدارس الدعم — تقويم مشترك بإشعارات، تسجيل الحضور، مدفوعات بالدورات مع وصولات وتذكيرات، محاسبة، فضاء للأولياء، بالعربية والفرنسية والإنجليزية، ويُثبَّت على الهاتف. تجربة مجانية دون التزام: https://rayanem-dev.github.io/da3m-site/ — أعرضه عليكم في 15 دقيقة متى شئتم؟ — Rayane M. · 0670779792
+السلام عليكم [الاسم]، أقترح «سراج»: تطبيق لتسيير مدارس الدعم — تقويم مشترك بإشعارات، تسجيل الحضور، مدفوعات بالدورات مع وصولات وتذكيرات، محاسبة، فضاء للأولياء، بالعربية والفرنسية والإنجليزية، ويُثبَّت على الهاتف. تجربة مجانية دون التزام: https://siraj.jawladev.com/ — أعرضه عليكم في 15 دقيقة متى شئتم؟ — Rayane M. · 0670779792
 
 ---
 
@@ -198,7 +198,7 @@ Siraj brings it all together, from enrolment to the payment receipt:
 
 Nothing to install: Siraj opens in the browser and adds to the phone's home screen like a real app. Setup takes one day.
 
-**I'd like to offer a free trial, no commitment**, with a 15-minute demo on your own groups and rates: https://rayanem-dev.github.io/da3m-site/
+**I'd like to offer a free trial, no commitment**, with a 15-minute demo on your own groups and rates: https://siraj.jawladev.com/
 
 When are you available this week?
 

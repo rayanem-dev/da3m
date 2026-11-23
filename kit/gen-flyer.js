@@ -2,7 +2,7 @@
 // Usage : node kit/gen-flyer.js   (captures nécessaires : kit/captures/fr|ar via appscript/dev/kit-shots.js ; Python segno pour le QR)
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const ROOT = path.join(__dirname, '..'); const SITE = 'https://rayanem-dev.github.io/da3m-site/';
+const ROOT = path.join(__dirname, '..'); const SITE = 'https://siraj.jawladev.com/';
 const qr = execFileSync('python3', ['-I', '-c', `import segno,io;b=io.BytesIO();segno.make('${SITE}',error='m').save(b,kind='svg',scale=8,border=1,dark='#0E1B40',light='#ffffff',xmldecl=False,svgns=True);print(b.getvalue().decode())`]).toString();
 const T = {
   fr: { dir: 'ltr', tag: 'La gestion de votre école de soutien, simple et claire', h: 'Fini les cahiers, les relances à la main et les parents qui appellent.', pts: [['Calendrier partagé', 'parents et professeurs prévenus automatiquement'], ['Appel en quelques secondes', 'depuis le téléphone'], ['Paiements par session', 'reçus numérotés, relances automatiques'], ['Comptabilité et paie des professeurs', 'calculées pour vous'], ['Espace parent', 'présences, résultats, paiements, messages'], ['Français · العربية · English', 'installable comme une application']],
@@ -18,7 +18,7 @@ function page(l) {
 <div class="mid"><div class="txt"><h1>${t.h}</h1><ul>${t.pts.map((p) => `<li><i>✓</i><span><b>${p[0]}</b><br>${p[1]}</span></li>`).join('')}</ul></div>
 <div class="ph"><img src="${img(l, t.img)}"></div></div>
 <footer><div class="cta"><div class="c1">${t.cta}</div><div class="c2">${t.cta2}</div><div class="who">${t.who}</div><div class="ct" dir="ltr">☎ 0670779792 &nbsp;·&nbsp; ✉ rayanem@gmail.com</div></div>
-<div class="qr">${qr}<div>${t.scan}</div><small dir="ltr">rayanem-dev.github.io/da3m-site</small></div></footer></section>`;
+<div class="qr">${qr}<div>${t.scan}</div><small dir="ltr">siraj.jawladev.com</small></div></footer></section>`;
 }
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @page{size:148mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans','Noto Sans Arabic','Segoe UI',Arial,sans-serif;color:#1b2233}

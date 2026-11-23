@@ -27,7 +27,7 @@ const CLOSE = () => document.querySelectorAll('.overlay').forEach((o) => o.remov
   const open = async (vp, code, id, pw, name) => {
     const ctx = await b.newContext(ctxOpts(vp)); const p = await ctx.newPage();
     p.on('pageerror', (e) => errors.push(name + ' PAGEERROR ' + e.message));
-    p.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL|ERR_NAME|ERR_INTERNET|Failed to load resource/.test(m.text())) errors.push(name + ' console ' + m.text()); });
+    p.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL|ERR_NAME|ERR_INTERNET|Failed to load resource|version\.json/.test(m.text())) errors.push(name + ' console ' + m.text()); });
     await p.addInitScript((l) => { try { localStorage.setItem('d3-lang', l); } catch (e) { /* ignore */ } }, LANG);
     await p.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = '#toast{display:none!important}'; document.head.appendChild(st); }); });
     await p.goto('http://localhost:' + PORT + '/?c=' + code); await p.waitForSelector('#login'); return p;
