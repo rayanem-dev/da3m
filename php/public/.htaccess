@@ -2,13 +2,34 @@
 DirectoryIndex index.php
 Options -Indexes
 AddType application/manifest+json .webmanifest
+
+# HTTPS obligatoire
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Politique de sécurité propre à Siraj (comme Sijil) : remplace celle, plus stricte, de l'hébergement
+  # qui bloquait les scripts intégrés de la page et la police Google Fonts (écran blanc).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.jawladev.com; media-src 'self' blob:; connect-src 'self' https://*.jawladev.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  <FilesMatch "^(index\.php|api\.php|sw\.js|version\.json|manifest\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # La vitrine (jawladev.com) lit la version pour l'afficher
+  <FilesMatch "^version\.json$">
+    Header set Access-Control-Allow-Origin "https://jawladev.com"
+  </FilesMatch>
+</IfModule>
 <FilesMatch "\.(sql|md)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.json$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(version|exec)\.json$">
+<FilesMatch "^(version|manifest)\.json$">
   Require all granted
 </FilesMatch>
 <Files "_boot.php">
