@@ -213,7 +213,7 @@ function demoBar() {
   if (!S.boot || !S.boot.demo) return null;
   var go = function (role) { return function (e) { var b = e.currentTarget; call('logout').catch(function () { /* ignore */ }).then(function () { sstore.del('d3-tk'); S.token = ''; demoGo(role, b); }); }; };
   return h('div', { class: 'install', style: 'border-radius:0;justify-content:center;flex-wrap:wrap;gap:6px' }, ic('eye'), h('b', null, t('Démonstration')), ' — ', t('données fictives, remises à zéro chaque nuit'),
-    h('span', { class: 'small' }, t('Voir en tant que :')), [['directeur', 'Directeur'], ['secretaire', 'Secrétaire'], ['prof', 'Professeur'], ['parent', 'Parent / Élève']].map(function (x) { return h('button', { class: 'btn ghost sm', onclick: go(x[0]) }, t(x[1])); }),
+    h('span', { class: 'small' }, t('Voir en tant que :')), [['directeur', 'Directeur'], ['secretaire', 'Secrétaire'], ['prof', 'Professeur'], ['parent', 'Parent / Élève']].map(function (x) { return h('button', { class: 'btn ghost sm', style: 'color:#fff;border-color:rgba(255,255,255,.6)', onclick: go(x[0]) }, t(x[1])); }),
     h('a', { class: 'btn gold sm', href: 'essai.html#essai' }, t('Demander un essai gratuit')));
 }
 var LOGO = '';
