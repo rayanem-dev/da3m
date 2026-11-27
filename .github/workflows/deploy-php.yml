@@ -77,6 +77,7 @@ jobs:
           # ressources que l'interface lit à côté d'elle (fonds, conditions, version, aide illustrée)
           cp bg-left.webp bg-right.webp conditions.html confidentialite.html version.json out/public/
           cp -r aide out/public/aide
+          cp -r mail out/public/mail
           [ "$AVEC_INSTALL" = "true" ] && cp php/public/install.php out/public/ || true
           printf '%s' "${SERVER_APP_PATH%/}" > out/public/base.txt
           printf 'Require all denied\n' > out/app/.htaccess

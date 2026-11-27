@@ -1,6 +1,6 @@
 # E-mails de présentation — Siraj, gestion des écoles de soutien
 
-Coordonnées de signature : **Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.com**
+Coordonnées de signature : **JawlaDev — siraj@jawladev.com — https://jawladev.com/#contact/siraj**
 Pièces jointes conseillées : la présentation (`Siraj-presentation-fr.pptx` ou `-ar.pptx`), le manuel PDF (FR ou AR) et le flyer (`Siraj-flyer.pdf`).
 Lien d'essai gratuit : https://siraj.jawladev.com/
 
@@ -33,9 +33,9 @@ Quand êtes-vous disponible cette semaine ?
 
 Cordialement,
 
-Rayane Redha Madani
+JawlaDev
 Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -62,9 +62,9 @@ Puis-je vous la montrer sur un cas concret de votre école ? La démonstration d
 
 Bien cordialement,
 
-Rayane Redha Madani
+JawlaDev
 Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -81,8 +81,8 @@ Je peux configurer une école d'essai avec vos groupes en 15 minutes, pour que v
 Je reste disponible pour une démonstration à l'heure qui vous convient.
 
 Bien cordialement,
-Rayane Redha Madani — Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+JawlaDev — Rayane M.
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -121,7 +121,7 @@ Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles
 
 رايان رضا مداني
 Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -150,7 +150,7 @@ Rayane M.
 
 رايان رضا مداني
 Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -168,7 +168,7 @@ Rayane M.
 
 مع خالص التحية،
 رايان رضا مداني — Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
 
@@ -204,6 +204,6 @@ When are you available this week?
 
 Best regards,
 
-Rayane Redha Madani
+JawlaDev
 Rayane M.
-📞 0670779792 · ✉ rayanem@gmail.com
+✉ siraj@jawladev.com · jawladev.com/#contact/siraj

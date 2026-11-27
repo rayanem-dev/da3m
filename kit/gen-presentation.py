@@ -1,6 +1,6 @@
-"""Kit commercial : présentation PowerPoint du produit, en français et en arabe (de droite à gauche).
+"""Kit commercial : présentation PowerPoint du produit, en français, en anglais et en arabe (de droite à gauche).
 Captures : kit/captures/<langue>/ (produites par appscript/dev/kit-shots.js).
-Usage : python3 -I kit/gen-presentation.py [fr|ar ...]   ->   kit/Siraj-presentation-fr.pptx, kit/Siraj-presentation-ar.pptx"""
+Usage : python3 -I kit/gen-presentation.py [fr|en|ar ...]   ->   kit/Siraj-presentation-<langue>.pptx"""
 import os, sys
 from PIL import Image
 from pptx import Presentation
@@ -13,12 +13,87 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 NAVY, DEEP, GOLD, CREAM, INK, MUTED, WHITE = (RGBColor.from_string(x) for x in ('0E1B40', '1F3470', 'E8B84A', 'F5F1E6', '1B2233', '6B7385', 'FFFFFF'))
 PALE = RGBColor.from_string('CADCFC'); SOFT = RGBColor.from_string('9FB4FF')
 W, H = 13.333, 7.5
+SITE = 'https://siraj.jawladev.com/'; MAIL = 'siraj@jawladev.com'; CONTACT = 'https://jawladev.com/#contact/siraj'
+
+EN = {
+"La gestion de votre école de soutien, simple et claire": "Running your tutoring school, simple and clear",
+"Cours · élèves · paiements · évaluations · calendrier partagé — en français, arabe et anglais": "Classes · students · payments · reviews · shared calendar — in French, Arabic and English",
+"Présentation de Siraj aux directeurs d'écoles de soutien (environ 12 minutes), démonstration en direct à la fin.": "Presenting Siraj to tutoring-school directors (about 12 minutes), live demo at the end.",
+"Aujourd'hui, la gestion se fait « à la main »": "Today, management is done “by hand”",
+"Des cahiers et des feuilles Excel": "Notebooks and Excel sheets",
+"Présences et inscriptions dispersées, difficiles à retrouver": "Attendance and enrolments scattered and hard to find",
+"Des paiements suivis de mémoire": "Payments tracked from memory",
+"Oublis, impayés découverts trop tard, reçus faits à la main": "Oversights, unpaid fees found too late, hand-written receipts",
+"Des messages WhatsApp partout": "Messages everywhere",
+"Changements d'horaire noyés dans les groupes, parents mal informés": "Schedule changes lost in chat groups, parents poorly informed",
+"Peu de visibilité sur les comptes": "Little visibility on the accounts",
+"Combien est encaissé ? Combien reste dû ? Que gagne chaque professeur ?": "How much is collected? How much is still due? What does each teacher earn?",
+"Résultat : du temps perdu, des impayés, et des parents qui se sentent mal informés.": "Result: wasted time, unpaid fees, and parents who feel poorly informed.",
+"Siraj : un seul espace pour toute l'école": "Siraj: one space for the whole school",
+"Directeur": "Director", "Pilote l'école : élèves, groupes, comptes": "Runs the school: students, groups, accounts",
+"Secrétaire": "Secretary", "Inscrit, encaisse, fait l'appel — avec les droits que vous choisissez": "Enrols, collects, takes attendance — with the rights you choose",
+"Professeur": "Teacher", "Voit ses groupes, dépose ses cours, suit ses revenus": "Sees their groups, posts lessons, tracks their earnings",
+"Parent": "Parent", "Suit présences, paiements, résultats, depuis son téléphone": "Follows attendance, payments and results from their phone",
+"Chacun se connecte avec son compte et ne voit que ce qui le concerne. Un seul calendrier partagé, des notifications automatiques, et vos données restent propres à votre école.": "Everyone signs in with their own account and only sees what concerns them. One shared calendar, automatic notifications, and your data stays separate from every other school.",
+"Le directeur pilote tout depuis l'accueil": "The director runs everything from the home screen",
+"Chiffres clés en un coup d'œil": "Key figures at a glance", "élèves, groupes, encaissé, retards": "students, groups, collected, late payments",
+"Alertes utiles": "Useful alerts", "séances sans appel, impayés, comptes à activer": "classes without attendance, unpaid fees, accounts to activate",
+"Relance en un clic": "Reminders in one click", "rappel aux parents en retard": "remind parents who are late",
+"Calendrier partagé et appel express": "Shared calendar and express attendance",
+"Une semaine qui commence le dimanche": "A week that starts on Sunday",
+"Déplacement ou annulation : parents et professeurs prévenus aussitôt": "Moved or cancelled: parents and teachers notified at once",
+"Agenda exportable vers le téléphone, avec rappel 1 h avant": "Agenda exportable to the phone, with a reminder 1 h before",
+"Présent, absent, retard, justifié : « Tous présents » en un geste": "Present, absent, late, excused: “All present” in one tap",
+"Absence justifiée : crédit possible sur la session suivante": "Excused absence: credit possible on the next session",
+"Rappels la veille et 1 heure avant chaque séance": "Reminders the day before and 1 hour before each class",
+"Des paiements maîtrisés, des reçus automatiques": "Payments under control, automatic receipts",
+"Sessions de N séances, au prorata si l'élève arrive en cours": "Sessions of N classes, pro rata if the student joins mid-way",
+"Paiements partiels acceptés, crédits d'absence": "Partial payments accepted, absence credits",
+"Relances automatiques avant et après l'échéance": "Automatic reminders before and after the due date",
+"Reçus numérotés R-AAAA-NNNN, imprimables ou en PDF, visibles aussi par le parent.": "Numbered receipts R-YYYY-NNNN, printable or as PDF, also visible to the parent.",
+"Une comptabilité claire, mois par mois": "Clear accounting, month by month",
+"Encaissé, dépenses, résultat": "Collected, expenses, result",
+"Paie des professeurs calculée": "Teacher pay calculated", "heure, forfait, fixe ou %": "hourly, flat, fixed or %",
+"Répartition par mode et par groupe": "Breakdown by method and by group", "Export CSV de vos données": "CSV export of your data",
+"Les professeurs : groupes, cours et revenus": "Teachers: groups, lessons and earnings",
+"Appel et calendrier sur téléphone": "Attendance and calendar on the phone",
+"Dépôt de cours et séries pour les élèves": "Lessons and exercise sets posted for students",
+"Notes de contrôles et suivi mensuel publié aux parents": "Test marks and monthly follow-up shared with parents",
+"Revenus cumulés si le professeur enseigne dans plusieurs écoles Siraj": "Combined earnings if the teacher works in several Siraj schools",
+"Les parents sont informés, sans courir après l'école": "Parents stay informed without chasing the school",
+"Paiements : payé, reste à payer, date limite": "Payments: paid, left to pay, due date",
+"Calendrier de chaque enfant, notifications des changements": "Each child's calendar, change notifications",
+"Évaluations mensuelles et notes des contrôles": "Monthly reviews and test marks",
+"Messages directs avec l'école": "Direct messages with the school",
+"Français, arabe, anglais — sur tous les écrans": "French, Arabic, English — on every screen",
+"Arabe de droite à gauche, avec notifications et e-mails dans la langue de chacun": "Arabic right to left, with notifications and e-mails in everyone's language",
+"Mode clair ou sombre, aux couleurs de l'école. S'installe comme une application sur téléphone et ordinateur": "Light or dark mode, in the school's colours. Installs like an app on phone and computer",
+"Vos données et vos responsabilités sont protégées": "Your data and your responsibilities are protected",
+"Des données propres à chaque école": "Separate data for each school", "Aucune donnée mélangée entre écoles": "Nothing is ever mixed between schools",
+"Droits par rôle": "Rights per role", "Chacun ne voit que son périmètre ; la secrétaire n'a que les droits accordés": "Everyone only sees their own scope; the secretary only has the rights granted",
+"Conditions d'utilisation": "Terms of use", "Acceptation obligatoire à l'ouverture du compte, en 3 langues": "Mandatory acceptance when the account is opened, in 3 languages",
+"Consentement parental": "Parental consent", "Enregistré dans la fiche de chaque élève": "Recorded in each student's file",
+"Licence suivie": "Licence tracked", "Essai, abonnement ou achat unique ; support à distance en mode gérant": "Trial, subscription or one-off purchase; remote support in manager mode",
+"Données exportables": "Exportable data", "Vos données en CSV à tout moment": "Your data as CSV at any time",
+"Démarrer en trois étapes": "Get started in three steps",
+"Demandez votre essai": "Request your trial", "Un formulaire sur la page d'accueil de Siraj": "A form on Siraj's home page",
+"Nous créons votre école": "We set up your school", "Comptes, groupes et élèves : nous vous guidons au démarrage": "Accounts, groups and students: we guide you at the start",
+"Vous gérez, nous restons à côté": "You manage, we stay beside you", "Aide intégrée, manuel et support à distance": "Built-in help, manual and remote support",
+"Formules : mensuelle · annuelle · paiement unique — tarifs communiqués sur demande": "Plans: monthly · yearly · one-off payment — prices on request",
+"Essai gratuit sans engagement : toutes les fonctions, avec vos vraies données.": "Free trial, no commitment: every feature, with your real data.",
+"Essayez Siraj dans votre école": "Try Siraj in your school",
+"© 2026 JawlaDev — Tous droits réservés": "© 2026 JawlaDev — All rights reserved",
+"Essai gratuit : siraj.jawladev.com": "Free trial: siraj.jawladev.com",
+"Démonstration en un clic — identifiant demo, mot de passe demo": "One-click demo — login demo, password demo",
+"Proposer une démonstration en direct sur l'école de démonstration, puis ouvrir la demande d'essai avec le directeur.": "Offer a live demo on the demo school, then open the trial request with the director.",
+}
+
 
 
 def build(lang):
-    ar = lang == 'ar'; CAP = os.path.join(HERE, 'captures', lang); HEAD = 'Cambria' if not ar else 'Arial'; BODY = 'Calibri' if not ar else 'Arial'
-    prs = Presentation(); prs.slide_width = Inches(W); prs.slide_height = Inches(H); BLANK = prs.slide_layouts[6]
-    L = lambda fr, a: a if ar else fr
+    ar = lang == 'ar'; en = lang == 'en'; CAP = os.path.join(HERE, 'captures', lang); HEAD = 'Cambria' if not ar else 'Arial'; BODY = 'Calibri' if not ar else 'Arial'
+    prs = Presentation(); prs.core_properties.author = 'JawlaDev'; prs.core_properties.last_modified_by = 'JawlaDev'; prs.core_properties.title = 'Siraj — ' + {'fr': 'présentation', 'en': 'presentation', 'ar': 'عرض تقديمي'}[lang]; prs.slide_width = Inches(W); prs.slide_height = Inches(H); BLANK = prs.slide_layouts[6]
+    L = lambda fr, a: a if ar else (EN[fr] if en else fr)
     mx = lambda x, w: (W - x - w) if ar else x           # miroir horizontal pour l'arabe
 
     def bg(slide, color):
@@ -56,7 +131,7 @@ def build(lang):
 
     def footer(slide, n, dark=False):
         c = SOFT if dark else MUTED
-        text(slide, 0.7, 7.05, 6, 0.3, 'Siraj · سراج', size=11, color=c, fixed=True, align=PP_ALIGN.LEFT); text(slide, W - 1.7, 7.05, 1.0, 0.3, str(n), size=11, color=c, align=PP_ALIGN.RIGHT, fixed=True)
+        text(slide, 0.7, 7.05, 8, 0.3, 'Siraj · سراج   ·   ' + L('© 2026 JawlaDev — Tous droits réservés', '© 2026 JawlaDev — جميع الحقوق محفوظة'), size=11, color=c, fixed=True, align=PP_ALIGN.LEFT); text(slide, W - 1.7, 7.05, 1.0, 0.3, str(n), size=11, color=c, align=PP_ALIGN.RIGHT, fixed=True)
 
     def notes(slide, s): slide.notes_slide.notes_text_frame.text = s
 
@@ -98,7 +173,7 @@ def build(lang):
         x = 0.7 + i * 3.05
         card(s, x, 1.8, 2.85, 3.5); badge(s, x + 1.12, 2.1, b if not ar else ['م', 'س', 'أ', 'و'][i], d=0.62, fill=NAVY, color=GOLD)
         text(s, x + 0.2, 3.0, 2.45, 0.5, h1, size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER); text(s, x + 0.25, 3.6, 2.35, 1.6, d, size=15, color=MUTED, align=PP_ALIGN.CENTER)
-    text(s, 0.7, 5.75, 11.9, 0.9, L('Chacun se connecte avec son compte et ne voit que ce qui le concerne. Un seul calendrier partagé, des notifications automatiques, et vos données restent dans le classeur de votre école.', 'يدخل كل شخص بحسابه ولا يرى إلا ما يخصّه. تقويم مشترك واحد، وإشعارات تلقائية، وتبقى بياناتكم في ملف مدرستكم.'), size=17, color=INK)
+    text(s, 0.7, 5.75, 11.9, 0.9, L('Chacun se connecte avec son compte et ne voit que ce qui le concerne. Un seul calendrier partagé, des notifications automatiques, et vos données restent propres à votre école.', 'يدخل كل شخص بحسابه ولا يرى إلا ما يخصّه. تقويم مشترك واحد، وإشعارات تلقائية، وتبقى بياناتكم خاصة بمدرستكم.'), size=17, color=INK)
     footer(s, n)
 
     # 4 — pilotage
@@ -148,7 +223,7 @@ def build(lang):
 
     # 11 — confiance
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, CREAM); title(s, L('Vos données et vos responsabilités sont protégées', 'بياناتكم ومسؤولياتكم محمية'))
-    cards = [(L('Un classeur par école', 'ملف خاص بكل مدرسة'), L('Aucune donnée mélangée entre écoles', 'لا اختلاط للبيانات بين المدارس')), (L('Droits par rôle', 'صلاحيات حسب الصفة'), L('Chacun ne voit que son périmètre ; la secrétaire n\'a que les droits accordés', 'كل شخص يرى مجاله فقط، والسكرتيرة لها الصلاحيات الممنوحة فقط')),
+    cards = [(L('Des données propres à chaque école', 'بيانات خاصة بكل مدرسة'), L('Aucune donnée mélangée entre écoles', 'لا اختلاط للبيانات بين المدارس')), (L('Droits par rôle', 'صلاحيات حسب الصفة'), L('Chacun ne voit que son périmètre ; la secrétaire n\'a que les droits accordés', 'كل شخص يرى مجاله فقط، والسكرتيرة لها الصلاحيات الممنوحة فقط')),
              (L('Conditions d\'utilisation', 'شروط الاستخدام'), L('Acceptation obligatoire à l\'ouverture du compte, en 3 langues', 'موافقة إلزامية عند فتح الحساب، بثلاث لغات')), (L('Consentement parental', 'موافقة الوليّ'), L('Enregistré dans la fiche de chaque élève', 'مسجَّلة في ملف كل تلميذ')),
              (L('Licence suivie', 'رخصة متابَعة'), L('Essai, abonnement ou achat unique ; support à distance en mode gérant', 'تجربة أو اشتراك أو شراء لمرة واحدة، ودعم عن بعد بوضع المسيّر')), (L('Données exportables', 'بيانات قابلة للتصدير'), L('Vos données en CSV à tout moment', 'بياناتكم بصيغة CSV في أي وقت'))]
     for i, (h1, d) in enumerate(cards):
@@ -169,13 +244,13 @@ def build(lang):
     # 13 — contact
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, NAVY)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Siraj dans votre école', 'جرّبوا سراج في مدرستكم'), size=44, bold=True, color=GOLD, font=HEAD)
-    text(s, 0.9, 3.1, 11.5, 0.6, L('Page d\'accueil et demande d\'essai : siraj.jawladev.com', 'الصفحة الرئيسية وطلب التجربة: siraj.jawladev.com'), size=22, color=WHITE)
-    text(s, 0.9, 4.0, 11.5, 0.6, L('Rayane Redha Madani — Rayane M., éditeur de Siraj', 'رايان رضا مداني — Rayane M.، ناشر سراج'), size=20, color=PALE)
-    text(s, 0.9, 4.7, 11.5, 0.6, '0670779792  ·  rayanem@gmail.com', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
+    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai gratuit : siraj.jawladev.com', 'تجربة مجانية: siraj.jawladev.com'), size=24, bold=True, color=WHITE)
+    text(s, 0.9, 3.9, 11.5, 0.6, L('Démonstration en un clic — identifiant demo, mot de passe demo', 'عرض تجريبي بضغطة واحدة — المعرّف demo وكلمة السر demo'), size=20, color=PALE)
+    text(s, 0.9, 4.6, 11.5, 0.6, {'fr': 'Contact : ', 'en': 'Contact: ', 'ar': 'للتواصل: '}[lang] + MAIL + {'fr': '  ·  formulaire : ', 'en': '  ·  form: ', 'ar': '  ·  الاستمارة: '}[lang] + 'jawladev.com/#contact/siraj', size=20, color=WHITE)
     text(s, 0.9, 5.7, 11.5, 0.6, 'سراج — إدارة ذكية وبسيطة لمدارس الدعم', size=22, color=GOLD)
     footer(s, n, dark=True)
     notes(s, L('Proposer une démonstration en direct sur l\'école de démonstration, puis ouvrir la demande d\'essai avec le directeur.', 'اقتراح عرض مباشر على المدرسة التجريبية ثم فتح طلب التجربة مع المدير.'))
     out = os.path.join(HERE, 'Siraj-presentation-' + lang + '.pptx'); prs.save(out); print(out, n, 'diapositives')
 
 
-for l in (sys.argv[1:] or ['fr', 'ar']): build(l)
+for l in (sys.argv[1:] or ['fr', 'en', 'ar']): build(l)

@@ -10,18 +10,21 @@ const TXT = {
   fr: { titre: 'Manuel d\'utilisation', sous: 'Gestion des écoles de soutien : cours, élèves, paiements, évaluations, calendrier partagé', ver: 'Version', sommaire: 'Sommaire', intro: 'Avant de commencer',
     introP: ['Siraj réunit en un seul espace la direction, les secrétaires, les professeurs et les parents d\'une école de soutien. Chaque personne se connecte avec son compte et ne voit que ce qui la concerne.',
       'Le vocabulaire est le même partout : une <b>session</b> est un paquet de séances payé d\'un coup ; une <b>séance</b> est un cours ; côté école, les paiements sont des <b>encaissements</b> ; côté parent, on parle de « payé » et de « reste à payer ». La semaine commence le dimanche.',
-      'Chaque écran existe en français, en arabe (lecture de droite à gauche) et en anglais, en mode clair ou sombre : boutons en bas à droite. Siraj s\'installe comme une application sur téléphone et ordinateur.'],
-    roles: { admin: 'Directeur et secrétaire', prof: 'Professeur', parent: 'Parent / élève', owner: 'Éditeur (console Siraj)' }, partie: 'Partie', aide: 'Besoin d\'aide ?', aideP: 'Dans l\'application, le bouton « ? » en haut à droite ouvre ces mêmes guides. Pour toute question, contactez votre école ou l\'éditeur du logiciel.' },
+      'Chaque écran existe en français, en arabe (lecture de droite à gauche) et en anglais, en mode clair ou sombre : boutons en bas à droite. Siraj s\'installe comme une application sur téléphone et ordinateur.',
+      'Pour essayer sans rien créer, ouvrez <b>https://siraj.jawladev.com/</b> et cliquez sur « Essayer la démo en un clic » (identifiant <b>demo</b>, mot de passe <b>demo</b>) : une école fictive, remise à zéro chaque nuit.'],
+    roles: { admin: 'Directeur et secrétaire', prof: 'Professeur', parent: 'Parent / élève', owner: 'Éditeur (console Siraj)' }, partie: 'Partie', aide: 'Besoin d\'aide ?', aideP: 'Dans l\'application, le bouton « ? » en haut à droite ouvre ces mêmes guides. Pour toute question, contactez votre école ou JawlaDev : siraj@jawladev.com ou https://jawladev.com/#contact/siraj.' },
   ar: { titre: 'دليل الاستخدام', sous: 'تسيير مدارس الدعم: الدروس والتلاميذ والمدفوعات والتقييم والتقويم المشترك', ver: 'الإصدار', sommaire: 'الفهرس', intro: 'قبل البدء',
     introP: ['يجمع سراج في فضاء واحد إدارة مدرسة الدعم والسكرتارية والأساتذة والأولياء. يدخل كل شخص بحسابه ولا يرى إلا ما يخصّه.',
       'المصطلحات موحَّدة: <b>الدورة</b> مجموعة حصص تُدفع دفعة واحدة، و<b>الحصة</b> هي الدرس، وعلى مستوى المدرسة تُسمّى المدفوعات <b>تحصيلات</b>، أما الوليّ فيرى «المدفوع» و«المتبقي». يبدأ الأسبوع يوم الأحد.',
-      'كل شاشة متوفرة بالفرنسية والعربية (من اليمين إلى اليسار) والإنجليزية، بوضع فاتح أو داكن: الأزرار أسفل اليمين. يُثبَّت سراج كتطبيق على الهاتف والحاسوب.'],
-    roles: { admin: 'المدير والسكرتيرة', prof: 'الأستاذ', parent: 'الوليّ / التلميذ', owner: 'الناشر (لوحة سراج)' }, partie: 'الجزء', aide: 'تحتاج مساعدة؟', aideP: 'داخل التطبيق، يفتح الزر «؟» أعلى اليمين هذه الأدلة نفسها. لأي سؤال تواصل مع مدرستك أو مع ناشر البرنامج.' },
+      'كل شاشة متوفرة بالفرنسية والعربية (من اليمين إلى اليسار) والإنجليزية، بوضع فاتح أو داكن: الأزرار أسفل اليمين. يُثبَّت سراج كتطبيق على الهاتف والحاسوب.',
+      'للتجربة دون إنشاء أي شيء، افتحوا <b>https://siraj.jawladev.com/</b> واضغطوا «جرّب النسخة التجريبية بنقرة واحدة» (المعرّف <b>demo</b> وكلمة السر <b>demo</b>): مدرسة وهمية تُعاد تهيئتها كل ليلة.'],
+    roles: { admin: 'المدير والسكرتيرة', prof: 'الأستاذ', parent: 'الوليّ / التلميذ', owner: 'الناشر (لوحة سراج)' }, partie: 'الجزء', aide: 'تحتاج مساعدة؟', aideP: 'داخل التطبيق، يفتح الزر «؟» أعلى اليمين هذه الأدلة نفسها. لأي سؤال تواصل مع مدرستك أو مع JawlaDev: siraj@jawladev.com أو https://jawladev.com/#contact/siraj.' },
   en: { titre: 'User manual', sous: 'Tutoring school management: classes, students, payments, reviews, shared calendar', ver: 'Version', sommaire: 'Contents', intro: 'Before you start',
     introP: ['Siraj brings the management, secretaries, teachers and parents of a tutoring school into one space. Everyone signs in with their own account and only sees what concerns them.',
       'The vocabulary is the same everywhere: a <b>session</b> is a bundle of classes paid at once; a <b>class</b> is one lesson; on the school side payments are <b>collections</b>; parents see “paid” and “left to pay”. The week starts on Sunday.',
-      'Every screen exists in French, Arabic (right to left) and English, in light or dark mode: buttons at the bottom right. Siraj installs like an app on phone and computer.'],
-    roles: { admin: 'Director and secretary', prof: 'Teacher', parent: 'Parent / student', owner: 'Publisher (Siraj console)' }, partie: 'Part', aide: 'Need help?', aideP: 'In the app, the “?” button at the top right opens these same guides. For any question, contact your school or the software publisher.' }
+      'Every screen exists in French, Arabic (right to left) and English, in light or dark mode: buttons at the bottom right. Siraj installs like an app on phone and computer.',
+      'To try it without creating anything, open <b>https://siraj.jawladev.com/</b> and click “Try the demo in one click” (login <b>demo</b>, password <b>demo</b>): a fictional school, reset every night.'],
+    roles: { admin: 'Director and secretary', prof: 'Teacher', parent: 'Parent / student', owner: 'Publisher (Siraj console)' }, partie: 'Part', aide: 'Need help?', aideP: 'In the app, the “?” button at the top right opens these same guides. For any question, contact your school or JawlaDev: siraj@jawladev.com or https://jawladev.com/#contact/siraj.' }
 };
 function html(lang) {
   const T = TXT[lang]; const i = IDX[lang]; const rtl = lang === 'ar'; const cap = (n) => 'file://' + path.join(__dirname, 'captures', lang, n + '.png');
@@ -50,7 +53,7 @@ h1{font-size:22pt;color:#0E1B40;margin:0 0 6mm}h2{font-size:15pt;color:#1F3470;m
 .shots{display:flex;flex-direction:column;gap:4mm;align-items:center}.shots.m{flex-direction:row;flex-wrap:wrap;justify-content:center}figure{margin:0;border:1px solid #d9d3c0;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.15)}.shots img{display:block;width:100%}.shots figure{max-width:112mm}.shots.m figure{width:52mm}
 .intro p{margin:0 0 4mm}.intro{page-break-after:always}.help{break-inside:avoid;margin-top:10mm;padding:6mm;background:#F5F1E6;border-radius:8px}
 </style></head><body>
-<div class="cover"><img class="m" src="${logo}"><img class="w" src="${word}"><h1>${esc(T.titre)}</h1><p>${esc(T.sous)}</p><small>${T.ver} ${VERSION} · © 2026 JawlaDev</small></div>
+<div class="cover"><img class="m" src="${logo}"><img class="w" src="${word}"><h1>${esc(T.titre)}</h1><p>${esc(T.sous)}</p><small>${T.ver} ${VERSION} · © 2026 JawlaDev — ${rtl ? 'جميع الحقوق محفوظة' : lang === 'en' ? 'All rights reserved' : 'Tous droits réservés'}</small></div>
 <div class="toc"><h1>${T.sommaire}</h1>${toc.map(([x, l]) => `<div class="l${l}">${esc(x)}</div>`).join('')}</div>
 <div class="intro"><h1>${T.intro}</h1>${T.introP.map((p) => `<p>${p}</p>`).join('')}</div>
 ${body}
