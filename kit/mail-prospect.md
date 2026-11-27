@@ -88,7 +88,7 @@ JawlaDev
 
 ## 4. Message court (WhatsApp / SMS / LinkedIn)
 
-Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles de soutien : calendrier partagé avec notifications, appel, paiements par session avec reçus et relances, comptabilité, espace parents, en français / arabe / anglais, installable sur téléphone. Essai gratuit sans engagement : https://siraj.jawladev.com/ — je vous fais une démo de 15 min quand vous voulez ? — Rayane M. · 0670779792
+Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles de soutien : calendrier partagé avec notifications, appel, paiements par session avec reçus et relances, comptabilité, espace parents, en français / arabe / anglais, installable sur téléphone. Essai gratuit sans engagement : https://siraj.jawladev.com/ — je vous fais une démo de 15 min quand vous voulez ? · 0670779792
 
 ---
 
@@ -119,7 +119,7 @@ Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles
 
 مع خالص التحية،
 
-رايان رضا مداني
+JawlaDev
 JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
@@ -148,7 +148,7 @@ JawlaDev
 
 مع خالص التحية،
 
-رايان رضا مداني
+JawlaDev
 JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
@@ -174,7 +174,7 @@ JawlaDev
 
 ## 8. رسالة قصيرة (واتساب / رسالة نصية)
 
-السلام عليكم [الاسم]، أقترح «سراج»: تطبيق لتسيير مدارس الدعم — تقويم مشترك بإشعارات، تسجيل الحضور، مدفوعات بالدورات مع وصولات وتذكيرات، محاسبة، فضاء للأولياء، بالعربية والفرنسية والإنجليزية، ويُثبَّت على الهاتف. تجربة مجانية دون التزام: https://siraj.jawladev.com/ — أعرضه عليكم في 15 دقيقة متى شئتم؟ — Rayane M. · 0670779792
+السلام عليكم [الاسم]، أقترح «سراج»: تطبيق لتسيير مدارس الدعم — تقويم مشترك بإشعارات، تسجيل الحضور، مدفوعات بالدورات مع وصولات وتذكيرات، محاسبة، فضاء للأولياء، بالعربية والفرنسية والإنجليزية، ويُثبَّت على الهاتف. تجربة مجانية دون التزام: https://siraj.jawladev.com/ — أعرضه عليكم في 15 دقيقة متى شئتم؟ · 0670779792
 
 ---
 
