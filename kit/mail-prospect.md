@@ -34,7 +34,7 @@ Quand êtes-vous disponible cette semaine ?
 Cordialement,
 
 JawlaDev
-Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -63,7 +63,7 @@ Puis-je vous la montrer sur un cas concret de votre école ? La démonstration d
 Bien cordialement,
 
 JawlaDev
-Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -81,7 +81,7 @@ Je peux configurer une école d'essai avec vos groupes en 15 minutes, pour que v
 Je reste disponible pour une démonstration à l'heure qui vous convient.
 
 Bien cordialement,
-JawlaDev — Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -120,7 +120,7 @@ Bonjour [Prénom], je propose Siraj, une application de gestion pour les écoles
 مع خالص التحية،
 
 رايان رضا مداني
-Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -149,7 +149,7 @@ Rayane M.
 مع خالص التحية،
 
 رايان رضا مداني
-Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -167,7 +167,7 @@ Rayane M.
 أنا رهن إشارتكم للعرض في الوقت الذي يناسبكم.
 
 مع خالص التحية،
-رايان رضا مداني — Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
 
 ---
@@ -205,5 +205,5 @@ When are you available this week?
 Best regards,
 
 JawlaDev
-Rayane M.
+JawlaDev
 ✉ siraj@jawladev.com · jawladev.com/#contact/siraj
