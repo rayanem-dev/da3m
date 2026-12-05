@@ -72,7 +72,8 @@ ok('nonce rejoué refusé', $a['code'] === 200 && $b['code'] === 401, [$a['code'
 // HTTP en clair : refusé, jamais redirigé
 $x = appel(8097, $C, $cle, ['http' => 1]); ok('HTTP en clair : 403 sans redirection', $x['code'] === 403 && !str_contains($x['headers'], 'location:'), $x);
 // méthode
-$x = appel(8097, $C, $cle, ['method' => 'POST', 'body' => '{}']); ok('POST signé : 405', $x['code'] === 405, $x['code']);
+$x = appel(8097, $C, $cle, ['method' => 'POST', 'body' => '{}']); ok('POST signé sur /clients : 404 (lecture seule)', $x['code'] === 404, $x['code']);
+$x = appel(8097, $C, $cle, ['method' => 'PUT', 'body' => '{}']); ok('PUT signé : 405', $x['code'] === 405, $x['code']);
 // clé absente
 $x = appel(8096, $C, $cle); ok('clé absente : 503 sans détail', $x['code'] === 503 && trim($x['body']) === '{"ok":false}', $x);
 // aucune écriture (hors cache)

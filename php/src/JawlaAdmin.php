@@ -4,9 +4,14 @@
  *   GET /jawla-admin/v1/ping     -> {"api":1,"app":"siraj","version":"…"}
  *   GET /jawla-admin/v1/clients  -> écoles (clients) et état réel de leur licence.
  * Signature HMAC-SHA256 avec la clé secrète JAWLA_ADMIN_KEY (variable d'environnement de l'hébergement, jamais dans le dépôt).
- * Aucune écriture dans la base (hors nonces à usage unique et compteur d'appels, dans la table de cache), aucun mot de passe,
+ * Contrat v2 (actions) : POST /evaluation et POST /licence (prolonger, fin, suspendre, reactiver, convertir), signés de la même façon,
+ * avec l'en-tête X-JD-Idem (une action déjà vue renvoie le même résultat sans rien refaire). Un seul client par action, aucune suppression.
+ * Lecture : aucune écriture dans la base (hors nonces à usage unique et compteur d'appels, dans la table de cache), aucun mot de passe,
  * aucun utilisateur, aucune donnée d'élève : uniquement les champs du contrat. Indépendante de l'authentification et du compte suprême.
  */
+/** Refus métier d'une action (code HTTP + code d'erreur du contrat). */
+final class AdminRefus extends Exception { public function __construct(public int $http, public string $err) { parent::__construct($err); } }
+
 final class JawlaAdmin {
     const API = 1; const MAX_CLIENTS = 2000; const PAR_MINUTE = 30; const TOLERANCE = 120; const NONCE_TTL = 300;
 
@@ -30,8 +35,9 @@ final class JawlaAdmin {
             @file_put_contents($f, gmdate('Y-m-d\TH:i:s\Z') . "\t" . $resultat . "\n", FILE_APPEND | LOCK_EX);
         } catch (Throwable $e) { /* le journal ne doit jamais bloquer */ }
     }
+    private static $detail = '';
     private static function fin(int $code, ?array $corps, string $resultat): void {
-        self::journal($resultat . ' ' . $code);
+        self::journal($resultat . ' ' . $code . (self::$detail !== '' ? ' ' . self::$detail : ''));
         http_response_code($code);
         if ($corps !== null) echo json_encode($corps, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
@@ -69,12 +75,80 @@ final class JawlaAdmin {
             $chemin = (string)parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
             $corps = (string)file_get_contents('php://input');
             if (!self::signatureValide($cle, (string)($_SERVER['REQUEST_METHOD'] ?? ''), $chemin, $corps)) self::fin(401, ['ok' => false], 'signature refusée');
-            if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') self::fin(405, ['ok' => false], 'méthode');
-            $route = rtrim($chemin, '/');
+            $route = rtrim($chemin, '/'); $methode = (string)($_SERVER['REQUEST_METHOD'] ?? '');
+            if ($methode === 'POST') {
+                foreach (['evaluation', 'licence'] as $a) if (substr($route, -strlen('/jawla-admin/v1/' . $a)) === '/jawla-admin/v1/' . $a) self::action($a, $corps);
+                self::fin(404, ['ok' => false, 'err' => 'absent'], 'route');
+            }
+            if ($methode !== 'GET') self::fin(405, ['ok' => false], 'méthode');
             if (substr($route, -strlen('/jawla-admin/v1/ping')) === '/jawla-admin/v1/ping') { self::fin(200, self::ping(), 'ping'); }
             if (substr($route, -strlen('/jawla-admin/v1/clients')) === '/jawla-admin/v1/clients') { self::fin(200, self::clients(), 'clients'); }
             self::fin(404, ['ok' => false], 'route');
         } catch (Throwable $e) { error_log('jawla-admin : ' . get_class($e)); self::fin(503, ['ok' => false], 'erreur'); }
+    }
+    /** Réponse d'échec (le résultat d'un échec n'est pas mémorisé : l'action pourra être rejouée corrigée). */
+    private static function refus(int $http, string $err): void { self::fin($http, ['ok' => false, 'err' => $err], 'refus ' . $err); }
+    private static function action(string $route, string $corps): void {
+        $idem = (string)($_SERVER['HTTP_X_JD_IDEM'] ?? '');
+        if (!preg_match('/^[a-f0-9]{16,64}$/', $idem)) self::refus(400, 'idem');
+        self::$detail = 'idem=' . $idem . ' action=' . $route;
+        $b = json_decode($corps, true); if (!is_array($b) || array_is_list($b)) self::refus(400, 'corps');
+        // Idempotence : la clé est réservée AVANT d'agir (deux envois simultanés ne font qu'une action).
+        $p = Store::pdo(); $k = 'JDI_' . $idem; $t = Store::t('cache');
+        $p->prepare('DELETE FROM ' . $t . ' WHERE k=? AND expire<=?')->execute([$k, time()]);
+        try { $p->prepare('INSERT INTO ' . $t . ' (k,v,expire) VALUES (?,?,?)')->execute([$k, '', time() + 400 * 86400]); }
+        catch (PDOException $e) {
+            if ($e->getCode() !== '23000') throw $e;
+            $s = $p->prepare('SELECT v FROM ' . $t . ' WHERE k=?'); $s->execute([$k]); $v = (string)$s->fetchColumn();
+            if ($v === '') self::refus(409, 'en_cours');
+            self::$detail .= ' rejeu'; http_response_code(200); self::journal('rejeu 200 ' . self::$detail); echo $v; exit;
+        }
+        try { $client = $route === 'evaluation' ? self::evaluation($b) : self::licenceAction($b); }
+        catch (AdminRefus $r) { $p->prepare('DELETE FROM ' . $t . ' WHERE k=?')->execute([$k]); self::refus($r->http, $r->err); }
+        catch (Throwable $e) { $p->prepare('DELETE FROM ' . $t . ' WHERE k=?')->execute([$k]); throw $e; }
+        $rep = json_encode(['ok' => true, 'client' => $client], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $p->prepare('UPDATE ' . $t . ' SET v=? WHERE k=?')->execute([$rep, $k]);
+        http_response_code(200); self::journal('ok 200 ' . self::$detail); echo $rep; exit;
+    }
+    public static function evaluation(array $b): array {
+        $nom = Format::clip($b['nom'] ?? '', 120); $email = Format::email($b['contact_email'] ?? ''); $j = $b['jours'] ?? null;
+        if ($nom === '' || mb_strlen($nom) < 2 || $email === '' || !is_int($j) || $j < 1 || $j > 60) throw new AdminRefus(422, 'valeurs');
+        $r = Tenants::createEvaluation($nom, $email, $j); $c = $r['ecole']; self::$detail .= ' client=' . $c['code'];
+        $corps = self::inviteMail($c, $email, $r['secret']);
+        try { Mail::send(['to' => $email, 'subject' => $corps[0], 'body' => $corps[1]]); } catch (Throwable $e) { error_log('jawla-admin : invitation non envoyée'); self::$detail .= ' mail=non'; }
+        return self::client($c, Dates::today());
+    }
+    /** E-mail d'invitation : lien pour choisir le mot de passe, jamais de mot de passe. */
+    private static function inviteMail(array $c, string $email, string $secret): array {
+        $lien = Tenants::lien($c['code']) . '&reset=' . rawurlencode($email) . '&k=' . $secret; $nom = $c['nom']; $code = $c['code']; $fin = $c['fin_licence'];
+        return ['Siraj — ' . $nom, "Bonjour,\n\nVotre espace d'essai « " . $nom . " » est prêt sur Siraj (jusqu'au " . $fin . ").\n\nChoisissez votre mot de passe avec ce lien (valable 7 jours) :\n" . $lien .
+            "\n\nCode école : " . $code . "\nIdentifiant : " . $email . "\n\nمرحبا،\nفضاؤكم التجريبي « " . $nom . " » جاهز على سراج. اختاروا كلمة السر عبر الرابط أعلاه (صالح 7 أيام).\n\nHello,\nYour trial space \"" . $nom . "\" is ready on Siraj. Choose your password with the link above (valid for 7 days).\n\nJawlaDev — https://jawladev.com/"];
+    }
+    public static function licenceAction(array $b): array {
+        $id = Tenants::normCode($b['id'] ?? ''); $c = $id !== '' && $id !== Demo::CODE && is_string($b['id'] ?? null) ? Tenants::find($id) : null;
+        if (!$c) throw new AdminRefus(404, 'client');
+        self::$detail .= ' client=' . $c['code']; $auj = Dates::today(); $act = (string)($b['action'] ?? '');
+        $fin = function ($v): string { if (!is_string($v) || !Dates::isDate($v)) throw new AdminRefus(422, 'valeurs'); return $v; };
+        if ($act === 'prolonger') {
+            $j = $b['jours'] ?? null; if (!is_int($j) || $j < 1 || $j > 3660) throw new AdminRefus(422, 'valeurs');
+            if ($c['fin_licence'] === '') throw new AdminRefus(409, 'sans_fin');
+            $c['fin_licence'] = Dates::addDays(max($c['fin_licence'], $auj), $j);
+        } elseif ($act === 'fin') { $c['fin_licence'] = $fin($b['date'] ?? null);
+        } elseif ($act === 'suspendre') {
+            if ($c['statut'] === 'suspendu') throw new AdminRefus(409, 'deja_suspendu');
+            Props::set('JDPRE_' . $c['code'], $c['statut']); $c['statut'] = 'suspendu';
+        } elseif ($act === 'reactiver') {
+            if ($c['statut'] !== 'suspendu') throw new AdminRefus(409, 'pas_suspendu');
+            $av = (string)Props::get('JDPRE_' . $c['code']); $c['statut'] = $av === 'essai' ? 'essai' : 'actif';
+        } elseif ($act === 'convertir') {
+            $type = $b['type'] ?? null; if (!in_array($type, ['mensuel', 'annuel'], true)) throw new AdminRefus(422, 'valeurs');
+            $f = $fin($b['fin'] ?? null); if ($f < $auj) throw new AdminRefus(422, 'valeurs');
+            $lim = $b['limite_utilisateurs'] ?? null; if ($lim !== null && (!is_int($lim) || $lim < 0 || $lim > 100000)) throw new AdminRefus(422, 'valeurs');
+            if ($c['statut'] !== 'essai') throw new AdminRefus(409, 'deja_payant');
+            $c['statut'] = 'actif'; $c['plan'] = $type; $c['fin_licence'] = $f; // la limite d'utilisateurs est validée mais pas appliquée : Siraj n'en a pas
+        } else throw new AdminRefus(422, 'action');
+        $rows = Tenants::list(); foreach ($rows as $k => $x) if ($x['code'] === $c['code']) $rows[$k] = $c; Tenants::save($rows); Cache::remove('ST_' . $c['code']);
+        return self::client($c, $auj);
     }
     public static function ping(): array { return ['api' => self::API, 'app' => 'siraj', 'version' => (string)CFG()['VERSION']]; }
 
@@ -86,7 +160,8 @@ final class JawlaAdmin {
         return $c['statut'] === 'essai' ? 'essai' : 'actif';
     }
     public static function licence(array $c, string $aujourdhui): array {
-        $type = $c['statut'] === 'essai' ? 'essai' : ($c['plan'] === 'annuel' ? 'annuel' : ($c['plan'] === 'mensuel' ? 'mensuel' : 'autre'));
+        $essai = $c['statut'] === 'essai' || ($c['statut'] === 'suspendu' && (string)Props::get('JDPRE_' . $c['code']) === 'essai');
+        $type = $essai ? 'essai' : ($c['plan'] === 'annuel' ? 'annuel' : ($c['plan'] === 'mensuel' ? 'mensuel' : 'autre'));
         return ['type' => $type, 'debut' => null, 'fin' => self::date($c['fin_licence']), 'statut' => self::statut($c, $aujourdhui)];
     }
     private static function client(array $c, string $aujourdhui): array {

@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.12.05.2 — console JawlaDev : actions
+- La console JawlaDev peut maintenant créer une école d'essai (le directeur reçoit un e-mail avec un lien pour choisir son mot de passe) et agir sur la licence d'une école : prolonger, fixer la fin, suspendre, réactiver, passer en licence payante. Rien n'est jamais supprimé, une action ne touche qu'une école, chaque action est journalisée, et un même ordre reçu deux fois n'est exécuté qu'une fois.
+- Un lien d'invitation (`?c=CODE&reset=…&k=…`) ouvre directement le choix du mot de passe.
+
 ## 2026.12.05.1 — console JawlaDev
 - Nouvelle adresse de lecture, protégée par une clé secrète, qui permet à la console JawlaDev de voir la liste des écoles et l'état de leur licence ; rien n'est modifié par elle.
 

@@ -13,7 +13,9 @@ header('Referrer-Policy: same-origin');
 // Code école du lien d'invitation (?c=CODE) : transmis à la page, qui le propose à la connexion
 $code = preg_replace('/[^A-Z0-9_-]/', '', strtoupper((string)($_GET['c'] ?? '')));
 $demo = (string)($_GET['demo'] ?? ''); $demo = $demo === '' ? '' : (in_array($demo, ['directeur', 'secretaire', 'prof', 'parent'], true) ? $demo : 'directeur'); // ?demo=… : ouvre directement la démonstration
-$html = str_replace('window.__CODE = "";', 'window.__CODE = ' . json_encode($code) . ';' . ($demo !== '' ? ' window.__DEMO = ' . json_encode($demo) . ';' : ''), (string)file_get_contents($f));
+$rEmail = strtolower(trim((string)($_GET['reset'] ?? ''))); $rKey = (string)($_GET['k'] ?? ''); // lien d'invitation : ?c=CODE&reset=e-mail&k=secret ouvre le choix du mot de passe
+$reset = ($code !== '' && preg_match('/^[a-f0-9]{20}$/', $rKey) && filter_var($rEmail, FILTER_VALIDATE_EMAIL)) ? ' window.__RESET = ' . json_encode(['email' => $rEmail, 'secret' => $rKey], JSON_HEX_TAG | JSON_HEX_AMP) . ';' : '';
+$html = str_replace('window.__CODE = "";', 'window.__CODE = ' . json_encode($code) . ';' . ($demo !== '' ? ' window.__DEMO = ' . json_encode($demo) . ';' : '') . $reset, (string)file_get_contents($f));
 $pwa = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E1B40">'
      . '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">'
      . '<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'

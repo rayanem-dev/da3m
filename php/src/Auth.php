@@ -118,6 +118,12 @@ final class Auth {
         }
         return ['envoye' => true];
     }
+    /** Lien d'invitation : secret à usage limité (7 jours, 5 essais) qui permet de choisir son mot de passe via resetPassword. */
+    public static function invitationSecret(string $code, string $email): string {
+        $ident = strtolower(trim($email)); $secret = bin2hex(random_bytes(10));
+        Cache::put(self::forgotKey($code, $ident), json_encode(['h' => self::legacyHash($secret, $ident), 'n' => 0]), 7 * 86400);
+        return $secret;
+    }
     public static function resetPassword($ident, $secret, $newPassword, $code): array {
         $ident = strtolower(trim((string)($ident ?? ''))); $tenant = Tenants::use($code); $c = (string)($tenant['code'] ?? ''); $key = self::forgotKey($c, $ident);
         $raw = Cache::get($key); $st = $raw ? json_decode($raw, true) : null;

@@ -224,8 +224,8 @@ function forgotSheet(code) {
   var s = sheet(t('Mot de passe oublié'), h('div', null, h('p', { class: 'muted small' }, t("Un code à 6 chiffres sera envoyé à votre e-mail. Sans e-mail, demandez à l'école de réinitialiser votre mot de passe.")), f.node), { foot: function (close) {
     var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); guard(call('passwordForgot', v.email, v.code), b).then(function () { toast(t('Code envoyé (si le compte existe)'), 'ok'); close(); resetSheet(v.code, v.email); }); } }, t('Envoyer le code')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
 }
-function resetSheet(code, email) {
-  var f = makeForm([{ k: 'secret', label: t('Code reçu'), req: true }, { k: 'pw', label: t('Nouveau mot de passe'), type: 'password', hint: t('6 caractères minimum') }], {});
+function resetSheet(code, email, secret) {
+  var f = makeForm([{ k: 'secret', label: t('Code reçu'), def: secret || '', req: true }, { k: 'pw', label: t('Nouveau mot de passe'), type: 'password', hint: t('6 caractères minimum') }], {});
   sheet(t('Nouveau mot de passe'), f.node, { foot: function (close) { var b = h('button', { class: 'btn', onclick: function () { var v = f.values(); guard(call('passwordReset', email, v.secret, v.pw, code), b).then(function () { toast(t('Mot de passe modifié'), 'ok'); close(); }); } }, t('Valider')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), b]; } });
 }
 
@@ -350,7 +350,7 @@ function boot() {
   readLocation(function (c, l) {
     S.code = c || store.get('d3-code') || ''; setLang(l || langStored() || 'fr', true); if (S.code) store.set('d3-code', S.code);
     S.token = sstore.get('d3-tk') || ''; var rm = store.get('d3-rm') || '';
-    var go2 = function () { if (window.__DEMO) { S.token = ''; sstore.del('d3-tk'); S.code = 'DEMO'; return loadInfo().then(function () { showLogin(); demoGo(window.__DEMO); }); } if (S.token) return startApp(); loadInfo().then(function () { showLogin(); }); };
+    var go2 = function () { if (window.__RESET && S.code) { var rs = window.__RESET; window.__RESET = null; S.token = ''; sstore.del('d3-tk'); return loadInfo().then(function () { showLogin(); resetSheet(S.code, rs.email, rs.secret); }); } if (window.__DEMO) { S.token = ''; sstore.del('d3-tk'); S.code = 'DEMO'; return loadInfo().then(function () { showLogin(); demoGo(window.__DEMO); }); } if (S.token) return startApp(); loadInfo().then(function () { showLogin(); }); };
     if (!S.token && rm) { call('resume', rm).then(function (r) { S.token = r.token; sstore.set('d3-tk', r.token); if (r.remember) store.set('d3-rm', r.remember); if (r.code !== undefined) { S.code = r.code || S.code; } }).catch(function () { store.del('d3-rm'); }).then(go2); } else go2();
   });
 }

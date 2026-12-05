@@ -105,6 +105,24 @@ final class Tenants {
         $rows[] = $row; self::save($rows);
         return ['ecole' => self::view($row), 'admin' => ['email' => $email, 'password' => $password], 'message' => $invite['message'], 'email_envoye' => $invite['email_envoye']];
     }
+    /** Appel de serveur à serveur (API d'administration) : crée une école d'essai et son directeur ; aucun mot de passe n'en sort, le directeur reçoit un lien pour le choisir. */
+    public static function createEvaluation(string $nom, string $email, int $jours): array {
+        $base = preg_replace('/[^A-Z0-9]/', '', strtoupper((string)iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $nom))); $base = substr($base !== '' ? $base : 'ECOLE', 0, 12);
+        $codes = array_column(self::list(), 'code'); $code = '';
+        for ($i = 0; $i < 20; $i++) { $c = $base . random_int(100, 999); if (self::validCode($c) && !in_array($c, $codes, true)) { $code = $c; break; } }
+        if ($code === '') throw httpErr('Code école indisponible');
+        $prefixe = 'c_' . strtolower($code) . '_'; $keep = [Store::tenantCode(), Store::prefix()]; $secret = '';
+        try {
+            Store::setTenant($code, $prefixe); Setup::createTables(); Setup::seedSchool($nom, '');
+            Users::ensureAdmin($email, bin2hex(random_bytes(12)), 'Directeur ' . $nom);
+            $all = Users::list(); foreach ($all as $k => $x) if (strtolower($x['email']) === $email) $all[$k]['invite'] = '1';
+            Store::writeTable('Users', $all); Store::reset();
+        } finally { Store::setTenant($keep[0], $keep[1]); }
+        $row = ['code' => $code, 'nom' => $nom, 'classeur_id' => $prefixe, 'statut' => 'essai', 'plan' => 'mensuel', 'prix' => '0', 'fin_licence' => Dates::addDays(Dates::today(), $jours), 'contact' => $email, 'ville' => '', 'exec_url' => '', 'cree_le' => Dates::today(), 'note' => 'Créée par la console JawlaDev', 'vitrine' => '0'];
+        $rows = self::list(); $rows[] = $row; self::save($rows);
+        $secret = self::inClient($row, function () use ($code, $email) { return Auth::invitationSecret($code, $email); });
+        return ['ecole' => $row, 'secret' => $secret];
+    }
     public static function update(array $u, $code, ?array $patch): array {
         self::requireOwner($u); $patch = $patch ?? []; $rows = self::list(); $i = null;
         foreach ($rows as $k => $x) if ($x['code'] === self::normCode($code)) $i = $k;
