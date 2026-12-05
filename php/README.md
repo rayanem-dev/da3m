@@ -15,3 +15,6 @@ Miroir de la version Apps Script : mêmes écrans (`public/app.html`, généré)
 - **Page « essai gratuit »** : `essai.html` (FR / AR / EN) : bouton démo + formulaire de demande d'essai (reçue dans la console éditeur, « Demandes d'essai »).
 - **Tests** : `SIRAJ_CONFIG=… php php/tests/scenario.php` (démo comprise) puis, serveur lancé (`php -S localhost:8099 -t php/public`), `node php/tests/demo-e2e.js` (4 profils, tous les écrans, FR / AR / EN, clair / sombre, mobile).
 
+
+## API d'administration JawlaDev (lecture seule)
+`GET /jawla-admin/v1/ping` et `GET /jawla-admin/v1/clients` : liste des écoles et de leur licence pour la console JawlaDev (appel de serveur à serveur). Signature HMAC-SHA256 (`X-JD-Time`, `X-JD-Nonce`, `X-JD-Sig`) avec la clé secrète **`JAWLA_ADMIN_KEY`** (≥ 32 caractères, variable d'environnement de l'hébergement ou, à défaut, `jawla_admin_key` dans `config.php` ; jamais dans le dépôt) ; sans clé, 503. HTTPS seulement (jamais de redirection), `Cache-Control: no-store`, pas de CORS, 30 appels par minute, nonces à usage unique 5 minutes, journal `data/jawla-admin.log` (date et résultat). Code : `src/JawlaAdmin.php`, `public/jawla-admin.php` ; test : `SIRAJ_CONFIG=… php tests/jawla-admin.php`.

@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.05.1 — console JawlaDev
+- Nouvelle adresse de lecture, protégée par une clé secrète, qui permet à la console JawlaDev de voir la liste des écoles et l'état de leur licence ; rien n'est modifié par elle.
+
 ## Déploiement automatique
 - Nouveau workflow GitHub `deploy.yml` : tests puis envoi dans Apps Script et nouvelle version du déploiement existant, à chaque mise à jour de `appscript/` (secrets `CLASPRC_JSON`, `SIRAJ_SCRIPT_ID`, `SIRAJ_DEPLOYMENT_ID`, voir `appscript/README.md`). `deploy.ps1` reste disponible.
 
