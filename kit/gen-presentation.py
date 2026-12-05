@@ -73,7 +73,7 @@ EN = {
 "Droits par rôle": "Rights per role", "Chacun ne voit que son périmètre ; la secrétaire n'a que les droits accordés": "Everyone only sees their own scope; the secretary only has the rights granted",
 "Conditions d'utilisation": "Terms of use", "Acceptation obligatoire à l'ouverture du compte, en 3 langues": "Mandatory acceptance when the account is opened, in 3 languages",
 "Consentement parental": "Parental consent", "Enregistré dans la fiche de chaque élève": "Recorded in each student's file",
-"Licence suivie": "Licence tracked", "Essai, abonnement ou achat unique ; support à distance en mode gérant": "Trial, subscription or one-off purchase; remote support in manager mode",
+"Licence suivie": "Licence tracked", "Essai, abonnement ou achat unique, suivi pour vous": "Trial, subscription or one-off purchase, tracked for you",
 "Données exportables": "Exportable data", "Vos données en CSV à tout moment": "Your data as CSV at any time",
 "Démarrer en trois étapes": "Get started in three steps",
 "Demandez votre essai": "Request your trial", "Un formulaire sur la page d'accueil de Siraj": "A form on Siraj's home page",
@@ -225,7 +225,7 @@ def build(lang):
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, CREAM); title(s, L('Vos données et vos responsabilités sont protégées', 'بياناتكم ومسؤولياتكم محمية'))
     cards = [(L('Des données propres à chaque école', 'بيانات خاصة بكل مدرسة'), L('Aucune donnée mélangée entre écoles', 'لا اختلاط للبيانات بين المدارس')), (L('Droits par rôle', 'صلاحيات حسب الصفة'), L('Chacun ne voit que son périmètre ; la secrétaire n\'a que les droits accordés', 'كل شخص يرى مجاله فقط، والسكرتيرة لها الصلاحيات الممنوحة فقط')),
              (L('Conditions d\'utilisation', 'شروط الاستخدام'), L('Acceptation obligatoire à l\'ouverture du compte, en 3 langues', 'موافقة إلزامية عند فتح الحساب، بثلاث لغات')), (L('Consentement parental', 'موافقة الوليّ'), L('Enregistré dans la fiche de chaque élève', 'مسجَّلة في ملف كل تلميذ')),
-             (L('Licence suivie', 'رخصة متابَعة'), L('Essai, abonnement ou achat unique ; support à distance en mode gérant', 'تجربة أو اشتراك أو شراء لمرة واحدة، ودعم عن بعد بوضع المسيّر')), (L('Données exportables', 'بيانات قابلة للتصدير'), L('Vos données en CSV à tout moment', 'بياناتكم بصيغة CSV في أي وقت'))]
+             (L('Licence suivie', 'رخصة متابَعة'), L('Essai, abonnement ou achat unique, suivi pour vous', 'تجربة أو اشتراك أو شراء لمرة واحدة، ومتابَعة من أجلكم')), (L('Données exportables', 'بيانات قابلة للتصدير'), L('Vos données en CSV à tout moment', 'بياناتكم بصيغة CSV في أي وقت'))]
     for i, (h1, d) in enumerate(cards):
         x = 0.7 + (i % 3) * 4.05; y = 1.75 + (i // 3) * 2.45
         card(s, x, y, 3.85, 2.2); text(s, x + 0.3, y + 0.3, 3.3, 0.5, h1, size=18, bold=True, color=NAVY); text(s, x + 0.3, y + 0.95, 3.3, 1.2, d, size=14, color=MUTED)
