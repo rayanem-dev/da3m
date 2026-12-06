@@ -7,6 +7,13 @@ final class Dates {
     public static function monthKey(int $y, int $m): string { return $y . '-' . self::pad($m); }
     public static function parseKey(string $k): array { $p = explode('-', $k); return ['y' => (int)$p[0], 'm' => (int)$p[1]]; }
     public static function isMonthKey($k): bool { return is_string($k) && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $k) === 1; }
+    /** Date saisie : vide = $defaut ; présente mais invalide, avant 2000 ou (sauf $futur) au-delà de demain = refusée, jamais remplacée en silence. */
+    public static function exige($s, ?string $defaut = null, bool $futur = false): string {
+        if ($s === null || $s === '') return $defaut ?? self::today();
+        if (!self::isDate($s) || $s < '2000-01-01' || $s > '2100-12-31') throw httpErr('Date invalide');
+        if (!$futur && $s > self::addDays(self::today(), 1)) throw httpErr('Date dans le futur');
+        return $s;
+    }
     public static function isDate($s): bool { return is_string($s) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $s, $m) === 1 && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
     public static function ts(string $s): int { return gmmktime(0, 0, 0, (int)substr($s, 5, 2), (int)substr($s, 8, 2), (int)substr($s, 0, 4)); }
     public static function addDays(string $s, int $n): string { return gmdate('Y-m-d', self::ts($s) + $n * 86400); }

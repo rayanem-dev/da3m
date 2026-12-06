@@ -86,8 +86,16 @@ function fmtDT(s) { return s ? fmtDate(s.slice(0, 10)) + ' ' + (s.slice(11, 16) 
 
 /* ---------- appels serveur ---------- */
 var pending = 0;
+// Garde anti double-clic (version en ligne) : une écriture identique déjà en cours n'est pas envoyée une seconde fois (même promesse rendue).
+var ENCOURS = {};
 function call(name) {
   var args = Array.prototype.slice.call(arguments, 1);
+  if (!(S.boot && S.boot.ecritures && S.boot.ecritures.indexOf(name) >= 0)) return callRaw(name, args);
+  var cle = name + '|' + JSON.stringify(args); if (ENCOURS[cle]) return ENCOURS[cle];
+  var fin = function () { delete ENCOURS[cle]; };
+  var p = callRaw(name, args); ENCOURS[cle] = p; p.then(fin, fin); return p;
+}
+function callRaw(name, args) {
   return new Promise(function (resolve, reject) {
     var run = google.script.run.withSuccessHandler(function (r) {
       if (r && r.ok) return resolve(r.data);
@@ -145,7 +153,7 @@ function makeForm(specs, vals) {
     } else {
       if (sp.type === 'textarea') el = h('textarea', { placeholder: sp.ph || '', maxlength: sp.max }, v);
       else if (sp.type === 'select') { el = h('select', null, sp.options.map(function (o) { return h('option', { value: o.v, selected: String(o.v) === String(v) }, o.l); })); }
-      else el = h('input', { type: sp.type || 'text', value: v, placeholder: sp.ph || '', inputmode: sp.type === 'tel' ? 'tel' : (sp.type === 'number' ? 'decimal' : null), min: sp.min, max: sp.max, step: sp.step, autocomplete: 'off', maxlength: sp.maxlength });
+      else el = h('input', { type: sp.type || 'text', value: v, placeholder: sp.ph || '', inputmode: sp.type === 'tel' ? 'tel' : (sp.type === 'number' ? 'decimal' : null), min: sp.min !== undefined ? sp.min : (sp.type === 'date' ? '2000-01-01' : (sp.type === 'number' ? 0 : undefined)), max: sp.max !== undefined ? sp.max : (sp.type === 'date' ? '2100-12-31' : (sp.type === 'number' ? 10000000 : undefined)), step: sp.step, autocomplete: 'off', maxlength: sp.maxlength });
       if (sp.type === 'number') el.setAttribute('step', sp.step || 'any');
       if (sp.onchange) el.addEventListener('change', function () { sp.onchange(el.value); });
       wrap.appendChild(h('label', { class: 'f' }, sp.label + (sp.req ? ' *' : ''))); wrap.appendChild(el); if (sp.hint) wrap.appendChild(h('div', { class: 'tiny muted' }, sp.hint));
@@ -231,16 +239,41 @@ function resetSheet(code, email, secret) {
 
 /* ---------- structure, routes ---------- */
 var VIEWS = {}; var NAV = {};
+/* Source unique des droits de pages : le menu ET l'accès à chaque écran (y compris les écrans de détail) viennent de cette seule liste.
+   r = écran, i = icône, l = [libellé, libellé court] (ou fonction du profil), m = dans le menu, ok = qui peut l'ouvrir, k = rang dans le menu si différent. */
+function isStaffU(u) { return u.role === 'admin' || u.role === 'secretaire'; }
+function hasD(u, d) { return (u.droits || []).indexOf(d) >= 0; }
+var PAGES = [
+  { r: 'home', i: 'home', m: 1, ok: function () { return true; }, l: function (u) { return u.role === 'owner' ? [_('Tableau de bord')] : [_('Accueil')]; } },
+  { r: 'ownerHome', ok: function (u) { return u.role === 'owner'; } },
+  { r: 'ecoles', i: 'school', m: 1, l: [_('Écoles')], ok: function (u) { return u.role === 'owner'; } },
+  { r: 'prospects', i: 'mail', m: 1, l: [_("Demandes d'essai")], ok: function (u) { return u.role === 'owner'; } },
+  { r: 'activite', i: 'users', m: 1, l: [_('Activité')], ok: function (u) { return u.role === 'owner'; } },
+  { r: 'sauvegardes', i: 'download', m: 1, l: [_('Sauvegardes')], ok: function (u) { return u.role === 'owner' && !!(S.boot && S.boot.php); } },
+  { r: 'settings', i: 'gear', m: 1, l: [_('Réglages')], ok: function (u) { return u.role === 'owner'; } },
+  { r: 'calendar', i: 'calendar', m: 1, l: [_('Calendrier')], ok: function (u) { return u.role !== 'owner'; } },
+  { r: 'eleves', i: 'users', m: 1, l: function (u) { return u.role === 'parent' ? [_('Mes enfants'), _('Enfants')] : [_('Élèves')]; }, ok: function (u) { return u.role === 'parent' || u.role === 'prof' || (isStaffU(u) && hasD(u, 'eleves')); } },
+  { r: 'eleve', ok: function (u) { return u.role === 'parent' || u.role === 'prof' || (isStaffU(u) && hasD(u, 'eleves')); } },
+  { r: 'groupes', i: 'book', m: 1, l: function (u) { return u.role === 'prof' ? [_('Mes groupes'), _('Groupes')] : [_('Groupes')]; }, k: function (u, n) { return u.role === 'prof' ? n.eleves - 0.5 : n.groupes; }, ok: function (u) { return u.role === 'prof' || (isStaffU(u) && (hasD(u, 'groupes') || hasD(u, 'planning'))); } },
+  { r: 'groupe', ok: function (u) { return u.role === 'prof' || (isStaffU(u) && (hasD(u, 'groupes') || hasD(u, 'planning'))); } },
+  { r: 'paiements', i: 'wallet', m: 1, l: [_('Paiements')], ok: function (u) { return u.role === 'parent' || (isStaffU(u) && hasD(u, 'paiements')); } },
+  { r: 'compta', i: 'chart', m: 1, l: [_('Comptabilité'), _('Compta')], ok: function (u) { return isStaffU(u) && hasD(u, 'compta'); } },
+  { r: 'journalCaisse', ok: function (u) { return isStaffU(u) && (hasD(u, 'compta') || hasD(u, 'paiements')); } },
+  { r: 'rapports', ok: function (u) { return isStaffU(u) && (hasD(u, 'eleves') || hasD(u, 'paiements') || hasD(u, 'compta')); } },
+  { r: 'equipe', i: 'award', m: 1, l: [_('Équipe')], ok: function (u) { return isStaffU(u) && (hasD(u, 'profs') || u.role === 'admin'); } },
+  { r: 'annonces', i: 'mega', m: 1, l: [_('Annonces')], ok: function (u) { return u.role === 'parent' || u.role === 'prof' || (isStaffU(u) && hasD(u, 'annonces')); } },
+  { r: 'messages', i: 'chat', m: 1, l: [_('Messages')], ok: function (u) { return u.role === 'parent' || u.role === 'prof' || (isStaffU(u) && hasD(u, 'messages')); } },
+  { r: 'thread', ok: function (u) { return u.role === 'parent' || u.role === 'prof' || (isStaffU(u) && hasD(u, 'messages')); } },
+  { r: 'revenus', i: 'wallet', m: 1, l: [_('Mes revenus'), _('Revenus')], ok: function (u) { return u.role === 'prof'; } },
+  { r: 'reglages', i: 'gear', m: 1, l: [_('Réglages')], ok: function (u) { return isStaffU(u) && hasD(u, 'reglages'); } },
+  { r: 'activitejournal', ok: function (u) { return u.role === 'admin' && !!(S.boot && S.boot.php); } },
+  { r: 'aide', ok: function () { return true; } }
+];
+function canOpen(route, u) { for (var k = 0; k < PAGES.length; k++) if (PAGES[k].r === route) return !!(u && PAGES[k].ok(u)); return false; }
 function navFor(u) {
-  var has = function (d) { return u.droits.indexOf(d) >= 0; };
-  if (u.role === 'owner') return [['home', 'home', _('Tableau de bord')], ['ecoles', 'school', _('Écoles')], ['prospects', 'mail', _('Demandes d\'essai')], ['activite', 'users', _('Activité')]].concat(S.boot && S.boot.php ? [['sauvegardes', 'download', _('Sauvegardes')]] : [], [['settings', 'gear', _('Réglages')]]);
-  if (u.role === 'parent') return [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')], ['eleves', 'users', _('Mes enfants'), _('Enfants')], ['paiements', 'wallet', _('Paiements')], ['annonces', 'mega', _('Annonces')], ['messages', 'chat', _('Messages')]];
-  if (u.role === 'prof') return [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')], ['groupes', 'book', _('Mes groupes'), _('Groupes')], ['eleves', 'users', _('Élèves')], ['annonces', 'mega', _('Annonces')], ['messages', 'chat', _('Messages')], ['revenus', 'wallet', _('Mes revenus'), _('Revenus')]];
-  var n = [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')]];
-  if (has('eleves')) n.push(['eleves', 'users', _('Élèves')]); if (has('groupes') || has('planning')) n.push(['groupes', 'book', _('Groupes')]);
-  if (has('paiements')) n.push(['paiements', 'wallet', _('Paiements')]); if (has('compta')) n.push(['compta', 'chart', _('Comptabilité'), _('Compta')]);
-  if (has('profs') || u.role === 'admin') n.push(['equipe', 'award', _('Équipe')]); if (has('annonces')) n.push(['annonces', 'mega', _('Annonces')]); if (has('messages')) n.push(['messages', 'chat', _('Messages')]);
-  if (has('reglages')) n.push(['reglages', 'gear', _('Réglages')]); return n;
+  var n = {}; PAGES.forEach(function (p, k) { n[p.r] = k; });
+  return PAGES.filter(function (p) { return p.m && p.ok(u); }).map(function (p) { var l = typeof p.l === 'function' ? p.l(u) : p.l; return { key: p.k ? p.k(u, n) : n[p.r], it: [p.r, p.i, l[0], l[1]] }; })
+    .sort(function (a, b) { return a.key - b.key; }).map(function (x) { return x.it; });
 }
 function go(route, params, noPush) { if (!noPush && S.route) S.stack.push({ route: S.route, params: S.params }); S.route = route; S.params = params || {}; render(); window.scrollTo(0, 0); }
 function back() { var p = S.stack.pop(); if (p) { S.route = p.route; S.params = p.params; render(); } else go('home', {}, true); }
@@ -263,6 +296,7 @@ function buildShell() {
   var support = S.support ? h('div', { class: 'install', style: 'border-radius:0;justify-content:center' }, ic('eye'), h('b', null, t('Mode gérant')), ' — ', S.support.ecole, h('button', { class: 'btn gold sm', onclick: leaveSupport }, t('Retour à la console'))) : null;
   var main = h('div', { id: 'main' }, support, demoBar(),
     h('header', { class: 'topbar' }, h('img', { class: 'logo mob', src: eco.logo || LOGO_URL(), alt: '' }), h('div', { class: 'title', id: 'ttl' }, ''),
+      isOwner ? null : h('button', { class: 'iconbtn', 'aria-label': t('Rechercher'), onclick: searchSheet }, ic('search')),
       isOwner ? null : h('button', { class: 'iconbtn', 'aria-label': t('Notifications'), onclick: notifSheet }, ic('bell'), h('span', { class: 'dot', id: 'bell-dot', hidden: !S.boot.non_lues }, S.boot.non_lues)),
       h('button', { class: 'iconbtn', 'aria-label': t('Aide'), onclick: function () { go('aide'); } }, ic('help')),
       h('button', { class: 'iconbtn', 'aria-label': t('Profil'), onclick: profileSheet }, ic('user'))),
@@ -278,6 +312,7 @@ function render() {
   var cur = items.filter(function (i) { return i[0] === S.route; })[0]; $('#ttl').textContent = t(cur ? cur[2] : (VIEWS[S.route] && VIEWS[S.route].title) || 'Siraj');
   document.querySelectorAll('[data-r]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-r') === S.route || (S.params && S.params.parent === a.getAttribute('data-r'))); });
   var v = VIEWS[S.route]; if (!v) { mount(view, empty(t('Page introuvable'))); return; }
+  if (!canOpen(S.route, S.user)) { mount(view, empty(t('Accès refusé'), 'shield')); return; }
   mount(view, skeleton(3));
   var box = h('div'); var token = S.rtoken = (S.rtoken || 0) + 1;
   Promise.resolve().then(function () { return v.fn(box, S.params); }).then(function () { if (token === S.rtoken) mount(view, box); }).catch(function (e) { if (token === S.rtoken) mount(view, h('div', { class: 'alert bad' }, e.message || String(e))); });

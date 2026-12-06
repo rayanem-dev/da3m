@@ -10,7 +10,7 @@ final class Demo {
     const PREFIX = 'c_demo_';
     const COMPTES = ['directeur' => 'demo', 'secretaire' => 'demo-secretaire', 'prof' => 'demo-prof', 'parent' => 'demo-parent'];
     /** Actions refusées dans la démo (elles pourraient envoyer quelque chose à l'extérieur, déposer des fichiers ou enfermer les visiteurs suivants dehors). */
-    const BLOQUEES = ['passwordOwn', 'userPassword', 'commentaire', 'fileUpload', 'smsTest', 'passwordForgot', 'passwordReset', 'promoteLevels', 'rappelsRun'];
+    const BLOQUEES = ['passwordOwn', 'userPassword', 'commentaire', 'fileUpload', 'smsTest', 'passwordForgot', 'passwordReset', 'promoteLevels', 'rappelsRun', 'schoolBackupCreate', 'schoolBackupDelete'];
 
     public static function actif(): bool { return Store::tenantCode() === self::CODE; }
 

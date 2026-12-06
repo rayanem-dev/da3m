@@ -72,7 +72,7 @@ final class Users {
         if ($role === 'prof' && $email !== '') { $other = Tenants::findProfElsewhere($email); if ($other) { $cred = ['salt' => $other['salt'], 'password_hash' => $other['password_hash']]; $jumele = true; $password = ''; } }
         if (!$cred) $cred = Auth::makeCredentials($password);
         $u = ['id' => newId('U'), 'nom' => $nom, 'email' => $email, 'tel' => $tel, 'role' => $role, 'droits' => $role === 'secretaire' ? self::droitsList($o['droits'] ?? '') : '', 'actif' => '1', 'password_hash' => $cred['password_hash'], 'salt' => $cred['salt'], 'cree_le' => Dates::today(),
-            'mode_paie' => $role === 'prof' ? (in_array($o['mode_paie'] ?? '', CFG()['MODES_PAIE'], true) ? $o['mode_paie'] : 'heure') : '', 'taux' => $role === 'prof' ? Format::s(Format::num($o['taux'] ?? '', 0)) : '', 'notif_off' => '', 'langue' => in_array($o['langue'] ?? '', CFG()['LANGUES'], true) ? $o['langue'] : '', 'ical' => '', 'note' => Format::clip($o['note'] ?? '', 300), 'invite' => $jumele ? '0' : '1', 'cgu_version' => '', 'cgu_date' => '', 'canaux' => ''];
+            'mode_paie' => $role === 'prof' ? (in_array($o['mode_paie'] ?? '', CFG()['MODES_PAIE'], true) ? $o['mode_paie'] : 'heure') : '', 'taux' => $role === 'prof' ? Format::s(($o['taux'] ?? '') === '' ? 0 : Format::montant($o['taux'], true)) : '', 'notif_off' => '', 'langue' => in_array($o['langue'] ?? '', CFG()['LANGUES'], true) ? $o['langue'] : '', 'ical' => '', 'note' => Format::clip($o['note'] ?? '', 300), 'invite' => $jumele ? '0' : '1', 'cgu_version' => '', 'cgu_date' => '', 'canaux' => ''];
         $all[] = $u; Store::writeTable('Users', $all);
         $out = ['user' => self::pub($u), 'jumele' => $jumele, 'password' => $password];
         if (!$jumele) { $inv = self::sendInvite($u, $password); $out['message'] = $inv['message']; $out['email_envoye'] = $inv['email_envoye']; $out['sms_envoye'] = $inv['sms_envoye']; } else $out['message'] = '';
@@ -102,7 +102,7 @@ final class Users {
             if (array_key_exists('note', $patch)) $u['note'] = Format::clip($patch['note'], 300);
             if ($u['role'] === 'prof') {
                 if (array_key_exists('mode_paie', $patch) && in_array($patch['mode_paie'], CFG()['MODES_PAIE'], true)) $u['mode_paie'] = $patch['mode_paie'];
-                if (array_key_exists('taux', $patch)) $u['taux'] = Format::s(Format::num($patch['taux'], 0));
+                if (array_key_exists('taux', $patch)) $u['taux'] = Format::s(($patch['taux'] ?? '') === '' ? 0 : Format::montant($patch['taux'], true));
             }
         }
         if ($actor['role'] === 'admin') {

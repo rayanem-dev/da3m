@@ -10,5 +10,5 @@ try {
     $faits = Tenants::pourChaque(fn($code) => Notify::tick());
     Store::setTenant('', ''); Cache::purge();
     $sauvegarde = null; try { $sauvegarde = Backup::automatique(); } catch (Throwable $e) { error_log('cron sauvegarde : ' . $e->getMessage()); }
-    echo json_encode(['ok' => true, 'ecoles' => count($faits), 'sauvegarde' => $sauvegarde]) . "\n";
+    echo json_encode(['ok' => true, 'ecoles' => count($faits), 'sauvegardes' => count((array)$sauvegarde)]) . "\n";
 } catch (Throwable $e) { error_log('cron : ' . $e->getMessage()); http_response_code(500); echo json_encode(['ok' => false, 'error' => $e->getMessage()]) . "\n"; }

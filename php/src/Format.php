@@ -26,6 +26,19 @@ final class Format {
         return $s !== '' && is_numeric($s) ? (float)$s : (float)$def;
     }
     /** Arrondi comme Math.round (la moitié vers le haut) et nombre « entier si entier » pour le JSON. */
+    /** Montant saisi : refuse tout ce qui n'est pas un nombre fini, négatif (ou nul sauf $zero) et au-delà de 10 millions. */
+    public static function montant($v, bool $zero = false): float {
+        $m = self::num($v, NAN);
+        if (!is_finite($m) || $m < 0 || ($m == 0 && !$zero)) throw httpErr('Montant invalide');
+        if ($m > 10000000) throw httpErr('Montant trop élevé');
+        return $m;
+    }
+    /** Nombre borné [min, max] (capacités, nombre de séances…) : hors limites = refusé, jamais corrigé en silence. */
+    public static function borne($v, float $min, float $max, $def): float {
+        $n = self::num($v, $def);
+        if ($n < $min || $n > $max) throw httpErr('Valeur hors limites');
+        return $n;
+    }
     public static function rnd($x): int { return (int)floor((float)$x + 0.5); }
     public static function n($x) { $f = (float)$x; return is_finite($f) && $f == floor($f) && abs($f) < 1e15 ? (int)$f : $f; }
     /** Nombre rendu comme en JavaScript (entier sans « .0 »). */

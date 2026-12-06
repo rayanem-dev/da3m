@@ -167,4 +167,65 @@ function exportRows(rows) {
 function downloadXlsx(name, rows) { saveBlob(name + '.xlsx', new Blob([xlsxBytes(exportRows(rows), { rtl: S.lang === 'ar', sheet: name.replace(/^Siraj-/, '') })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); }
 function exportBtn(kind, opts, label, csv) { return h('button', { class: 'btn ghost sm', onclick: function (ev) { guard(call('exportData', kind, typeof opts === 'function' ? opts() : opts), ev.currentTarget).then(function (r) { if (csv) downloadCsv(r.nom, exportRows(r.rows)); else downloadXlsx(r.nom, r.rows); }); } }, ic('download'), label || 'Excel'); }
 function printBtn(fn, label) { return h('button', { class: 'btn ghost sm', onclick: function (ev) { openPrintWin(); fn(ev); } }, ic('print'), label || t('Imprimer / PDF')); }
+/* ---------- centre de rapports : tous les exports au même endroit (Excel / CSV), selon les droits ---------- */
+var RP = { mois: '' };
+VIEWS.rapports = { title: 'Centre de rapports', fn: function (box) {
+  var u = S.user; var has = function (d) { return hasD(u, d); };
+  if (!RP.mois) RP.mois = todayStr().slice(0, 7);
+  var groupes = [
+    [t('Élèves et présences'), [['eleves', t('Liste des élèves'), t('Coordonnées, niveau, groupes, remise.'), 'eleves', false], ['presences', t('Présences'), t("Appel de chaque séance, élève par élève."), 'eleves', false]]],
+    [t('Paiements'), [['paiements', t('Paiements encaissés'), t('Reçus du mois choisi (ou de toute la période si le mois est vide).'), 'paiements', true], ['echeances', t('Échéances'), t('Ce qui est dû, payé et restant, par élève et par groupe.'), 'paiements', true], ['impayes', t('Impayés'), t('Seulement les échéances non soldées.'), 'paiements', true]]],
+    [t('Comptabilité'), [['compta', t('Comptabilité du mois'), t('Encaissements, dépenses et paie du mois choisi.'), 'compta', true], ['depenses', t('Dépenses'), t('Dépenses du mois choisi.'), 'compta', true], ['paie', t('Paie des professeurs'), t('Ce qui est dû à chaque professeur pour le mois choisi.'), 'compta', true]]]
+  ];
+  var mois = h('input', { type: 'month', value: RP.mois, 'aria-label': t('Mois'), onchange: function () { RP.mois = mois.value; } });
+  add(box, pageHead(t('Centre de rapports'), [backBtn()], t('Tous vos exports au même endroit : Excel ou CSV.')));
+  add(box, h('div', { class: 'card' }, h('div', { class: 'row sp', style: 'flex-wrap:wrap;gap:8px' }, h('b', null, t('Mois')), h('div', { class: 'row' }, mois, h('button', { class: 'btn ghost sm', onclick: function () { RP.mois = ''; mois.value = ''; toast(t('Toute la période'), 'ok'); } }, t('Toute la période'))))));
+  var vus = 0;
+  groupes.forEach(function (g) {
+    var rows = g[1].filter(function (r) { return has(r[3]); }); if (!rows.length) return; vus++;
+    add(box, h('div', { class: 'card' }, h('h2', null, g[0]), h('div', { class: 'list' }, rows.map(function (r) {
+      var opts = function () { var o = {}; if (r[4] && mois.value) o.mois = mois.value; return o; };
+      var kind = r[0] === 'impayes' ? 'echeances' : r[0];
+      var optsK = function () { var o = opts(); if (r[0] === 'impayes') o.statut = 'impayes'; return o; };
+      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:200px' }, h('b', null, r[1]), h('div', { class: 'small muted' }, r[2])), h('div', { class: 'row gap-s' }, exportBtn(kind, optsK, 'Excel'), exportBtn(kind, optsK, 'CSV', true)));
+    }))));
+  });
+  if (!vus) add(box, empty(t('Aucun rapport disponible avec vos droits.')));
+} };
+/* ---------- recherche instantanée (loupe ou touche « / ») : élèves, groupes et écrans, selon le profil ---------- */
+var SR = { data: null, at: 0 };
+function searchData() {
+  if (SR.data && Date.now() - SR.at < 60000) return Promise.resolve(SR.data);
+  var u = S.user; var tasks = [];
+  var els = canOpen('eleves', u) ? call('eleves').catch(function () { return []; }) : Promise.resolve([]);
+  var grs = canOpen('groupes', u) ? call('groupes').catch(function () { return []; }) : Promise.resolve([]);
+  return Promise.all([els, grs]).then(function (r) { SR.data = { eleves: r[0], groupes: r[1] }; SR.at = Date.now(); return SR.data; });
+}
+function searchSheet() {
+  if (!S.user || S.user.role === 'owner' || S.searchOpen) return; S.searchOpen = true;
+  var q = h('input', { type: 'search', placeholder: t('Rechercher un élève, un groupe, un écran…'), autocomplete: 'off', 'aria-label': t('Rechercher') }); var out = h('div', { class: 'list', style: 'max-height:55vh;overflow:auto;margin-top:10px' });
+  var s = sheet(t('Rechercher'), h('div', null, q, out), { onclose: function () { S.searchOpen = false; } });
+  var pages = PAGES.filter(function (p) { return p.i && p.l && p.ok(S.user) && p.r !== 'home' || (p.r === 'rapports' && p.ok(S.user)); }).map(function (p) { var l = p.r === 'rapports' ? [t('Centre de rapports')] : (typeof p.l === 'function' ? p.l(S.user) : p.l); return { r: p.r, nom: t(l[0]), i: p.i || 'download' }; });
+  var first = null;
+  var paint = function (d) {
+    var n = Format_norm(q.value); var kids = []; first = null; if (!n) { mount(out, h('p', { class: 'muted small' }, t('Tapez quelques lettres : le nom d\'un élève, d\'un parent, d\'un groupe ou d\'un écran.'))); return; }
+    var go1 = function (route, params) { return function () { s.close(); S.stack = []; go(route, params || {}); }; };
+    var el = d.eleves.filter(function (e) { return Format_norm(e.nom_complet + ' ' + (e.parent_nom || '') + ' ' + (e.parent_tel || '')).indexOf(n) >= 0; }).slice(0, 8);
+    var gr = d.groupes.filter(function (g) { return Format_norm(g.nom + ' ' + (g.prof_nom || '')).indexOf(n) >= 0; }).slice(0, 8);
+    var pg = pages.filter(function (p) { return Format_norm(p.nom).indexOf(n) >= 0; }).slice(0, 6);
+    var sect = function (title, rows) { if (rows.length) { kids.push(h('div', { class: 'small muted', style: 'margin:8px 4px 2px' }, title)); rows.forEach(function (r) { kids.push(r); if (!first) first = r.onclick; }); } };
+    sect(t('Élèves'), el.map(function (e) { return h('div', { class: 'item click', onclick: go1('eleve', { id: e.id, parent: 'eleves' }) }, h('div', { class: 'avatar' }, initials(e.nom_complet)), h('div', { class: 'grow' }, h('b', null, e.nom_complet), e.parent_nom ? h('div', { class: 'tiny muted' }, e.parent_nom) : null)); }));
+    sect(t('Groupes'), gr.map(function (g) { return h('div', { class: 'item click', onclick: go1('groupe', { id: g.id, parent: 'groupes' }) }, ic('book'), h('div', { class: 'grow' }, h('b', null, g.nom), g.prof_nom ? h('div', { class: 'tiny muted' }, g.prof_nom) : null)); }));
+    sect(t('Écrans'), pg.map(function (p) { return h('div', { class: 'item click', onclick: go1(p.r) }, ic(p.i), h('div', { class: 'grow' }, h('b', null, p.nom))); }));
+    mount(out, kids.length ? h('div', null, kids) : empty(t('Aucun résultat')));
+  };
+  var cur = { eleves: [], groupes: [] }; q.addEventListener('input', function () { paint(cur); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && first) first(); });
+  paint(cur); searchData().then(function (d) { cur = d; if (q.value) paint(cur); });
+  q.focus();
+}
+document.addEventListener('keydown', function (e) {
+  var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+  if ((e.key === '/' && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) { if (S.user && S.user.role !== 'owner' && !document.querySelector('.overlay')) { e.preventDefault(); searchSheet(); } }
+});
 </script>

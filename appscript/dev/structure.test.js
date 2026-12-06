@@ -34,7 +34,7 @@ test('toutes les fonctions du dispatcher ont une cible définie et les rôles so
   const used = new Set();
   for (const f of fs.readdirSync(DIR).filter((x) => /^(App|Views).*\.html$/.test(x))) for (const m of fs.readFileSync(path.join(DIR, f), 'utf8').matchAll(/\bcall\('(\w+)'/g)) used.add(m[1]);
   // fonctions propres à la version PHP / MySQL (sauvegardes, journal d'activité, diagnostic e-mail) : l'interface ne les propose que si le serveur le dit (boot.php) ; elles doivent exister dans php/src/Rpc.php
-  const PHP_ONLY = ['activiteList', 'backupState', 'backupCreate', 'backupDownload', 'backupImport', 'backupDelete', 'backupRestore', 'mailDiag', 'mailTest'];
+  const PHP_ONLY = ['activiteList', 'backupState', 'backupCreate', 'backupDownload', 'backupImport', 'backupDelete', 'backupRestore', 'mailDiag', 'mailTest', 'backupSettings', 'schoolBackupState', 'schoolBackupCreate', 'schoolBackupDownload', 'schoolBackupDelete'];
   const rpcPhp = fs.readFileSync(path.join(DIR, '..', 'php', 'src', 'Rpc.php'), 'utf8');
   for (const n of PHP_ONLY) assert.match(rpcPhp, new RegExp("'" + n + "' => \\["), n);
   const missing = [...used].filter((u) => !names.includes(u) && !PHP_ONLY.includes(u));

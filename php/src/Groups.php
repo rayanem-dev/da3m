@@ -38,9 +38,9 @@ final class Groups {
         if (!empty($o['prof_id'])) { $p = Users::get($o['prof_id']); if (!$p || $p['role'] !== 'prof') throw httpErr('Prof introuvable'); }
         $g['prof_id'] = $o['prof_id'] ?? ''; $g['salle_id'] = $o['salle_id'] ?? '';
         $g['type'] = in_array($o['type'] ?? '', CFG()['TYPES_GROUPE'], true) ? $o['type'] : 'normal';
-        $g['capacite'] = Format::s(max(0, Format::num($o['capacite'] ?? '', 0)));
-        $g['tarif'] = Format::s(max(0, Format::num($o['tarif'] ?? '', 0)));
-        $g['seances_session'] = Format::s(max(1, round(Format::num($o['seances_session'] ?? '', 8))));
+        $g['capacite'] = Format::s(Format::borne($o['capacite'] ?? '', 0, 500, 0));
+        $g['tarif'] = Format::s(($o['tarif'] ?? '') === '' ? 0 : Format::montant($o['tarif'], true));
+        $g['seances_session'] = Format::s(round(Format::borne($o['seances_session'] ?? '', 1, 100, 8)));
         $g['facturation'] = in_array($o['facturation'] ?? '', CFG()['FACTURATIONS'], true) ? $o['facturation'] : 'session';
         if ($g['facturation'] === 'libre' && Params::get()['mode_libre'] !== '1') throw httpErr('Le tarif libre est désactivé dans les réglages');
         $g['creneaux'] = json_encode(self::cleanSlots(array_key_exists('creneaux', $o) ? $o['creneaux'] : $g['creneaux']));

@@ -20,12 +20,20 @@ const DEBORDE = () => { const W = window.innerWidth; const out = []; document.qu
     await p.waitForSelector('#shell, .sheet', { timeout: 8000 });
     if (await p.locator('.sheet').count()) { const bt = p.locator('.sheet .foot .btn:not(.ghost)').last(); if (await bt.count()) { await bt.click({ trial: false }).catch(() => {}); await p.waitForTimeout(500); } }
     await p.waitForSelector('#shell');
-    let routes = await p.$$eval('#side a[data-r]', (a) => a.map((x) => x.getAttribute('data-r'))); if (nom === 'direction') routes = routes.concat(['activitejournal']);
+    let routes = await p.$$eval('#side a[data-r]', (a) => a.map((x) => x.getAttribute('data-r'))); if (nom === 'direction') routes = routes.concat(['activitejournal', 'rapports', 'reglages:sauvegarde']); if (nom === 'secrétaire') routes = routes.concat(['rapports']);
     for (const r of routes) {
-      await p.evaluate((x) => { S.stack = []; go(x, {}, true); }, r); await p.waitForTimeout(500); ecrans++;
+      await p.evaluate((x) => { S.stack = []; const [rt, tab] = x.split(':'); if (tab) RG.tab = tab; go(rt, {}, true); }, r); await p.waitForTimeout(500); ecrans++;
       const bad = await p.$$eval('#toast .bad', (n) => n.map((x) => x.textContent)); bad.forEach((m) => errors.push(`${tag} écran ${r} : ${m}`));
       const d = await p.evaluate(DEBORDE); if (d.largeur > d.fenetre + 1 || d.elements.length) errors.push(`${tag} écran ${r} défile horizontalement : page ${d.largeur} px pour ${d.fenetre} px ; ${d.elements.join(' ; ')}`);
       if (lang === 'fr' && theme === 'light') await p.screenshot({ path: `${OUT}/${nom}-${r}.png` });
+    }
+    if (nom !== 'éditeur') { // recherche instantanée : fenêtre ouverte, une saisie, aucun débordement ni erreur
+      await p.evaluate(() => { S.stack = []; go('home', {}, true); }); await p.waitForTimeout(300);
+      await p.click('button[aria-label]:has(svg) >> nth=0').catch(() => {}); await p.evaluate(() => { if (!document.querySelector('.sheet')) searchSheet(); }); await p.waitForSelector('.sheet input[type=search]', { timeout: 4000 });
+      await p.fill('.sheet input[type=search]', 'a'); await p.waitForTimeout(700); ecrans++;
+      const d = await p.evaluate(DEBORDE); if (d.largeur > d.fenetre + 1 || d.elements.length) errors.push(`${tag} recherche défile horizontalement : page ${d.largeur} px pour ${d.fenetre} px ; ${d.elements.slice(0, 3).join(' | ')}`);
+      if (lang === 'fr' && theme === 'light') await p.screenshot({ path: `${OUT}/${nom}-recherche.png` });
+      await p.keyboard.press('Escape'); await p.evaluate(() => { document.querySelectorAll('.overlay').forEach((o) => o.remove()); S.searchOpen = false; });
     }
     await c.close();
   }

@@ -16,7 +16,7 @@ final class Caisse {
     }
     public static function cloturer(array $user, ?array $o): array {
         $o = $o ?? []; $date = Dates::today(); $m = self::mine($user, $date); if ($m['cloture']) throw httpErr("Caisse déjà clôturée pour aujourd'hui");
-        $compte = Format::num($o['compte'] ?? '', NAN); if (!is_finite($compte) || $compte < 0) throw httpErr('Montant invalide');
+        $compte = Format::montant($o['compte'] ?? '', true);
         $ecart = Format::rnd($compte) - $m['especes']; $rows = Store::readTable('Clotures');
         $rows[] = ['id' => newId('K'), 'date' => $date, 'user_id' => $user['id'], 'attendu' => Format::s($m['especes']), 'compte' => (string)Format::rnd($compte), 'ecart' => Format::s($ecart), 'note' => Format::clip($o['note'] ?? '', 160), 'cree_le' => Dates::now()]; Store::writeTable('Clotures', $rows);
         if ($ecart != 0) Notify::toUsers(self::admins(), 'cloture_ecart', ['p' => $user['nom'], 'a' => $m['especes'], 'c' => Format::rnd($compte), 'e' => $ecart, 'd' => $date]);

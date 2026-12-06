@@ -1,0 +1,197 @@
+[
+[
+"Rechercher",
+"بحث",
+"Search"
+],
+[
+"Centre de rapports",
+"مركز التقارير",
+"Reports centre"
+],
+[
+"Élèves, présences, paiements, comptabilité : Excel ou CSV.",
+"التلاميذ، الحضور، المدفوعات، المحاسبة: Excel أو CSV.",
+"Students, attendance, payments, accounting: Excel or CSV."
+],
+[
+"Les sauvegardes sont momentanément indisponibles : contactez l'éditeur.",
+"النسخ الاحتياطية غير متاحة مؤقتًا: تواصلوا مع الناشر.",
+"Backups are temporarily unavailable: please contact the publisher."
+],
+[
+"Aucune sauvegarde pour le moment : la première sera faite cette nuit, ou faites-la maintenant.",
+"لا توجد نسخة احتياطية بعد: ستُنجز الأولى هذه الليلة، أو أنجزوها الآن.",
+"No backup yet: the first one will be made tonight, or make one now."
+],
+[
+"Sauvegardes de votre école",
+"النسخ الاحتياطية لمدرستكم",
+"Your school's backups"
+],
+[
+"Vos données sont sauvegardées automatiquement chaque nuit et gardées {n} jours.",
+"تُحفظ بياناتكم تلقائيًا كل ليلة وتبقى {n} يومًا.",
+"Your data is backed up automatically every night and kept for {n} days."
+],
+[
+"Téléchargez-en une de temps en temps pour la garder chez vous. Pour revenir à une sauvegarde, contactez l'éditeur : il la restaure pour votre école, sans toucher aux autres.",
+"حمّلوا نسخة من حين لآخر للاحتفاظ بها لديكم. وللعودة إلى نسخة احتياطية تواصلوا مع الناشر: يستعيدها لمدرستكم دون المساس بالمدارس الأخرى.",
+"Download one from time to time to keep your own copy. To go back to a backup, contact the publisher: they restore it for your school without touching the others."
+],
+[
+"Quoi sauvegarder",
+"ما الذي يُحفظ",
+"What to back up"
+],
+[
+"Chaque école a ses propres sauvegardes, à son nom.",
+"لكل مدرسة نسخها الاحتياطية الخاصة باسمها.",
+"Each school has its own backups, under its name."
+],
+[
+"Jours de conservation",
+"أيام الاحتفاظ",
+"Days to keep"
+],
+[
+"Conservation des sauvegardes automatiques",
+"مدة الاحتفاظ بالنسخ الاحتياطية التلقائية",
+"Keeping automatic backups"
+],
+[
+"Une sauvegarde automatique est faite chaque jour pour l'ensemble et pour chaque école. Elles sont gardées {n} jours, puis effacées au fur et à mesure (les 3 plus récentes restent toujours). Les sauvegardes manuelles ne sont jamais effacées seules.",
+"تُنجز نسخة احتياطية تلقائية كل يوم للمجموع ولكل مدرسة. تُحفظ {n} يومًا ثم تُمحى تدريجيًا (تبقى الثلاث الأحدث دائمًا). أما النسخ اليدوية فلا تُمحى من تلقاء نفسها.",
+"An automatic backup is made every day for the whole system and for each school. They are kept for {n} days, then erased gradually (the 3 most recent always stay). Manual backups are never erased on their own."
+],
+[
+"jours",
+"أيام",
+"days"
+],
+[
+"Téléchargez-en une régulièrement et gardez-la hors du serveur.",
+"حمّلوا نسخة بانتظام واحتفظوا بها خارج الخادم.",
+"Download one regularly and keep it off the server."
+],
+[
+"Toutes les écoles",
+"جميع المدارس",
+"All schools"
+],
+[
+"L'école {e} revient à l'état du {d}. Ce qui a été fait depuis dans cette école sera perdu ; les autres écoles ne sont pas touchées. Une sauvegarde de l'état actuel est faite d'abord.",
+"تعود مدرسة {e} إلى حالتها بتاريخ {d}. سيضيع ما أُنجز فيها منذ ذلك الحين؛ أما المدارس الأخرى فلا تتأثر. تُنجز أولًا نسخة احتياطية من الحالة الحالية.",
+"The school {e} goes back to its state of {d}. What was done in it since will be lost; other schools are not touched. A backup of the current state is made first."
+],
+[
+"Élèves et présences",
+"التلاميذ والحضور",
+"Students and attendance"
+],
+[
+"Liste des élèves",
+"قائمة التلاميذ",
+"Student list"
+],
+[
+"Coordonnées, niveau, groupes, remise.",
+"بيانات الاتصال، المستوى، الأفواج، التخفيض.",
+"Contact details, level, groups, discount."
+],
+[
+"Appel de chaque séance, élève par élève.",
+"تسجيل الحضور لكل حصة، تلميذًا تلميذًا.",
+"Attendance of each class, student by student."
+],
+[
+"Paiements encaissés",
+"المدفوعات المحصَّلة",
+"Payments collected"
+],
+[
+"Reçus du mois choisi (ou de toute la période si le mois est vide).",
+"وصولات الشهر المختار (أو كل الفترة إذا كان الشهر فارغًا).",
+"Receipts of the chosen month (or of the whole period if the month is empty)."
+],
+[
+"Ce qui est dû, payé et restant, par élève et par groupe.",
+"المستحق والمدفوع والمتبقي لكل تلميذ ولكل فوج.",
+"What is due, paid and remaining, by student and by group."
+],
+[
+"Seulement les échéances non soldées.",
+"الاستحقاقات غير المسدَّدة فقط.",
+"Only the unsettled instalments."
+],
+[
+"Comptabilité du mois",
+"محاسبة الشهر",
+"Month accounting"
+],
+[
+"Encaissements, dépenses et paie du mois choisi.",
+"المقبوضات والمصاريف وأجور الشهر المختار.",
+"Collections, expenses and pay of the chosen month."
+],
+[
+"Dépenses du mois choisi.",
+"مصاريف الشهر المختار.",
+"Expenses of the chosen month."
+],
+[
+"Ce qui est dû à chaque professeur pour le mois choisi.",
+"ما يستحقه كل أستاذ عن الشهر المختار.",
+"What each teacher is owed for the chosen month."
+],
+[
+"Tous vos exports au même endroit : Excel ou CSV.",
+"كل تصديراتكم في مكان واحد: Excel أو CSV.",
+"All your exports in one place: Excel or CSV."
+],
+[
+"Toute la période",
+"كل الفترة",
+"Whole period"
+],
+[
+"Aucun rapport disponible avec vos droits.",
+"لا يوجد تقرير متاح بصلاحياتكم.",
+"No report is available with your rights."
+],
+[
+"Rechercher un élève, un groupe, un écran…",
+"ابحثوا عن تلميذ أو فوج أو صفحة…",
+"Search a student, a group, a page…"
+],
+[
+"Tapez quelques lettres : le nom d'un élève, d'un parent, d'un groupe ou d'un écran.",
+"اكتبوا بعض الحروف: اسم تلميذ أو ولي أو فوج أو صفحة.",
+"Type a few letters: the name of a student, a parent, a group or a page."
+],
+[
+"Écrans",
+"الصفحات",
+"Pages"
+],
+[
+"Aucun résultat",
+"لا توجد نتائج",
+"No result"
+],
+[
+"Durée invalide : entre 3 et 365 jours",
+"مدة غير صالحة: بين 3 و365 يومًا",
+"Invalid duration: between 3 and 365 days"
+],
+[
+"Limite de 20 sauvegardes manuelles atteinte : supprimez-en une ancienne",
+"بلغتم حد 20 نسخة يدوية: احذفوا نسخة قديمة",
+"Limit of 20 manual backups reached: delete an old one"
+],
+[
+"Valeur hors limites",
+"قيمة خارج الحدود",
+"Value out of range"
+]
+]

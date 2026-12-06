@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 2026.12.06.2 — sauvegardes par école, recherche, rapports
+- **Sauvegardes à leur nom** : chaque école a désormais ses propres sauvegardes, nommées d'après l'école (fichier `siraj-<école>-…`, nom lisible dans la console). Chaque nuit : une sauvegarde de l'ensemble et une par école. L'éditeur peut aussi sauvegarder ou restaurer UNE seule école sans toucher aux autres.
+- **Conservation réglable** : 30 jours par défaut, modifiable par l'éditeur (3 à 365 jours) ; les sauvegardes sont effacées au fur et à mesure, les 3 plus récentes restent toujours.
+- **Direction** : nouvel onglet « Sauvegardes » dans les Réglages : dernière sauvegarde, « Sauvegarder maintenant », téléchargement. La restauration reste faite par l'éditeur.
+- **Recherche instantanée** : la loupe (ou la touche « / ») trouve un élève, un parent, un groupe ou un écran.
+- **Centre de rapports** : tous les exports (Excel / CSV) au même endroit, selon vos droits, avec choix du mois.
+- **Montants et dates** : un montant négatif, nul, absurde ou une date impossible est refusé avec un message clair au lieu d'être corrigé en silence.
+- **Anti double-clic** : un même enregistrement n'est jamais envoyé deux fois.
+- **Droits des pages** : le menu et l'accès à chaque écran viennent d'une seule liste.
+- **Démonstration** : la page d'essai propose de voir ce que voit la secrétaire, un professeur ou un parent.
+
 ## 2026.12.06.1 — sauvegardes, sécurité et journal d'activité
 - **Sauvegardes** (console éditeur, nouvel onglet) : sauvegarde de toutes les écoles et de leurs fichiers en un clic, téléchargement, import, restauration (taper RESTAURER ; une sauvegarde « avant restauration » est faite d'abord). Une sauvegarde automatique par jour (les 14 dernières gardées) par la tâche planifiée.
 - **Période de grâce** : après la fin de licence, l'école reste ouverte 7 jours en lecture seule (un bandeau l'explique) avant la suspension.

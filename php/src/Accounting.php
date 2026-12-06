@@ -51,11 +51,11 @@ final class Accounting {
         usort($l, fn($a, $b) => strcmp($b['date'], $a['date'])); return $l;
     }
     public static function depenseSave(array $actor, ?array $o): array {
-        Users::require_($actor, 'compta'); $o = $o ?? []; $m = Format::num($o['montant'] ?? '', NAN);
-        if (!is_finite($m) || $m <= 0) throw httpErr('Montant invalide'); $lib = Format::clip($o['libelle'] ?? '', 120); if ($lib === '') throw httpErr('Libellé obligatoire');
+        Users::require_($actor, 'compta'); $o = $o ?? []; $m = Format::montant($o['montant'] ?? '');
+        $lib = Format::clip($o['libelle'] ?? '', 120); if ($lib === '') throw httpErr('Libellé obligatoire');
         $rows = Store::readTable('Depenses'); $i = null; if (!empty($o['id'])) foreach ($rows as $k => $x) if ($x['id'] === $o['id']) $i = $k;
         if ($i === null) { $rows[] = ['id' => newId('X')]; $i = count($rows) - 1; }
-        $rows[$i]['date'] = Dates::isDate($o['date'] ?? null) ? $o['date'] : Dates::today(); $rows[$i]['categorie'] = Format::clip($o['categorie'] ?? '', 40) ?: 'Divers'; $rows[$i]['libelle'] = $lib; $rows[$i]['montant'] = (string)Format::rnd($m); $rows[$i]['par'] = $actor['id'];
+        $rows[$i]['date'] = Dates::exige($o['date'] ?? null); $rows[$i]['categorie'] = Format::clip($o['categorie'] ?? '', 40) ?: 'Divers'; $rows[$i]['libelle'] = $lib; $rows[$i]['montant'] = (string)Format::rnd($m); $rows[$i]['par'] = $actor['id'];
         Store::writeTable('Depenses', $rows); return $rows[$i];
     }
     public static function depenseRemove(array $actor, $id): bool { Users::require_($actor, 'compta'); Store::writeTable('Depenses', array_values(array_filter(Store::readTable('Depenses'), fn($d) => $d['id'] !== $id))); return true; }

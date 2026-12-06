@@ -136,7 +136,7 @@ final class Billing {
         if ($m > 10000000) throw httpErr('Montant trop élevé');
         $mode = $libre && $m == 0 ? 'aucun' : (in_array($o['mode'] ?? '', CFG()['MODES_PAIEMENT'], true) ? $o['mode'] : 'especes');
         if (!empty($o['echeance_id'])) { $ok = false; foreach (Store::readTable('Echeances') as $r) if ($r['id'] === $o['echeance_id'] && $r['eleve_id'] === $e['id']) $ok = true; if (!$ok) throw httpErr('Échéance introuvable'); }
-        $date = Dates::isDate($o['date'] ?? null) ? $o['date'] : Dates::today(); if ($date > Dates::addDays(Dates::today(), 1)) throw httpErr('Date dans le futur');
+        $date = Dates::exige($o['date'] ?? null);
         $rows = Store::readTable('Paiements');
         $p = ['id' => newId('Y'), 'eleve_id' => $e['id'], 'echeance_id' => $o['echeance_id'] ?? '', 'montant' => Format::s($m), 'mode' => $mode, 'date' => $date, 'recu' => Params::nextReceipt(), 'par' => $actor['id'], 'note' => Format::clip($o['note'] ?? '', 160), 'annule' => '0'];
         $rows[] = $p; Store::writeTable('Paiements', $rows);
@@ -154,7 +154,7 @@ final class Billing {
     public static function setEcheance(array $actor, $id, ?array $patch): array {
         Users::require_($actor, 'paiements'); $patch = $patch ?? []; $rows = Store::readTable('Echeances'); $i = null; foreach ($rows as $k => $x) if ($x['id'] === $id) $i = $k;
         if ($i === null) throw httpErr('Échéance introuvable');
-        if (array_key_exists('du', $patch)) { $du = Format::num($patch['du'], NAN); if (!is_finite($du) || $du < 0) throw httpErr('Montant invalide'); $rows[$i]['du'] = (string)Format::rnd($du); $rows[$i]['fige'] = '1'; }
+        if (array_key_exists('du', $patch)) { $du = Format::montant($patch['du'], true); $rows[$i]['du'] = (string)Format::rnd($du); $rows[$i]['fige'] = '1'; }
         if (array_key_exists('fige', $patch) && $patch['fige'] === false) $rows[$i]['fige'] = '0';
         if (array_key_exists('note', $patch)) $rows[$i]['note'] = Format::clip($patch['note'], 160);
         Store::writeTable('Echeances', $rows); if ($rows[$i]['fige'] === '0') self::sync(['eleve_id' => $rows[$i]['eleve_id']]);
