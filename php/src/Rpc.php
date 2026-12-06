@@ -3,6 +3,10 @@
 final class Rpc {
     const STAFF = ['admin', 'secretaire'];
     const ALL = ['admin', 'secretaire', 'prof', 'parent'];
+    /** L'école de la session en cours (ligne de l'annuaire). */
+    private static function ecoleCourante(): array { $c = Tenants::find(Store::tenantCode()); if (!$c || $c['classeur_id'] === '') throw httpErr('École introuvable'); return $c; }
+    /** Gestes qui modifient l'école hors du verrou habituel : refusés en lecture seule (licence expirée) et pendant la démonstration. */
+    private static function ecritureEcole(): void { if (Tenants::$lectureSeule) throw httpErr("Licence expirée : l'école est en lecture seule. Contactez l'éditeur pour la renouveler", 'LECTURE_SEULE'); }
     const CGU_LIBRES = ['boot', 'cguAccept', 'logout', 'appInfo', 'apropos', 'passwordOwn', 'profileUpdate'];
 
     private static function cmpDebut(array $a, array $b): int { return $a['debut'] < $b['debut'] ? -1 : 1; }
@@ -121,16 +125,16 @@ final class Rpc {
                 if ($code !== '') { $ecole = Tenants::find(Tenants::normCode($code)); if (!$ecole || $ecole['classeur_id'] === '') throw httpErr('École introuvable'); }
                 $n = Backup::creer('manuel', $ecole); Activite::trace($u, 'backupCreate', []); return ['nom' => $n] + Backup::etat(); }],
             'backupSettings' => ['roles' => $O, 'fn' => function ($u, $a) { Backup::reglerJours($a[0] ?? 0); Activite::trace($u, 'backupSettings', []); return Backup::etat(); }],
-            // direction : les sauvegardes de SON école seulement (créer, télécharger, supprimer les siennes) ; la restauration passe par l'éditeur
-            'schoolBackupState' => ['roles' => ['admin'], 'fn' => fn($u) => Backup::etat(Store::tenantCode())],
-            'schoolBackupCreate' => ['roles' => ['admin'], 'fn' => function ($u) {
-                $c = Tenants::find(Store::tenantCode()); if (!$c || $c['classeur_id'] === '') throw httpErr('École introuvable');
-                $n = Backup::creerPourEcole($c); Activite::trace($u, 'backupCreate', []); return ['nom' => $n] + Backup::etat(Store::tenantCode()); }],
-            'schoolBackupDownload' => ['roles' => ['admin'], 'fn' => fn($u, $a) => Backup::telecharger((string)($a[0] ?? ''), Store::tenantCode())],
+            // direction : une sauvegarde de nuit par jour (lecture seule), téléchargement et restauration de SON école uniquement, effacement de ses données
+            'schoolBackupState' => ['roles' => ['admin'], 'fn' => fn($u) => Backup::etatEcole(Store::tenantCode())],
+            'schoolBackupDownload' => ['roles' => ['admin'], 'fn' => fn($u, $a) => Backup::telechargerEcole((string)($a[0] ?? ''), self::ecoleCourante())],
+            'schoolBackupImport' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::importer($a[0] ?? '', self::ecoleCourante()); Activite::trace($u, 'backupImport', []); return $r + Backup::etatEcole(Store::tenantCode()); }],
             'schoolBackupDelete' => ['roles' => ['admin'], 'fn' => function ($u, $a) {
-                $nom = (string)($a[0] ?? ''); $l = array_filter(Backup::liste(Store::tenantCode()), fn($b) => $b['nom'] === $nom);
-                if (!$l || array_values($l)[0]['type'] !== 'manuel') throw httpErr('Sauvegarde introuvable');
-                Backup::supprimer($nom, Store::tenantCode()); Activite::trace($u, 'backupDelete', []); return Backup::etat(Store::tenantCode()); }],
+                $nom = (string)($a[0] ?? ''); $l = array_values(array_filter(Backup::liste(Store::tenantCode()), fn($b) => $b['nom'] === $nom));
+                if (!$l) throw httpErr('Sauvegarde introuvable');
+                Backup::supprimer($nom, Store::tenantCode()); Activite::trace($u, 'backupDelete', []); return Backup::etatEcole(Store::tenantCode()); }],
+            'schoolBackupRestore' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::restaurerEcole((string)($a[0] ?? ''), $a[1] ?? '', self::ecoleCourante()); Activite::trace($u, 'backupRestore', []); return $r; }],
+            'schoolBackupWipe' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::effacerEcole(self::ecoleCourante(), $a[0] ?? ''); Activite::trace($u, 'backupWipe', []); return $r; }],
             'backupDownload' => ['roles' => $O, 'fn' => fn($u, $a) => Backup::telecharger((string)($a[0] ?? ''))],
             'backupImport' => ['roles' => $O, 'fn' => function ($u, $a) { $r = Backup::importer($a[0] ?? ''); Activite::trace($u, 'backupImport', []); return $r + Backup::etat(); }],
             'backupDelete' => ['roles' => $O, 'fn' => function ($u, $a) { Backup::supprimer((string)($a[0] ?? '')); Activite::trace($u, 'backupDelete', []); return Backup::etat(); }],

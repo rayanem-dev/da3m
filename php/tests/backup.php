@@ -5,6 +5,7 @@ putenv('SIRAJ_TODAY=2026-10-15');
 require __DIR__ . '/../src/bootstrap.php';
 $ko = 0; $n = 0;
 function ok(string $l, bool $c, $d = ''): void { global $ko, $n; $n++; echo ($c ? 'ok    ' : 'ÉCHEC ') . $l . ($c ? '' : ' ' . (is_string($d) ? $d : json_encode($d, JSON_UNESCAPED_UNICODE))) . "\n"; if (!$c) $ko++; }
+function msg2(array $r): string { return ($r['ok'] ?? false) ? '' : (string)($r['error'] ?? ''); }
 function refus(callable $f): ?string { try { $f(); return null; } catch (SirajError $e) { return $e->getMessage(); } }
 $pdo = Store::pdo(); foreach ($pdo->query("SHOW TABLES LIKE 'siraj\\_%'")->fetchAll(PDO::FETCH_COLUMN) as $t) $pdo->exec('DROP TABLE `' . $t . '`');
 $pdo->exec('DROP TABLE IF EXISTS `autre_appli`'); $pdo->exec('CREATE TABLE `autre_appli` (id INT PRIMARY KEY, v VARCHAR(60))'); $pdo->exec("INSERT INTO `autre_appli` VALUES (1,'intact')");
@@ -78,45 +79,89 @@ ok('sauvegarde d\'école visant l\'annuaire : refusée', (Rpc::call($tk, 'backup
 ok('durée réglable (7 jours)', (Rpc::call($tk, 'backupSettings', [7])['data']['jours'] ?? 0) === 7 && Backup::jours() === 7);
 ok('durée hors limites refusée', (Rpc::call($tk, 'backupSettings', [2])['ok'] ?? true) === false && (Rpc::call($tk, 'backupSettings', [9999])['ok'] ?? true) === false && Backup::jours() === 7);
 Backup::reglerJours(30);
-// direction : onglet de son école (liste, création, téléchargement, suppression des siennes ; jamais celles d'une autre école)
+// ===== direction : UNE sauvegarde de nuit pour tout le monde ; la direction la voit en lecture seule, télécharge, importe, restaure, efface =====
+foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']);
 Rpc::call($tk, 'ecoleCreate', [['code' => 'YOD', 'nom' => 'École Yod', 'admin_email' => 'dir@yod.dz', 'admin_password' => 'secret2', 'statut' => 'actif', 'plan' => 'annuel', 'fin_licence' => '2027-06-30']]);
-$zd = Rpc::call(null, 'login', ['dir@zed.dz', 'secret2', 'ZED', false]);
-$r = Rpc::call($tk, 'ecoleCreate', [['code' => 'ZEE', 'nom' => 'École Zee', 'admin_email' => 'dir@zee.dz', 'admin_password' => 'secret3', 'statut' => 'actif', 'plan' => 'annuel', 'fin_licence' => '2027-06-30']]);
+Rpc::call($tk, 'ecoleCreate', [['code' => 'ZEE', 'nom' => 'École Zee', 'admin_email' => 'dir@zee.dz', 'admin_password' => 'secret3', 'statut' => 'actif', 'plan' => 'annuel', 'fin_licence' => '2027-06-30']]);
 $dz = Rpc::call(null, 'login', ['dir@zee.dz', 'secret3', 'ZEE', false])['data']['token'] ?? null; $dy = Rpc::call(null, 'login', ['dir@yod.dz', 'secret2', 'YOD', false])['data']['token'] ?? null;
 foreach ([$dz, $dy] as $t) if ($t) Rpc::call($t, 'cguAccept', []);
 ok('directions connectées', $dz && $dy);
-$etZ = Rpc::call($dz, 'schoolBackupState', []); ok('la direction voit l\'état de sa sauvegarde', !empty($etZ['ok']) && $etZ['data']['liste'] === [] && $etZ['data']['jours'] === 30 && $etZ['data']['max_manuelles'] === 20 && !isset($etZ['data']['ecoles']), $etZ);
-$cz = Rpc::call($dz, 'schoolBackupCreate', []); ok('la direction crée une sauvegarde de son école', !empty($cz['ok']) && preg_match('/^siraj-zee-/', $cz['data']['nom'] ?? '') === 1 && count($cz['data']['liste']) === 1, $cz);
-$cy = Rpc::call($dy, 'schoolBackupCreate', []); $nomY = $cy['data']['nom'] ?? '';
-$dl = Rpc::call($dz, 'schoolBackupDownload', [$cz['data']['nom']]); ok('la direction télécharge la sienne', !empty($dl['ok']) && strlen($dl['data']['base64'] ?? '') > 100);
-ok('mais jamais celle d\'une autre école', (Rpc::call($dz, 'schoolBackupDownload', [$nomY])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupDownload', [$nomE])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupDownload', ['siraj-' . '20260101-000000-manuel.zip'])['ok'] ?? true) === false);
-ok('ni la supprimer', (Rpc::call($dz, 'schoolBackupDelete', [$nomY])['ok'] ?? true) === false && is_file($rep . '/sauvegardes/' . $nomY));
-ok('ni la voir dans sa liste', array_filter(Rpc::call($dz, 'schoolBackupState', [])['data']['liste'], fn($x) => $x['ecole'] !== 'ZEE') === []);
-ok('la direction ne restaure ni ne règle ni ne touche aux sauvegardes générales', (Rpc::call($dz, 'backupRestore', [$cz['data']['nom'], 'RESTAURER'])['ok'] ?? true) === false && (Rpc::call($dz, 'backupState', [])['ok'] ?? true) === false && (Rpc::call($dz, 'backupSettings', [5])['ok'] ?? true) === false && (Rpc::call($dz, 'backupCreate', ['ZEE'])['ok'] ?? true) === false);
-$tp = Rpc::call($dz, 'userCreate', [['role' => 'prof', 'nom' => 'P', 'email' => 'p@zee.dz', 'mode_paie' => 'seance', 'taux' => 1]]); $pt = Rpc::call(null, 'login', ['p@zee.dz', $tp['data']['password'] ?? 'x', 'ZEE', false])['data']['token'] ?? null;
-ok('un professeur n\'a aucun accès aux sauvegardes', !$pt || (Rpc::call($pt, 'schoolBackupState', [])['ok'] ?? true) === false);
-$sup = Rpc::call($dz, 'schoolBackupDelete', [$cz['data']['nom']]); ok('la direction supprime une sauvegarde manuelle de son école', !empty($sup['ok']) && $sup['data']['liste'] === []);
-// limite de sauvegardes manuelles pour la direction
-for ($k = 0; $k < 20; $k++) Rpc::call($dz, 'schoolBackupCreate', []);   // 20 d'un coup dans la même seconde : noms numérotés par la boucle de création
-ok('limite de 20 sauvegardes manuelles par école', count(Backup::liste('ZEE')) === 20 && (Rpc::call($dz, 'schoolBackupCreate', [])['ok'] ?? true) === false);
-// automatique : l'ensemble + une par école, une par jour, conservation par durée
-foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']);
-$a = Backup::automatique(); $codes = array_map(fn($x) => preg_match('/^siraj-([a-z]+)-/', $x, $m) ? $m[1] : '', $a); sort($codes);
-ok('automatique : une pour l\'ensemble et une par école (nom dans le fichier)', count($a) === 4 && $codes === ['', 'yod', 'zed', 'zee'] && !array_filter($a, fn($x) => !str_contains($x, '-auto.zip')), $a);
-ok('pas de seconde sauvegarde dans la journée', Backup::automatique() === []);
-$modele = $a[0]; $gl = array_values(array_filter($a, fn($x) => preg_match('/^siraj-\d{8}-/', $x)))[0];
-for ($k = 0; $k < 40; $k++) { $f = $rep . '/sauvegardes/siraj-2026' . sprintf('%02d%02d', 1 + intdiv($k, 28), 1 + $k % 28) . '-100000-auto.zip'; copy($rep . '/sauvegardes/' . $gl, $f); touch($f, time() - 86400 * (2 + $k)); }
-Backup::purger(); $reste = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '');
-ok('purge : 30 jours gardés, le reste supprimé', max(array_map(fn($x) => (time() - strtotime($x['date'])) / 86400, $reste)) <= 30.5 && count($reste) >= 28 && count($reste) <= 32, count($reste));
-Backup::reglerJours(5); Backup::purger(); $reste = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '');
-ok('durée réglée à 5 jours : on en garde 5 (et toujours au moins 3)', count($reste) >= 3 && count($reste) <= 6, count($reste));
-$zed = Backup::liste('ZED')[0]['nom']; $glM = $rep . '/sauvegardes/siraj-20250101-100000-manuel.zip'; copy($rep . '/sauvegardes/' . $gl, $glM); touch($glM, time() - 86400 * 400);
-for ($k = 0; $k < 5; $k++) { foreach (['manuel', 'avant-restauration', 'import'] as $ty) { $f = $rep . '/sauvegardes/siraj-zed-2025010' . ($k + 1) . '-1000' . sprintf('%02d', $k) . '-' . $ty . '.zip'; copy($rep . '/sauvegardes/' . $zed, $f); touch($f, time() - 86400 * (100 + $k)); } }
-Backup::reglerJours(30); Backup::purger(); $zl = Backup::liste('ZED');
-$vieux = array_filter($zl, fn($x) => $x['type'] !== 'import' && time() - strtotime($x['date']) > 31 * 86400);
-ok('école : manuelles et « avant restauration » anciennes effacées après la durée réglée (3 plus récentes gardées, importées jamais)', count($vieux) <= 2 && count(array_filter($zl, fn($x) => $x['type'] === 'import')) === 5 && count($zl) === 8, array_map(fn($x) => $x['type'], $zl));
-ok('ensemble : une manuelle de l\'éditeur n\'est jamais effacée seule', is_file($glM));
-@unlink($glM);
-ok('les sauvegardes des écoles ne sont pas mélangées à la purge', count(Backup::liste('YOD')) === 1 && count(array_filter(Backup::liste('ZED'), fn($x) => $x['ecole'] !== 'ZED')) === 0);
+// contenu à retrouver : un élève et un fichier chez ZEE, un élève et un fichier chez YOD
+@mkdir($rep . '/fichiers/ZEE', 0775, true); @mkdir($rep . '/fichiers/YOD', 0775, true); file_put_contents($rep . '/fichiers/ZEE/cours', 'zee'); file_put_contents($rep . '/fichiers/YOD/cours', 'yod');
+$ez = Rpc::call($dz, 'eleveSave', [['prenom' => 'Alice', 'nom' => 'Zee', 'parent_nom' => 'Parent Zee', 'parent_email' => 'p@zee.dz', 'niveau' => '3AM']]); $ey = Rpc::call($dy, 'eleveSave', [['prenom' => 'Yacine', 'nom' => 'Yod', 'parent_nom' => 'Parent Yod', 'parent_email' => 'p@yod.dz', 'niveau' => '3AM']]);
+ok('élèves créés', !empty($ez['ok']) && !empty($ey['ok']));
+$vide = Rpc::call($dz, 'schoolBackupState', []); ok('avant la première nuit : liste vide, durée réglée visible', !empty($vide['ok']) && $vide['data']['liste'] === [] && $vide['data']['age_heures'] === null && $vide['data']['jours'] === 30, $vide);
+ok('la direction ne peut PAS créer de sauvegarde (plus de bouton ni de fonction)', (Rpc::call($dz, 'schoolBackupCreate', [])['ok'] ?? true) === false);
+$a = Backup::automatique(); ok('une seule sauvegarde automatique : celle de la nuit, toutes écoles', count($a) === 1 && preg_match('/^siraj-\d{8}-\d{6}-auto\.zip$/', $a[0]) === 1, $a); $nuit = $a[0];
+ok('pas de seconde dans la journée', Backup::automatique() === []);
+$st = Rpc::call($dz, 'schoolBackupState', [])['data']; ok('la direction voit la nuit (lecture seule) sans taille ni contenu', count($st['liste']) === 1 && $st['liste'][0]['type'] === 'nuit' && $st['liste'][0]['nom'] === $nuit && $st['age_heures'] === 0 && !isset($st['ecoles']), $st);
+// téléchargement : extraction de SON école seulement
+$dl = Rpc::call($dz, 'schoolBackupDownload', [$nuit]); ok('téléchargement d\'une nuit', !empty($dl['ok']) && preg_match('/^siraj-zee-\d{8}-\d{6}-nuit\.zip$/', $dl['data']['nom'] ?? '') === 1, $dl);
+$tmpz = tempnam(sys_get_temp_dir(), 'zz'); file_put_contents($tmpz, base64_decode($dl['data']['base64'])); $z = new ZipArchive(); $z->open($tmpz);
+$sqlZ = (string)$z->getFromName('database.sql'); $mfz = json_decode((string)$z->getFromName('manifest.json'), true); $nz = []; for ($i = 0; $i < $z->numFiles; $i++) $nz[] = $z->getNameIndex($i); $z->close();
+ok('extrait : données de ZEE seulement (ni ZED, ni YOD, ni annuaire, ni licences)', str_contains($sqlZ, '`siraj_c_zee_eleves`') && str_contains($sqlZ, 'Zee') && !str_contains($sqlZ, '`siraj_c_yod_') && !str_contains($sqlZ, '`siraj_c_zed_') && !str_contains($sqlZ, '`siraj_clients`') && !str_contains($sqlZ, 'Yod'));
+ok('extrait : fichiers de ZEE seulement', in_array('fichiers/ZEE/cours', $nz, true) && !array_filter($nz, fn($x) => str_contains($x, 'YOD') || str_contains($x, 'ZED')), $nz);
+ok('extrait : manifeste de l\'école', ($mfz['scope'] ?? '') === 'ecole' && ($mfz['ecole']['code'] ?? '') === 'ZEE' && ($mfz['extrait_de'] ?? '') === $nuit);
+ok('télécharger un nom piégé ou une autre sauvegarde refusé', (Rpc::call($dz, 'schoolBackupDownload', ['../x.zip'])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupDownload', ['siraj-20260101-000000-manuel.zip'])['ok'] ?? true) === false);
+// on abîme ZEE, puis on restaure depuis la nuit
+Rpc::call($dz, 'eleveSave', [['prenom' => 'Bob', 'nom' => 'Nouveau', 'parent_nom' => 'Parent Bob', 'parent_email' => 'b@zee.dz', 'niveau' => '3AM']]); file_put_contents($rep . '/fichiers/ZEE/cours', 'abîmé'); file_put_contents($rep . '/fichiers/ZEE/ajout', 'x');
+ok('sans confirmation : refusé', (Rpc::call($dz, 'schoolBackupRestore', [$nuit, 'oui'])['ok'] ?? true) === false);
+$yodAvant = (string)$pdo->query('SELECT MD5(GROUP_CONCAT(nom ORDER BY seq)) FROM `siraj_c_yod_eleves`')->fetchColumn();
+$r = Rpc::call($dz, 'schoolBackupRestore', [$nuit, 'RESTAURER']); ok('restauration d\'une nuit par la direction', !empty($r['ok']) && !empty($r['data']['secours']), $r);
+$nb = (int)$pdo->query('SELECT COUNT(*) FROM `siraj_c_zee_eleves`')->fetchColumn();
+ok('ZEE est revenue à l\'état de la nuit (1 élève, fichier d\'origine, fichier ajouté retiré)', $nb === 1 && file_get_contents($rep . '/fichiers/ZEE/cours') === 'zee' && !is_file($rep . '/fichiers/ZEE/ajout'), $nb);
+ok('YOD et l\'annuaire n\'ont pas bougé', (string)$pdo->query('SELECT MD5(GROUP_CONCAT(nom ORDER BY seq)) FROM `siraj_c_yod_eleves`')->fetchColumn() === $yodAvant && file_get_contents($rep . '/fichiers/YOD/cours') === 'yod');
+$dz2 = Rpc::call(null, 'login', ['dir@zee.dz', 'secret3', 'ZEE', false])['data']['token'] ?? null; if ($dz2) Rpc::call($dz2, 'cguAccept', []); $dz = $dz2 ?: $dz;
+$st = Rpc::call($dz, 'schoolBackupState', [])['data']; $sec = array_values(array_filter($st['liste'], fn($x) => $x['type'] === 'avant-restauration'));
+ok('copie de sécurité « avant restauration » visible et téléchargeable par la direction', count($sec) === 1 && !empty(Rpc::call($dz, 'schoolBackupDownload', [$sec[0]['nom']])['ok']));
+// import d'un fichier téléchargé
+$imp = Rpc::call($dz, 'schoolBackupImport', [$dl['data']['base64']]); ok('import d\'un fichier de son école', !empty($imp['ok']) && count(array_filter($imp['data']['liste'], fn($x) => $x['type'] === 'import')) === 1, $imp);
+$dly = Rpc::call($dy, 'schoolBackupDownload', [$nuit])['data']['base64'];
+ok('import d\'un fichier d\'une AUTRE école refusé', msg2(Rpc::call($dz, 'schoolBackupImport', [$dly])) === "Ce fichier n'est pas une sauvegarde de votre école");
+ok('import d\'une sauvegarde générale ou d\'un texte quelconque refusé', (Rpc::call($dz, 'schoolBackupImport', [base64_encode(file_get_contents($rep . '/sauvegardes/' . $nuit))])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupImport', [base64_encode('pas un zip')])['ok'] ?? true) === false);
+$nomImp = array_values(array_filter($imp['data']['liste'], fn($x) => $x['type'] === 'import'))[0]['nom'];
+ok('un fichier importé peut être restauré', !empty(Rpc::call($dz, 'schoolBackupRestore', [$nomImp, 'RESTAURER'])['ok']));
+// fichier importé piégé : sauvegarde d'école dont le SQL vise l'annuaire (refusé avant toute écriture)
+$piege = $rep . '/piege.zip'; copy($tmpz, $piege); $z = new ZipArchive(); $z->open($piege); $z->addFromString('database.sql', "SET NAMES utf8mb4;\nDROP TABLE IF EXISTS `siraj_clients`;\n"); $z->close();
+$cl = (int)$pdo->query('SELECT COUNT(*) FROM `siraj_clients`')->fetchColumn(); $ip = Rpc::call($dz, 'schoolBackupImport', [base64_encode(file_get_contents($piege))]); $np = array_values(array_filter($ip['data']['liste'] ?? [], fn($x) => $x['type'] === 'import' && $x['nom'] !== $nomImp))[0]['nom'] ?? '';
+ok('fichier piégé importé puis restauré : refusé, annuaire intact', $np !== '' && (Rpc::call($dz, 'schoolBackupRestore', [$np, 'RESTAURER'])['ok'] ?? true) === false && (int)$pdo->query('SELECT COUNT(*) FROM `siraj_clients`')->fetchColumn() === $cl);
+ok('suppression d\'un fichier importé', !empty(Rpc::call($dz, 'schoolBackupDelete', [$np])['ok']) && !is_file($rep . '/sauvegardes/' . $np));
+ok('mais jamais la nuit ni les fichiers d\'une autre école', (Rpc::call($dz, 'schoolBackupDelete', [$nuit])['ok'] ?? true) === false && is_file($rep . '/sauvegardes/' . $nuit));
+$yimp = Rpc::call($dy, 'schoolBackupImport', [$dly])['data']['nom'] ?? ''; ok('école voisine : import fait', $yimp !== '');
+ok('ZEE ne peut ni télécharger, ni restaurer, ni supprimer le fichier de YOD', (Rpc::call($dz, 'schoolBackupDownload', [$yimp])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupRestore', [$yimp, 'RESTAURER'])['ok'] ?? true) === false && (Rpc::call($dz, 'schoolBackupDelete', [$yimp])['ok'] ?? true) === false && is_file($rep . '/sauvegardes/' . $yimp));
+ok('ZEE ne voit pas les fichiers de YOD dans sa liste', !array_filter(Rpc::call($dz, 'schoolBackupState', [])['data']['liste'], fn($x) => $x['nom'] === $yimp));
+// effacement complet
+$tp = Rpc::call($dz, 'userCreate', [['role' => 'prof', 'nom' => 'Prof Zee', 'email' => 'p@zee.dz', 'mode_paie' => 'seance', 'taux' => 100]]); $okp = !empty($tp['ok']);
+Rpc::call($dz, 'paramsSet', [['ville' => 'Alger']]);
+ok('sans le mot EFFACER : refusé', (Rpc::call($dz, 'schoolBackupWipe', ['non'])['ok'] ?? true) === false && (int)$pdo->query('SELECT COUNT(*) FROM `siraj_c_zee_eleves`')->fetchColumn() === 1);
+$w = Rpc::call($dz, 'schoolBackupWipe', ['EFFACER']); ok('effacement complet des données de l\'école', !empty($w['ok']) && !empty($w['data']['secours']), $w);
+ok('élèves, fichiers et comptes non-direction effacés', (int)$pdo->query('SELECT COUNT(*) FROM `siraj_c_zee_eleves`')->fetchColumn() === 0 && !is_file($rep . '/fichiers/ZEE/cours') && (int)$pdo->query("SELECT COUNT(*) FROM `siraj_c_zee_users` WHERE role<>'admin'")->fetchColumn() === 0);
+ok('compte de la direction, réglages et catalogue conservés', (int)$pdo->query("SELECT COUNT(*) FROM `siraj_c_zee_users` WHERE role='admin'")->fetchColumn() === 1 && (int)$pdo->query("SELECT COUNT(*) FROM `siraj_c_zee_params` WHERE valeur='Alger'")->fetchColumn() >= 1 && (int)$pdo->query('SELECT COUNT(*) FROM `siraj_c_zee_niveaux`')->fetchColumn() > 0);
+ok('la direction reste connectée et YOD n\'a pas bougé', !empty(Rpc::call($dz, 'schoolBackupState', [])['ok']) && file_get_contents($rep . '/fichiers/YOD/cours') === 'yod' && (string)$pdo->query('SELECT MD5(GROUP_CONCAT(nom ORDER BY seq)) FROM `siraj_c_yod_eleves`')->fetchColumn() === $yodAvant);
+$cs = array_values(array_filter(Rpc::call($dz, 'schoolBackupState', [])['data']['liste'], fn($x) => $x['type'] === 'avant-effacement'));
+ok('copie de sécurité « avant effacement » conservée', count($cs) === 1);
+$rr = Rpc::call($dz, 'schoolBackupRestore', [$cs[0]['nom'], 'RESTAURER']); ok('on peut revenir en arrière depuis la copie de sécurité', !empty($rr['ok']) && (int)$pdo->query('SELECT COUNT(*) FROM `siraj_c_zee_eleves`')->fetchColumn() === 1, $rr);
+// droits
+$tpw = Rpc::call(null, 'login', ['p@zee.dz', $tp['data']['password'] ?? 'x', 'ZEE', false])['data']['token'] ?? null;
+ok('un professeur n\'a aucun accès aux sauvegardes', !$tpw || (Rpc::call($tpw, 'schoolBackupState', [])['ok'] ?? true) === false);
+ok('la direction n\'accède pas aux sauvegardes générales', (Rpc::call($dz, 'backupState', [])['ok'] ?? true) === false && (Rpc::call($dz, 'backupRestore', [$nuit, 'RESTAURER'])['ok'] ?? true) === false && (Rpc::call($dz, 'backupSettings', [5])['ok'] ?? true) === false && (Rpc::call($dz, 'backupCreate', ['ZEE'])['ok'] ?? true) === false);
+// licence expirée (lecture seule) : on voit et on télécharge, mais ni restauration ni effacement ni import
+Rpc::call($tk, 'ecoleUpdate', ['ZEE', ['fin_licence' => '2026-10-10']]); Store::reset();
+$dz3 = Rpc::call(null, 'login', ['dir@zee.dz', 'secret3', 'ZEE', false])['data']['token'] ?? null;
+ok('licence expirée (grâce) : liste et téléchargement permis', $dz3 && !empty(Rpc::call($dz3, 'schoolBackupState', [])['ok']) && !empty(Rpc::call($dz3, 'schoolBackupDownload', [$nuit])['ok']));
+ok('licence expirée (grâce) : restauration, effacement, import refusés', $dz3 && (Rpc::call($dz3, 'schoolBackupRestore', [$nuit, 'RESTAURER'])['code'] ?? '') === 'LECTURE_SEULE' && (Rpc::call($dz3, 'schoolBackupWipe', ['EFFACER'])['code'] ?? '') === 'LECTURE_SEULE' && (Rpc::call($dz3, 'schoolBackupImport', [$dl['data']['base64']])['code'] ?? '') === 'LECTURE_SEULE');
+Rpc::call($tk, 'ecoleUpdate', ['ZEE', ['fin_licence' => '2027-06-30']]);
+// conservation : durée réglée par l'éditeur ; nuits (3 plus récentes toujours gardées), fichiers d'école, manuelles de l'éditeur
+$modele = $rep . '/sauvegardes/' . $nuit;
+for ($k = 0; $k < 40; $k++) { $f = $rep . '/sauvegardes/siraj-2026' . sprintf('%02d%02d', 1 + intdiv($k, 28), 1 + $k % 28) . '-100000-auto.zip'; copy($modele, $f); touch($f, time() - 86400 * (2 + $k)); }
+$glM = $rep . '/sauvegardes/siraj-20250101-100000-manuel.zip'; copy($modele, $glM); touch($glM, time() - 86400 * 400);
+foreach (Backup::liste('ZEE') as $b) touch($rep . '/sauvegardes/' . $b['nom'], time() - 86400 * 40);
+Backup::reglerJours(30); Backup::purger(); $nuits = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '');
+ok('nuits : 30 jours gardés, le reste effacé', count($nuits) >= 28 && count($nuits) <= 32 && max(array_map(fn($x) => (time() - strtotime($x['date'])) / 86400, $nuits)) <= 30.5, count($nuits));
+ok('fichiers d\'école plus vieux que la durée : effacés (copies de sécurité, importés)', Backup::liste('ZEE') === [] && count(Backup::liste('YOD')) === 1);
+ok('une sauvegarde manuelle de l\'éditeur n\'est jamais effacée seule', is_file($glM)); @unlink($glM);
+Backup::reglerJours(5); Backup::purger(); $nuits = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '');
+ok('durée réglée à 5 jours : 5 nuits gardées, jamais moins de 3', count($nuits) >= 3 && count($nuits) <= 6, count($nuits));
+Backup::reglerJours(30);
 foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']); $pdo->exec('DROP TABLE `autre_appli`');
 echo "\n$n vérifications, $ko échec(s)\n"; exit($ko ? 1 : 0);

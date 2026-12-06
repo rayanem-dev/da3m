@@ -60,11 +60,6 @@
 "Keeping automatic backups"
 ],
 [
-"Chaque jour, une sauvegarde de l'ensemble et une par école. Celles des écoles (automatiques et manuelles de la direction) sont effacées après {n} jours, les 3 plus récentes restant toujours. Vos sauvegardes manuelles de l'ensemble ne sont jamais effacées seules.",
-"كل يوم نسخة احتياطية للمجموع وأخرى لكل مدرسة. تُمحى نسخ المدارس (التلقائية واليدوية للإدارة) بعد {n} يومًا، وتبقى الثلاث الأحدث دائمًا. أما نسخكم اليدوية للمجموع فلا تُمحى من تلقاء نفسها.",
-"Every day, one backup of the whole system and one per school. School backups (automatic and the director's manual ones) are erased after {n} days, the 3 most recent always staying. Your own manual backups of the whole system are never erased on their own."
-],
-[
 "jours",
 "أيام",
 "days"
@@ -193,5 +188,125 @@
 "Valeur hors limites",
 "قيمة خارج الحدود",
 "Value out of range"
+],
+[
+"Chaque nuit, une seule sauvegarde automatique de toutes les écoles : elle est gardée {n} jours (les 3 plus récentes restent toujours). Les directions y puisent les données de leur école, en lecture seule. Leurs copies de sécurité et fichiers importés suivent la même durée ; vos sauvegardes manuelles ne sont jamais effacées seules.",
+"كل ليلة نسخة احتياطية تلقائية واحدة لجميع المدارس: تُحفظ {n} يومًا (وتبقى الثلاث الأحدث دائمًا). تستخرج منها الإدارات بيانات مدرستها للقراءة فقط. أما نسخ الأمان والملفات المستوردة الخاصة بها فتتبع المدة نفسها؛ ولا تُمحى نسخكم اليدوية من تلقاء نفسها.",
+"Every night, a single automatic backup of all schools: it is kept for {n} days (the 3 most recent always stay). Directors draw their school's data from it, read-only. Their safety copies and imported files follow the same duration; your own manual backups are never erased on their own."
+],
+[
+"Une sauvegarde automatique par nuit ; les directions y accèdent pour leur école.",
+"نسخة احتياطية تلقائية كل ليلة؛ تصل إليها كل إدارة بخصوص مدرستها.",
+"One automatic backup per night; each director accesses it for their own school."
+],
+[
+"Aucune sauvegarde pour le moment : la première sera faite cette nuit.",
+"لا توجد نسخة احتياطية بعد: ستُنجز الأولى هذه الليلة.",
+"No backup yet: the first one will be made tonight."
+],
+[
+"Importer un fichier",
+"استيراد ملف",
+"Import a file"
+],
+[
+"Fichier importé",
+"تم استيراد الملف",
+"File imported"
+],
+[
+"Téléchargez-en une de temps en temps pour la garder chez vous. Vous pourrez la réimporter puis la restaurer plus tard. Seules les données de votre école sont concernées : jamais celles des autres.",
+"حمّلوا نسخة من حين لآخر للاحتفاظ بها لديكم. يمكنكم لاحقًا إعادة استيرادها ثم استعادتها. لا تخص إلا بيانات مدرستكم: ولا بيانات المدارس الأخرى أبدًا.",
+"Download one from time to time to keep your own copy. You can re-import and restore it later. Only your school's data is concerned, never other schools'."
+],
+[
+"Nuit",
+"ليلية",
+"Night"
+],
+[
+"Sécurité avant restauration",
+"أمان قبل الاستعادة",
+"Safety before restore"
+],
+[
+"Sécurité avant effacement",
+"أمان قبل المحو",
+"Safety before erase"
+],
+[
+"Avant effacement",
+"قبل المحو",
+"Before erase"
+],
+[
+"Importée",
+"مستوردة",
+"Imported"
+],
+[
+"Effacer toutes les données de l'école",
+"محو كل بيانات المدرسة",
+"Erase all school data"
+],
+[
+"Supprime élèves, groupes, paiements, messages et fichiers. Votre compte, les réglages et les niveaux, matières et salles sont conservés. Une copie de sécurité est faite avant.",
+"يحذف التلاميذ والأفواج والمدفوعات والرسائل والملفات. يُحتفظ بحسابكم والإعدادات والمستويات والمواد والقاعات. تُنجز نسخة أمان قبل ذلك.",
+"Deletes students, groups, payments, messages and files. Your account, the settings and the levels, subjects and rooms are kept. A safety copy is made first."
+],
+[
+"Tout effacer",
+"محو الكل",
+"Erase everything"
+],
+[
+"Tapez {mot} pour confirmer",
+"اكتبوا {mot} للتأكيد",
+"Type {mot} to confirm"
+],
+[
+"Les données de votre école reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une copie de sécurité de l'état actuel est faite d'abord ; les autres écoles ne sont pas touchées.",
+"تعود بيانات مدرستكم إلى حالتها بتاريخ {d}. سيضيع ما أُنجز منذ ذلك الحين. تُنجز أولًا نسخة أمان من الحالة الحالية؛ ولا تتأثر المدارس الأخرى.",
+"Your school's data goes back to its state of {d}. What was done since will be lost. A safety copy of the current state is made first; other schools are not touched."
+],
+[
+"Tous les élèves, groupes, paiements, messages et fichiers seront supprimés. Une copie de sécurité est faite d'abord : vous pourrez la restaurer depuis la liste.",
+"سيُحذف كل التلاميذ والأفواج والمدفوعات والرسائل والملفات. تُنجز نسخة أمان أولًا: يمكنكم استعادتها من القائمة.",
+"All students, groups, payments, messages and files will be deleted. A safety copy is made first: you can restore it from the list."
+],
+[
+"Sauvegarde importée",
+"تم استيراد النسخة الاحتياطية",
+"Backup imported"
+],
+[
+"Sauvegarde supprimée",
+"حُذفت النسخة الاحتياطية",
+"Backup deleted"
+],
+[
+"Sauvegarde restaurée",
+"تمت استعادة النسخة الاحتياطية",
+"Backup restored"
+],
+[
+"Données de l'école effacées",
+"مُحيت بيانات المدرسة",
+"School data erased"
+],
+[
+"Tapez EFFACER pour confirmer",
+"اكتبوا EFFACER للتأكيد",
+"Type EFFACER to confirm"
+],
+[
+"Ce fichier n'est pas une sauvegarde de votre école",
+"هذا الملف ليس نسخة احتياطية لمدرستكم",
+"This file is not a backup of your school"
+],
+[
+"Limite de 5 fichiers importés atteinte : supprimez-en un",
+"بلغتم حد 5 ملفات مستوردة: احذفوا ملفًا",
+"Limit of 5 imported files reached: delete one"
 ]
 ]

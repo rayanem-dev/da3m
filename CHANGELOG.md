@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 2026.12.06.4 — une seule sauvegarde, la vôtre ; la direction restaure et efface
+- **Une sauvegarde par nuit pour toutes les écoles**, réglée par l'éditeur (30 jours par défaut). Plus de sauvegarde par école ni de création par la direction.
+- **Direction** (Réglages → Sauvegardes) : voit les nuits en lecture seule ; **télécharge** (uniquement les données de son école), **importe** un fichier déjà téléchargé, **restaure** (taper RESTAURER) ou **efface toutes les données de l'école** (taper EFFACER ; le compte de la direction, les réglages et le catalogue sont gardés).
+- **Copie de sécurité automatique** avant chaque restauration ou effacement, téléchargeable et restaurable, effacée avec la même durée.
+- Licence expirée (grâce) : lecture et téléchargement seulement.
+
 ## 2026.12.06.3 — sauvegardes d'école : espace limité
 - Les sauvegardes d'une école (automatiques, manuelles de la direction, « avant restauration ») sont effacées d'elles-mêmes après la durée réglée (30 jours par défaut, réglable par l'éditeur) ; les 3 plus récentes restent toujours.
 
