@@ -60,9 +60,9 @@
 "Keeping automatic backups"
 ],
 [
-"Une sauvegarde automatique est faite chaque jour pour l'ensemble et pour chaque école. Elles sont gardées {n} jours, puis effacées au fur et à mesure (les 3 plus récentes restent toujours). Les sauvegardes manuelles ne sont jamais effacées seules.",
-"تُنجز نسخة احتياطية تلقائية كل يوم للمجموع ولكل مدرسة. تُحفظ {n} يومًا ثم تُمحى تدريجيًا (تبقى الثلاث الأحدث دائمًا). أما النسخ اليدوية فلا تُمحى من تلقاء نفسها.",
-"An automatic backup is made every day for the whole system and for each school. They are kept for {n} days, then erased gradually (the 3 most recent always stay). Manual backups are never erased on their own."
+"Chaque jour, une sauvegarde de l'ensemble et une par école. Celles des écoles (automatiques et manuelles de la direction) sont effacées après {n} jours, les 3 plus récentes restant toujours. Vos sauvegardes manuelles de l'ensemble ne sont jamais effacées seules.",
+"كل يوم نسخة احتياطية للمجموع وأخرى لكل مدرسة. تُمحى نسخ المدارس (التلقائية واليدوية للإدارة) بعد {n} يومًا، وتبقى الثلاث الأحدث دائمًا. أما نسخكم اليدوية للمجموع فلا تُمحى من تلقاء نفسها.",
+"Every day, one backup of the whole system and one per school. School backups (automatic and the director's manual ones) are erased after {n} days, the 3 most recent always staying. Your own manual backups of the whole system are never erased on their own."
 ],
 [
 "jours",

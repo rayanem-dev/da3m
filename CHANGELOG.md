@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.06.3 — sauvegardes d'école : espace limité
+- Les sauvegardes d'une école (automatiques, manuelles de la direction, « avant restauration ») sont effacées d'elles-mêmes après la durée réglée (30 jours par défaut, réglable par l'éditeur) ; les 3 plus récentes restent toujours.
+
 ## 2026.12.06.2 — sauvegardes par école, recherche, rapports
 - **Sauvegardes à leur nom** : chaque école a désormais ses propres sauvegardes, nommées d'après l'école (fichier `siraj-<école>-…`, nom lisible dans la console). Chaque nuit : une sauvegarde de l'ensemble et une par école. L'éditeur peut aussi sauvegarder ou restaurer UNE seule école sans toucher aux autres.
 - **Conservation réglable** : 30 jours par défaut, modifiable par l'éditeur (3 à 365 jours) ; les sauvegardes sont effacées au fur et à mesure, les 3 plus récentes restent toujours.

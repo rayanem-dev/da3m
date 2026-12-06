@@ -103,11 +103,12 @@ final class Backup {
         $n = (int)$n; if ($n < 3 || $n > 365) throw httpErr('Durée invalide : entre 3 et 365 jours');
         Props::set('backup_jours', (string)$n); return $n;
     }
-    /** Supprime les sauvegardes AUTOMATIQUES plus vieilles que la durée réglée (les 3 plus récentes de chaque école sont toujours gardées) ; les manuelles, importées et « avant-restauration » ne sont jamais purgées seules. */
+    /** Efface ce qui dépasse la durée réglée. Pour une école : toutes ses sauvegardes (automatiques, manuelles de la direction, « avant restauration ») ; les 3 plus récentes sont toujours gardées.
+     *  Pour l'ensemble des écoles : les automatiques seulement (les manuelles et importées de l'éditeur ne sont jamais effacées seules). */
     public static function purger(?int $jours = null): int {
         $jours = $jours ?? self::jours(); $n = 0; $vus = [];
         foreach (self::liste() as $b) {
-            if ($b['type'] !== 'auto') continue;
+            if ($b['ecole'] === '' ? $b['type'] !== 'auto' : $b['type'] === 'import') continue;
             $k = $b['ecole']; $vus[$k] = ($vus[$k] ?? 0) + 1;
             if ($vus[$k] > 3 && strtotime($b['date']) < time() - $jours * 86400) { @unlink(self::dossier() . '/' . $b['nom']); $n++; }
         }

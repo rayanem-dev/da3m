@@ -110,6 +110,13 @@ Backup::purger(); $reste = array_filter(Backup::liste(), fn($x) => $x['type'] ==
 ok('purge : 30 jours gardés, le reste supprimé', max(array_map(fn($x) => (time() - strtotime($x['date'])) / 86400, $reste)) <= 30.5 && count($reste) >= 28 && count($reste) <= 32, count($reste));
 Backup::reglerJours(5); Backup::purger(); $reste = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '');
 ok('durée réglée à 5 jours : on en garde 5 (et toujours au moins 3)', count($reste) >= 3 && count($reste) <= 6, count($reste));
-ok('les sauvegardes des écoles ne sont pas mélangées à la purge', count(Backup::liste('YOD')) === 1 && count(Backup::liste('ZED')) === 1);
+$zed = Backup::liste('ZED')[0]['nom']; $glM = $rep . '/sauvegardes/siraj-20250101-100000-manuel.zip'; copy($rep . '/sauvegardes/' . $gl, $glM); touch($glM, time() - 86400 * 400);
+for ($k = 0; $k < 5; $k++) { foreach (['manuel', 'avant-restauration', 'import'] as $ty) { $f = $rep . '/sauvegardes/siraj-zed-2025010' . ($k + 1) . '-1000' . sprintf('%02d', $k) . '-' . $ty . '.zip'; copy($rep . '/sauvegardes/' . $zed, $f); touch($f, time() - 86400 * (100 + $k)); } }
+Backup::reglerJours(30); Backup::purger(); $zl = Backup::liste('ZED');
+$vieux = array_filter($zl, fn($x) => $x['type'] !== 'import' && time() - strtotime($x['date']) > 31 * 86400);
+ok('école : manuelles et « avant restauration » anciennes effacées après la durée réglée (3 plus récentes gardées, importées jamais)', count($vieux) <= 2 && count(array_filter($zl, fn($x) => $x['type'] === 'import')) === 5 && count($zl) === 8, array_map(fn($x) => $x['type'], $zl));
+ok('ensemble : une manuelle de l\'éditeur n\'est jamais effacée seule', is_file($glM));
+@unlink($glM);
+ok('les sauvegardes des écoles ne sont pas mélangées à la purge', count(Backup::liste('YOD')) === 1 && count(array_filter(Backup::liste('ZED'), fn($x) => $x['ecole'] !== 'ZED')) === 0);
 foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']); $pdo->exec('DROP TABLE `autre_appli`');
 echo "\n$n vérifications, $ko échec(s)\n"; exit($ko ? 1 : 0);
