@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.06.5 — « évaluation » à la place de « essai »
+- Dans la démonstration (barre du haut, écran de connexion) et sur la page publique : « Demander une évaluation gratuite ».
+
 ## 2026.12.06.4 — une seule sauvegarde, la vôtre ; la direction restaure et efface
 - **Une sauvegarde par nuit pour toutes les écoles**, réglée par l'éditeur (30 jours par défaut). Plus de sauvegarde par école ni de création par la direction.
 - **Direction** (Réglages → Sauvegardes) : voit les nuits en lecture seule ; **télécharge** (uniquement les données de son école), **importe** un fichier déjà téléchargé, **restaure** (taper RESTAURER) ou **efface toutes les données de l'école** (taper EFFACER ; le compte de la direction, les réglages et le catalogue sont gardés).
