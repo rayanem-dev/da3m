@@ -21,6 +21,66 @@ final class Mail {
         return true;
     }
 
+    /**
+     * Diagnostic du réglage d'envoi : une liste de contrôles [code, ok, détail] expliquant pourquoi un e-mail ne part pas.
+     * Ne renvoie JAMAIS de valeur secrète (mot de passe, identifiant SMTP) : seulement « renseigné / absent » et le serveur visé.
+     * $live = true : tente aussi la connexion au serveur SMTP (sans envoyer de message).
+     */
+    public static function diag(bool $live = false): array {
+        $out = []; $add = function (string $code, bool $ok, string $detail = '') use (&$out) { $out[] = ['code' => $code, 'ok' => $ok, 'detail' => $detail]; };
+        $f = getenv('SIRAJ_CONFIG') ?: (defined('SIRAJ_ROOT') ? SIRAJ_ROOT . '/config.php' : '');
+        $add('config', $f !== '' && is_file($f), $f !== '' && is_file($f) ? basename($f) . ' · ' . date('Y-m-d H:i', (int)filemtime($f)) : '');
+        $from = self::from(); $adr = preg_match('/<([^>]+)>/', $from, $m) ? $m[1] : $from;
+        $add('from', Format::validEmail($adr), Format::validEmail($adr) ? (string)substr(strrchr($adr, '@'), 1) : '');
+        $smtp = conf('smtp');
+        if (!is_array($smtp)) {
+            $add('smtp_bloc', false, ''); $add('mail_fn', function_exists('mail'), '');
+            $sm = (string)ini_get('sendmail_path'); $bin = trim(explode(' ', $sm)[0] ?? '');
+            $add('sendmail', $bin !== '' && is_file($bin), $bin !== '' && is_file($bin) ? '' : ($bin === '' ? '—' : basename($bin)));
+            return $out;
+        }
+        $host = (string)($smtp['host'] ?? ''); $secure = strtolower((string)($smtp['secure'] ?? '')); $port = (int)($smtp['port'] ?? ($secure === 'ssl' ? 465 : 587));
+        $add('smtp_bloc', true, ''); $add('smtp_host', $host !== '', $host !== '' ? $host . ':' . $port . ($secure !== '' ? ' (' . $secure . ')' : '') : '');
+        $add('smtp_user', !empty($smtp['user']), ''); $add('smtp_pass', !empty($smtp['pass']), '');
+        $hd = strtolower((string)preg_replace('/^[^.]+\./', '', $host)); $fd = strtolower((string)substr((string)strrchr($adr, '@'), 1));
+        if ($host !== '' && $fd !== '') $add('from_domaine', $hd === $fd || str_ends_with($host, $fd) || str_ends_with($fd, $hd), $fd);
+        if ($live && $host !== '') {
+            $r = self::sonde($smtp); $add('connexion', $r['connexion'], $r['detail']);
+            if ($r['connexion']) { if ($secure === 'tls') $add('starttls', $r['starttls'], ''); if (!empty($smtp['user'])) $add('auth', $r['auth'], $r['detail_auth']); }
+        }
+        return $out;
+    }
+    /** Connexion de contrôle (sans message) : renvoie l'étape atteinte et le code de réponse du serveur. */
+    private static function sonde(array $c): array {
+        $r = ['connexion' => false, 'starttls' => false, 'auth' => false, 'detail' => '', 'detail_auth' => ''];
+        $host = (string)$c['host']; $secure = strtolower((string)($c['secure'] ?? '')); $port = (int)($c['port'] ?? ($secure === 'ssl' ? 465 : 587));
+        $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+        $fp = @stream_socket_client(($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port, $errno, $errstr, 8, STREAM_CLIENT_CONNECT, $ctx);
+        if (!$fp) { $r['detail'] = (string)preg_replace('/[^A-Za-z0-9 .:_()\/-]/', '', $errstr); return $r; }
+        stream_set_timeout($fp, 8);
+        $lire = function () use ($fp): string { $rep = ''; while (($l = fgets($fp, 1024)) !== false) { $rep .= $l; if (strlen($l) < 4 || $l[3] !== '-') break; } return substr($rep, 0, 3); };
+        try {
+            if ($lire() !== '220') { $r['detail'] = 'accueil refusé'; return $r; }
+            $r['connexion'] = true; $nom = preg_replace('/[^A-Za-z0-9.-]/', '', parse_url((string)conf('app_url', ''), PHP_URL_HOST) ?: 'localhost') ?: 'localhost';
+            fwrite($fp, "EHLO $nom\r\n"); $lire();
+            if ($secure === 'tls') {
+                fwrite($fp, "STARTTLS\r\n"); if ($lire() === '220' && @stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { $r['starttls'] = true; fwrite($fp, "EHLO $nom\r\n"); $lire(); }
+            }
+            if (!empty($c['user']) && ($secure !== 'tls' || $r['starttls'])) {
+                fwrite($fp, "AUTH LOGIN\r\n"); $a = $lire();
+                if ($a === '334') { fwrite($fp, base64_encode((string)$c['user']) . "\r\n"); $lire(); fwrite($fp, base64_encode((string)($c['pass'] ?? '')) . "\r\n"); $a = $lire(); $r['auth'] = $a === '235'; }
+                $r['detail_auth'] = $a;
+            }
+            @fwrite($fp, "QUIT\r\n");
+        } finally { fclose($fp); }
+        return $r;
+    }
+    /** Envoie un message d'essai (réglage vérifié de bout en bout) ; renvoie ['ok' => bool, 'erreur' => message court]. */
+    public static function essai(string $to): array {
+        try { self::send(['to' => $to, 'subject' => 'Siraj — essai d\'envoi', 'body' => "Ce message confirme que l'envoi d'e-mails de Siraj fonctionne.\n\nJawlaDev — https://jawladev.com/"]); return ['ok' => true, 'erreur' => '']; }
+        catch (Throwable $e) { return ['ok' => false, 'erreur' => $e->getMessage()]; }
+    }
+
     /** Réponse SMTP (éventuellement sur plusieurs lignes « 250-… » puis « 250 … ») : renvoie le code, lève une erreur si différent de l'attendu. */
     private static function smtpLire($fp, array $attendu): string {
         $rep = '';

@@ -16,13 +16,20 @@ final class Tenants {
         $n = (int)(Cache::get('CODE_FAILS') ?? 0); if ($n >= 60) throw httpErr('Trop de codes incorrects, réessayez dans 10 minutes');
         Cache::put('CODE_FAILS', (string)($n + 1), 600); throw httpErr('Code école inconnu');
     }
-    public static function checkLicense(array $c): void {
+    const GRACE_JOURS = 7;
+    /** Vrai pendant la période de grâce (licence expirée depuis 7 jours au plus) : l'école se connecte et consulte, mais n'écrit plus. */
+    public static bool $lectureSeule = false;
+    public static function checkLicense(array $c, bool $grace = true): void {
+        self::$lectureSeule = false;
         if ($c['statut'] === 'suspendu') throw httpErr("Accès suspendu : contactez l'éditeur ou votre direction", 'SUSPENDU');
-        if ($c['fin_licence'] !== '' && $c['fin_licence'] < Dates::today()) throw httpErr('Licence expirée le ' . Dates::frDate($c['fin_licence']) . " : contactez l'éditeur", 'SUSPENDU');
+        if ($c['fin_licence'] !== '' && $c['fin_licence'] < Dates::today()) {
+            if ($grace && Dates::diffDays($c['fin_licence'], Dates::today()) <= self::GRACE_JOURS) { self::$lectureSeule = true; return; }
+            throw httpErr('Licence expirée le ' . Dates::frDate($c['fin_licence']) . " : contactez l'éditeur", 'SUSPENDU');
+        }
     }
     /** Positionne l'école courante. Code ADMIN (ou vide) : espace principal (compte suprême). */
     public static function use($code): array {
-        $code = self::normCode($code); Store::setTenant('', '');
+        $code = self::normCode($code); Store::setTenant('', ''); self::$lectureSeule = false;
         if ($code === '' || $code === CFG()['CODE_EDITEUR']) return ['code' => '', 'nom' => 'Siraj', 'master' => true];
         $c = self::find($code); if (!$c) self::failedCode();
         self::checkLicense($c); Store::setTenant($c['code'], $c['classeur_id']); return $c;
@@ -220,7 +227,7 @@ final class Tenants {
     }
     public static function licenceAlerte(): ?array {
         $code = Store::tenantCode(); $c = $code !== '' ? self::find($code) : null; if (!$c || $c['fin_licence'] === '') return null;
-        $j = self::jours($c); return $j <= 10 ? ['jours' => $j, 'fin' => $c['fin_licence']] : null;
+        $j = self::jours($c); return $j <= 10 ? ['jours' => $j, 'fin' => $c['fin_licence'], 'lecture_seule' => $j < 0, 'fin_grace' => Dates::addDays($c['fin_licence'], self::GRACE_JOURS)] : null;
     }
     public static function commentaire(array $user, ?array $o): array {
         $o = $o ?? []; $sujet = Format::clip($o['sujet'] ?? '', 120); $message = Format::clip($o['message'] ?? '', 4000);
@@ -269,7 +276,7 @@ final class Tenants {
         $out = [];
         foreach (self::list() as $c) {
             if ($c['statut'] === 'suspendu') continue;
-            try { self::checkLicense($c); } catch (SirajError $e) { continue; }
+            try { self::checkLicense($c, false); } catch (SirajError $e) { continue; }
             try { $out[$c['code']] = self::inClient($c, fn() => $fn($c)); } catch (Throwable $e) { error_log('Siraj cron ' . $c['code'] . ' : ' . $e->getMessage()); $out[$c['code']] = 'erreur'; }
         }
         return $out;

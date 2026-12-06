@@ -43,7 +43,7 @@ final class Setup {
     public static function dropSchool(string $prefix): void {
         if (!preg_match('/^c_[a-z0-9_-]{2,20}_$/', $prefix)) throw httpErr('Préfixe invalide');
         $garde = [Store::tenantCode(), Store::prefix()]; Store::setTenant('', $prefix);
-        try { foreach (self::tablesFor(false) as $t) Store::pdo()->exec('DROP TABLE IF EXISTS ' . Store::t($t)); } finally { Store::setTenant($garde[0], $garde[1]); }
+        try { foreach (self::tablesFor(false) as $t) Store::pdo()->exec('DROP TABLE IF EXISTS ' . Store::t($t)); Store::pdo()->exec('DROP TABLE IF EXISTS ' . Store::t('activite')); Activite::oublier($prefix); } finally { Store::setTenant($garde[0], $garde[1]); }
     }
     public static function seedSchool(string $nom, string $ville = ''): void {
         Params::set(['nom' => $nom, 'ville' => $ville]);

@@ -35,7 +35,49 @@ permissions:
   contents: read
 
 jobs:
+  # Tests avant tout envoi : scénario complet, API d'administration, sauvegardes, sécurité, isolation entre écoles, audit des requêtes SQL, interface.
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: siraj_test
+          MARIADB_USER: siraj
+          MARIADB_PASSWORD: siraj
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, zip, curl, mbstring, intl, iconv
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Interface (tests Apps Script partagés)
+        working-directory: appscript
+        run: node --test dev/*.test.js
+      - name: Tests PHP / MySQL
+        working-directory: php
+        run: |
+          mkdir -p /tmp/siraj_data
+          cat > /tmp/siraj_test_config.php <<'PHPCFG'
+          <?php
+          return ['db' => ['host' => '127.0.0.1', 'name' => 'siraj_test', 'user' => 'siraj', 'pass' => 'siraj'], 'table_prefix' => 'siraj_', 'timezone' => 'Africa/Algiers', 'app_url' => 'http://localhost:8099', 'mail_from' => 'Siraj <t@t.dz>', 'data_dir' => '/tmp/siraj_data', 'editeur' => ['nom' => 'T', 'email' => '', 'tel' => ''], 'cron_key' => 'k', 'debug' => true];
+          PHPCFG
+          export SIRAJ_CONFIG=/tmp/siraj_test_config.php
+          for t in audit_sql scenario jawla-admin jawla-admin-actions backup securite isolation; do
+            echo "== $t"; out=$(php tests/$t.php 2>/dev/null); rc=$?
+            echo "$out" | grep -vE '^ok ' | tail -15
+            [ $rc -eq 0 ] || { echo "::error::Test PHP en échec : $t"; exit 1; }
+          done
+
   deploy:
+    needs: tests
     if: github.event_name == 'workflow_dispatch' || vars.SIRAJ_PHP_AUTO == '1'
     runs-on: ubuntu-latest
     steps:

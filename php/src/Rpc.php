@@ -13,7 +13,7 @@ final class Rpc {
         $params = $own ? (object)[] : (Users::isStaff($u) ? $p : array_intersect_key($p, array_flip(['relance_jours', 'absence_regle', 'vacances_liste', 'mode_libre', 'sms_actif', 'sms_types'])));
         return ['user' => Users::pub($u), 'owner' => Tenants::isOwner($u), 'editeur' => Tenants::isPublisher($u), 'code' => Store::tenantCode(), 'demo' => Demo::actif(),
             'ecole' => ['nom' => $p['nom'], 'theme' => $p['theme'], 'logo' => $p['logo'], 'langue' => $p['langue'], 'ville' => $p['ville']], 'params' => $params, 'catalog' => $cat,
-            'version' => CFG()['VERSION'], 'copyright' => CFG()['COPYRIGHT'], 'shell' => CFG()['APP_SHELL_URL'], 'non_lues' => $own ? 0 : Notify::unread($u), 'messages_non_lus' => $own ? 0 : Messages::unread($u),
+            'php' => true, 'version' => CFG()['VERSION'], 'copyright' => CFG()['COPYRIGHT'], 'shell' => CFG()['APP_SHELL_URL'], 'non_lues' => $own ? 0 : Notify::unread($u), 'messages_non_lus' => $own ? 0 : Messages::unread($u),
             'licence' => Tenants::licenceAlerte(), 'droits_liste' => CFG()['DROITS']];
     }
 
@@ -115,6 +115,14 @@ final class Rpc {
             'triggersStatus' => ['roles' => $O, 'fn' => fn() => ['actif' => true, 'cron' => true]],
             'triggersInstall' => ['roles' => $O, 'fn' => fn() => ['actif' => true, 'cron' => true]],
             // ----- réglages -----
+            'backupState' => ['roles' => $O, 'fn' => fn() => Backup::etat()],
+            'backupCreate' => ['roles' => $O, 'fn' => function ($u) { $n = Backup::creer('manuel'); Activite::trace($u, 'backupCreate', []); return ['nom' => $n] + Backup::etat(); }],
+            'backupDownload' => ['roles' => $O, 'fn' => fn($u, $a) => Backup::telecharger((string)($a[0] ?? ''))],
+            'backupImport' => ['roles' => $O, 'fn' => function ($u, $a) { $r = Backup::importer($a[0] ?? ''); Activite::trace($u, 'backupImport', []); return $r + Backup::etat(); }],
+            'backupDelete' => ['roles' => $O, 'fn' => function ($u, $a) { Backup::supprimer((string)($a[0] ?? '')); Activite::trace($u, 'backupDelete', []); return Backup::etat(); }],
+            'backupRestore' => ['roles' => $O, 'fn' => function ($u, $a) { $r = Backup::restaurer((string)($a[0] ?? ''), $a[1] ?? ''); Store::setTenant('', ''); Activite::trace($u, 'backupRestore', []); return $r + Backup::etat(); }],
+            'mailDiag' => ['roles' => $O, 'fn' => fn($u, $a) => ['controles' => Mail::diag(!empty($a[0]))]],
+            'mailTest' => ['roles' => $O, 'fn' => fn($u, $a) => Mail::essai((string)Format::email($a[0] ?? ''))],
             'smsTest' => ['roles' => ['admin'], 'fn' => fn($u) => Sms::test($u)],
             'smsStatus' => ['roles' => ['admin'], 'fn' => fn() => Sms::status()],
             'paramsSet' => ['roles' => $S, 'write' => true, 'fn' => function ($u, $a) { Users::require_($u, 'reglages'); return Params::pub(Params::set($a[0] ?? [])); }],
@@ -190,8 +198,9 @@ final class Rpc {
             'files' => ['roles' => $A, 'fn' => fn($u, $a) => Files::list($u, $a[0] ?? null)],
             'fileDownload' => ['roles' => $A, 'fn' => fn($u, $a) => Files::download($u, $a[0] ?? null)],
             'fileRemove' => ['roles' => $PAS, 'write' => true, 'fn' => fn($u, $a) => Files::remove($u, $a[0] ?? null)],
-            'exportData' => ['roles' => $S, 'fn' => fn($u, $a) => Archive::exportData($u, $a[0] ?? null, $a[1] ?? null)],
+            'exportData' => ['roles' => $S, 'fn' => fn($u, $a) => Archive::exportData($u, $a[0] ?? null, is_array($a[1] ?? null) ? $a[1] : null)],
             'promoteLevels' => ['roles' => ['admin'], 'write' => true, 'fn' => fn($u) => Archive::promote($u)],
+            'activiteList' => ['roles' => ['admin'], 'fn' => fn($u, $a) => Activite::liste($u, $a[0] ?? null)],
             'rappelsRun' => ['roles' => ['admin'], 'write' => true, 'fn' => fn() => Notify::tick()],
             'syncBilling' => ['roles' => $S, 'write' => true, 'fn' => function ($u) { Users::require_($u, 'paiements'); Seances::generateAll(); Billing::sync([]); return true; }],
         ];
@@ -202,14 +211,21 @@ final class Rpc {
             $h = self::handlers()[$name] ?? null;
             if (!$h) throw httpErr('Fonction inconnue : ' . $name);
             Store::setTenant('', '');
+            Auth::$courant = is_string($token) ? $token : null;
             $user = !empty($h['pub']) ? null : Auth::userFromToken($token);
             if (!empty($h['roles']) && !in_array($user['role'], $h['roles'], true)) throw httpErr('Accès refusé', 'FORBIDDEN');
             if ($user && $user['role'] !== 'owner' && empty($user['_support']) && $user['cgu_version'] !== CFG()['CGU_VERSION'] && !in_array($name, self::CGU_LIBRES, true)) throw httpErr("Conditions d'utilisation à accepter", 'CGU');
+            if ($user && Tenants::$lectureSeule && !empty($h['write']) && !in_array($name, self::CGU_LIBRES, true)) throw httpErr("Licence expirée : l'école est en lecture seule. Contactez l'éditeur pour la renouveler", 'LECTURE_SEULE');
             $args = Demo::filtrer($name, is_array($args) ? $args : []);
             $run = fn() => $h['fn']($user, $args, $token);
-            return ['ok' => true, 'data' => !empty($h['write']) ? Store::withLock($run) : $run()];
+            $loc = [Store::tenantCode(), Store::prefix()];
+            $data = !empty($h['write']) ? Store::withLock($run) : $run();
+            if (!empty($h['write']) && $user) { $now = [Store::tenantCode(), Store::prefix()]; Store::setTenant($loc[0], $loc[1]); Activite::trace($user, $name, $args); Store::setTenant($now[0], $now[1]); }
+            return ['ok' => true, 'data' => $data];
         } catch (SirajError $e) {
             return ['ok' => false, 'error' => $e->getMessage(), 'code' => $e->errCode];
+        } catch (TypeError $e) { // arguments mal formés (une chaîne à la place d'un objet…) : refus propre, sans trace dans les journaux du serveur
+            return ['ok' => false, 'error' => 'Requête invalide', 'code' => 'ERR'];
         } catch (Throwable $e) {
             error_log($e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
             return ['ok' => false, 'error' => conf('debug') ? $e->getMessage() : 'Erreur interne du serveur', 'code' => 'ERR'];

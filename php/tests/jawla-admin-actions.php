@@ -1,7 +1,9 @@
 <?php
 // Actions v2 de l'API d'administration (POST /evaluation, POST /licence) : SIRAJ_CONFIG=/tmp/siraj_test_config.php php tests/jawla-admin-actions.php
 declare(strict_types=1);
-putenv('SIRAJ_TODAY=2026-10-15'); if (is_file('/tmp/siraj_test_config_mail.php')) putenv('SIRAJ_CONFIG=/tmp/siraj_test_config_mail.php');
+putenv('SIRAJ_TODAY=2026-10-15');
+// configuration d'essai identique à celle de l'environnement, avec capture des e-mails (pour lire le message d'invitation)
+$base = (array)require (getenv('SIRAJ_CONFIG') ?: '/tmp/siraj_test_config.php'); $base['mail_capture'] = true; $cfgMail = sys_get_temp_dir() . '/siraj_cfg_mail_' . bin2hex(random_bytes(4)) . '.php'; file_put_contents($cfgMail, '<?php return ' . var_export($base, true) . ';'); putenv('SIRAJ_CONFIG=' . $cfgMail);
 require __DIR__ . '/../src/bootstrap.php';
 $ko = 0; $n = 0;
 function ok(string $l, bool $c, $d = ''): void { global $ko, $n; $n++; echo ($c ? 'ok    ' : 'ÉCHEC ') . $l . ($c ? '' : ' ' . (is_string($d) ? $d : json_encode($d, JSON_UNESCAPED_UNICODE))) . "\n"; if (!$c) $ko++; }
@@ -112,5 +114,5 @@ $_GET = ['c' => $c['id'], 'reset' => '<script>', 'k' => 'zz']; ob_start(); try {
 $log = (string)@file_get_contents('/tmp/siraj_data/jawla-admin.log');
 ok('journal : date, action, client, idem', preg_match('/^\d{4}-\d{2}-\d{2}T[\d:]+Z\tok 200 idem=' . $id1 . ' action=licence client=ZED/m', $log) === 1 && preg_match('/idem=' . $idE . ' action=evaluation client=\w+/', $log) === 1 && preg_match('/rejeu 200 idem=' . $id1 . '/', $log) === 1, substr($log, -400));
 ok('journal : jamais la clé ni le secret d\'invitation', !str_contains($log, $cle) && !str_contains($log, $mm[4] ?? '?'), '');
-proc_terminate($srv); proc_close($srv);
+proc_terminate($srv); proc_close($srv); @unlink($cfgMail);
 echo "\n$n vérifications, $ko échec(s)\n"; exit($ko ? 1 : 0);

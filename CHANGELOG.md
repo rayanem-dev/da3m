@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 2026.12.06.1 — sauvegardes, sécurité et journal d'activité
+- **Sauvegardes** (console éditeur, nouvel onglet) : sauvegarde de toutes les écoles et de leurs fichiers en un clic, téléchargement, import, restauration (taper RESTAURER ; une sauvegarde « avant restauration » est faite d'abord). Une sauvegarde automatique par jour (les 14 dernières gardées) par la tâche planifiée.
+- **Période de grâce** : après la fin de licence, l'école reste ouverte 7 jours en lecture seule (un bandeau l'explique) avant la suspension.
+- **Connexion** : plus de blocage de 15 minutes. Les échecs ralentissent (2, 4, 8… jusqu'à 5 minutes) sans jamais verrouiller un compte : personne ne peut plus empêcher le directeur de se connecter.
+- **Mot de passe changé** : les autres appareils connectés sont déconnectés (celui qui change le mot de passe reste ouvert).
+- **Journal d'activité** (Réglages → Outils, direction) : qui a fait quoi et quand, sans jamais garder le contenu saisi.
+- **E-mails** (Réglages éditeur) : « Vérifier » explique pourquoi un message ne part pas (sans afficher de mot de passe) et envoie un e-mail d'essai.
+- Fiabilité : une requête mal formée est refusée proprement ; contrôle d'affichage sur téléphone (390 px) de tous les écrans de tous les profils.
+
 ## 2026.12.05.2 — console JawlaDev : actions
 - La console JawlaDev peut maintenant créer une école d'essai (le directeur reçoit un e-mail avec un lien pour choisir son mot de passe) et agir sur la licence d'une école : prolonger, fixer la fin, suspendre, réactiver, passer en licence payante. Rien n'est jamais supprimé, une action ne touche qu'une école, chaque action est journalisée, et un même ordre reçu deux fois n'est exécuté qu'une fois.
 - Un lien d'invitation (`?c=CODE&reset=…&k=…`) ouvre directement le choix du mot de passe.

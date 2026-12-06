@@ -124,7 +124,7 @@ final class Users {
         $pw = (string)($password ?? ''); $temp = false; if ($pw === '') { $pw = self::tempPassword(); $temp = true; }
         $cred = Auth::makeCredentials($pw);
         $u['password_hash'] = $cred['password_hash']; $u['salt'] = $cred['salt']; if ($temp) $u['invite'] = '1'; elseif ($actor['id'] === $id) $u['invite'] = '0';
-        $all[$i] = $u; Store::writeTable('Users', $all); Auth::revokeAll(Store::tenantCode(), $id);
+        $all[$i] = $u; Store::writeTable('Users', $all); Auth::revokeAll(Store::tenantCode(), $id); Auth::closeSessions(Store::tenantCode(), $id, $actor['id'] === $id ? Auth::$courant : null);
         $out = ['password' => $temp ? $pw : ''];
         if ($temp) { $inv = self::sendInvite($u, $pw); $out['message'] = $inv['message']; $out['email_envoye'] = $inv['email_envoye']; $out['sms_envoye'] = $inv['sms_envoye']; }
         return $out;

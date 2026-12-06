@@ -55,11 +55,10 @@ final class Auth {
         $ident = strtolower(trim((string)($ident ?? ''))); if ($ident === '') throw httpErr('Identifiant ou mot de passe incorrect');
         if (Tenants::normCode($code) === Demo::CODE) Demo::ensureFresh();
         $tenant = Tenants::use($code);
-        $key = 'L_' . ($tenant['code'] ?? '') . '_' . preg_replace('/\s/', '', $ident); $tries = (int)(Cache::get($key) ?? 0);
-        if ($tries >= 8) throw httpErr('Trop de tentatives, réessayez dans 15 minutes');
+        $tc = (string)($tenant['code'] ?? ''); Throttle::verifier($tc, $ident);
         $user = Users::find($ident);
-        if (!self::check($user, $password)) { Cache::put($key, (string)($tries + 1), 900); throw httpErr('Identifiant ou mot de passe incorrect'); }
-        Cache::remove($key);
+        if (!self::check($user, $password)) { Throttle::echec($tc, $ident); throw httpErr('Identifiant ou mot de passe incorrect'); }
+        Throttle::succes($tc, $ident);
         $token = self::newToken(); $c = (string)($tenant['code'] ?? '');
         Cache::put('S_' . hash('sha256', $token), $c . '|' . $user['id'], CFG()['SESSION_SECONDS']);
         self::noteLogin($c, $user);
@@ -95,6 +94,13 @@ final class Auth {
         return ['token' => $token, 'user' => Users::pub($user), 'remember' => self::issueRemember($v['c'], $user['id']), 'code' => $v['c']];
     }
     public static function forget($rmToken): bool { if ($rmToken) Props::delete(self::rmKey((string)$rmToken)); return true; }
+    /** Jeton de la requête en cours (renseigné par Rpc::call) : la session qui change son mot de passe reste ouverte. */
+    public static ?string $courant = null;
+    /** Ferme les sessions ouvertes d'une personne (sauf la session $garder) ; les sessions de support de l'éditeur ne sont pas concernées. */
+    public static function closeSessions(string $code, string $userId, ?string $garder = null): void {
+        $p = Store::pdo(); $k = $garder !== null && $garder !== '' ? 'S_' . hash('sha256', $garder) : '';
+        $p->prepare('DELETE FROM ' . Store::t('cache') . " WHERE k LIKE 'S\\_%' AND v=? AND k<>?")->execute([$code . '|' . $userId, $k]);
+    }
     public static function revokeAll(string $code, string $userId): void {
         foreach (Props::prefix('RM_') as $k => $raw) { $v = json_decode($raw, true); if (!$v || ($v['a'] === $userId && $v['c'] === $code)) Props::delete($k); }
     }
@@ -134,7 +140,7 @@ final class Auth {
         $all = Users::list(); $i = null; foreach ($all as $k => $a) if ($a['actif'] === '1' && strtolower($a['email']) === $ident) $i = $k;
         if ($i === null) throw httpErr('Code invalide ou expiré');
         $all[$i]['password_hash'] = $cred['password_hash']; $all[$i]['salt'] = $cred['salt']; $all[$i]['invite'] = '0'; Store::writeTable('Users', $all);
-        Cache::remove($key); self::revokeAll($c, $all[$i]['id']);
+        Cache::remove($key); self::revokeAll($c, $all[$i]['id']); self::closeSessions($c, $all[$i]['id']);
         return ['ok' => true];
     }
     public static function openSession(string $code, array $user): array {

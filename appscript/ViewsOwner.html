@@ -55,12 +55,48 @@ VIEWS.activite = { fn: function (box) {
     add(box, h('div', { class: 'card' }, h('h2', null, t('Journal des connexions')), h('div', { class: 'list' }, r.journal.slice(0, 25).map(function (j) { return h('div', { class: 'item' }, h('div', { class: 'grow small' }, h('b', null, j[2]), ' · ' + (j[1] || 'ADMIN') + ' · ' + j[3]), h('div', { class: 'tiny muted' }, fmtDT(j[0]))); }))));
   });
 } };
+/* ---------- sauvegardes (version PHP : l'éditeur sauvegarde, télécharge, importe et restaure toutes les écoles) ---------- */
+function fmtSize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' ' + t('Mo') : Math.max(1, Math.round(n / 1024)) + ' ' + t('Ko'); }
+function b64Blob(b64, type) { var bin = atob(b64); var a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: type || 'application/zip' }); }
+VIEWS.sauvegardes = { fn: function (box) {
+  var TYPES = { manuel: t('Manuelle'), auto: t('Automatique'), 'avant-restauration': t('Avant restauration'), 'import': t('Importée') };
+  return call('backupState').then(function (st) {
+    var file = h('input', { type: 'file', accept: '.zip,application/zip', hidden: true, onchange: function () {
+      var fl = file.files[0]; if (!fl) return; var rd = new FileReader();
+      rd.onload = function () { guard(call('backupImport', String(rd.result).split(',')[1])).then(function () { toast(t('Sauvegarde importée'), 'ok'); render(); }); }; rd.readAsDataURL(fl); file.value = ''; } });
+    add(box, pageHead(t('Sauvegardes'), [file, h('button', { class: 'btn ghost', onclick: function () { file.click(); } }, ic('upload'), t('Importer')), h('button', { class: 'btn', onclick: function (ev) { guard(call('backupCreate'), ev.currentTarget).then(function () { toast(t('Sauvegarde créée'), 'ok'); render(); }); } }, ic('plus'), t('Sauvegarder maintenant'))], t('Toutes les écoles et leurs fichiers')));
+    if (!st.pret) add(box, h('div', { class: 'alert bad' }, ic('shield'), t("Les sauvegardes sont impossibles sur ce serveur (extension ZIP absente ou dossier inaccessible).")));
+    else if (st.age_heures === null) add(box, h('div', { class: 'alert bad' }, ic('shield'), t("Aucune sauvegarde n'a encore été faite.")));
+    else add(box, h('div', { class: 'alert ' + (st.age_heures > 30 ? 'warn' : '') }, ic(st.age_heures > 30 ? 'info' : 'check'), t('Dernière sauvegarde : il y a {n} heure(s).', { n: st.age_heures })));
+    add(box, h('p', { class: 'small muted' }, t("Une sauvegarde automatique est faite chaque jour par la tâche planifiée (les 14 dernières sont gardées). Téléchargez-en une régulièrement et gardez-la hors du serveur.")));
+    add(box, h('div', { class: 'card' }, st.liste.length ? h('div', { class: 'list' }, st.liste.map(function (b) {
+      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:200px' }, h('b', null, fmtDT(b.date)), h('div', { class: 'small muted' }, fmtSize(b.taille)), h('div', { class: 'tiny muted', dir: 'ltr' }, b.nom)), badge(TYPES[b.type] || b.type, b.type === 'auto' ? '' : 'gold'),
+        h('button', { class: 'btn ghost sm', onclick: function (ev) { guard(call('backupDownload', b.nom), ev.currentTarget).then(function (r) { saveBlob(r.nom, b64Blob(r.base64)); }); } }, ic('download'), t('Télécharger')),
+        h('button', { class: 'btn ghost sm', onclick: function () { restoreSheet(b); } }, ic('refresh'), t('Restaurer')),
+        h('button', { class: 'btn ghost sm', onclick: function () { confirmBox(t('Supprimer cette sauvegarde ?'), t('Supprimer'), true).then(function (ok) { if (ok) guard(call('backupDelete', b.nom)).then(function () { render(); }); }); } }, ic('trash')));
+    })) : h('p', { class: 'muted' }, t('Aucune sauvegarde.'))));
+  });
+} };
+function restoreSheet(b) {
+  var i = h('input', { type: 'text', autocomplete: 'off', dir: 'ltr', placeholder: 'RESTAURER' });
+  sheet(t('Restaurer une sauvegarde'), h('div', { class: 'col' }, h('div', { class: 'alert bad' }, ic('shield'), t("Toutes les écoles reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une sauvegarde de l'état actuel est faite d'abord.", { d: fmtDT(b.date) })), h('label', { class: 'f' }, t('Tapez RESTAURER pour confirmer')), i), { foot: function (close) {
+    var go1 = h('button', { class: 'btn bad', onclick: function () { guard(call('backupRestore', b.nom, i.value), go1).then(function (r) { close(); toast(t('Sauvegarde restaurée'), 'ok'); render(); }); } }, t('Restaurer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), go1]; } });
+}
+/* ---------- diagnostic de l'envoi d'e-mails (éditeur, version PHP) ---------- */
+function mailCard() {
+  var LAB = { config: t('Fichier de configuration lu'), from: t("Adresse d'expéditeur valide"), smtp_bloc: t('Réglage SMTP présent'), smtp_host: t('Serveur SMTP renseigné'), smtp_user: t('Identifiant SMTP renseigné'), smtp_pass: t('Mot de passe SMTP renseigné'), from_domaine: t("L'expéditeur correspond au serveur de messagerie"), mail_fn: t("Fonction d'envoi du serveur disponible"), sendmail: t("Programme d'envoi du serveur trouvé"), connexion: t('Connexion au serveur SMTP'), starttls: t('Connexion chiffrée (STARTTLS)'), auth: t('Identification SMTP acceptée') };
+  var out = h('div', { class: 'col mt' }); var em = h('input', { type: 'email', placeholder: t('Votre adresse e-mail') });
+  var show = function (r) { mount(out, r.controles.map(function (c) { return h('div', { class: 'row' }, h('span', { style: 'color:var(' + (c.ok ? '--ok' : '--bad') + ')' }, ic(c.ok ? 'check' : 'x')), h('div', null, h('div', null, LAB[c.code] || c.code), c.detail ? h('div', { class: 'tiny muted', dir: 'ltr' }, c.detail) : null)); })); };
+  return h('div', { class: 'card' }, h('h2', null, t("Envoi des e-mails")), h('p', { class: 'small muted' }, t("Explique pourquoi un e-mail ne part pas. Aucun mot de passe n'est affiché.")),
+    h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: function (ev) { guard(call('mailDiag', true), ev.currentTarget).then(show); } }, ic('search'), t('Vérifier')), em, h('button', { class: 'btn', onclick: function (ev) { guard(call('mailTest', em.value), ev.currentTarget).then(function (r) { toast(r.ok ? t("E-mail d'essai envoyé") : t("L'envoi a échoué : lancez la vérification"), r.ok ? 'ok' : 'bad'); }); } }, ic('send'), t("Envoyer un e-mail d'essai"))), out);
+}
 VIEWS.settings = { fn: function (box) {
   return Promise.all([call('contactGet'), call('triggersStatus')]).then(function (res) { var c = res[0]; var tr = res[1];
     var f = makeForm([{ k: 'nom', label: t('Nom affiché aux écoles'), def: c.nom }, { k: 'email', label: t('E-mail de contact'), type: 'email', def: c.email }, { k: 'tel', label: t('Téléphone'), type: 'tel', def: c.tel }], {});
     add(box, pageHead(t('Réglages éditeur')));
     add(box, h('div', { class: 'card' }, h('h2', null, t('Contact éditeur')), f.node, h('div', { class: 'row mt' }, h('button', { class: 'btn', onclick: function () { guard(call('contactSet', f.values())).then(function () { toast(t('Enregistré'), 'ok'); }); } }, t('Enregistrer')))));
     add(box, h('div', { class: 'card' }, h('h2', null, t('Rappels automatiques')), h('p', { class: 'small muted' }, t("Un déclencheur toutes les 15 minutes envoie les rappels de séance (la veille et 1 h avant), les relances de paiement et génère les séances à venir pour toutes les écoles.")), tr.actif ? h('div', { class: 'alert' }, ic('check'), t('Actif')) : h('button', { class: 'btn gold', onclick: function (ev) { guard(call('triggersInstall'), ev.currentTarget).then(function () { toast(t('Rappels activés'), 'ok'); render(); }); } }, ic('bell'), t('Activer les rappels automatiques'))));
+    if (S.boot.php) add(box, mailCard());
     add(box, h('div', { class: 'card' }, h('h2', null, t('Version')), h('div', { class: 'small muted' }, 'Siraj ' + S.boot.version + ' — ' + S.boot.copyright)));
   });
 } };

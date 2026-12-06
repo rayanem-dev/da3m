@@ -1,0 +1,482 @@
+[
+[
+"Sauvegardes",
+"النسخ الاحتياطية",
+"Backups"
+],
+[
+"Votre licence a expiré : l'école est en lecture seule jusqu'au {date}. Contactez l'éditeur.",
+"انتهت رخصتكم: المدرسة في وضع القراءة فقط حتى {date}. تواصلوا مع الناشر.",
+"Your licence has expired: the school is read-only until {date}. Contact the publisher."
+],
+[
+"Journal d'activité",
+"سجل النشاط",
+"Activity log"
+],
+[
+"Qui a fait quoi, et quand.",
+"من فعل ماذا ومتى.",
+"Who did what, and when."
+],
+[
+"Élève inscrit à un groupe",
+"تسجيل تلميذ في فوج",
+"Student enrolled in a group"
+],
+[
+"Élève retiré d'un groupe",
+"سحب تلميذ من فوج",
+"Student removed from a group"
+],
+[
+"Inscription modifiée",
+"تعديل التسجيل",
+"Enrolment changed"
+],
+[
+"Paiement encaissé",
+"تحصيل دفعة",
+"Payment collected"
+],
+[
+"Demande d'annulation",
+"طلب إلغاء",
+"Cancellation request"
+],
+[
+"Séance ajoutée",
+"إضافة حصة",
+"Session added"
+],
+[
+"Compte créé",
+"إنشاء حساب",
+"Account created"
+],
+[
+"Compte modifié",
+"تعديل حساب",
+"Account changed"
+],
+[
+"Mot de passe changé par la direction",
+"تغيير كلمة السر من طرف الإدارة",
+"Password changed by the director"
+],
+[
+"Mot de passe changé",
+"تغيير كلمة السر",
+"Password changed"
+],
+[
+"Réglages modifiés",
+"تعديل الإعدادات",
+"Settings changed"
+],
+[
+"Annonce supprimée",
+"حذف إعلان",
+"Announcement deleted"
+],
+[
+"Dépense enregistrée",
+"تسجيل مصروف",
+"Expense recorded"
+],
+[
+"Dépense supprimée",
+"حذف مصروف",
+"Expense deleted"
+],
+[
+"Paie d'un professeur",
+"دفع أجر أستاذ",
+"Teacher pay"
+],
+[
+"Appel fait",
+"إجراء المناداة",
+"Attendance taken"
+],
+[
+"Fichier supprimé",
+"حذف ملف",
+"File deleted"
+],
+[
+"Échéance modifiée",
+"تعديل استحقاق",
+"Due date changed"
+],
+[
+"Caisse clôturée",
+"إقفال الصندوق",
+"Cash register closed"
+],
+[
+"Dérogation traitée",
+"معالجة استثناء",
+"Exception handled"
+],
+[
+"Évaluation saisie",
+"إدخال تقييم",
+"Assessment entered"
+],
+[
+"Note enregistrée",
+"تسجيل ملاحظة",
+"Note saved"
+],
+[
+"Listes modifiées",
+"تعديل القوائم",
+"Lists changed"
+],
+[
+"Demande de changement",
+"طلب تغيير",
+"Change request"
+],
+[
+"Demande traitée",
+"معالجة طلب",
+"Request handled"
+],
+[
+"Profil modifié",
+"تعديل الملف الشخصي",
+"Profile changed"
+],
+[
+"Commentaire envoyé",
+"إرسال تعليق",
+"Comment sent"
+],
+[
+"Direction",
+"الإدارة",
+"Director"
+],
+[
+"Qui a fait quoi, et quand. Le contenu saisi n'est jamais enregistré.",
+"من فعل ماذا ومتى. لا يُحفظ أبدًا المحتوى المُدخَل.",
+"Who did what, and when. The content you type is never stored."
+],
+[
+"Action",
+"الإجراء",
+"Action"
+],
+[
+"Toutes",
+"الكل",
+"All"
+],
+[
+"Du",
+"من",
+"From"
+],
+[
+"Au",
+"إلى",
+"To"
+],
+[
+"Filtrer",
+"تصفية",
+"Filter"
+],
+[
+"Support éditeur",
+"دعم الناشر",
+"Publisher support"
+],
+[
+"Aucune activité.",
+"لا يوجد نشاط.",
+"No activity."
+],
+[
+"Les {n} actions les plus récentes sont affichées : affinez avec les filtres.",
+"تُعرض أحدث {n} عملية: دقّقوا البحث بالمرشّحات.",
+"The {n} most recent actions are shown: narrow down with the filters."
+],
+[
+"Mo",
+"م.ب",
+"MB"
+],
+[
+"Ko",
+"ك.ب",
+"KB"
+],
+[
+"Manuelle",
+"يدوية",
+"Manual"
+],
+[
+"Automatique",
+"تلقائية",
+"Automatic"
+],
+[
+"Avant restauration",
+"قبل الاستعادة",
+"Before restore"
+],
+[
+"Importée",
+"مستوردة",
+"Imported"
+],
+[
+"Sauvegarde importée",
+"تم استيراد النسخة الاحتياطية",
+"Backup imported"
+],
+[
+"Importer",
+"استيراد",
+"Import"
+],
+[
+"Sauvegarde créée",
+"تم إنشاء النسخة الاحتياطية",
+"Backup created"
+],
+[
+"Sauvegarder maintenant",
+"احفظوا نسخة الآن",
+"Back up now"
+],
+[
+"Toutes les écoles et leurs fichiers",
+"كل المدارس وملفاتها",
+"All schools and their files"
+],
+[
+"Les sauvegardes sont impossibles sur ce serveur (extension ZIP absente ou dossier inaccessible).",
+"النسخ الاحتياطي غير ممكن على هذا الخادم (إضافة ZIP غائبة أو المجلد غير متاح).",
+"Backups are not possible on this server (ZIP extension missing or folder not writable)."
+],
+[
+"Aucune sauvegarde n'a encore été faite.",
+"لم يتم إنشاء أي نسخة احتياطية بعد.",
+"No backup has been made yet."
+],
+[
+"Dernière sauvegarde : il y a {n} heure(s).",
+"آخر نسخة احتياطية: منذ {n} ساعة.",
+"Last backup: {n} hour(s) ago."
+],
+[
+"Une sauvegarde automatique est faite chaque jour par la tâche planifiée (les 14 dernières sont gardées). Téléchargez-en une régulièrement et gardez-la hors du serveur.",
+"تُنجَز نسخة احتياطية تلقائية كل يوم بواسطة المهمة المجدولة (تُحفظ آخر 14 نسخة). حمّلوا نسخة بانتظام واحتفظوا بها خارج الخادم.",
+"An automatic backup is made every day by the scheduled task (the last 14 are kept). Download one regularly and keep it off the server."
+],
+[
+"Télécharger",
+"تحميل",
+"Download"
+],
+[
+"Restaurer",
+"استعادة",
+"Restore"
+],
+[
+"Supprimer cette sauvegarde ?",
+"حذف هذه النسخة الاحتياطية؟",
+"Delete this backup?"
+],
+[
+"Aucune sauvegarde.",
+"لا توجد نسخ احتياطية.",
+"No backups."
+],
+[
+"Restaurer une sauvegarde",
+"استعادة نسخة احتياطية",
+"Restore a backup"
+],
+[
+"Toutes les écoles reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une sauvegarde de l'état actuel est faite d'abord.",
+"تعود كل المدارس إلى حالتها بتاريخ {d}. سيضيع كل ما أُنجز بعد ذلك. تُحفظ أولًا نسخة من الحالة الحالية.",
+"All schools go back to their state of {d}. Everything done since will be lost. A backup of the current state is made first."
+],
+[
+"Tapez RESTAURER pour confirmer",
+"اكتبوا RESTAURER للتأكيد",
+"Type RESTAURER to confirm"
+],
+[
+"Sauvegarde restaurée",
+"تمت استعادة النسخة الاحتياطية",
+"Backup restored"
+],
+[
+"Fichier de configuration lu",
+"تمت قراءة ملف الإعداد",
+"Configuration file read"
+],
+[
+"Adresse d'expéditeur valide",
+"عنوان المرسِل صالح",
+"Valid sender address"
+],
+[
+"Réglage SMTP présent",
+"إعداد SMTP موجود",
+"SMTP setting present"
+],
+[
+"Serveur SMTP renseigné",
+"خادم SMTP محدَّد",
+"SMTP server set"
+],
+[
+"Identifiant SMTP renseigné",
+"معرّف SMTP محدَّد",
+"SMTP username set"
+],
+[
+"Mot de passe SMTP renseigné",
+"كلمة سر SMTP محدَّدة",
+"SMTP password set"
+],
+[
+"L'expéditeur correspond au serveur de messagerie",
+"المرسِل يوافق خادم البريد",
+"The sender matches the mail server"
+],
+[
+"Fonction d'envoi du serveur disponible",
+"وظيفة الإرسال في الخادم متاحة",
+"Server mail function available"
+],
+[
+"Programme d'envoi du serveur trouvé",
+"برنامج الإرسال في الخادم موجود",
+"Server mail program found"
+],
+[
+"Connexion au serveur SMTP",
+"الاتصال بخادم SMTP",
+"Connection to the SMTP server"
+],
+[
+"Connexion chiffrée (STARTTLS)",
+"اتصال مشفّر (STARTTLS)",
+"Encrypted connection (STARTTLS)"
+],
+[
+"Identification SMTP acceptée",
+"تم قبول تعريف SMTP",
+"SMTP login accepted"
+],
+[
+"Votre adresse e-mail",
+"بريدكم الإلكتروني",
+"Your e-mail address"
+],
+[
+"Envoi des e-mails",
+"إرسال البريد الإلكتروني",
+"Sending e-mails"
+],
+[
+"Explique pourquoi un e-mail ne part pas. Aucun mot de passe n'est affiché.",
+"يشرح سبب عدم إرسال رسالة بريدية. لا تُعرض أي كلمة سر.",
+"Explains why an e-mail is not sent. No password is shown."
+],
+[
+"Vérifier",
+"تحقّق",
+"Check"
+],
+[
+"E-mail d'essai envoyé",
+"تم إرسال رسالة تجريبية",
+"Test e-mail sent"
+],
+[
+"L'envoi a échoué : lancez la vérification",
+"فشل الإرسال: شغّلوا التحقّق",
+"Sending failed: run the check"
+],
+[
+"Envoyer un e-mail d'essai",
+"إرسال رسالة تجريبية",
+"Send a test e-mail"
+],
+[
+"Trop de tentatives : patientez un instant avant de réessayer",
+"محاولات كثيرة: انتظروا قليلًا ثم أعيدوا المحاولة",
+"Too many attempts: wait a moment before trying again"
+],
+[
+"Licence expirée : l'école est en lecture seule. Contactez l'éditeur pour la renouveler",
+"انتهت الرخصة: المدرسة في وضع القراءة فقط. تواصلوا مع الناشر لتجديدها",
+"Licence expired: the school is read-only. Contact the publisher to renew it"
+],
+[
+"Requête invalide",
+"طلب غير صالح",
+"Invalid request"
+],
+[
+"L'extension ZIP de PHP est absente du serveur : demandez son activation à l'hébergeur",
+"إضافة ZIP الخاصة بـ PHP غير متوفرة في الخادم: اطلبوا تفعيلها من المستضيف",
+"The PHP ZIP extension is missing on the server: ask the host to enable it"
+],
+[
+"Le dossier des sauvegardes est inaccessible en écriture",
+"لا يمكن الكتابة في مجلد النسخ الاحتياطية",
+"The backup folder is not writable"
+],
+[
+"Sauvegarde impossible",
+"تعذّر إنشاء النسخة الاحتياطية",
+"Backup failed"
+],
+[
+"Sauvegarde introuvable",
+"النسخة الاحتياطية غير موجودة",
+"Backup not found"
+],
+[
+"Sauvegarde trop volumineuse pour être téléchargée ici : récupérez-la par FTP dans data/sauvegardes",
+"النسخة الاحتياطية كبيرة جدًا للتحميل من هنا: خذوها عبر FTP من المجلد data/sauvegardes",
+"Backup too large to download here: fetch it by FTP from data/sauvegardes"
+],
+[
+"Fichier illisible",
+"ملف غير مقروء",
+"Unreadable file"
+],
+[
+"Fichier trop volumineux",
+"الملف كبير جدًا",
+"File too large"
+],
+[
+"Ce fichier n'est pas une sauvegarde Siraj valide",
+"هذا الملف ليس نسخة احتياطية صالحة لسراج",
+"This file is not a valid Siraj backup"
+],
+[
+"Sauvegarde refusée : contenu inattendu dans le fichier",
+"نسخة مرفوضة: محتوى غير متوقع في الملف",
+"Backup refused: unexpected content in the file"
+],
+[
+"Le serveur est occupé, réessayez dans un instant",
+"الخادم مشغول، أعيدوا المحاولة بعد قليل",
+"The server is busy, try again in a moment"
+]
+]

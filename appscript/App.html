@@ -233,7 +233,7 @@ function resetSheet(code, email, secret) {
 var VIEWS = {}; var NAV = {};
 function navFor(u) {
   var has = function (d) { return u.droits.indexOf(d) >= 0; };
-  if (u.role === 'owner') return [['home', 'home', _('Tableau de bord')], ['ecoles', 'school', _('Écoles')], ['prospects', 'mail', _('Demandes d\'essai')], ['activite', 'users', _('Activité')], ['settings', 'gear', _('Réglages')]];
+  if (u.role === 'owner') return [['home', 'home', _('Tableau de bord')], ['ecoles', 'school', _('Écoles')], ['prospects', 'mail', _('Demandes d\'essai')], ['activite', 'users', _('Activité')]].concat(S.boot && S.boot.php ? [['sauvegardes', 'download', _('Sauvegardes')]] : [], [['settings', 'gear', _('Réglages')]]);
   if (u.role === 'parent') return [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')], ['eleves', 'users', _('Mes enfants'), _('Enfants')], ['paiements', 'wallet', _('Paiements')], ['annonces', 'mega', _('Annonces')], ['messages', 'chat', _('Messages')]];
   if (u.role === 'prof') return [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')], ['groupes', 'book', _('Mes groupes'), _('Groupes')], ['eleves', 'users', _('Élèves')], ['annonces', 'mega', _('Annonces')], ['messages', 'chat', _('Messages')], ['revenus', 'wallet', _('Mes revenus'), _('Revenus')]];
   var n = [['home', 'home', _('Accueil')], ['calendar', 'calendar', _('Calendrier')]];
