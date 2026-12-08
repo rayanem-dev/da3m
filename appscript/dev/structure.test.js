@@ -77,3 +77,10 @@ test('aucun « <? » littéral dans les fichiers HTML (Apps Script les prend pou
     assert.ok(!s.includes('<?'), f + ' contient « <? »'); assert.ok(!s.includes('?>'), f + ' contient « ?> »');
   }
 });
+
+test('nouveautes.json (notes de version publiques) est à jour : première version = CFG.VERSION = version.json', () => {
+  const { construire, VERSION } = require('./gen-nouveautes.js'); const r = construire();
+  assert.deepStrictEqual(r.erreurs, [], 'compléter nouveautes.src.json puis node dev/gen-nouveautes.js');
+  assert.strictEqual(fs.readFileSync(path.join(DIR, '..', 'nouveautes.json'), 'utf8'), r.json, 'nouveautes.json périmé : node dev/gen-nouveautes.js');
+  assert.strictEqual(JSON.parse(r.json).versions[0].version, JSON.parse(fs.readFileSync(path.join(DIR, '..', 'version.json'), 'utf8')).version);
+});

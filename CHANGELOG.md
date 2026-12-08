@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.08.1 — notes de version publiques
+- `nouveautes.json` (à la racine du site, comme `version.json`) : notes de version en français, anglais et arabe, lues par la vitrine. Généré par `node appscript/dev/gen-nouveautes.js` depuis `nouveautes.src.json` ; un test vérifie qu'il est à jour.
+
 ## 2026.12.06.5 — « évaluation » à la place de « essai »
 - Dans la démonstration (barre du haut, écran de connexion) et sur la page publique : « Demander une évaluation gratuite ».
 

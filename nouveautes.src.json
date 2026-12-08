@@ -1,0 +1,86 @@
+[
+ {
+  "version": "2026.12.08.1",
+  "fr": [
+   "Les notes de version sont maintenant publiées pour la vitrine.",
+   "Petites améliorations de fiabilité."
+  ],
+  "en": [
+   "Release notes are now published for the showcase.",
+   "Small reliability improvements."
+  ],
+  "ar": [
+   "أصبحت ملاحظات الإصدار تُنشر الآن للواجهة التعريفية.",
+   "تحسينات صغيرة في الاعتمادية."
+  ]
+ },
+ {
+  "version": "2026.12.06.5",
+  "fr": [
+   "La démonstration propose maintenant « Demander une évaluation gratuite »."
+  ],
+  "en": [
+   "The demo now offers “Request a free evaluation”."
+  ],
+  "ar": [
+   "تقترح النسخة التجريبية الآن «اطلب تقييمًا مجانيًا»."
+  ]
+ },
+ {
+  "version": "2026.12.06.4",
+  "fr": [
+   "Vos données sont sauvegardées chaque nuit : la direction peut les télécharger ou les restaurer.",
+   "Elle peut aussi tout effacer, avec une copie de sécurité faite avant."
+  ],
+  "en": [
+   "Your data is backed up every night: the director can download or restore it.",
+   "They can also erase everything, with a safety copy made first."
+  ],
+  "ar": [
+   "تُحفظ بياناتكم كل ليلة: يمكن للإدارة تحميلها أو استعادتها.",
+   "ويمكنها أيضًا محو كل شيء، مع نسخة أمان تُنجز قبل ذلك."
+  ]
+ },
+ {
+  "version": "2026.12.06.3",
+  "fr": [
+   "Les anciennes sauvegardes s'effacent d'elles-mêmes pour libérer de la place."
+  ],
+  "en": [
+   "Old backups now erase themselves to free up space."
+  ],
+  "ar": [
+   "تُمحى النسخ الاحتياطية القديمة من تلقاء نفسها لتوفير المساحة."
+  ]
+ },
+ {
+  "version": "2026.12.06.2",
+  "fr": [
+   "Recherche instantanée (loupe ou touche « / ») : élèves, parents, groupes et écrans.",
+   "Centre de rapports pour tous vos exports Excel et CSV ; les montants et dates impossibles sont refusés avec un message clair."
+  ],
+  "en": [
+   "Instant search (magnifier or “/” key): students, parents, groups and pages.",
+   "A reports centre for all your Excel and CSV exports; impossible amounts and dates are refused with a clear message."
+  ],
+  "ar": [
+   "بحث فوري (العدسة أو مفتاح «/»): التلاميذ والأولياء والأفواج والصفحات.",
+   "مركز تقارير لكل تصديراتكم بصيغة Excel وCSV؛ وتُرفض المبالغ والتواريخ المستحيلة برسالة واضحة."
+  ]
+ },
+ {
+  "version": "2026.12.06.1",
+  "fr": [
+   "Après la fin de la licence, l'école reste ouverte 7 jours en lecture seule avant d'être suspendue.",
+   "Journal d'activité pour la direction : qui a fait quoi, et quand."
+  ],
+  "en": [
+   "After the licence ends, the school stays open read-only for 7 days before being suspended.",
+   "An activity log for the director: who did what, and when."
+  ],
+  "ar": [
+   "بعد انتهاء الرخصة تبقى المدرسة مفتوحة للقراءة فقط 7 أيام قبل إيقافها.",
+   "سجل نشاط للإدارة: من فعل ماذا ومتى."
+  ]
+ }
+]
