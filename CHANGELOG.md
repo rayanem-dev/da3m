@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 2026.12.11.1 — sauvegardes de la console JawlaDev et bandeau « Installer »
+- **Règle commune des applications multisites (JawlaDev)** : routes signées sous `/jawla-admin/v1/` — `GET /sauvegardes` (liste : id, espace, type auto | manuelle | avant_restauration, portée espace | application, date, taille, sha256, version_app, statut, garde ; plus `derniere_ok`, `prochaine`, `rotation`), `POST /sauvegarde {espace | "tous"}` (idempotente, `X-JD-Idem`), `GET /sauvegardes/<id>/fichier` (lien à usage unique, 5 minutes, servi par `GET /fichier/<jeton>`), `POST /restauration {id, espace, confirme}`.
+- **Programmation par la console** (minuit, heure d'Alger) ; la tâche planifiée locale ne garde qu'un repli (aucune nuit depuis 36 h) et applique la rotation.
+- **Rotation** : 7 quotidiennes + la dernière de chaque mois (12 mois) ; manuelles et importées selon la durée réglée (30 jours par défaut) ; copies « avant restauration / effacement » au moins 30 jours.
+- **Fichiers chiffrés au repos** (AES-256-GCM, clé `SIRAJ_BACKUP_KEY` / `backup_key`, sinon `data/.cle-sauvegardes`), manifeste avec SHA-256 du contenu et version de schéma ; empreinte vérifiée à chaque téléchargement et restauration ; fichier altéré, schéma plus récent ou autre application refusés.
+- **Restauration** : un seul espace, nom de l'espace retapé, copie « avant restauration » faite d'abord ; fichier d'une autre école refusé ; une nuit (toutes écoles) n'est restaurée que pour l'espace visé (extraction) : l'annuaire n'est jamais touché.
+- **Direction** : bouton « Sauvegarder maintenant » (5 manuelles au plus) ; la restauration demande de retaper le nom de l'école.
+- **Bandeau « Installer »** : toujours visible tant que l'application n'est pas installée (plus de report de 7 jours), repli « Menu du navigateur → Installer l'application » quand le navigateur ne propose rien, consigne Safari sur iPhone, trois langues ; disparaît une fois installée (`display-mode: standalone`).
+
 ## 2026.12.08.1 — notes de version publiques
 - `nouveautes.json` (à la racine du site, comme `version.json`) : notes de version en français, anglais et arabe, lues par la vitrine. Généré par `node appscript/dev/gen-nouveautes.js` depuis `nouveautes.src.json` ; un test vérifie qu'il est à jour.
 

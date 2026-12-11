@@ -1,0 +1,72 @@
+[
+[
+"Vos données sont sauvegardées automatiquement chaque nuit : les 7 dernières nuits et une par mois pendant 12 mois. Vos sauvegardes manuelles et copies de sécurité sont gardées {n} jours.",
+"تُحفظ بياناتكم تلقائيًا كل ليلة: آخر 7 ليالٍ ونسخة واحدة كل شهر لمدة 12 شهرًا. تبقى نسخكم اليدوية ونسخ الأمان {n} يومًا.",
+"Your data is backed up automatically every night: the last 7 nights and one per month for 12 months. Your manual backups and safety copies are kept for {n} days."
+],
+[
+"Les données de votre école reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une copie de sécurité de l'état actuel est faite d'abord ; les autres écoles ne sont pas touchées. Pour confirmer, retapez le nom de l'école.",
+"ستعود بيانات مدرستكم إلى حالتها بتاريخ {d}، وسيضيع ما أُنجز بعد ذلك. تُنجز أولًا نسخة أمان للحالة الحالية، ولا تتأثر المدارس الأخرى. للتأكيد، أعيدوا كتابة اسم المدرسة.",
+"Your school's data goes back to its state of {d}. Anything done since will be lost. A safety copy of the current state is made first; other schools are not touched. To confirm, retype the school name."
+],
+[
+"Limite de 5 sauvegardes manuelles atteinte : supprimez-en une",
+"بلغتم حد 5 نسخ احتياطية يدوية: احذفوا واحدة",
+"Limit of 5 manual backups reached: delete one"
+],
+[
+"Retapez le nom de l'école pour confirmer",
+"أعيدوا كتابة اسم المدرسة للتأكيد",
+"Retype the school name to confirm"
+],
+[
+"Sauvegarde altérée ou clé de chiffrement incorrecte",
+"نسخة احتياطية تالفة أو مفتاح التشفير غير صحيح",
+"Backup tampered with or wrong encryption key"
+],
+[
+"Sauvegarde altérée : empreinte incorrecte",
+"نسخة احتياطية تالفة: البصمة غير صحيحة",
+"Backup tampered with: wrong checksum"
+],
+[
+"Clé de chiffrement des sauvegardes inaccessible",
+"مفتاح تشفير النسخ الاحتياطية غير متاح",
+"Backup encryption key unavailable"
+],
+[
+"Chiffrement impossible",
+"التشفير غير ممكن",
+"Encryption failed"
+],
+[
+"Ce fichier vient d'une version plus récente de Siraj : mettez l'application à jour",
+"هذا الملف من نسخة أحدث من سراج: حدّثوا التطبيق",
+"This file comes from a newer version of Siraj: update the application"
+],
+[
+"Cette sauvegarde vient d'une version plus récente de Siraj : mettez l'application à jour avant de restaurer",
+"هذه النسخة من إصدار أحدث من سراج: حدّثوا التطبيق قبل الاستعادة",
+"This backup comes from a newer version of Siraj: update the application before restoring"
+],
+[
+"Cette sauvegarde ne contient pas les données de l'école",
+"هذه النسخة لا تحتوي على بيانات المدرسة",
+"This backup does not contain the school's data"
+],
+[
+"Ce fichier n'est pas une sauvegarde de cet espace",
+"هذا الملف ليس نسخة احتياطية لهذا الفضاء",
+"This file is not a backup of this space"
+],
+[
+"Conservation des sauvegardes",
+"الاحتفاظ بالنسخ الاحتياطية",
+"Backup retention"
+],
+[
+"Chaque nuit à minuit, la console JawlaDev lance une sauvegarde de toutes les écoles : les 7 dernières nuits et la dernière de chaque mois (12 mois) sont gardées. Les sauvegardes manuelles et importées sont gardées {n} jours, les copies avant restauration ou effacement au moins 30 jours. Les directions y puisent les données de leur école.",
+"في منتصف كل ليلة تُطلق وحدة التحكم JawlaDev نسخة احتياطية لكل المدارس: تُحفظ آخر 7 ليالٍ وآخر نسخة من كل شهر (12 شهرًا). تبقى النسخ اليدوية والمستوردة {n} يومًا، ونسخ ما قبل الاستعادة أو المحو 30 يومًا على الأقل. تستخرج الإدارات منها بيانات مدرستها.",
+"Every night at midnight, the JawlaDev console starts a backup of all schools: the last 7 nights and the last one of each month (12 months) are kept. Manual and imported backups are kept {n} days, copies made before a restore or wipe at least 30 days. Directors draw their school's data from them."
+]
+]

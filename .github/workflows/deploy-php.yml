@@ -70,7 +70,7 @@ jobs:
           return ['db' => ['host' => '127.0.0.1', 'name' => 'siraj_test', 'user' => 'siraj', 'pass' => 'siraj'], 'table_prefix' => 'siraj_', 'timezone' => 'Africa/Algiers', 'app_url' => 'http://localhost:8099', 'mail_from' => 'Siraj <t@t.dz>', 'data_dir' => '/tmp/siraj_data', 'editeur' => ['nom' => 'T', 'email' => '', 'tel' => ''], 'cron_key' => 'k', 'debug' => true];
           PHPCFG
           export SIRAJ_CONFIG=/tmp/siraj_test_config.php
-          for t in audit_sql scenario jawla-admin jawla-admin-actions backup securite validation isolation; do
+          for t in audit_sql scenario jawla-admin jawla-admin-actions backup sauvegardes-console securite validation isolation; do
             echo "== $t"; out=$(php tests/$t.php 2>/dev/null); rc=$?
             echo "$out" | grep -vE '^ok ' | tail -15
             [ $rc -eq 0 ] || { echo "::error::Test PHP en échec : $t"; exit 1; }

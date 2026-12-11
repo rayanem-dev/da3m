@@ -127,6 +127,10 @@ final class Rpc {
             'backupSettings' => ['roles' => $O, 'fn' => function ($u, $a) { Backup::reglerJours($a[0] ?? 0); Activite::trace($u, 'backupSettings', []); return Backup::etat(); }],
             // direction : une sauvegarde de nuit par jour (lecture seule), téléchargement et restauration de SON école uniquement, effacement de ses données
             'schoolBackupState' => ['roles' => ['admin'], 'fn' => fn($u) => Backup::etatEcole(Store::tenantCode())],
+            'schoolBackupCreate' => ['roles' => ['admin'], 'fn' => function ($u) {
+                self::ecritureEcole(); $e = self::ecoleCourante();
+                if (Backup::manuellesEcole($e['code']) >= Backup::MANUELLES_ECOLE) throw httpErr('Limite de 5 sauvegardes manuelles atteinte : supprimez-en une');
+                $n = Backup::creer('manuel', $e); Activite::trace($u, 'backupCreate', []); return ['nom' => $n] + Backup::etatEcole($e['code']); }],
             'schoolBackupDownload' => ['roles' => ['admin'], 'fn' => fn($u, $a) => Backup::telechargerEcole((string)($a[0] ?? ''), self::ecoleCourante())],
             'schoolBackupImport' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::importer($a[0] ?? '', self::ecoleCourante()); Activite::trace($u, 'backupImport', []); return $r + Backup::etatEcole(Store::tenantCode()); }],
             'schoolBackupDelete' => ['roles' => ['admin'], 'fn' => function ($u, $a) {

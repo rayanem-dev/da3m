@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "2026.12.11.1",
+   "date": "2026-12-11",
+   "fr": [
+    "Vous pouvez maintenant sauvegarder votre école quand vous le souhaitez, puis la restaurer en retapant son nom.",
+    "Un bandeau vous propose d'installer Siraj sur votre téléphone ou votre ordinateur."
+   ],
+   "en": [
+    "You can now back up your school whenever you like, then restore it by retyping its name.",
+    "A banner now offers to install Siraj on your phone or computer."
+   ],
+   "ar": [
+    "يمكنكم الآن حفظ نسخة من مدرستكم متى شئتم، ثم استعادتها بإعادة كتابة اسمها.",
+    "يقترح عليكم شريط تثبيت سراج على هاتفكم أو حاسوبكم."
+   ]
+  },
+  {
    "version": "2026.12.08.1",
    "date": "2026-12-08",
    "fr": [

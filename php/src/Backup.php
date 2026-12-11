@@ -4,9 +4,12 @@
  * (fichiers/) + manifest.json. Dans data/sauvegardes/ (hors du site, bloqué au web). La base peut être partagée avec d'autres applications :
  * seules les tables dont le nom commence par le préfixe de Siraj sont sauvegardées ET restaurées. La table de cache (sessions, nonces) est exclue.
  * Restauration : tout est validé AVANT de toucher à la base, une sauvegarde « avant-restauration » est faite d'abord, une seule écriture à la fois.
+ * Règle commune des applications multisites (JawlaDev) : fichiers CHIFFRÉS au repos (AES-256-GCM, clé hors dépôt), empreinte SHA-256 vérifiée
+ * à chaque téléchargement / restauration, rotation « 7 quotidiennes + dernière de chaque mois (12 mois) », programmation faite par la console.
  */
 final class Backup {
-    const FORMAT = 1; const JOURS_DEFAUT = 30; const IMPORTS_ECOLE = 5;
+    const FORMAT = 1; const SCHEMA = 1; const JOURS_DEFAUT = 30; const IMPORTS_ECOLE = 5; const MANUELLES_ECOLE = 5;
+    const QUOTIDIENNES = 7; const MENSUELLES = 12; const AVANT_JOURS = 30; const LIEN_SECONDES = 300; const MAGIE = 'SJB1';
     public static function racine(): string { return (string)Store::racine(); }
     public static function dossier(): string {
         $d = rtrim((string)conf('data_dir', SIRAJ_ROOT . '/data'), '/') . '/sauvegardes';
@@ -19,6 +22,49 @@ final class Backup {
         if (!class_exists('ZipArchive')) return 'zip';
         $d = self::dossier(); return (!is_dir($d) || !is_writable($d)) ? 'dossier' : null;
     }
+    // ----- Chiffrement au repos : « SJB1 » + IV (12) + étiquette GCM (16) + données. Clé : SIRAJ_BACKUP_KEY / config « backup_key » (≥ 32 caractères), sinon fichier data/.cle-sauvegardes (créé une fois, hors du web) -----
+    private static function cle(): string {
+        $k = getenv('SIRAJ_BACKUP_KEY'); if (!is_string($k) || strlen($k) < 32) $k = (string)conf('backup_key', '');
+        if (strlen($k) < 32) {
+            $f = rtrim((string)conf('data_dir', SIRAJ_ROOT . '/data'), '/') . '/.cle-sauvegardes';
+            if (!is_file($f)) { if (@file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX) === false) throw httpErr('Clé de chiffrement des sauvegardes inaccessible'); @chmod($f, 0600); }
+            $k = trim((string)file_get_contents($f));
+        }
+        return hash('sha256', 'siraj-sauvegardes|' . $k, true);
+    }
+    public static function chiffre(string $clair): string {
+        $iv = random_bytes(12); $tag = ''; $c = openssl_encrypt($clair, 'aes-256-gcm', self::cle(), OPENSSL_RAW_DATA, $iv, $tag, '', 16);
+        if ($c === false) throw httpErr('Chiffrement impossible');
+        return self::MAGIE . $iv . $tag . $c;
+    }
+    /** Octets en clair d'un fichier de sauvegarde (déchiffré s'il l'est ; les anciens fichiers non chiffrés restent lisibles). Lève une erreur si le fichier a été altéré. */
+    public static function lire(string $p): string {
+        $b = (string)file_get_contents($p);
+        if (substr($b, 0, 4) !== self::MAGIE) return $b;
+        $c = openssl_decrypt(substr($b, 32), 'aes-256-gcm', self::cle(), OPENSSL_RAW_DATA, substr($b, 4, 12), substr($b, 16, 16));
+        if ($c === false) throw httpErr('Sauvegarde altérée ou clé de chiffrement incorrecte');
+        return $c;
+    }
+    /** Écrit les octets $clair dans $p, chiffrés. */
+    private static function ecrireChiffre(string $p, string $clair): void {
+        $tmp = $p . '.tmp'; if (@file_put_contents($tmp, self::chiffre($clair), LOCK_EX) === false || !@rename($tmp, $p)) { @unlink($tmp); throw httpErr('Sauvegarde impossible'); }
+        @chmod($p, 0640);
+    }
+    /** Copie en clair dans un fichier temporaire (à supprimer par l'appelant). */
+    private static function clair(string $p): string {
+        $t = tempnam(sys_get_temp_dir(), 'sirajclr'); if (file_put_contents($t, self::verifie($p)) === false) { @unlink($t); throw httpErr('Sauvegarde impossible'); } return $t;
+    }
+    /** Métadonnées d'un fichier (fichier voisin « .meta », créé au besoin) : empreinte SHA-256 du zip en clair, version, schéma, portée, école. */
+    private static function meta(string $p): ?array {
+        $f = $p . '.meta'; $j = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+        if (is_array($j) && isset($j['sha256'], $j['scope'])) return $j;
+        try { $b = self::lire($p); } catch (Throwable $e) { return null; }
+        $t = tempnam(sys_get_temp_dir(), 'sirajmeta'); file_put_contents($t, $b); $m = self::manifeste($t); @unlink($t); if (!$m) return null;
+        $j = ['sha256' => hash('sha256', $b), 'version' => (string)($m['version'] ?? ''), 'schema' => (int)($m['schema'] ?? 1), 'scope' => (string)($m['scope'] ?? 'tout'),
+            'ecole' => ['code' => (string)($m['ecole']['code'] ?? ''), 'nom' => (string)($m['ecole']['nom'] ?? '')], 'created' => (string)($m['created'] ?? '')];
+        @file_put_contents($f, json_encode($j, JSON_UNESCAPED_UNICODE), LOCK_EX); return $j;
+    }
+    private static function retirer(string $p): void { @unlink($p); @unlink($p . '.meta'); }
     /** Nom d'un fichier : siraj-AAAAMMJJ-HHMMSS-type.zip (toutes les écoles) ou siraj-<école>-AAAAMMJJ-HHMMSS-type.zip (une école). */
     private static function analyser(string $n): ?array {
         return preg_match('/^siraj-(?:([a-z0-9]{1,24})-)?(\d{8})-(\d{6})-([a-z0-9-]{1,24})\.zip$/', $n, $m) ? ['ecole' => $m[1], 'type' => $m[4]] : null;
@@ -29,9 +75,11 @@ final class Backup {
     private static function chemin(string $n, ?string $code = null): ?string {
         if (!self::nomValide($n) || !is_file(self::dossier() . '/' . $n)) return null;
         $p = self::dossier() . '/' . $n;
-        if ($code !== null) { $m = self::inspecter($p); if (!$m || (($m['ecole']['code'] ?? '') !== $code)) return null; }
+        if ($code !== null) { $m = self::meta($p); if (!$m || ($m['ecole']['code'] ?? '') !== $code) return null; }
         return $p;
     }
+    /** Chemin d'un fichier de la liste (nom contrôlé) ou null. */
+    public static function cheminFichier(string $nom): ?string { return self::chemin($nom); }
     private static function dossierFichiers(string $code): string { return preg_replace('/[^A-Za-z0-9_-]/', '', $code); }
     /** Noms complets des tables d'une école (préfixe de l'école + onglets propres à l'école). */
     public static function tablesEcole(string $prefixe): array {
@@ -74,21 +122,23 @@ final class Backup {
         $z->addFile($tmp, 'database.sql'); $nf = 0; $base = self::fichiers(); $ent = 'fichiers/';
         if ($ecole) { $ent .= self::dossierFichiers((string)$ecole['code']) . '/'; $base .= '/' . self::dossierFichiers((string)$ecole['code']); }
         if (is_dir($base)) foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS)) as $x) if ($x->isFile()) { $z->addFile($x->getPathname(), $ent . str_replace('\\', '/', substr($x->getPathname(), strlen($base) + 1))); $nf++; }
-        $z->addFromString('manifest.json', json_encode(['app' => 'siraj', 'format' => self::FORMAT, 'version' => CFG()['VERSION'], 'created' => gmdate('c'), 'tables' => $nt, 'lignes' => $nl, 'fichiers' => $nf, 'scope' => $ecole ? 'ecole' : 'tout']
-            + ($ecole ? ['ecole' => ['code' => (string)$ecole['code'], 'nom' => (string)$ecole['nom']]] : []), JSON_UNESCAPED_UNICODE));
+        $z->addFromString('manifest.json', json_encode(['app' => 'siraj', 'format' => self::FORMAT, 'schema' => self::SCHEMA, 'version' => CFG()['VERSION'], 'created' => gmdate('c'), 'tables' => $nt, 'lignes' => $nl, 'fichiers' => $nf, 'scope' => $ecole ? 'ecole' : 'tout',
+            'sha256' => hash_file('sha256', $tmp)] + ($ecole ? ['ecole' => ['code' => (string)$ecole['code'], 'nom' => (string)$ecole['nom']]] : []), JSON_UNESCAPED_UNICODE));
         $ok = $z->close(); @unlink($tmp);
         if (!$ok || !is_file($f)) throw httpErr('Sauvegarde impossible');
-        @chmod($f, 0640); return basename($f);
+        try { $zip = (string)file_get_contents($f); self::ecrireChiffre($f, $zip); self::meta($f); } catch (Throwable $e) { self::retirer($f); throw $e; }   // chiffré au repos ; empreinte du zip en clair mémorisée
+        return basename($f);
     }
     /** Liste (la plus récente d'abord) ; avec $code, seulement les sauvegardes de cette école. */
     public static function liste(?string $code = null): array {
         $out = [];
         foreach (glob(self::dossier() . '/siraj-*.zip') ?: [] as $f) {
             $n = basename($f); $a = self::analyser($n); if (!$a) continue;
-            $e = ['code' => '', 'nom' => ''];
-            if ($a['ecole'] !== '') { $m = self::inspecter($f); $e = ['code' => (string)($m['ecole']['code'] ?? ''), 'nom' => (string)($m['ecole']['nom'] ?? '')]; }
+            $e = ['code' => '', 'nom' => '']; $m = self::meta($f);
+            if ($a['ecole'] !== '') $e = ['code' => (string)($m['ecole']['code'] ?? ''), 'nom' => (string)($m['ecole']['nom'] ?? '')];
             if ($code !== null && $e['code'] !== $code) continue;
-            $out[] = ['nom' => $n, 'taille' => (int)filesize($f), 'date' => gmdate('Y-m-d\TH:i:s\Z', (int)filemtime($f)), 'type' => $a['type'], 'ecole' => $a['ecole'] !== '' ? $e['code'] : '', 'ecole_nom' => $e['nom']];
+            $out[] = ['nom' => $n, 'taille' => (int)filesize($f), 'date' => gmdate('Y-m-d\TH:i:s\Z', (int)filemtime($f)), 'type' => $a['type'], 'ecole' => $a['ecole'] !== '' ? $e['code'] : '', 'ecole_nom' => $e['nom'],
+                'sha256' => (string)($m['sha256'] ?? ''), 'version' => (string)($m['version'] ?? '')];
         }
         usort($out, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
         return $out;
@@ -103,33 +153,59 @@ final class Backup {
         $n = (int)$n; if ($n < 3 || $n > 365) throw httpErr('Durée invalide : entre 3 et 365 jours');
         Props::set('backup_jours', (string)$n); return $n;
     }
-    /** Efface ce qui dépasse la durée réglée par l'éditeur. L'ensemble des écoles : les sauvegardes automatiques (les 3 plus récentes restent toujours ; les manuelles et importées de l'éditeur ne sont jamais effacées seules).
-     *  Pour une école : ses copies de sécurité (avant restauration, avant effacement) et les fichiers qu'elle a importés. */
+    /** Jour « Alger » (UTC+1) d'une date : la console déclenche à minuit, heure d'Alger. */
+    private static function jourAlger(string $date): string { return gmdate('Y-m-d', strtotime($date) + 3600); }
+    /** Rotation des sauvegardes automatiques (toutes écoles) : $liste = liste() ; renvoie nom => 'quotidienne' | 'mensuelle' pour celles à GARDER
+     *  (la plus récente de chacun des 7 derniers jours + la dernière de chacun des 12 derniers mois). Les autres sont à effacer. */
+    public static function rotation(array $liste): array {
+        $autos = array_values(array_filter($liste, fn($b) => $b['ecole'] === '' && $b['type'] === 'auto')); usort($autos, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
+        $garde = []; $jours = []; $mois = [];
+        foreach ($autos as $b) {
+            $j = self::jourAlger($b['date']); $m = substr($j, 0, 7);
+            if (!isset($jours[$j]) && count($jours) < self::QUOTIDIENNES) { $jours[$j] = 1; $garde[$b['nom']] = 'quotidienne'; }
+            if (!isset($mois[$m]) && count($mois) < self::MENSUELLES) { $mois[$m] = 1; $garde[$b['nom']] = ($garde[$b['nom']] ?? '') === 'quotidienne' ? 'quotidienne' : 'mensuelle'; }
+        }
+        return $garde;
+    }
+    /** Efface ce qui sort de la rotation. Automatiques : 7 quotidiennes + dernière de chaque mois sur 12 mois (rien d'autre ne compte dans les 7).
+     *  Copies « avant restauration / effacement » : au moins 30 jours. Manuelles et fichiers importés : durée réglée par l'éditeur (30 par défaut). */
     public static function purger(?int $jours = null): int {
-        $jours = $jours ?? self::jours(); $n = 0; $vus = 0; $limite = time() - $jours * 86400;
-        foreach (self::liste() as $b) {
-            $vieux = strtotime($b['date']) < $limite;
-            if ($b['ecole'] !== '') { if ($vieux) { @unlink(self::dossier() . '/' . $b['nom']); $n++; } continue; }
-            if ($b['type'] !== 'auto') continue;
-            if (++$vus > 3 && $vieux) { @unlink(self::dossier() . '/' . $b['nom']); $n++; }
+        $jours = $jours ?? self::jours(); $n = 0; $liste = self::liste(); $garde = self::rotation($liste);
+        foreach ($liste as $b) {
+            $age = time() - strtotime($b['date']);
+            if ($b['type'] === 'auto') $effacer = $b['ecole'] === '' ? !isset($garde[$b['nom']]) : $age > $jours * 86400;
+            elseif (strpos($b['type'], 'avant-') === 0) $effacer = $age > max(self::AVANT_JOURS, $jours) * 86400;
+            else $effacer = $age > $jours * 86400;
+            if ($effacer) { self::retirer(self::dossier() . '/' . $b['nom']); $n++; }
         }
         return $n;
     }
-    /** Tâche planifiée : une sauvegarde automatique par nuit, de toutes les écoles. Les écoles y puisent leurs données (téléchargement, restauration). Renvoie les fichiers créés. */
+    /** Repli local : la console JawlaDev déclenche la sauvegarde de minuit ; si elle n'est pas passée depuis plus de 36 h, la tâche planifiée en fait une. Applique toujours la rotation. */
     public static function automatique(): array {
         $faits = []; $age = self::ageHeures(null);
-        if ($age === null || $age >= 20) $faits[] = self::creer('auto');
-        if ($faits) self::purger();
+        if ($age === null || $age >= 36) $faits[] = self::creer('auto');
+        self::purger();
         return $faits;
     }
-    public static function supprimer(string $nom, ?string $code = null): bool { $p = self::chemin($nom, $code); if (!$p) throw httpErr('Sauvegarde introuvable'); return @unlink($p); }
+    public static function supprimer(string $nom, ?string $code = null): bool { $p = self::chemin($nom, $code); if (!$p) throw httpErr('Sauvegarde introuvable'); self::retirer($p); return true; }
     public static function telecharger(string $nom, ?string $code = null): array {
         $p = self::chemin($nom, $code); if (!$p) throw httpErr('Sauvegarde introuvable');
         if (filesize($p) > 24 * 1048576) throw httpErr('Sauvegarde trop volumineuse pour être téléchargée ici : récupérez-la par FTP dans data/sauvegardes');
-        return ['nom' => $nom, 'base64' => base64_encode((string)file_get_contents($p))];
+        return ['nom' => $nom, 'base64' => base64_encode(self::verifie($p))];
+    }
+    /** Octets en clair d'un fichier, après contrôle de l'empreinte SHA-256 mémorisée à la création. */
+    private static function verifie(string $p): string {
+        $b = self::lire($p); $m = is_file($p . '.meta') ? json_decode((string)file_get_contents($p . '.meta'), true) : null;
+        if (is_array($m) && !empty($m['sha256']) && !hash_equals((string)$m['sha256'], hash('sha256', $b))) throw httpErr('Sauvegarde altérée : empreinte incorrecte');
+        return $b;
     }
     /** Contrôle un zip sans rien modifier ; renvoie le manifeste ou null. */
     public static function inspecter(string $zip): ?array {
+        $c = null; try { if (is_file($zip) && file_get_contents($zip, false, null, 0, 4) === self::MAGIE) { $c = self::clair($zip); $zip = $c; } return self::manifeste($zip); }
+        catch (Throwable $e) { return null; } finally { if ($c) @unlink($c); }
+    }
+    /** Manifeste d'un zip EN CLAIR (ou null). */
+    private static function manifeste(string $zip): ?array {
         if (!class_exists('ZipArchive')) return null; $z = new ZipArchive(); if ($z->open($zip) !== true) return null;
         $m = json_decode((string)$z->getFromName('manifest.json'), true); $sql = $z->locateName('database.sql') !== false; $z->close();
         return is_array($m) && ($m['app'] ?? '') === 'siraj' && (int)($m['format'] ?? 0) === self::FORMAT && $sql ? $m : null;
@@ -140,13 +216,14 @@ final class Backup {
         if (strlen($bin) > 40 * 1048576) throw httpErr('Fichier trop volumineux');
         $tmp = tempnam(sys_get_temp_dir(), 'sirajimp'); file_put_contents($tmp, $bin);
         $m = self::inspecter($tmp); if (!$m) { @unlink($tmp); throw httpErr("Ce fichier n'est pas une sauvegarde Siraj valide"); }
+        if ((int)($m['schema'] ?? 1) > self::SCHEMA) { @unlink($tmp); throw httpErr("Ce fichier vient d'une version plus récente de Siraj : mettez l'application à jour"); }
         $code = ($m['scope'] ?? 'tout') === 'ecole' ? (string)($m['ecole']['code'] ?? '') : '';
         if ($ecole && $code !== $ecole['code']) { @unlink($tmp); throw httpErr("Ce fichier n'est pas une sauvegarde de votre école"); }
         if ($ecole && count(array_filter(self::liste($ecole['code']), fn($b) => $b['type'] === 'import')) >= self::IMPORTS_ECOLE) { @unlink($tmp); throw httpErr('Limite de 5 fichiers importés atteinte : supprimez-en un'); }
         $sl = $code !== '' ? self::slug($code) . '-' : '';
         $ts = time(); while (is_file($f = self::dossier() . '/siraj-' . $sl . gmdate('Ymd-His', $ts) . '-import.zip')) $ts++;
-        $ok = @rename($tmp, $f) || (@copy($tmp, $f) && @unlink($tmp)); if (!$ok) throw httpErr('Sauvegarde impossible');
-        @chmod($f, 0640); return ['nom' => basename($f)];
+        try { self::ecrireChiffre($f, $bin); self::meta($f); } catch (Throwable $e) { self::retirer($f); @unlink($tmp); throw $e; }
+        @unlink($tmp); return ['nom' => basename($f)];
     }
 
     // ----- Validation stricte de database.sql : seules les instructions que creer() produit, sur des tables « siraj_* » (hors cache) -----
@@ -199,9 +276,16 @@ final class Backup {
         if (($man['scope'] ?? 'tout') === 'ecole') { $ecole = Tenants::find((string)($man['ecole']['code'] ?? '')); if (!$ecole || $ecole['classeur_id'] === '') throw httpErr('École introuvable'); }
         return self::appliquer($p, $ecole);
     }
+    /** Restauration d'UN espace (école) depuis un fichier de la liste : fichier de CET espace, ou nuit de toutes les écoles dont on extrait cet espace seul. Jamais l'annuaire ni les autres écoles. */
+    public static function restaurerPour(string $nom, array $ecole): array {
+        $p = self::chemin($nom); $m = $p ? self::inspecter($p) : null; if (!$m) throw httpErr('Sauvegarde introuvable');
+        if (($m['scope'] ?? 'tout') === 'ecole') { if (($m['ecole']['code'] ?? '') !== $ecole['code']) throw httpErr("Ce fichier n'est pas une sauvegarde de cet espace"); return self::appliquer($p, $ecole); }
+        $tmp = self::extraire($nom, $ecole);
+        try { return self::appliquer($tmp, $ecole); } finally { @unlink($tmp); }
+    }
     /** Restauration par la direction : une nuit de la liste, ou un fichier de SON école (copie de sécurité, fichier importé). */
     public static function restaurerEcole(string $nom, $confirmation, array $ecole): array {
-        if (trim((string)$confirmation) !== 'RESTAURER') throw httpErr('Tapez RESTAURER pour confirmer');
+        if (mb_strtolower(trim((string)$confirmation)) !== mb_strtolower(trim((string)$ecole['nom']))) throw httpErr("Retapez le nom de l'école pour confirmer");
         $tmp = null; $a = self::analyser($nom);
         if ($a && $a['ecole'] === '') { if ($a['type'] !== 'auto') throw httpErr('Sauvegarde introuvable'); $p = $tmp = self::extraire($nom, $ecole); }
         else $p = self::chemin($nom, $ecole['code']);
@@ -212,8 +296,14 @@ final class Backup {
     private static function appliquer(string $p, ?array $ecole): array {
         $man = self::inspecter($p); if (!$man) throw httpErr('Sauvegarde introuvable');
         if ($ecole && (($man['scope'] ?? 'tout') !== 'ecole' || ($man['ecole']['code'] ?? '') !== $ecole['code'])) throw httpErr("Ce fichier n'est pas une sauvegarde de votre école");
+        if ((int)($man['schema'] ?? 1) > self::SCHEMA) throw httpErr("Cette sauvegarde vient d'une version plus récente de Siraj : mettez l'application à jour avant de restaurer");
+        $cl = self::clair($p);
+        try { return self::appliquerClair($cl, $ecole, $man); } finally { @unlink($cl); }
+    }
+    private static function appliquerClair(string $p, ?array $ecole, array $man): array {
         $z = new ZipArchive(); $z->open($p); $sql = $z->getFromName('database.sql');
         if ($sql === false) { $z->close(); throw httpErr('Sauvegarde refusée : contenu inattendu dans le fichier'); }
+        if (!empty($man['sha256']) && !hash_equals((string)$man['sha256'], hash('sha256', $sql))) { $z->close(); throw httpErr('Sauvegarde altérée : empreinte incorrecte'); }
         $lignes = self::instructions($sql, $ecole ? self::tablesEcole((string)$ecole['classeur_id']) : null); unset($sql);   // 1) tout valider avant de toucher à quoi que ce soit
         $pdo = Store::pdo(); $verrou = 'siraj_write_' . substr(md5(Store::racine() . json_encode(conf('db', []))), 0, 8);
         if (!$pdo->query("SELECT GET_LOCK('$verrou', 25)")->fetchColumn()) { $z->close(); throw httpErr('Le serveur est occupé, réessayez dans un instant'); }
@@ -240,6 +330,9 @@ final class Backup {
     /** Extrait d'une sauvegarde de nuit (toutes les écoles) un fichier contenant UNIQUEMENT les données et fichiers de l'école ; renvoie le chemin du zip temporaire. */
     private static function extraire(string $nom, array $ecole): string {
         $src = self::chemin($nom); if (!$src) throw httpErr('Sauvegarde introuvable');
+        $cl = self::clair($src); try { return self::extraireClair($cl, $nom, $ecole); } finally { @unlink($cl); }
+    }
+    private static function extraireClair(string $src, string $nom, array $ecole): string {
         $zs = new ZipArchive(); if ($zs->open($src) !== true) throw httpErr('Sauvegarde introuvable');
         $in = $zs->getStream('database.sql'); if (!$in) { $zs->close(); throw httpErr('Sauvegarde introuvable'); }
         $permis = self::tablesEcole((string)$ecole['classeur_id']); $tmpSql = tempnam(sys_get_temp_dir(), 'sirajext'); $out = fopen($tmpSql, 'wb'); $nt = 0; $nl = 0;
@@ -254,9 +347,10 @@ final class Backup {
         if ($z->open($f, ZipArchive::OVERWRITE) !== true) { $zs->close(); @unlink($tmpSql); @unlink($f); throw httpErr('Sauvegarde impossible'); }
         $z->addFile($tmpSql, 'database.sql'); $nf = 0; $dir = self::dossierFichiers((string)$ecole['code']);
         for ($i = 0; $i < $zs->numFiles; $i++) { $nm = (string)$zs->getNameIndex($i); if (preg_match('#^fichiers/' . preg_quote($dir, '#') . '/[A-Za-z0-9._-]+$#', $nm)) { $z->addFromString($nm, (string)$zs->getFromIndex($i)); $nf++; } }
-        $z->addFromString('manifest.json', json_encode(['app' => 'siraj', 'format' => self::FORMAT, 'version' => CFG()['VERSION'], 'created' => gmdate('c'), 'tables' => $nt, 'lignes' => $nl, 'fichiers' => $nf, 'scope' => 'ecole', 'ecole' => ['code' => (string)$ecole['code'], 'nom' => (string)$ecole['nom']], 'extrait_de' => $nom], JSON_UNESCAPED_UNICODE));
+        $z->addFromString('manifest.json', json_encode(['app' => 'siraj', 'format' => self::FORMAT, 'schema' => self::SCHEMA, 'version' => CFG()['VERSION'], 'created' => gmdate('c'), 'tables' => $nt, 'lignes' => $nl, 'fichiers' => $nf, 'scope' => 'ecole', 'sha256' => hash_file('sha256', $tmpSql), 'ecole' => ['code' => (string)$ecole['code'], 'nom' => (string)$ecole['nom']], 'extrait_de' => $nom], JSON_UNESCAPED_UNICODE));
         $ok = $z->close(); $zs->close(); @unlink($tmpSql);
         if (!$ok) { @unlink($f); throw httpErr('Sauvegarde impossible'); }
+        if ($nt === 0) { @unlink($f); throw httpErr("Cette sauvegarde ne contient pas les données de l'école"); }   // nuit antérieure à la création de l'école : rien à restaurer
         return $f;
     }
     /** Téléchargement par la direction : une nuit (extraite pour son école seulement) ou un fichier de son école. */
@@ -288,6 +382,32 @@ final class Backup {
         Store::reset();
         return ['secours' => $secours, 'comptes_retires' => count($retires)];
     }
+    /** Nombre de sauvegardes manuelles d'une école (limite : 5, pour borner l'espace disque). */
+    public static function manuellesEcole(string $code): int { return count(array_filter(self::liste($code), fn($b) => $b['type'] === 'manuel')); }
+    /** Liste au format du contrat JawlaDev (GET /sauvegardes) : une ligne par fichier ; « tous » = nuit de toutes les écoles (portée application). */
+    public static function entrees(): array {
+        $liste = self::liste(); $garde = self::rotation($liste); $out = [];
+        foreach ($liste as $b) $out[] = ['id' => $b['nom'], 'espace' => $b['ecole'] !== '' ? $b['ecole'] : 'tous', 'type' => $b['type'] === 'auto' ? 'auto' : (strpos($b['type'], 'avant-') === 0 ? 'avant_restauration' : 'manuelle'),
+            'portee' => $b['ecole'] !== '' ? 'espace' : 'application', 'date' => $b['date'], 'taille' => $b['taille'], 'sha256' => $b['sha256'], 'version_app' => $b['version'], 'statut' => 'ok', 'garde' => $garde[$b['nom']] ?? null];
+        return $out;
+    }
+    /** Lien de téléchargement à usage unique et de courte durée (5 minutes) pour la console ; le fichier n'est jamais servi sans ce jeton. */
+    public static function creerLien(string $nom): array {
+        $p = self::chemin($nom); if (!$p) throw httpErr('Sauvegarde introuvable');
+        $b = self::verifie($p); $tk = bin2hex(random_bytes(24)); $exp = time() + self::LIEN_SECONDES;
+        Store::pdo()->prepare('INSERT INTO ' . Store::t('cache') . ' (k,v,expire) VALUES (?,?,?)')->execute(['JDL_' . $tk, $nom, $exp]);
+        return ['jeton' => $tk, 'expire' => gmdate('Y-m-d\TH:i:s\Z', $exp), 'sha256' => hash('sha256', $b), 'taille' => strlen($b)];
+    }
+    /** Consomme un jeton (un seul usage, même en cas d'appels simultanés) ; renvoie les octets en clair et le nom, ou null. */
+    public static function consommerLien(string $jeton): ?array {
+        if (!preg_match('/^[a-f0-9]{48}$/', $jeton)) return null;
+        $pdo = Store::pdo(); $t = Store::t('cache'); $k = 'JDL_' . $jeton;
+        $s = $pdo->prepare('SELECT v FROM ' . $t . ' WHERE k=? AND expire>?'); $s->execute([$k, time()]); $nom = $s->fetchColumn();
+        $d = $pdo->prepare('DELETE FROM ' . $t . ' WHERE k=?'); $d->execute([$k]);
+        if ($nom === false || $d->rowCount() !== 1) return null;
+        $p = self::chemin((string)$nom); if (!$p) return null;
+        return ['nom' => (string)$nom, 'octets' => self::verifie($p)];
+    }
     /** État pour l'éditeur (toutes les sauvegardes, liste des écoles) ou, avec $code, pour la direction d'une école (ses sauvegardes seulement). */
     public static function etat(?string $code = null): array {
         $r = ['liste' => self::liste($code), 'pret' => self::pret() === null, 'age_heures' => self::ageHeures($code), 'jours' => self::jours()];
@@ -305,6 +425,6 @@ final class Backup {
             elseif ($b['ecole'] === $code) $liste[] = ['nom' => $b['nom'], 'date' => $b['date'], 'taille' => $b['taille'], 'type' => $b['type']];
         }
         usort($liste, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
-        return ['liste' => $liste, 'pret' => self::pret() === null, 'age_heures' => $nuit ? max(0, (int)floor((time() - strtotime($nuit)) / 3600)) : null, 'jours' => self::jours(), 'max_imports' => self::IMPORTS_ECOLE];
+        return ['liste' => $liste, 'pret' => self::pret() === null, 'age_heures' => $nuit ? max(0, (int)floor((time() - strtotime($nuit)) / 3600)) : null, 'jours' => self::jours(), 'max_imports' => self::IMPORTS_ECOLE, 'max_manuelles' => self::MANUELLES_ECOLE];
     }
 }

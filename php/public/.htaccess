@@ -6,7 +6,8 @@ AddType application/manifest+json .webmanifest
 # API d'administration (JawlaDev) : atteinte sans redirection (le script refuse lui-même le HTTP en clair)
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^jawla-admin/v1/(ping|clients|evaluation|licence)/?$ jawla-admin.php [END]
+  RewriteRule ^jawla-admin/v1/(ping|clients|evaluation|licence|sauvegardes?|restauration)(/[A-Za-z0-9.-]+/fichier)?/?$ jawla-admin.php [END]
+  RewriteRule ^jawla-admin/v1/fichier/[a-f0-9]{48}/?$ jawla-admin.php [END]
 </IfModule>
 
 # HTTPS obligatoire
