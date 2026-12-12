@@ -103,8 +103,8 @@ $alt = $brut; $alt[100] = $alt[100] === 'a' ? 'b' : 'a'; $fa = $rep . '/sauvegar
 ok('fichier altéré (un octet changé) : lecture refusée', refus(fn() => Backup::lire($fa)) !== null); @unlink($fa);
 ok('la direction ne peut créer que 5 sauvegardes manuelles', (function () use ($dz) { for ($i = 0; $i < 6; $i++) $r = Rpc::call($dz, 'schoolBackupCreate', []); return empty($r['ok']) && str_contains((string)($r['error'] ?? ''), 'Limite de 5'); })());
 foreach (Backup::liste('ZEE') as $bz) if ($bz['type'] === 'manuel') Backup::supprimer($bz['nom'], 'ZEE');
-$a = Backup::automatique(); ok('une seule sauvegarde automatique : celle de la nuit, toutes écoles', count($a) === 1 && preg_match('/^siraj-\d{8}-\d{6}-auto\.zip$/', $a[0]) === 1, $a); $nuit = $a[0];
-ok('pas de seconde dans la journée', Backup::automatique() === []);
+$nuit = Backup::creer('auto');   // ancienne nuit « toutes écoles » (avant l'alignement sur la règle commune) : toujours lisible par la direction
+ok('ancienne nuit : fichier global', preg_match('/^siraj-\d{8}-\d{6}-auto\.zip$/', $nuit) === 1, $nuit);
 $st = Rpc::call($dz, 'schoolBackupState', [])['data']; ok('la direction voit la nuit (lecture seule) sans taille ni contenu', count($st['liste']) === 1 && $st['liste'][0]['type'] === 'nuit' && $st['liste'][0]['nom'] === $nuit && $st['age_heures'] === 0 && !isset($st['ecoles']), $st);
 // téléchargement : extraction de SON école seulement
 $dl = Rpc::call($dz, 'schoolBackupDownload', [$nuit]); ok('téléchargement d\'une nuit', !empty($dl['ok']) && preg_match('/^siraj-zee-\d{8}-\d{6}-nuit\.zip$/', $dl['data']['nom'] ?? '') === 1, $dl);
@@ -173,7 +173,7 @@ foreach (Backup::liste('ZEE') as $b) touch($rep . '/sauvegardes/' . $b['nom'], t
 Backup::reglerJours(30);
 $avant = array_values(array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === '')); $att = []; $jj = []; $mm = [];
 usort($avant, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
-foreach ($avant as $b) { $j = gmdate('Y-m-d', strtotime($b['date']) + 3600); $m = substr($j, 0, 7); if (!isset($jj[$j]) && count($jj) < 7) { $jj[$j] = 1; $att[$b['nom']] = 1; } if (!isset($mm[$m]) && count($mm) < 12) { $mm[$m] = 1; $att[$b['nom']] = 1; } }
+foreach ($avant as $b) { $j = gmdate('Y-m-d', strtotime($b['date']) + 3600); $m = substr($j, 0, 7); if (!isset($jj[$j]) && count($jj) < 7) { $jj[$j] = 1; $att[$b['nom']] = 1; continue; } if (!isset($mm[$m]) && $b['date'] >= gmdate('Y-m-d\TH:i:s\Z', time() - 366 * 86400)) { $mm[$m] = 1; $att[$b['nom']] = 1; } }   // règle commune : 7 quotidiennes, puis la dernière de chaque mois (366 jours)
 $ent = Backup::entrees(); $gardes = []; foreach ($ent as $e) if ($e['garde']) $gardes[$e['id']] = $e['garde'];
 ok('rotation : « garde » annoncé par l\'API = quotidiennes + mensuelles attendues', count($gardes) === count($att) && !array_diff_key($att, $gardes), [count($gardes), count($att)]);
 Backup::purger(); $nuits = array_filter(Backup::liste(), fn($x) => $x['type'] === 'auto' && $x['ecole'] === ''); $rest = array_column($nuits, 'nom');
@@ -184,6 +184,19 @@ ok('manuelle de l\'éditeur plus vieille que la durée réglée : effacée (elle
 ok('« avant restauration » : gardée 30 jours au moins (20 jours : gardée ; 45 jours : effacée)', is_file($glA) && !is_file($glB)); Backup::reglerJours(5); Backup::purger();
 ok('« avant restauration » de 20 jours gardée même si la durée réglée est 5 jours', is_file($glA)); @unlink($glA); @unlink($glA . '.meta');
 Backup::reglerJours(30);
+foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']);
+$ecs = Backup::ecolesSauvegardables(); $fa = Backup::automatique();
+ok('repli local : une sauvegarde automatique PAR école (comme la console avec « tous »), jamais la démonstration', count($fa) === count($ecs) && count($ecs) >= 2 && !array_filter($fa, fn($x) => str_contains($x, 'demo')), $fa);
+ok('chaque fichier est de portée école, au nom de son école', !array_filter(Backup::liste(), fn($x) => $x['ecole'] === '' || $x['type'] !== 'auto'));
 ok('repli local : aucune sauvegarde en plus si la console est passée il y a moins de 36 h', Backup::automatique() === []);
+$zc = Backup::liste('ZEE')[0]; $mfz2 = Backup::inspecter($rep . '/sauvegardes/' . $zc['nom']);
+ok('le fichier d\'une école ne contient que cette école', ($mfz2['scope'] ?? '') === 'ecole' && ($mfz2['ecole']['code'] ?? '') === 'ZEE');
+// rotation par école : 20 nuits de ZEE ne font pas disparaître celles de YOD
+$mod = $rep . '/sauvegardes/' . $zc['nom']; $modY = $rep . '/sauvegardes/' . Backup::liste('YOD')[0]['nom'];
+for ($k = 1; $k <= 20; $k++) { $ts = time() - 86400 * $k; foreach ([['ZEE', $mod], ['YOD', $modY]] as [$cc, $mm0]) { $f = $rep . '/sauvegardes/siraj-' . strtolower($cc) . '-' . gmdate('Ymd', $ts) . '-230000-auto.zip'; copy($mm0, $f); copy($mm0 . '.meta', $f . '.meta'); touch($f, $ts); } }
+Backup::purger();
+$cz = count(array_filter(Backup::liste('ZEE'), fn($x) => $x['type'] === 'auto')); $cy = count(array_filter(Backup::liste('YOD'), fn($x) => $x['type'] === 'auto'));
+ok('rotation par école : 7 quotidiennes (+ mensuelles anciennes) pour chacune, séparément', $cz >= 7 && $cz <= 10 && $cy >= 7 && $cy <= 10, [$cz, $cy]);
+ok('rotation : l\'API annonce « garde » par fichier', count(array_filter(Backup::entrees(), fn($e) => $e['garde'] === 'quotidienne')) >= 14);
 foreach (Backup::liste() as $bk) @unlink($rep . '/sauvegardes/' . $bk['nom']); $pdo->exec('DROP TABLE `autre_appli`');
 echo "\n$n vérifications, $ko échec(s)\n"; exit($ko ? 1 : 0);

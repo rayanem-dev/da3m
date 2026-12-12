@@ -9,7 +9,7 @@
  */
 final class Backup {
     const FORMAT = 1; const SCHEMA = 1; const JOURS_DEFAUT = 30; const IMPORTS_ECOLE = 5; const MANUELLES_ECOLE = 5;
-    const QUOTIDIENNES = 7; const MENSUELLES = 12; const AVANT_JOURS = 30; const LIEN_SECONDES = 300; const MAGIE = 'SJB1';
+    const QUOTIDIENNES = 7; const MENSUELLES = 12; const AVANT_JOURS = 30; const MENSUELLES_JOURS = 366; const LIEN_SECONDES = 300; const MAGIE = 'SJB1';
     public static function racine(): string { return (string)Store::racine(); }
     public static function dossier(): string {
         $d = rtrim((string)conf('data_dir', SIRAJ_ROOT . '/data'), '/') . '/sauvegardes';
@@ -155,15 +155,16 @@ final class Backup {
     }
     /** Jour « Alger » (UTC+1) d'une date : la console déclenche à minuit, heure d'Alger. */
     private static function jourAlger(string $date): string { return gmdate('Y-m-d', strtotime($date) + 3600); }
-    /** Rotation des sauvegardes automatiques (toutes écoles) : $liste = liste() ; renvoie nom => 'quotidienne' | 'mensuelle' pour celles à GARDER
-     *  (la plus récente de chacun des 7 derniers jours + la dernière de chacun des 12 derniers mois). Les autres sont à effacer. */
-    public static function rotation(array $liste): array {
-        $autos = array_values(array_filter($liste, fn($b) => $b['ecole'] === '' && $b['type'] === 'auto')); usort($autos, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
+    /** Rotation des sauvegardes automatiques, PAR SÉRIE (une série = une école ; les anciennes nuits « toutes écoles » en forment une) : $liste = liste() ; renvoie nom => 'quotidienne' | 'mensuelle' pour celles à GARDER
+     *  (la plus récente de chacun des 7 derniers jours + la dernière de chaque mois, pendant 366 jours). Les autres sont à effacer. */
+    public static function rotation(array $liste, ?int $now = null): array {
+        $now = $now ?? time(); $limite = gmdate('Y-m-d\TH:i:s\Z', $now - self::MENSUELLES_JOURS * 86400);
+        $autos = array_values(array_filter($liste, fn($b) => $b['type'] === 'auto')); usort($autos, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
         $garde = []; $jours = []; $mois = [];
         foreach ($autos as $b) {
-            $j = self::jourAlger($b['date']); $m = substr($j, 0, 7);
-            if (!isset($jours[$j]) && count($jours) < self::QUOTIDIENNES) { $jours[$j] = 1; $garde[$b['nom']] = 'quotidienne'; }
-            if (!isset($mois[$m]) && count($mois) < self::MENSUELLES) { $mois[$m] = 1; $garde[$b['nom']] = ($garde[$b['nom']] ?? '') === 'quotidienne' ? 'quotidienne' : 'mensuelle'; }
+            $s = $b['ecole']; $j = self::jourAlger($b['date']); $m = substr($j, 0, 7);
+            if (!isset($jours[$s][$j]) && count($jours[$s] ?? []) < self::QUOTIDIENNES) { $jours[$s][$j] = 1; $garde[$b['nom']] = 'quotidienne'; continue; }
+            if (!isset($mois[$s][$m]) && $b['date'] >= $limite) { $mois[$s][$m] = 1; $garde[$b['nom']] = 'mensuelle'; }
         }
         return $garde;
     }
@@ -173,7 +174,7 @@ final class Backup {
         $jours = $jours ?? self::jours(); $n = 0; $liste = self::liste(); $garde = self::rotation($liste);
         foreach ($liste as $b) {
             $age = time() - strtotime($b['date']);
-            if ($b['type'] === 'auto') $effacer = $b['ecole'] === '' ? !isset($garde[$b['nom']]) : $age > $jours * 86400;
+            if ($b['type'] === 'auto') $effacer = !isset($garde[$b['nom']]);
             elseif (strpos($b['type'], 'avant-') === 0) $effacer = $age > max(self::AVANT_JOURS, $jours) * 86400;
             else $effacer = $age > $jours * 86400;
             if ($effacer) { self::retirer(self::dossier() . '/' . $b['nom']); $n++; }
@@ -182,11 +183,16 @@ final class Backup {
     }
     /** Repli local : la console JawlaDev déclenche la sauvegarde de minuit ; si elle n'est pas passée depuis plus de 36 h, la tâche planifiée en fait une. Applique toujours la rotation. */
     public static function automatique(): array {
-        $faits = []; $age = self::ageHeures(null);
-        if ($age === null || $age >= 36) $faits[] = self::creer('auto');
+        $faits = [];
+        foreach (self::ecolesSauvegardables() as $c) {
+            $age = null; foreach (self::liste($c['code']) as $b) if ($b['type'] === 'auto') { $age = (int)floor((time() - strtotime($b['date'])) / 3600); break; }
+            if ($age === null || $age >= 36) $faits[] = self::creer('auto', $c);
+        }
         self::purger();
         return $faits;
     }
+    /** Écoles de l'annuaire qui ont un espace de données (jamais la démonstration publique). */
+    public static function ecolesSauvegardables(): array { return array_values(array_filter(Tenants::list(), fn($c) => ($c['code'] ?? '') !== '' && $c['code'] !== Demo::CODE && ($c['classeur_id'] ?? '') !== '')); }
     public static function supprimer(string $nom, ?string $code = null): bool { $p = self::chemin($nom, $code); if (!$p) throw httpErr('Sauvegarde introuvable'); self::retirer($p); return true; }
     public static function telecharger(string $nom, ?string $code = null): array {
         $p = self::chemin($nom, $code); if (!$p) throw httpErr('Sauvegarde introuvable');
@@ -394,13 +400,13 @@ final class Backup {
     /** Lien de téléchargement à usage unique et de courte durée (5 minutes) pour la console ; le fichier n'est jamais servi sans ce jeton. */
     public static function creerLien(string $nom): array {
         $p = self::chemin($nom); if (!$p) throw httpErr('Sauvegarde introuvable');
-        $b = self::verifie($p); $tk = bin2hex(random_bytes(24)); $exp = time() + self::LIEN_SECONDES;
+        $b = self::verifie($p); $tk = bin2hex(random_bytes(16)); $exp = time() + self::LIEN_SECONDES;
         Store::pdo()->prepare('INSERT INTO ' . Store::t('cache') . ' (k,v,expire) VALUES (?,?,?)')->execute(['JDL_' . $tk, $nom, $exp]);
         return ['jeton' => $tk, 'expire' => gmdate('Y-m-d\TH:i:s\Z', $exp), 'sha256' => hash('sha256', $b), 'taille' => strlen($b)];
     }
     /** Consomme un jeton (un seul usage, même en cas d'appels simultanés) ; renvoie les octets en clair et le nom, ou null. */
     public static function consommerLien(string $jeton): ?array {
-        if (!preg_match('/^[a-f0-9]{48}$/', $jeton)) return null;
+        if (!preg_match('/^[a-f0-9]{32}$/', $jeton)) return null;
         $pdo = Store::pdo(); $t = Store::t('cache'); $k = 'JDL_' . $jeton;
         $s = $pdo->prepare('SELECT v FROM ' . $t . ' WHERE k=? AND expire>?'); $s->execute([$k, time()]); $nom = $s->fetchColumn();
         $d = $pdo->prepare('DELETE FROM ' . $t . ' WHERE k=?'); $d->execute([$k]);
@@ -422,7 +428,7 @@ final class Backup {
         $liste = []; $nuit = null;
         foreach (self::liste() as $b) {
             if ($b['ecole'] === '' && $b['type'] === 'auto') { $liste[] = ['nom' => $b['nom'], 'date' => $b['date'], 'taille' => 0, 'type' => 'nuit']; $nuit = $nuit ?? $b['date']; }
-            elseif ($b['ecole'] === $code) $liste[] = ['nom' => $b['nom'], 'date' => $b['date'], 'taille' => $b['taille'], 'type' => $b['type']];
+            elseif ($b['ecole'] === $code) { $liste[] = ['nom' => $b['nom'], 'date' => $b['date'], 'taille' => $b['taille'], 'type' => $b['type'] === 'auto' ? 'nuit' : $b['type']]; if ($b['type'] === 'auto') $nuit = $nuit ?? $b['date']; }
         }
         usort($liste, fn($a, $b) => [$b['date'], $b['nom']] <=> [$a['date'], $a['nom']]);
         return ['liste' => $liste, 'pret' => self::pret() === null, 'age_heures' => $nuit ? max(0, (int)floor((time() - strtotime($nuit)) / 3600)) : null, 'jours' => self::jours(), 'max_imports' => self::IMPORTS_ECOLE, 'max_manuelles' => self::MANUELLES_ECOLE];

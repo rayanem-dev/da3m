@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "2026.12.12.1",
+   "date": "2026-12-12",
+   "fr": [
+    "Chaque école a maintenant sa propre sauvegarde chaque nuit, conservée sept jours puis une par mois.",
+    "La restauration reste limitée à votre école, en retapant son nom."
+   ],
+   "en": [
+    "Each school now has its own backup every night, kept for seven days and then one per month.",
+    "Restoring remains limited to your school, by retyping its name."
+   ],
+   "ar": [
+    "لكل مدرسة الآن نسختها الاحتياطية الخاصة كل ليلة، تُحفظ سبعة أيام ثم نسخة كل شهر.",
+    "تبقى الاستعادة مقتصرة على مدرستكم، بإعادة كتابة اسمها."
+   ]
+  },
+  {
    "version": "2026.12.11.1",
    "date": "2026-12-11",
    "fr": [

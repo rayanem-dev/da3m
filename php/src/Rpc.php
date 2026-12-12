@@ -135,7 +135,7 @@ final class Rpc {
             'schoolBackupImport' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::importer($a[0] ?? '', self::ecoleCourante()); Activite::trace($u, 'backupImport', []); return $r + Backup::etatEcole(Store::tenantCode()); }],
             'schoolBackupDelete' => ['roles' => ['admin'], 'fn' => function ($u, $a) {
                 $nom = (string)($a[0] ?? ''); $l = array_values(array_filter(Backup::liste(Store::tenantCode()), fn($b) => $b['nom'] === $nom));
-                if (!$l) throw httpErr('Sauvegarde introuvable');
+                if (!$l || $l[0]['type'] === 'auto') throw httpErr('Sauvegarde introuvable');   // les nuits sont gérées par la rotation
                 Backup::supprimer($nom, Store::tenantCode()); Activite::trace($u, 'backupDelete', []); return Backup::etatEcole(Store::tenantCode()); }],
             'schoolBackupRestore' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::restaurerEcole((string)($a[0] ?? ''), $a[1] ?? '', self::ecoleCourante()); Activite::trace($u, 'backupRestore', []); return $r; }],
             'schoolBackupWipe' => ['roles' => ['admin'], 'fn' => function ($u, $a) { self::ecritureEcole(); $r = Backup::effacerEcole(self::ecoleCourante(), $a[0] ?? ''); Activite::trace($u, 'backupWipe', []); return $r; }],

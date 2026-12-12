@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 2026.12.12.1 — alignement sur la brique `sauvegardes` 3.0.0 (lib)
+- **Un fichier par école** : l'ordre « tous » de la console (et le repli local, si aucune nuit depuis 36 h) crée une sauvegarde `auto` PAR école (portée `espace`), jamais la démonstration ; réponse `{sauvegardes:[…], echecs:[…]}` (et `sauvegarde` pour une seule école). Les anciennes nuits « toutes écoles » restent lisibles (direction) mais ne se restaurent plus par la console (409 `espace`).
+- **Rotation par école** : 7 quotidiennes + la dernière de chaque mois sur 366 jours ; `avant_restauration` 30 jours ; manuelles et importées selon la durée réglée. `derniere_ok` = la plus ancienne dernière nuit parmi les écoles (null si une école n'en a aucune) ; `prochaine` = minuit d'Alger.
+- **Codes d'erreur** : 400 corps / confirmation, 404 `introuvable` / `espace`, 409 `espace` / `alteree`, 422 `schema`. Confirmation : nom ou code de l'école, accents et casse ignorés.
+- **Lien de téléchargement** : `/jawla-admin/v1/telechargement/<jeton 32 hex>` (usage unique, 5 minutes), champ `expire_le` (et `expire`).
+- **Direction** : ses nuits portent désormais une taille et peuvent être téléchargées / restaurées comme ses autres fichiers ; elles ne se suppriment pas (rotation).
+
 ## 2026.12.11.1 — sauvegardes de la console JawlaDev et bandeau « Installer »
 - **Règle commune des applications multisites (JawlaDev)** : routes signées sous `/jawla-admin/v1/` — `GET /sauvegardes` (liste : id, espace, type auto | manuelle | avant_restauration, portée espace | application, date, taille, sha256, version_app, statut, garde ; plus `derniere_ok`, `prochaine`, `rotation`), `POST /sauvegarde {espace | "tous"}` (idempotente, `X-JD-Idem`), `GET /sauvegardes/<id>/fichier` (lien à usage unique, 5 minutes, servi par `GET /fichier/<jeton>`), `POST /restauration {id, espace, confirme}`.
 - **Programmation par la console** (minuit, heure d'Alger) ; la tâche planifiée locale ne garde qu'un repli (aucune nuit depuis 36 h) et applique la rotation.

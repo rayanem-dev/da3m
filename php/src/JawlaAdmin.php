@@ -7,7 +7,7 @@
  * Contrat v2 (actions) : POST /evaluation et POST /licence (prolonger, fin, suspendre, reactiver, convertir), signés de la même façon,
  * avec l'en-tête X-JD-Idem (une action déjà vue renvoie le même résultat sans rien refaire). Un seul client par action, aucune suppression.
  * Contrat v3 (sauvegardes, règle commune des applications multisites) : GET /sauvegardes, POST /sauvegarde {espace|"tous"}, GET /sauvegardes/<id>/fichier
- * (lien signé à usage unique, 5 minutes, servi par GET /fichier/<jeton>), POST /restauration {id, espace, confirme} (un seul espace, nom retapé, copie « avant »).
+ * (lien signé à usage unique, 5 minutes, servi par GET /telechargement/<jeton>), POST /restauration {id, espace, confirme} (un seul espace, nom retapé, copie « avant »).
  * Lecture : aucune écriture dans la base (hors nonces à usage unique et compteur d'appels, dans la table de cache), aucun mot de passe,
  * aucun utilisateur, aucune donnée d'élève : uniquement les champs du contrat. Indépendante de l'authentification et du compte suprême.
  */
@@ -76,7 +76,7 @@ final class JawlaAdmin {
             if (!self::limite()) self::fin(429, ['ok' => false], 'limite');
             $chemin = (string)parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
             $corps = (string)file_get_contents('php://input');
-            if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && preg_match('#/jawla-admin/v1/fichier/([a-f0-9]{48})/?$#', $chemin, $fm)) self::servir($fm[1]);   // jeton à usage unique : pas de signature
+            if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && preg_match('#/jawla-admin/v1/(?:telechargement|fichier)/([a-f0-9]{32}|[a-f0-9]{48})/?$#', $chemin, $fm)) self::servir($fm[1]);   // jeton à usage unique : pas de signature
             if (!self::signatureValide($cle, (string)($_SERVER['REQUEST_METHOD'] ?? ''), $chemin, $corps)) self::fin(401, ['ok' => false], 'signature refusée');
             $route = rtrim($chemin, '/'); $methode = (string)($_SERVER['REQUEST_METHOD'] ?? '');
             $rel = preg_match('#/jawla-admin/v1/(.+)$#', $route, $rm) ? $rm[1] : '';
@@ -112,7 +112,7 @@ final class JawlaAdmin {
         try { [$cle, $val] = $route === 'evaluation' ? ['client', self::evaluation($b)] : ($route === 'licence' ? ['client', self::licenceAction($b)] : ($route === 'sauvegarde' ? ['sauvegarde', self::sauvegarde($b)] : ['restauration', self::restauration($b)])); }
         catch (AdminRefus $r) { $p->prepare('DELETE FROM ' . $t . ' WHERE k=?')->execute([$k]); self::refus($r->http, $r->err); }
         catch (Throwable $e) { $p->prepare('DELETE FROM ' . $t . ' WHERE k=?')->execute([$k]); throw $e; }
-        $rep = json_encode(['ok' => true, $cle => $val], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $rep = json_encode(['ok' => true] + (is_array($val) && isset($val['_haut']) ? $val['_haut'] : [$cle => $val]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $p->prepare('UPDATE ' . $t . ' SET v=? WHERE k=?')->execute([$rep, $k]);
         http_response_code(200); self::journal('ok 200 ' . self::$detail); echo $rep; exit;
     }
@@ -123,44 +123,60 @@ final class JawlaAdmin {
         if (!$c || $c['code'] === Demo::CODE || $c['classeur_id'] === '') throw new AdminRefus(404, 'espace');
         return $c;
     }
-    public static function sauvegardes(): array {
-        $e = Backup::entrees(); $der = null; foreach ($e as $x) if ($x['type'] === 'auto' && $x['portee'] === 'application') { $der = $x['date']; break; }
-        return ['api' => self::API, 'app' => 'siraj', 'version' => (string)CFG()['VERSION'], 'generated' => gmdate('Y-m-d\TH:i:s\Z'), 'sauvegardes' => $e, 'derniere_ok' => $der, 'prochaine' => null,
-            'rotation' => ['quotidiennes' => Backup::QUOTIDIENNES, 'mensuelles' => Backup::MENSUELLES, 'avant_restauration_jours' => Backup::AVANT_JOURS, 'chiffrement' => 'aes-256-gcm']];
+    /** Dernière sauvegarde « auto » réussie la plus ancienne parmi les écoles ; null si une école n'en a aucune. */
+    private static function derniereOk(): ?string {
+        $min = null;
+        foreach (Backup::ecolesSauvegardables() as $c) {
+            $d = null; foreach (Backup::liste($c['code']) as $b) if ($b['type'] === 'auto') { $d = $b['date']; break; }
+            if ($d === null) return null; if ($min === null || $d < $min) $min = $d;
+        }
+        return $min;
     }
-    /** POST /sauvegarde {espace: code | "tous", type?: auto | manuelle} : « tous » = la nuit (toutes les écoles, portée application) ; sinon une seule école (portée espace). */
+    /** Prochaine sauvegarde programmée par la console : minuit, heure d'Alger (UTC+1, sans heure d'été). */
+    public static function prochaine(?int $now = null): string {
+        $now = $now ?? time(); $d = (intdiv($now + 3600, 86400) + 1) * 86400 - 3600; return gmdate('Y-m-d\TH:i:s', $d + 3600) . '+01:00';
+    }
+    public static function sauvegardes(): array {
+        return ['api' => self::API, 'app' => 'siraj', 'version' => (string)CFG()['VERSION'], 'generated' => gmdate('Y-m-d\TH:i:s\Z'), 'sauvegardes' => Backup::entrees(), 'derniere_ok' => self::derniereOk(), 'prochaine' => self::prochaine(),
+            'rotation' => ['quotidiennes' => Backup::QUOTIDIENNES, 'mensuelles_jours' => Backup::MENSUELLES_JOURS, 'manuelles' => Backup::MANUELLES_ECOLE, 'avant_restauration_jours' => Backup::AVANT_JOURS, 'chiffrement' => 'aes-256-gcm']];
+    }
+    /** POST /sauvegarde {espace: code | "tous", type?: auto | manuelle} : « tous » = un fichier par école (portée espace) ; sinon une seule école. */
     public static function sauvegarde(array $b): array {
-        $esp = $b['espace'] ?? null; $type = $b['type'] ?? null;
-        if (!is_string($esp) || $esp === '' || ($type !== null && !in_array($type, ['auto', 'manuelle'], true))) throw new AdminRefus(422, 'valeurs');
+        $esp = $b['espace'] ?? null; $type = $b['type'] ?? 'auto';
+        if (!is_string($esp) || trim($esp) === '' || !in_array($type, ['auto', 'manuelle'], true)) throw new AdminRefus(400, 'corps');
         if (Backup::pret() !== null) throw new AdminRefus(503, 'indisponible');
-        if ($esp === 'tous') { $nom = Backup::creer($type === 'manuelle' ? 'manuel' : 'auto'); self::$detail .= ' espace=tous'; }
-        else { $c = self::espace($esp); $nom = Backup::creer($type === 'auto' ? 'auto' : 'manuel', $c); self::$detail .= ' espace=' . $c['code']; }
-        self::$detail .= ' fichier=' . $nom; Backup::purger();
-        foreach (Backup::entrees() as $x) if ($x['id'] === $nom) return $x;
-        throw new AdminRefus(503, 'indisponible');
+        $tous = strtolower(trim($esp)) === 'tous'; $cibles = $tous ? Backup::ecolesSauvegardables() : [self::espace($esp)];
+        $faites = []; $echecs = [];
+        foreach ($cibles as $c) {
+            try { $nom = Backup::creer($type === 'auto' ? 'auto' : 'manuel', $c); foreach (Backup::entrees() as $x) if ($x['id'] === $nom) $faites[] = $x; }
+            catch (Throwable $e) { error_log('jawla-admin sauvegarde ' . $c['code'] . ' : ' . $e->getMessage()); $echecs[] = ['espace' => $c['code'], 'err' => 'echec']; }
+        }
+        self::$detail .= ' espace=' . ($tous ? 'tous' : $cibles[0]['code']) . ' faites=' . count($faites) . ' echecs=' . count($echecs); Backup::purger();
+        if (!$faites && $cibles) throw new AdminRefus(500, 'echec');
+        return ['_haut' => ['sauvegardes' => $faites, 'echecs' => $echecs] + (!$tous && $faites ? ['sauvegarde' => $faites[0]] : [])];
     }
     /** POST /restauration {id, espace, confirme} : un seul espace, nom de l'espace retapé, refus si le fichier ne correspond pas, copie « avant restauration » faite par Backup. */
     public static function restauration(array $b): array {
         $id = $b['id'] ?? null; $esp = $b['espace'] ?? null; $conf = $b['confirme'] ?? null;
-        if (!is_string($id) || !preg_match('/^[A-Za-z0-9.-]{1,80}$/', $id) || !is_string($esp) || $esp === '' || !is_string($conf)) throw new AdminRefus(422, 'valeurs');
-        if ($esp === 'tous') throw new AdminRefus(422, 'espace_unique');
+        if (!is_string($id) || !preg_match('/^[A-Za-z0-9.-]{1,80}$/', $id) || !is_string($esp) || $esp === '' || !is_string($conf) || trim($conf) === '' || strtolower(trim($esp)) === 'tous') throw new AdminRefus(400, 'corps');
         $c = self::espace($esp); self::$detail .= ' espace=' . $c['code'] . ' fichier=' . $id;
-        if (mb_strtolower(trim($conf)) !== mb_strtolower(trim((string)$c['nom']))) throw new AdminRefus(422, 'confirmation');
-        $p = Backup::cheminFichier($id); if (!$p) throw new AdminRefus(404, 'sauvegarde');
-        $m = Backup::inspecter($p); if (!$m) throw new AdminRefus(409, 'fichier');
-        if (($m['app'] ?? '') !== 'siraj') throw new AdminRefus(409, 'application');
-        if ((int)($m['schema'] ?? 1) > Backup::SCHEMA) throw new AdminRefus(409, 'schema');
-        if (($m['scope'] ?? 'tout') === 'ecole' && ($m['ecole']['code'] ?? '') !== $c['code']) throw new AdminRefus(409, 'espace');
+        $p = Backup::cheminFichier($id); if (!$p) throw new AdminRefus(404, 'introuvable');
+        $m = Backup::inspecter($p); if (!$m) throw new AdminRefus(409, 'alteree');
+        if (($m['app'] ?? '') !== 'siraj' || ($m['scope'] ?? 'tout') !== 'ecole' || ($m['ecole']['code'] ?? '') !== $c['code']) throw new AdminRefus(409, 'espace');   // jamais une autre école, jamais une nuit « toutes écoles » ni l'éditeur
+        $norm = fn(string $x): string => preg_replace('/[^a-z0-9]/', '', strtr(mb_strtolower($x), ['à' => 'a', 'â' => 'a', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'ç' => 'c', 'œ' => 'oe']));
+        $ok = $norm($conf) !== '' && in_array($norm($conf), [$norm((string)$c['nom']), $norm((string)$c['code'])], true);
+        if (!$ok) throw new AdminRefus(400, 'confirmation');
+        if ((int)($m['schema'] ?? 1) > Backup::SCHEMA) throw new AdminRefus(422, 'schema');
         try { $r = Tenants::inClient($c, fn() => Backup::restaurerPour($id, $c)); }
-        catch (SirajError $e) { throw new AdminRefus(409, 'fichier'); }
+        catch (SirajError $e) { throw new AdminRefus(409, 'alteree'); }
         Cache::remove('ST_' . $c['code']);
         return ['id' => $id, 'espace' => $c['code'], 'avant' => (string)($r['secours'] ?? ''), 'date' => gmdate('Y-m-d\TH:i:s\Z')];
     }
     /** GET /sauvegardes/<id>/fichier : renvoie un lien signé à usage unique (5 minutes), jamais public. */
     private static function lien(string $id, string $base): void {
-        try { $l = Backup::creerLien($id); } catch (SirajError $e) { self::fin(404, ['ok' => false, 'err' => 'sauvegarde'], 'lien refusé'); }
+        try { $l = Backup::creerLien($id); } catch (SirajError $e) { self::fin(404, ['ok' => false, 'err' => 'introuvable'], 'lien refusé'); }
         self::$detail = 'fichier=' . $id;
-        self::fin(200, ['ok' => true, 'url' => 'https://' . (string)($_SERVER['HTTP_HOST'] ?? '') . $base . '/jawla-admin/v1/fichier/' . $l['jeton'], 'expire' => $l['expire'], 'sha256' => $l['sha256'], 'taille' => $l['taille']], 'lien');
+        self::fin(200, ['ok' => true, 'url' => 'https://' . (string)($_SERVER['HTTP_HOST'] ?? '') . $base . '/jawla-admin/v1/telechargement/' . $l['jeton'], 'expire_le' => $l['expire'], 'expire' => $l['expire'], 'sha256' => $l['sha256'], 'taille' => $l['taille']], 'lien');
     }
     /** GET /fichier/<jeton> : sert le zip (en clair, empreinte vérifiée) une seule fois. */
     private static function servir(string $jeton): void {
