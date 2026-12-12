@@ -66,9 +66,12 @@ var Notify = (function () {
       ar: function (c) { return { t: 'فرق في الصندوق', b: c.p + ' : المنتظر ' + M(c.a) + '، المعدود ' + M(c.c) + ' (الفرق ' + (c.e > 0 ? '+' : '') + M(c.e) + ')' }; },
       en: function (c) { return { t: 'Cash difference', b: c.p + ': expected cash ' + M(c.a) + ', counted ' + M(c.c) + ' (difference ' + (c.e > 0 ? '+' : '') + M(c.e) + ')' }; } },
     licence: {
-      fr: function (c) { return { t: 'Licence Siraj', b: c.j < 0 ? 'Votre licence a expiré.' : 'Votre licence expire dans ' + c.j + ' jour(s).' }; },
-      ar: function (c) { return { t: 'ترخيص سراج', b: c.j < 0 ? 'انتهى ترخيصكم.' : 'ينتهي ترخيصكم بعد ' + c.j + ' يوم.' }; },
-      en: function (c) { return { t: 'Siraj licence', b: c.j < 0 ? 'Your licence has expired.' : 'Your licence expires in ' + c.j + ' day(s).' }; } }
+      fr: function (c) { var q = c.j < 0 ? '' : c.j == 0 ? 'aujourd\'hui' : c.j == 1 ? 'demain' : 'dans ' + c.j + ' jours';
+        return { t: q ? 'Licence Siraj : se termine ' + q : 'Licence Siraj terminée', b: (q ? 'Votre licence Siraj se termine ' + q + '.' : 'Votre licence Siraj est terminée.') + ' Pour continuer à utiliser Siraj sans interruption (élèves, paiements, espace parents), pensez à la renouveler auprès de JawlaDev. Sans renouvellement, l\'école passe en lecture seule.' }; },
+      ar: function (c) { var q = c.j < 0 ? '' : c.j == 0 ? 'اليوم' : c.j == 1 ? 'غدًا' : c.j == 2 ? 'بعد يومين' : c.j <= 10 ? 'بعد ' + c.j + ' أيام' : 'بعد ' + c.j + ' يومًا';
+        return { t: q ? 'ترخيص سراج: ينتهي ' + q : 'انتهى ترخيص سراج', b: (q ? 'ينتهي ترخيص سراج ' + q + '.' : 'انتهى ترخيص سراج.') + ' لمواصلة استعمال سراج دون انقطاع (التلاميذ، المدفوعات، فضاء الأولياء)، جدّدوه لدى JawlaDev. دون تجديد، تصبح المدرسة للقراءة فقط.' }; },
+      en: function (c) { var q = c.j < 0 ? '' : c.j == 0 ? 'today' : c.j == 1 ? 'tomorrow' : 'in ' + c.j + ' days';
+        return { t: q ? 'Siraj licence ends ' + q : 'Siraj licence has ended', b: (q ? 'Your Siraj licence ends ' + q + '.' : 'Your Siraj licence has ended.') + ' To keep using Siraj without interruption (students, payments, parent space), renew it with JawlaDev. Without renewal, the school becomes read-only.' }; } }
   };
   var ALWAYS = ['horaire_demande', 'horaire_reponse', 'licence', 'derogation_demande', 'derogation_reponse', 'cloture_ecart'];
 

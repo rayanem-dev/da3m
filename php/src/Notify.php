@@ -48,7 +48,12 @@ final class Notify {
             case 'cloture_ecart': $p = $v('p'); $a = $M('a'); $cc = $M('c'); $sg = ((float)($c['e'] ?? 0)) > 0 ? '+' : ''; $ee = $sg . $M('e');
                 return ['fr' => ['t' => 'Écart de caisse', 'b' => "$p : espèces attendues $a, comptées $cc (écart $ee)"], 'ar' => ['t' => 'فرق في الصندوق', 'b' => "$p : المنتظر $a، المعدود $cc (الفرق $ee)"], 'en' => ['t' => 'Cash difference', 'b' => "$p: expected cash $a, counted $cc (difference $ee)"]][$l];
             case 'licence': $j = (float)($c['j'] ?? 0); $js = Format::s($j);
-                return ['fr' => ['t' => 'Licence Siraj', 'b' => $j < 0 ? 'Votre licence a expiré.' : "Votre licence expire dans $js jour(s)."], 'ar' => ['t' => 'ترخيص سراج', 'b' => $j < 0 ? 'انتهى ترخيصكم.' : "ينتهي ترخيصكم بعد $js يوم."], 'en' => ['t' => 'Siraj licence', 'b' => $j < 0 ? 'Your licence has expired.' : "Your licence expires in $js day(s)."]][$l];
+                $qf = $j < 0 ? '' : ($j == 0 ? "aujourd'hui" : ($j == 1 ? 'demain' : "dans $js jours"));
+                $qa = $j < 0 ? '' : ($j == 0 ? 'اليوم' : ($j == 1 ? 'غدًا' : ($j == 2 ? 'بعد يومين' : ($j <= 10 ? "بعد $js أيام" : "بعد $js يومًا"))));
+                $qe = $j < 0 ? '' : ($j == 0 ? 'today' : ($j == 1 ? 'tomorrow' : "in $js days"));
+                return ['fr' => ['t' => $qf !== '' ? "Licence Siraj : se termine $qf" : 'Licence Siraj terminée', 'b' => ($qf !== '' ? "Votre licence Siraj se termine $qf." : 'Votre licence Siraj est terminée.') . " Pour continuer à utiliser Siraj sans interruption (élèves, paiements, espace parents), pensez à la renouveler auprès de JawlaDev. Sans renouvellement, l'école passe en lecture seule."],
+                    'ar' => ['t' => $qa !== '' ? "ترخيص سراج: ينتهي $qa" : 'انتهى ترخيص سراج', 'b' => ($qa !== '' ? "ينتهي ترخيص سراج $qa." : 'انتهى ترخيص سراج.') . ' لمواصلة استعمال سراج دون انقطاع (التلاميذ، المدفوعات، فضاء الأولياء)، جدّدوه لدى JawlaDev. دون تجديد، تصبح المدرسة للقراءة فقط.'],
+                    'en' => ['t' => $qe !== '' ? "Siraj licence ends $qe" : 'Siraj licence has ended', 'b' => ($qe !== '' ? "Your Siraj licence ends $qe." : 'Your Siraj licence has ended.') . ' To keep using Siraj without interruption (students, payments, parent space), renew it with JawlaDev. Without renewal, the school becomes read-only.']][$l];
         }
         return ['t' => $type, 'b' => ''];
     }
