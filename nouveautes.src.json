@@ -1,5 +1,20 @@
 [
  {
+  "version": "2026.12.19.2",
+  "fr": [
+   "Les sauvegardes suivent maintenant la règle commune de toutes les applications JawlaDev : une sauvegarde chiffrée par école chaque nuit, que vous pouvez télécharger ou restaurer en retapant le nom de votre école.",
+   "L'import d'un fichier et l'effacement complet des données ne sont plus proposés."
+  ],
+  "en": [
+   "Backups now follow the common rule of all JawlaDev apps: one encrypted backup per school every night, which you can download or restore by retyping your school's name.",
+   "Importing a file and erasing all data are no longer offered."
+  ],
+  "ar": [
+   "أصبحت النسخ الاحتياطية تتبع القاعدة المشتركة لكل تطبيقات JawlaDev: نسخة مشفّرة لكل مدرسة كل ليلة، يمكنكم تنزيلها أو استعادتها بإعادة كتابة اسم مدرستكم.",
+   "لم يعد استيراد ملف ولا مسح كامل البيانات متاحين."
+  ]
+ },
+ {
   "version": "2026.12.19.1",
   "fr": [
    "Le bouton « Installer » est maintenant une pastille discrète avec le logo de Siraj, en haut de l'écran."

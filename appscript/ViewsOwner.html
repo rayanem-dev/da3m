@@ -55,26 +55,19 @@ VIEWS.activite = { fn: function (box) {
     add(box, h('div', { class: 'card' }, h('h2', null, t('Journal des connexions')), h('div', { class: 'list' }, r.journal.slice(0, 25).map(function (j) { return h('div', { class: 'item' }, h('div', { class: 'grow small' }, h('b', null, j[2]), ' · ' + (j[1] || 'ADMIN') + ' · ' + j[3]), h('div', { class: 'tiny muted' }, fmtDT(j[0]))); }))));
   });
 } };
-/* ---------- sauvegardes (version PHP : l'éditeur sauvegarde, télécharge, importe et restaure toutes les écoles) ---------- */
+/* Console éditeur : liste, création (tout / un espace), téléchargement, restauration (une entreprise à la fois). Dépend de h, add, call, guard, toast, sheet, confirmBox, badge, ic, fmtDT, saveBlob, pageHead, render, t (voir integration.md). */
 function fmtSize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' ' + t('Mo') : Math.max(1, Math.round(n / 1024)) + ' ' + t('Ko'); }
-function b64Blob(b64, type) { var bin = atob(b64); var a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: type || 'application/zip' }); }
+function b64Blob(b64, type) { var bin = atob(b64); var a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: type || 'application/octet-stream' }); }
 VIEWS.sauvegardes = { fn: function (box) {
-  var TYPES = { manuel: t('Manuelle'), auto: t('Automatique'), 'avant-restauration': t('Avant restauration'), 'avant-effacement': t('Avant effacement'), 'import': t('Importée') };
+  var TYPES = { manuelle: t('Manuelle'), auto: t('Automatique'), avant_restauration: t('Avant restauration') };
   return call('backupState').then(function (st) {
-    var file = h('input', { type: 'file', accept: '.zip,application/zip', hidden: true, onchange: function () {
-      var fl = file.files[0]; if (!fl) return; var rd = new FileReader();
-      rd.onload = function () { guard(call('backupImport', String(rd.result).split(',')[1])).then(function () { toast(t('Sauvegarde importée'), 'ok'); render(); }); }; rd.readAsDataURL(fl); file.value = ''; } });
-    var cible = h('select', { 'aria-label': t('Quoi sauvegarder') }, h('option', { value: '' }, t('Toutes les écoles et leurs fichiers')), st.ecoles.map(function (e) { return h('option', { value: e.code }, e.nom + ' (' + e.code + ')'); }));
-    add(box, pageHead(t('Sauvegardes'), [file, h('button', { class: 'btn ghost', onclick: function () { file.click(); } }, ic('upload'), t('Importer')), cible, h('button', { class: 'btn', onclick: function (ev) { guard(call('backupCreate', cible.value), ev.currentTarget).then(function () { toast(t('Sauvegarde créée'), 'ok'); render(); }); } }, ic('plus'), t('Sauvegarder maintenant'))], t('Une sauvegarde automatique par nuit ; les directions y accèdent pour leur école.')));
+    var cible = h('select', { 'aria-label': t('Quoi sauvegarder') }, h('option', { value: '' }, t('Tous les espaces')), st.ecoles.map(function (e) { return h('option', { value: e.code }, e.nom + ' (' + e.code + ')'); }));
+    add(box, pageHead(t('Sauvegardes'), [cible, h('button', { class: 'btn', onclick: function (ev) { guard(call('backupCreate', cible.value), ev.currentTarget).then(function () { toast(t('Sauvegarde créée'), 'ok'); render(); }); } }, ic('plus'), t('Sauvegarder maintenant'))], t('Une sauvegarde automatique par nuit ; les directions y accèdent pour leur école.')));
     if (!st.pret) add(box, h('div', { class: 'alert bad' }, ic('shield'), t("Les sauvegardes sont impossibles sur ce serveur (extension ZIP absente ou dossier inaccessible).")));
     else if (st.age_heures === null) add(box, h('div', { class: 'alert bad' }, ic('shield'), t("Aucune sauvegarde n'a encore été faite.")));
     else add(box, h('div', { class: 'alert ' + (st.age_heures > 30 ? 'warn' : '') }, ic(st.age_heures > 30 ? 'info' : 'check'), t('Dernière sauvegarde : il y a {n} heure(s).', { n: st.age_heures })));
-    var jours = h('input', { type: 'number', min: 3, max: 365, step: 1, value: st.jours, style: 'width:90px', 'aria-label': t('Jours de conservation') });
-    add(box, h('div', { class: 'card' }, h('div', { class: 'row sp', style: 'flex-wrap:wrap;gap:8px' }, h('div', { style: 'min-width:220px' }, h('b', null, t('Conservation des sauvegardes')), h('div', { class: 'small muted' }, t("Chaque nuit à minuit, la console JawlaDev lance une sauvegarde de toutes les écoles : les 7 dernières nuits et la dernière de chaque mois (12 mois) sont gardées. Les sauvegardes manuelles et importées sont gardées {n} jours, les copies avant restauration ou effacement au moins 30 jours. Les directions y puisent les données de leur école.", { n: st.jours }))),
-      h('div', { class: 'row' }, jours, h('span', { class: 'small muted' }, t('jours')), h('button', { class: 'btn ghost', onclick: function (ev) { guard(call('backupSettings', parseInt(jours.value, 10)), ev.currentTarget).then(function () { toast(t('Enregistré'), 'ok'); render(); }); } }, t('Enregistrer')))),
-      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, t('Téléchargez-en une régulièrement et gardez-la hors du serveur.'))));
     add(box, h('div', { class: 'card' }, st.liste.length ? h('div', { class: 'list' }, st.liste.map(function (b) {
-      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:200px' }, h('b', null, b.ecole ? (b.ecole_nom || b.ecole) + ' (' + b.ecole + ')' : t('Toutes les écoles')), h('div', { class: 'small' }, fmtDT(b.date)), h('div', { class: 'small muted' }, fmtSize(b.taille)), h('div', { class: 'tiny muted', dir: 'ltr' }, b.nom)), badge(TYPES[b.type] || b.type, b.type === 'auto' ? '' : 'gold'),
+      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:200px' }, h('b', null, (b.ecole_nom || b.ecole) + ' (' + b.ecole + ')'), h('div', { class: 'small' }, fmtDT(b.date)), h('div', { class: 'small muted' }, fmtSize(b.taille)), h('div', { class: 'tiny muted', dir: 'ltr' }, b.nom)), badge(TYPES[b.type] || b.type, b.type === 'auto' ? '' : 'gold'),
         h('button', { class: 'btn ghost sm', onclick: function (ev) { guard(call('backupDownload', b.nom), ev.currentTarget).then(function (r) { saveBlob(r.nom, b64Blob(r.base64)); }); } }, ic('download'), t('Télécharger')),
         h('button', { class: 'btn ghost sm', onclick: function () { restoreSheet(b); } }, ic('refresh'), t('Restaurer')),
         h('button', { class: 'btn ghost sm', onclick: function () { confirmBox(t('Supprimer cette sauvegarde ?'), t('Supprimer'), true).then(function (ok) { if (ok) guard(call('backupDelete', b.nom)).then(function () { render(); }); }); } }, ic('trash')));
@@ -82,10 +75,12 @@ VIEWS.sauvegardes = { fn: function (box) {
   });
 } };
 function restoreSheet(b) {
-  var i = h('input', { type: 'text', autocomplete: 'off', dir: 'ltr', placeholder: 'RESTAURER' });
-  sheet(t('Restaurer une sauvegarde'), h('div', { class: 'col' }, h('div', { class: 'alert bad' }, ic('shield'), (b.ecole ? t("L'école {e} revient à l'état du {d}. Ce qui a été fait depuis dans cette école sera perdu ; les autres écoles ne sont pas touchées. Une sauvegarde de l'état actuel est faite d'abord.", { e: b.ecole_nom || b.ecole, d: fmtDT(b.date) }) : t("Toutes les écoles reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une sauvegarde de l'état actuel est faite d'abord.", { d: fmtDT(b.date) }))), h('label', { class: 'f' }, t('Tapez RESTAURER pour confirmer')), i), { foot: function (close) {
-    var go1 = h('button', { class: 'btn bad', onclick: function () { guard(call('backupRestore', b.nom, i.value), go1).then(function (r) { close(); toast(t('Sauvegarde restaurée'), 'ok'); render(); }); } }, t('Restaurer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), go1]; } });
+  var nom = b.ecole === 'ADMIN' ? 'éditeur' : (b.ecole_nom || b.ecole);
+  var i = h('input', { type: 'text', autocomplete: 'off', dir: 'ltr', placeholder: nom });
+  sheet(t('Restaurer une sauvegarde'), h('div', { class: 'col' }, h('div', { class: 'alert bad' }, ic('shield'), t("L'espace {e} revient à l'état du {d}. Ce qui a été fait depuis dans cet espace sera perdu ; les autres espaces ne sont pas touchés. Une sauvegarde de l'état actuel est faite d'abord.", { e: nom, d: fmtDT(b.date) })), h('label', { class: 'f' }, t("Retapez le nom de l'espace pour confirmer : {mot}", { mot: nom })), i), { foot: function (close) {
+    var go1 = h('button', { class: 'btn bad', onclick: function () { guard(call('backupRestore', b.nom, i.value), go1).then(function () { close(); toast(t('Sauvegarde restaurée'), 'ok'); render(); }); } }, t('Restaurer')); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), go1]; } });
 }
+
 /* ---------- diagnostic de l'envoi d'e-mails (éditeur, version PHP) ---------- */
 function mailCard() {
   var LAB = { config: t('Fichier de configuration lu'), from: t("Adresse d'expéditeur valide"), smtp_bloc: t('Réglage SMTP présent'), smtp_host: t('Serveur SMTP renseigné'), smtp_user: t('Identifiant SMTP renseigné'), smtp_pass: t('Mot de passe SMTP renseigné'), from_domaine: t("L'expéditeur correspond au serveur de messagerie"), mail_fn: t("Fonction d'envoi du serveur disponible"), sendmail: t("Programme d'envoi du serveur trouvé"), connexion: t('Connexion au serveur SMTP'), starttls: t('Connexion chiffrée (STARTTLS)'), auth: t('Identification SMTP acceptée') };

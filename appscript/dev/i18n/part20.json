@@ -1,0 +1,5 @@
+[
+["Vos données sont sauvegardées automatiquement chaque nuit : 7 jours de sauvegardes, puis la dernière de chaque mois pendant un an.", "تُحفظ بياناتكم تلقائيًا كل ليلة: نسخ 7 أيام، ثم آخر نسخة من كل شهر لمدة سنة.", "Your data is backed up automatically every night: 7 days of backups, then the last one of each month for a year."],
+["Téléchargez-en une de temps en temps pour la garder chez vous. Seules les données de votre école sont concernées : jamais celles des autres.", "نزّلوا نسخة من حين لآخر لحفظها عندكم. لا تخص هذه النسخ سوى بيانات مدرستكم، وليس بيانات المدارس الأخرى أبدًا.", "Download one from time to time to keep it at home. Only your school's data is concerned, never anyone else's."],
+["Retapez le nom de votre école pour confirmer : {mot}", "أعيدوا كتابة اسم مدرستكم للتأكيد: {mot}", "Retype your school's name to confirm: {mot}"]
+]

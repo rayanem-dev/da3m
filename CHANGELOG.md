@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 2026.12.19.2 — sauvegardes : adoption de la brique `lib/sauvegardes` 3.0.2 (comme les autres multisites)
+- **Cœur `Sauvegardes.php` copié tel quel** de `lib` + adaptateur `AdaptateurSiraj.php` (adapté : `inClient`, `app_url`) et moteur `Backup.php` de la brique. Fichiers `.sbk` chiffrés AES-256-GCM (`SBK1`) rangés dans `data/sauvegardes/<ESPACE>/<id>.sbk` + `.json`, clé `SIRAJ_BACKUP_KEY` / `backup_key` sinon `data/sauvegardes/.cle`, manifeste (application, espace, portée, version, schéma, date, SHA-256), journal `journal.log`.
+- **Espaces** : `ADMIN` (portée `editeur` : réglages communs, jamais l'annuaire des clients) + chaque école (portée `espace`) ; la démonstration est exclue. « tous » = un fichier par espace. Rotation par espace : 7 quotidiennes + dernière de chaque mois sur 366 jours, 10 manuelles, `avant_restauration` 30 jours.
+- **Console** : routes signées et codes d'erreur de la brique (400 / 404 / 409 / 422), lien `/telechargement/<jeton 32 hex>` (`expire_le`), `prochaine` = minuit d'Alger. **Aucune tâche planifiée locale** (retrait du repli de 36 h et de l'appel dans `cron.php`).
+- **Direction** : écran de la brique (liste, « Sauvegarder maintenant », télécharger, restaurer en retapant le nom, supprimer) ; **plus d'import libre ni d'« Tout effacer »** ; l'éditeur n'a plus le réglage de durée de conservation.
+- Les anciens fichiers `siraj-*.zip` restent sur le disque (hors liste, chiffrés avec l'ancienne clé `data/.cle-sauvegardes`).
+
 ## 2026.12.19.1 — pastille « Installer » (brique lib `boutoninstaller` 1.2.0)
 - `pwa-install.js` remplacé par `boutoninstaller.js` copié tel quel de `lib` : pastille arrondie avec l'icône de Siraj (`icon-192.png`), un clic = installation directe (Chrome / Edge / Android) ou infobulle de consigne (iPhone, autres navigateurs), masquée une fois installée, fr / ar / en suivant `d3-lang`. `manifest.json` et `sw.js` inchangés.
 

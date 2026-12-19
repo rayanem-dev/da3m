@@ -97,42 +97,33 @@ VIEWS.reglages = { fn: function (box) {
       h('div', { class: 'row sp' }, h('div', null, h('b', null, t('À propos et licence'))), h('button', { class: 'btn ghost', onclick: aproposSheet }, ic('shield'), t('Voir'))))));
   }
 } };
-/* ---------- sauvegardes de l'école (direction, version en ligne) : les nuits sont faites par l'éditeur ; ici on les voit (lecture seule),
-   on télécharge, on importe un fichier, on restaure, ou on efface toutes les données de l'école (copie de sécurité faite avant) ---------- */
+/* ---------- sauvegardes de l'école (direction) : contrat v3. Les sauvegardes automatiques sont programmées par la console JawlaDev ; ici on voit les
+   sauvegardes de SON école, on en fait une à la main, on télécharge, on restaure (en retapant le nom de l'école ; copie de sécurité faite avant) ---------- */
 function schoolBackupPanel(box) {
-  var TYPES = { nuit: t('Nuit'), manuel: t('Manuelle'), 'avant-restauration': t('Sécurité avant restauration'), 'avant-effacement': t('Sécurité avant effacement'), 'import': t('Importée') };
+  var TYPES = { auto: t('Automatique'), manuelle: t('Manuelle'), avant_restauration: t('Sécurité avant restauration') };
   return call('schoolBackupState').then(function (st) {
     var info = !st.pret ? h('div', { class: 'alert bad' }, ic('shield'), t('Les sauvegardes sont momentanément indisponibles : contactez l\'éditeur.'))
       : st.age_heures === null ? h('div', { class: 'alert info' }, ic('shield'), t('Aucune sauvegarde pour le moment : la première sera faite cette nuit.'))
       : h('div', { class: 'alert ' + (st.age_heures > 36 ? 'warn' : 'ok') }, ic(st.age_heures > 36 ? 'info' : 'check'), t('Dernière sauvegarde : il y a {n} heure(s).', { n: st.age_heures }));
-    var file = h('input', { type: 'file', accept: '.zip,application/zip', hidden: true, onchange: function () {
-      var fl = file.files[0]; if (!fl) return; var rd = new FileReader();
-      rd.onload = function () { guard(call('schoolBackupImport', String(rd.result).split(',')[1])).then(function () { toast(t('Fichier importé'), 'ok'); render(); }); }; rd.readAsDataURL(fl); file.value = ''; } });
-    add(box, h('div', { class: 'card' }, h('div', { class: 'row sp', style: 'flex-wrap:wrap;gap:8px' }, h('div', { style: 'min-width:220px' }, h('h2', { style: 'margin:0' }, t('Sauvegardes de votre école')), h('div', { class: 'small muted' }, t("Vos données sont sauvegardées automatiquement chaque nuit : les 7 dernières nuits et une par mois pendant 12 mois. Vos sauvegardes manuelles et copies de sécurité sont gardées {n} jours.", { n: st.jours }))),
-      h('div', { class: 'row' }, file, h('button', { class: 'btn ghost', onclick: function () { file.click(); } }, ic('upload'), t('Importer un fichier')),
-        h('button', { class: 'btn', onclick: function (ev) { guard(call('schoolBackupCreate'), ev.currentTarget).then(function () { toast(t('Sauvegarde créée'), 'ok'); render(); }); } }, ic('plus'), t('Sauvegarder maintenant')))), h('div', { class: 'mt' }, info),
-      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, t("Téléchargez-en une de temps en temps pour la garder chez vous. Vous pourrez la réimporter puis la restaurer plus tard. Seules les données de votre école sont concernées : jamais celles des autres."))));
+    add(box, h('div', { class: 'card' }, h('div', { class: 'row sp', style: 'flex-wrap:wrap;gap:8px' }, h('div', { style: 'min-width:220px' }, h('h2', { style: 'margin:0' }, t('Sauvegardes de votre école')), h('div', { class: 'small muted' }, t('Vos données sont sauvegardées automatiquement chaque nuit : 7 jours de sauvegardes, puis la dernière de chaque mois pendant un an.'))),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: function (ev) { guard(call('schoolBackupCreate'), ev.currentTarget).then(function () { toast(t('Sauvegarde faite'), 'ok'); render(); }); } }, ic('check'), t('Sauvegarder maintenant')))), h('div', { class: 'mt' }, info),
+      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, t("Téléchargez-en une de temps en temps pour la garder chez vous. Seules les données de votre école sont concernées : jamais celles des autres."))));
     add(box, h('div', { class: 'card' }, st.liste.length ? h('div', { class: 'list' }, st.liste.map(function (b) {
-      var own = b.type !== 'nuit';
-      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:180px' }, h('b', null, fmtDT(b.date)), own ? h('div', { class: 'small muted' }, fmtSize(b.taille)) : null), badge(TYPES[b.type] || b.type, b.type === 'nuit' ? '' : 'gold'),
+      var own = b.type === 'manuelle';
+      return h('div', { class: 'item', style: 'flex-wrap:wrap' }, h('div', { class: 'grow', style: 'min-width:180px' }, h('b', null, fmtDT(b.date)), h('div', { class: 'small muted' }, fmtSize(b.taille))), badge((TYPES[b.type] || b.type) + (b.garde === 'mensuelle' ? ' · ' + t('fin de mois') : ''), b.type === 'auto' ? '' : 'gold'),
         h('button', { class: 'btn ghost sm', onclick: function (ev) { guard(call('schoolBackupDownload', b.nom), ev.currentTarget).then(function (r) { saveBlob(r.nom, b64Blob(r.base64)); }); } }, ic('download'), t('Télécharger')),
-        h('button', { class: 'btn ghost sm', onclick: function () { schoolRestoreSheet(b); } }, ic('refresh'), t('Restaurer')),
+        h('button', { class: 'btn ghost sm', onclick: function () { schoolRestoreSheet(b, st.ecole_nom); } }, ic('refresh'), t('Restaurer')),
         own ? h('button', { class: 'btn ghost sm', 'aria-label': t('Supprimer'), onclick: function () { confirmBox(t('Supprimer cette sauvegarde ?'), t('Supprimer'), true).then(function (ok) { if (ok) guard(call('schoolBackupDelete', b.nom)).then(function () { render(); }); }); } }, ic('trash')) : null);
     })) : h('p', { class: 'muted' }, t('Aucune sauvegarde.'))));
-    add(box, h('div', { class: 'card' }, h('div', { class: 'row sp', style: 'flex-wrap:wrap;gap:8px' }, h('div', { style: 'min-width:220px' }, h('b', null, t("Effacer toutes les données de l'école")), h('div', { class: 'small muted' }, t("Supprime élèves, groupes, paiements, messages et fichiers. Votre compte, les réglages et les niveaux, matières et salles sont conservés. Une copie de sécurité est faite avant."))),
-      h('button', { class: 'btn bad', onclick: schoolWipeSheet }, ic('trash'), t('Tout effacer')))));
   });
 }
 function typedSheet(title, warn, word, action, okLabel) {
   var i = h('input', { type: 'text', autocomplete: 'off', dir: 'ltr', placeholder: word });
-  sheet(title, h('div', { class: 'col' }, h('div', { class: 'alert bad' }, ic('shield'), warn), h('label', { class: 'f' }, t('Tapez {mot} pour confirmer', { mot: word })), i), { foot: function (close) {
+  sheet(title, h('div', { class: 'col' }, h('div', { class: 'alert bad' }, ic('shield'), warn), h('label', { class: 'f' }, t('Retapez le nom de votre école pour confirmer : {mot}', { mot: word })), i), { foot: function (close) {
     var go1 = h('button', { class: 'btn bad', onclick: function () { guard(action(i.value), go1).then(function () { close(); toast(okLabel, 'ok'); render(); }); } }, okLabel); return [h('button', { class: 'btn ghost', onclick: close }, t('Annuler')), go1]; } });
 }
-function schoolRestoreSheet(b) {
-  typedSheet(t('Restaurer une sauvegarde'), t("Les données de votre école reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une copie de sécurité de l'état actuel est faite d'abord ; les autres écoles ne sont pas touchées. Pour confirmer, retapez le nom de l'école.", { d: fmtDT(b.date) }), S.boot.ecole.nom, function (v) { return call('schoolBackupRestore', b.nom, v); }, t('Restaurer'));
-}
-function schoolWipeSheet() {
-  typedSheet(t("Effacer toutes les données de l'école"), t("Tous les élèves, groupes, paiements, messages et fichiers seront supprimés. Une copie de sécurité est faite d'abord : vous pourrez la restaurer depuis la liste."), 'EFFACER', function (v) { return call('schoolBackupWipe', v); }, t('Tout effacer'));
+function schoolRestoreSheet(b, ecoleNom) {
+  typedSheet(t('Restaurer une sauvegarde'), t("Les données de votre école reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une copie de sécurité de l'état actuel est faite d'abord ; les autres écoles ne sont pas touchées.", { d: fmtDT(b.date) }), ecoleNom, function (v) { return call('schoolBackupRestore', b.nom, v); }, t('Restaurer'));
 }
 function catalogCard(kind) {
   var title = { niveaux: t('Niveaux'), matieres: t('Matières'), salles: t('Salles') }[kind]; var table = { niveaux: 'Niveaux', matieres: 'Matieres', salles: 'Salles' }[kind]; var list = S.boot.catalog[kind];

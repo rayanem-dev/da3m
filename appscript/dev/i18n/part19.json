@@ -1,0 +1,302 @@
+[
+[
+"Sauvegardes",
+"النسخ الاحتياطية",
+"Backups"
+],
+[
+"Sauvegarde importée",
+"تم استيراد النسخة الاحتياطية",
+"Backup imported"
+],
+[
+"Importer",
+"استيراد",
+"Import"
+],
+[
+"Sauvegarde créée",
+"تم إنشاء النسخة الاحتياطية",
+"Backup created"
+],
+[
+"Sauvegarder maintenant",
+"احفظوا نسخة الآن",
+"Back up now"
+],
+[
+"Les sauvegardes sont impossibles sur ce serveur (extension ZIP absente ou dossier inaccessible).",
+"النسخ الاحتياطي غير ممكن على هذا الخادم (إضافة ZIP غائبة أو المجلد غير متاح).",
+"Backups are not possible on this server (ZIP extension missing or folder not writable)."
+],
+[
+"Aucune sauvegarde n'a encore été faite.",
+"لم يتم إنشاء أي نسخة احتياطية بعد.",
+"No backup has been made yet."
+],
+[
+"Dernière sauvegarde : il y a {n} heure(s).",
+"آخر نسخة احتياطية: منذ {n} ساعة.",
+"Last backup: {n} hour(s) ago."
+],
+[
+"Une sauvegarde automatique est faite chaque jour par la tâche planifiée (les 14 dernières sont gardées). Téléchargez-en une régulièrement et gardez-la hors du serveur.",
+"تُنجَز نسخة احتياطية تلقائية كل يوم بواسطة المهمة المجدولة (تُحفظ آخر 14 نسخة). حمّلوا نسخة بانتظام واحتفظوا بها خارج الخادم.",
+"An automatic backup is made every day by the scheduled task (the last 14 are kept). Download one regularly and keep it off the server."
+],
+[
+"Restaurer",
+"استعادة",
+"Restore"
+],
+[
+"Supprimer cette sauvegarde ?",
+"حذف هذه النسخة الاحتياطية؟",
+"Delete this backup?"
+],
+[
+"Aucune sauvegarde.",
+"لا توجد نسخ احتياطية.",
+"No backups."
+],
+[
+"Restaurer une sauvegarde",
+"استعادة نسخة احتياطية",
+"Restore a backup"
+],
+[
+"Toutes les écoles reviennent à l'état du {d}. Ce qui a été fait depuis sera perdu. Une sauvegarde de l'état actuel est faite d'abord.",
+"تعود كل المدارس إلى حالتها بتاريخ {d}. سيضيع كل ما أُنجز بعد ذلك. تُحفظ أولًا نسخة من الحالة الحالية.",
+"All schools go back to their state of {d}. Everything done since will be lost. A backup of the current state is made first."
+],
+[
+"Tapez RESTAURER pour confirmer",
+"اكتبوا RESTAURER للتأكيد",
+"Type RESTAURER to confirm"
+],
+[
+"Sauvegarde restaurée",
+"تمت استعادة النسخة الاحتياطية",
+"Backup restored"
+],
+[
+"Le dossier des sauvegardes est inaccessible en écriture",
+"لا يمكن الكتابة في مجلد النسخ الاحتياطية",
+"The backup folder is not writable"
+],
+[
+"Sauvegarde impossible",
+"تعذّر إنشاء النسخة الاحتياطية",
+"Backup failed"
+],
+[
+"Sauvegarde introuvable",
+"النسخة الاحتياطية غير موجودة",
+"Backup not found"
+],
+[
+"Sauvegarde trop volumineuse pour être téléchargée ici : récupérez-la par FTP dans data/sauvegardes",
+"النسخة الاحتياطية كبيرة جدًا للتحميل من هنا: خذوها عبر FTP من المجلد data/sauvegardes",
+"Backup too large to download here: fetch it by FTP from data/sauvegardes"
+],
+[
+"Ce fichier n'est pas une sauvegarde Siraj valide",
+"هذا الملف ليس نسخة احتياطية صالحة لسراج",
+"This file is not a valid Siraj backup"
+],
+[
+"Sauvegarde refusée : contenu inattendu dans le fichier",
+"نسخة مرفوضة: محتوى غير متوقع في الملف",
+"Backup refused: unexpected content in the file"
+],
+[
+"Les sauvegardes sont momentanément indisponibles : contactez l'éditeur.",
+"النسخ الاحتياطية غير متاحة مؤقتًا: تواصلوا مع الناشر.",
+"Backups are temporarily unavailable: please contact the publisher."
+],
+[
+"Aucune sauvegarde pour le moment : la première sera faite cette nuit, ou faites-la maintenant.",
+"لا توجد نسخة احتياطية بعد: ستُنجز الأولى هذه الليلة، أو أنجزوها الآن.",
+"No backup yet: the first one will be made tonight, or make one now."
+],
+[
+"Sauvegardes de votre école",
+"النسخ الاحتياطية لمدرستكم",
+"Your school's backups"
+],
+[
+"Vos données sont sauvegardées automatiquement chaque nuit et gardées {n} jours.",
+"تُحفظ بياناتكم تلقائيًا كل ليلة وتبقى {n} يومًا.",
+"Your data is backed up automatically every night and kept for {n} days."
+],
+[
+"Téléchargez-en une de temps en temps pour la garder chez vous. Pour revenir à une sauvegarde, contactez l'éditeur : il la restaure pour votre école, sans toucher aux autres.",
+"حمّلوا نسخة من حين لآخر للاحتفاظ بها لديكم. وللعودة إلى نسخة احتياطية تواصلوا مع الناشر: يستعيدها لمدرستكم دون المساس بالمدارس الأخرى.",
+"Download one from time to time to keep your own copy. To go back to a backup, contact the publisher: they restore it for your school without touching the others."
+],
+[
+"Quoi sauvegarder",
+"ما الذي يُحفظ",
+"What to back up"
+],
+[
+"Chaque école a ses propres sauvegardes, à son nom.",
+"لكل مدرسة نسخها الاحتياطية الخاصة باسمها.",
+"Each school has its own backups, under its name."
+],
+[
+"Conservation des sauvegardes automatiques",
+"مدة الاحتفاظ بالنسخ الاحتياطية التلقائية",
+"Keeping automatic backups"
+],
+[
+"jours",
+"أيام",
+"days"
+],
+[
+"L'école {e} revient à l'état du {d}. Ce qui a été fait depuis dans cette école sera perdu ; les autres écoles ne sont pas touchées. Une sauvegarde de l'état actuel est faite d'abord.",
+"تعود مدرسة {e} إلى حالتها بتاريخ {d}. سيضيع ما أُنجز فيها منذ ذلك الحين؛ أما المدارس الأخرى فلا تتأثر. تُنجز أولًا نسخة احتياطية من الحالة الحالية.",
+"The school {e} goes back to its state of {d}. What was done in it since will be lost; other schools are not touched. A backup of the current state is made first."
+],
+[
+"Tapez quelques lettres : le nom d'un élève, d'un parent, d'un groupe ou d'un écran.",
+"اكتبوا بعض الحروف: اسم تلميذ أو ولي أو فوج أو صفحة.",
+"Type a few letters: the name of a student, a parent, a group or a page."
+],
+[
+"Durée invalide : entre 3 et 365 jours",
+"مدة غير صالحة: بين 3 و365 يومًا",
+"Invalid duration: between 3 and 365 days"
+],
+[
+"Limite de 20 sauvegardes manuelles atteinte : supprimez-en une ancienne",
+"بلغتم حد 20 نسخة يدوية: احذفوا نسخة قديمة",
+"Limit of 20 manual backups reached: delete an old one"
+],
+[
+"Chaque nuit, une seule sauvegarde automatique de toutes les écoles : elle est gardée {n} jours (les 3 plus récentes restent toujours). Les directions y puisent les données de leur école, en lecture seule. Leurs copies de sécurité et fichiers importés suivent la même durée ; vos sauvegardes manuelles ne sont jamais effacées seules.",
+"كل ليلة نسخة احتياطية تلقائية واحدة لجميع المدارس: تُحفظ {n} يومًا (وتبقى الثلاث الأحدث دائمًا). تستخرج منها الإدارات بيانات مدرستها للقراءة فقط. أما نسخ الأمان والملفات المستوردة الخاصة بها فتتبع المدة نفسها؛ ولا تُمحى نسخكم اليدوية من تلقاء نفسها.",
+"Every night, a single automatic backup of all schools: it is kept for {n} days (the 3 most recent always stay). Directors draw their school's data from it, read-only. Their safety copies and imported files follow the same duration; your own manual backups are never erased on their own."
+],
+[
+"Une sauvegarde automatique par nuit ; les directions y accèdent pour leur école.",
+"نسخة احتياطية تلقائية كل ليلة؛ تصل إليها كل إدارة بخصوص مدرستها.",
+"One automatic backup per night; each director accesses it for their own school."
+],
+[
+"Aucune sauvegarde pour le moment : la première sera faite cette nuit.",
+"لا توجد نسخة احتياطية بعد: ستُنجز الأولى هذه الليلة.",
+"No backup yet: the first one will be made tonight."
+],
+[
+"Importer un fichier",
+"استيراد ملف",
+"Import a file"
+],
+[
+"Fichier importé",
+"تم استيراد الملف",
+"File imported"
+],
+[
+"Nuit",
+"ليلية",
+"Night"
+],
+[
+"Sécurité avant restauration",
+"أمان قبل الاستعادة",
+"Safety before restore"
+],
+[
+"Sécurité avant effacement",
+"أمان قبل المحو",
+"Safety before erase"
+],
+[
+"Avant effacement",
+"قبل المحو",
+"Before erase"
+],
+[
+"Effacer toutes les données de l'école",
+"محو كل بيانات المدرسة",
+"Erase all school data"
+],
+[
+"Tout effacer",
+"محو الكل",
+"Erase everything"
+],
+[
+"Tapez {mot} pour confirmer",
+"اكتبوا {mot} للتأكيد",
+"Type {mot} to confirm"
+],
+[
+"Sauvegarde importée",
+"تم استيراد النسخة الاحتياطية",
+"Backup imported"
+],
+[
+"Sauvegarde supprimée",
+"حُذفت النسخة الاحتياطية",
+"Backup deleted"
+],
+[
+"Sauvegarde restaurée",
+"تمت استعادة النسخة الاحتياطية",
+"Backup restored"
+],
+[
+"Données de l'école effacées",
+"مُحيت بيانات المدرسة",
+"School data erased"
+],
+[
+"Tapez EFFACER pour confirmer",
+"اكتبوا EFFACER للتأكيد",
+"Type EFFACER to confirm"
+],
+[
+"Ce fichier n'est pas une sauvegarde de votre école",
+"هذا الملف ليس نسخة احتياطية لمدرستكم",
+"This file is not a backup of your school"
+],
+[
+"Limite de 5 fichiers importés atteinte : supprimez-en un",
+"بلغتم حد 5 ملفات مستوردة: احذفوا ملفًا",
+"Limit of 5 imported files reached: delete one"
+],
+[
+"Sauvegarde faite",
+"تم الحفظ",
+"Backup done"
+],
+[
+"Manuelle",
+"يدوية",
+"Manual"
+],
+[
+"fin de mois",
+"نهاية الشهر",
+"month end"
+],
+[
+"Tous les espaces",
+"كل المساحات",
+"All spaces"
+],
+[
+"Retapez le nom de l'espace pour confirmer : {mot}",
+"أعد كتابة اسم المساحة للتأكيد : {mot}",
+"Retype the space name to confirm: {mot}"
+],
+[
+"L'espace {e} revient à l'état du {d}. Ce qui a été fait depuis dans cet espace sera perdu ; les autres espaces ne sont pas touchés. Une sauvegarde de l'état actuel est faite d'abord.",
+"تعود المساحة {e} إلى حالتها بتاريخ {d}. سيضيع ما تم فيها منذ ذلك الحين ؛ المساحات الأخرى لا تتأثر. تُنشأ أولاً نسخة احتياطية من الحالة الحالية.",
+"The space {e} goes back to its state of {d}. Anything done in it since will be lost; other spaces are not touched. A backup of the current state is made first."
+]
+]

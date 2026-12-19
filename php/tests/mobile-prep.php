@@ -19,4 +19,4 @@ need(rpc($ad, 'pay', [['eleve_id' => $el['eleve']['id'], 'montant' => 2000, 'mod
 need(rpc($ad, 'annonceCreate', [['titre' => 'Rentrée', 'texte' => 'Bienvenue à tous', 'cible' => ['tous' => true]]]), 'annonce');
 $par = Tenants::inClient(Tenants::find('MOB'), function () { foreach (Users::list() as $u) if ($u['role'] === 'parent') return $u; }); need(rpc($ad, 'userPassword', [$par['id'], 'Mdp-mobile-1']), 'mdp parent');
 foreach (['sec@mob.dz', 'prof@mob.dz', 'parent@mob.dz'] as $e) { $t = need(rpc(null, 'login', [$e, 'Mdp-mobile-1', 'MOB', false]), "login $e")['token']; need(rpc($t, 'cguAccept'), "cgu $e"); }
-rpc($ad, 'paramsSet', [['nom' => 'École Mobile']]); Backup::creer('manuel'); echo "prêt\n";
+rpc($ad, 'paramsSet', [['nom' => 'École Mobile']]); Sauvegardes::creer('MOB', 'manuelle'); Sauvegardes::creer('MOB', 'auto'); echo "prêt\n";

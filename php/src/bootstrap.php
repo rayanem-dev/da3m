@@ -30,3 +30,5 @@ spl_autoload_register(function (string $c) {
     $f = __DIR__ . '/' . $c . '.php';
     if (is_file($f)) require $f;
 });
+require_once __DIR__ . '/AdaptateurSiraj.php';   // brique lib/sauvegardes : cœur Sauvegardes.php + adaptateur propre à Siraj
+Sauvegardes::hote(new SauvegardesHoteSiraj());
