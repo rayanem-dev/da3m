@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.19.1",
+   "date": "2026-12-19",
+   "fr": [
+    "Le bouton « Installer » est maintenant une pastille discrète avec le logo de Siraj, en haut de l'écran."
+   ],
+   "en": [
+    "The \"Install\" button is now a discreet pill with the Siraj logo at the top of the screen."
+   ],
+   "ar": [
+    "أصبح زر «تثبيت» شارة صغيرة تحمل شعار سراج في أعلى الشاشة."
+   ]
+  },
+  {
    "version": "2026.12.12.1",
    "date": "2026-12-12",
    "fr": [

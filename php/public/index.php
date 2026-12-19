@@ -21,5 +21,5 @@ $pwa = '<link rel="manifest" href="manifest.json"><meta name="theme-color" conte
      . '<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
      . '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Siraj">';
 $i = strpos($html, '</head>'); if ($i !== false) $html = substr_replace($html, $pwa, $i, 0); // première occurrence seulement
-$i = strrpos($html, '</body>'); if ($i !== false) $html = substr_replace($html, '<script src="pwa-install.js"></script>', $i, 0); // la dernière : le texte du script contient d'autres </body>
+$i = strrpos($html, '</body>'); if ($i !== false) $html = substr_replace($html, '<style>:root{--bi-main:var(--p,#16598D);--bi-accent2:var(--p2,#2FB5B4)}</style><script src="boutoninstaller.js"></script><script>(function(){function l(){var v=document.documentElement.lang;try{v=localStorage.getItem("d3-lang")||v}catch(e){}return["fr","ar","en"].indexOf(v)<0?"fr":v}BoutonInstaller.monter({icone:"icon-192.png",nom:"Siraj",langue:l(),serviceWorker:"sw.js"});new MutationObserver(function(){BoutonInstaller.maj({langue:l()})}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>', $i, 0); // la dernière : le texte du script contient d'autres </body>
 echo $html;

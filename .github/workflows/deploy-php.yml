@@ -113,7 +113,7 @@ jobs:
           cp php/data/.htaccess out/app/data/.htaccess
           cp php/public/.htaccess php/public/_boot.php php/public/api.php php/public/jawla-admin.php php/public/app.html php/public/index.php out/public/
           # PWA : manifeste, service worker, bande « Installer », icônes
-          cp php/public/manifest.json php/public/sw.js php/public/pwa-install.js php/public/*.png out/public/
+          cp php/public/manifest.json php/public/sw.js php/public/boutoninstaller.js php/public/*.png out/public/
           # page publique « essai gratuit » et logos qu'elle affiche
           cp php/public/essai.html php/public/siraj-mark.svg php/public/siraj-word.svg out/public/
           # ressources que l'interface lit à côté d'elle (fonds, conditions, version, aide illustrée)

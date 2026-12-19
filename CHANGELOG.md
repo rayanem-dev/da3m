@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.19.1 — pastille « Installer » (brique lib `boutoninstaller` 1.2.0)
+- `pwa-install.js` remplacé par `boutoninstaller.js` copié tel quel de `lib` : pastille arrondie avec l'icône de Siraj (`icon-192.png`), un clic = installation directe (Chrome / Edge / Android) ou infobulle de consigne (iPhone, autres navigateurs), masquée une fois installée, fr / ar / en suivant `d3-lang`. `manifest.json` et `sw.js` inchangés.
+
 ## 2026.12.12.1 — alignement sur la brique `sauvegardes` 3.0.0 (lib)
 - **Un fichier par école** : l'ordre « tous » de la console (et le repli local, si aucune nuit depuis 36 h) crée une sauvegarde `auto` PAR école (portée `espace`), jamais la démonstration ; réponse `{sauvegardes:[…], echecs:[…]}` (et `sauvegarde` pour une seule école). Les anciennes nuits « toutes écoles » restent lisibles (direction) mais ne se restaurent plus par la console (409 `espace`).
 - **Rotation par école** : 7 quotidiennes + la dernière de chaque mois sur 366 jours ; `avant_restauration` 30 jours ; manuelles et importées selon la durée réglée. `derniere_ok` = la plus ancienne dernière nuit parmi les écoles (null si une école n'en a aucune) ; `prochaine` = minuit d'Alger.
