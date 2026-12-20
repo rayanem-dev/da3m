@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.12.20.1 — thème saisonnier (brique lib `themedynamique` 1.0.0) et sauvegardes 3.0.3
+- `themedynamique.js` / `.css` copiés tels quels de `lib` : guirlande, vœux (fr / en / ar), neige légère et étoiles selon la fête (toutes les fêtes). Mode `accueil` sur la connexion et les pages publiques, mode `travail` (très discret, sans neige ni étoiles) dès que l'écran connecté est affiché ; langue suivie par `<html lang>` (`maj`) ; couleurs de l'application (`--p`, `--p2`, `--a`). Interrupteur facultatif `themedynamique.json` à la racine du site (non livré, jamais écrasé par le déploiement). Aperçu : `?decor=ramadan`.
+- Sauvegardes : adaptateur de la brique 3.0.3 (points d'appui `CLE_URL = 'app_url'`, `nomAffiche` via `inClient`) et phrases de la brique.
+
 ## 2026.12.19.2 — sauvegardes : adoption de la brique `lib/sauvegardes` 3.0.2 (comme les autres multisites)
 - **Cœur `Sauvegardes.php` copié tel quel** de `lib` + adaptateur `AdaptateurSiraj.php` (adapté : `inClient`, `app_url`) et moteur `Backup.php` de la brique. Fichiers `.sbk` chiffrés AES-256-GCM (`SBK1`) rangés dans `data/sauvegardes/<ESPACE>/<id>.sbk` + `.json`, clé `SIRAJ_BACKUP_KEY` / `backup_key` sinon `data/sauvegardes/.cle`, manifeste (application, espace, portée, version, schéma, date, SHA-256), journal `journal.log`.
 - **Espaces** : `ADMIN` (portée `editeur` : réglages communs, jamais l'annuaire des clients) + chaque école (portée `espace`) ; la démonstration est exclue. « tous » = un fichier par espace. Rotation par espace : 7 quotidiennes + dernière de chaque mois sur 366 jours, 10 manuelles, `avant_restauration` 30 jours.

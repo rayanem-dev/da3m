@@ -22,7 +22,7 @@ AddType application/manifest+json .webmanifest
   # Politique de sécurité propre à Siraj (comme Sijil) : remplace celle, plus stricte, de l'hébergement
   # qui bloquait les scripts intégrés de la page et la police Google Fonts (écran blanc).
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.jawladev.com; media-src 'self' blob:; connect-src 'self' https://*.jawladev.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
-  <FilesMatch "^(index\.php|api\.php|sw\.js|version\.json|manifest\.json|nouveautes\.json)$">
+  <FilesMatch "^(index\.php|api\.php|sw\.js|version\.json|manifest\.json|nouveautes\.json|themedynamique\.json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # La vitrine (jawladev.com) lit la version pour l'afficher
@@ -36,7 +36,7 @@ AddType application/manifest+json .webmanifest
 <FilesMatch "\.json$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(version|manifest|nouveautes)\.json$">
+<FilesMatch "^(version|manifest|nouveautes|themedynamique)\.json$">
   Require all granted
 </FilesMatch>
 <Files "_boot.php">

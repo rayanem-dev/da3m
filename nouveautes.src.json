@@ -1,5 +1,20 @@
 [
  {
+  "version": "2026.12.20.1",
+  "fr": [
+   "Siraj prend maintenant les couleurs des fêtes : une discrète guirlande de fin d'année, un croissant et des étoiles pendant le Ramadan et l'Aïd, avec un petit mot de vœux.",
+   "Sur les écrans de travail, le décor reste très léger."
+  ],
+  "en": [
+   "Siraj now follows the holidays: a discreet end-of-year garland, a crescent and stars during Ramadan and Eid, with a short greeting.",
+   "On working screens the decoration stays very light."
+  ],
+  "ar": [
+   "يواكب سراج الآن المناسبات: إكليل خفيف في نهاية السنة، وهلال ونجوم في رمضان والعيد مع كلمة تهنئة قصيرة.",
+   "تبقى الزينة خفيفة جدًا في شاشات العمل."
+  ]
+ },
+ {
   "version": "2026.12.19.2",
   "fr": [
    "Les sauvegardes suivent maintenant la règle commune de toutes les applications JawlaDev : une sauvegarde chiffrée par école chaque nuit, que vous pouvez télécharger ou restaurer en retapant le nom de votre école.",
