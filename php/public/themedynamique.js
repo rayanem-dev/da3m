@@ -6,7 +6,7 @@
    - Respecte « réduire les animations ». Voir README.md. */
 (function (root) {
   "use strict";
-  var TZ = "Africa/Algiers", VERSION = "1.0.0";
+  var TZ = "Africa/Algiers", VERSION = "1.1.0";
   var NAV = typeof document !== "undefined" && typeof window !== "undefined";
   var H = NAV ? document.documentElement : null;
 
@@ -93,8 +93,8 @@
     ["--td-a", "--td-b", "--td-c", "--td-flocon", "--td-encre", "--td-z"].forEach(function (v) { H.style.removeProperty(v); });
   }
 
-  function neige(n) {
-    var c = creer("div", "td-neige"); c.setAttribute("aria-hidden", "true");
+  function neige(n, leger) {
+    var c = creer("div", "td-neige" + (leger ? " td-leger" : "")); c.setAttribute("aria-hidden", "true");
     for (var i = 0; i < n; i++) {
       var s = creer("i");
       s.style.left = (Math.random() * 100).toFixed(1) + "%";
@@ -107,8 +107,8 @@
     }
     document.body.appendChild(c); return ajouter(c);
   }
-  function etoiles(n) {
-    var c = creer("div", "td-etoiles"); c.setAttribute("aria-hidden", "true");
+  function etoiles(n, leger) {
+    var c = creer("div", "td-etoiles" + (leger ? " td-leger" : "")); c.setAttribute("aria-hidden", "true");
     for (var i = 0; i < n; i++) {
       var s = creer("i"); s.textContent = "✦";
       s.style.left = (Math.random() * 100).toFixed(1) + "%"; s.style.top = (Math.random() * 70).toFixed(1) + "%";
@@ -119,13 +119,14 @@
     }
     document.body.appendChild(c); return ajouter(c);
   }
-  function voeux(f, now, entete) {
-    var p = creer("p", "td-voeux"); p.setAttribute("data-td-voeux", "1");
+  function voeux(f, now, entete, compact, dans) {
+    var p = creer("p", "td-voeux" + (compact ? " td-compact" : "") + (compact && dans && entete ? " td-dans" : "")); p.setAttribute("data-td-voeux", "1");
     var s = creer("span"); s.textContent = f.ico; s.setAttribute("aria-hidden", "true");
     var t = creer("b"); t.textContent = texte(f, now);
     var s2 = creer("span"); s2.textContent = f.ico; s2.setAttribute("aria-hidden", "true");
     p.appendChild(s); p.appendChild(t); p.appendChild(s2);
-    if (entete && entete.parentNode) entete.parentNode.insertBefore(p, entete.nextSibling); else document.body.insertBefore(p, document.body.firstChild);
+    if (compact && dans && entete) { if (getComputedStyle(entete).position === "static" && !hote) { entete.classList.add("td-hote"); hote = entete; } entete.appendChild(p); }
+    else if (entete && entete.parentNode) entete.parentNode.insertBefore(p, entete.nextSibling); else document.body.insertBefore(p, document.body.firstChild);
     return ajouter(p);
   }
   function guirlande(entete, discret) {
@@ -152,15 +153,20 @@
     H.setAttribute("data-td", f.theme); H.setAttribute("data-td-fete", f.id); H.setAttribute("data-td-mode", travail ? "travail" : "accueil");
     var th = o.theme || {};
     [["a", "--td-a"], ["b", "--td-b"], ["c", "--td-c"], ["flocon", "--td-flocon"], ["encre", "--td-encre"], ["z", "--td-z"]].forEach(function (k) { if (th[k[0]] !== undefined && th[k[0]] !== null && th[k[0]] !== "") H.style.setProperty(k[1], String(th[k[0]])); });
-    var rm = reduit(), petit = window.innerWidth < 700;
+    var rm = reduit(), petit = window.innerWidth < 700, leg = o.intensite === "legere", astres = f.etoiles || f.etincelles || f.theme === "vert" || f.theme === "dz";
     if (o.guirlande !== false) {
       guirlande(entete, travail);
       Array.prototype.forEach.call(trouverTous(o.cadres), function (c) { c.classList.add("td-cadre"); cadres.push(c); });
     }
-    if (travail) { signe(f, now, entete); return; }
+    if (travail) {   // effet intermédiaire : guirlande, signe, une ligne de vœux, neige et étoiles très légères
+      signe(f, now, entete); voeux(f, now, entete, true, o.voeux === "dans");
+      if (!rm && f.neige && o.neige !== false) neige(petit ? (leg ? 3 : 5) : (leg ? 4 : 8), true);
+      if (!rm && astres && o.guirlande !== false) etoiles(petit ? (leg ? 2 : 3) : (leg ? 2 : 4), true);
+      return;
+    }
     voeux(f, now, entete);
-    if (!rm && f.neige && o.neige !== false) neige(petit ? 14 : 28);
-    if (!rm && (f.etoiles || f.etincelles) && o.guirlande !== false) etoiles(petit ? 5 : 9);
+    if (!rm && f.neige && o.neige !== false) neige((petit ? 14 : 28) / (leg ? 2 : 1));
+    if (!rm && (f.etoiles || f.etincelles) && o.guirlande !== false) etoiles((petit ? 5 : 9) / (leg ? 2 : 1) | 0);
   }
 
   function surLangue() {
@@ -181,7 +187,7 @@
     } catch (e) { return Promise.resolve(); }
   }
 
-  /* monter({ langue, fetes:[ids], decalage, guirlande, neige, mode:'accueil'|'travail', entete:'sélecteur', cadres:'sélecteurs', theme:{a,b,c,flocon,encre,z}, fichier:'themedynamique.json'|false }) */
+  /* monter({ langue, fetes:[ids], decalage, guirlande, neige, mode:'accueil'|'travail', intensite:'normale'|'legere', voeux:'sous'|'dans', entete:'sélecteur', cadres:'sélecteurs', theme:{a,b,c,flocon,encre,z}, fichier:'themedynamique.json'|false }) */
   function monter(o) {
     if (!NAV) return Promise.resolve();
     demonter(); opt = o || {}; langueFixe = opt.langue || "";

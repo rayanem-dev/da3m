@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.20.2 — thème saisonnier 1.1.0 (mode travail intermédiaire)
+- `themedynamique.js` / `.css` 1.1.0 copiés tels quels de `lib` (commit 364ffd8) : en mode travail, guirlande, vœux d'une ligne, neige et étoiles très légères
+
 ## 2026.12.20.1 — thème saisonnier (brique lib `themedynamique` 1.0.0) et sauvegardes 3.0.3
 - `themedynamique.js` / `.css` copiés tels quels de `lib` : guirlande, vœux (fr / en / ar), neige légère et étoiles selon la fête (toutes les fêtes). Mode `accueil` sur la connexion et les pages publiques, mode `travail` (très discret, sans neige ni étoiles) dès que l'écran connecté est affiché ; langue suivie par `<html lang>` (`maj`) ; couleurs de l'application (`--p`, `--p2`, `--a`). Interrupteur facultatif `themedynamique.json` à la racine du site (non livré, jamais écrasé par le déploiement). Aperçu : `?decor=ramadan`.
 - Sauvegardes : adaptateur de la brique 3.0.3 (points d'appui `CLE_URL = 'app_url'`, `nomAffiche` via `inClient`) et phrases de la brique.

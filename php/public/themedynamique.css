@@ -14,6 +14,11 @@
 .td-voeux span{color:var(--td-a);font-size:.95em;animation:tdPulse 3.2s ease-in-out infinite}
 .td-voeux span:last-child{animation-delay:1.6s}
 
+/* mode travail : une seule ligne compacte (sous l'en-tête, ou dans l'en-tête avec voeux:'dans' : rien n'est poussé, rien n'est cliquable) */
+.td-voeux.td-compact{pointer-events:none;padding:2px 12px;font-size:.74rem;line-height:16px;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.td-voeux.td-compact b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.td-voeux.td-dans{position:absolute;left:50%;transform:translateX(-50%);bottom:1px;max-width:70%;padding:0 10px;background:none;pointer-events:none;z-index:var(--td-z)}
+
 /* guirlande : fil fin et petites ampoules, deux jeux en alternance ; posée sur le bord bas de l'en-tête (sinon en haut de l'écran) */
 .td-hote{position:relative}
 .td-guirlande{position:absolute;left:0;right:0;bottom:-7px;height:10px;pointer-events:none;z-index:var(--td-z);overflow:hidden}
@@ -38,8 +43,11 @@ body>.td-signe{position:fixed;top:2px;bottom:auto}
 /* cadres (captures, panneaux) : anneau de lumières pointillé */
 .td-cadre{position:relative}
 .td-cadre::before{content:"";position:absolute;inset:-8px;border-radius:22px;border:3px dotted var(--td-a);pointer-events:none;opacity:.7;filter:drop-shadow(0 0 4px var(--td-a));animation:tdRing 4.2s ease-in-out infinite;z-index:0}
-:root[data-td-mode=travail] .td-cadre::before{opacity:.3;animation:none;filter:none;border-width:2px}
+:root[data-td-mode=travail] .td-cadre::before{opacity:.45;filter:drop-shadow(0 0 2px var(--td-a));border-width:2px;animation-duration:6s}
 
+/* neige et étoiles très légères du mode travail : plus lentes, plus transparentes */
+.td-neige.td-leger{opacity:.55}.td-neige.td-leger i{animation-duration:calc(var(--t) * 1.6)}
+.td-etoiles.td-leger{opacity:.6}
 /* neige et étoiles : jamais au-dessus des fenêtres ni des infobulles (z-index bas), jamais cliquables */
 .td-neige,.td-etoiles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:var(--td-z)}
 .td-neige i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:var(--td-flocon);border:1px solid rgb(120 150 200/.35);box-sizing:border-box;opacity:var(--o);animation:tdNeige var(--t) linear var(--d) infinite}
@@ -50,5 +58,5 @@ body>.td-signe{position:fixed;top:2px;bottom:auto}
 @keyframes tdRing{0%,100%{opacity:.45}50%{opacity:.9}}
 @keyframes tdPulse{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes tdEtoile{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
-@media(max-width:700px){.td-cadre::before{inset:-5px;border-width:2px}.td-voeux{font-size:.8rem;padding:6px 12px}}
-@media(prefers-reduced-motion:reduce){.td-guirlande::before,.td-guirlande::after,.td-cadre::before,.td-voeux span{animation:none}.td-neige,.td-etoiles{display:none}}
+@media(max-width:700px){.td-cadre::before{inset:-5px;border-width:2px}.td-voeux{font-size:.8rem;padding:6px 12px}.td-voeux.td-compact{font-size:.7rem;padding:2px 8px}}
+@media(prefers-reduced-motion:reduce){.td-guirlande::before,.td-guirlande::after,.td-cadre::before,:root[data-td-mode=travail] .td-cadre::before,.td-voeux span{animation:none}.td-neige,.td-etoiles{display:none}}

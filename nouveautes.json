@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "2026.12.20.2",
+   "date": "2026-12-20",
+   "fr": [
+    "Sur les écrans de travail, le décor de fête est un peu plus présent : un petit mot de vœux sous l'en-tête et une neige ou des étoiles très légères.",
+    "Rien ne gêne la lecture ni l'utilisation."
+   ],
+   "en": [
+    "On working screens the festive decoration is a little more present: a short greeting under the header and very light snow or stars.",
+    "Nothing gets in the way of reading or using the app."
+   ],
+   "ar": [
+    "على شاشات العمل أصبح الديكور الاحتفالي أوضح قليلاً: كلمة تهنئة قصيرة تحت الشريط العلوي وثلج أو نجوم خفيفة جداً.",
+    "لا شيء يعيق القراءة أو الاستخدام."
+   ]
+  },
+  {
    "version": "2026.12.20.1",
    "date": "2026-12-20",
    "fr": [
