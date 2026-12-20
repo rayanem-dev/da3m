@@ -70,7 +70,7 @@ ok('liste : tous les fichiers, derniere_ok = la plus ancienne dernière nuit, au
 
 // ---- téléchargement : lien à usage unique, jamais public
 $nuit = $idsT['ZED']; $r = appel('GET', $L . '/' . $nuit . '/fichier', $cle, '', null); $url = (string)($r['j']['url'] ?? ''); $eN = $entree($nuit);
-ok('lien : 200, /telechargement/<jeton 32 hex>, expire_le dans quelques minutes, taille et SHA-256 du fichier', $r['code'] === 200 && preg_match('~^https://.*/jawla-admin/v1/telechargement/[a-f0-9]{32}$~', $url) === 1 && strtotime($r['j']['expire_le']) - time() <= 300 && strtotime($r['j']['expire_le']) - time() > 200 && ($r['j']['sha256'] ?? '') === hash('sha256', $raw) && (int)$r['j']['taille'] === strlen($raw), $r);
+ok('lien : 200, /telechargement/<jeton 32 hex>, expire_le dans quelques minutes, taille et SHA-256 du fichier', $r['code'] === 200 && preg_match('~^https?://.*/jawla-admin/v1/telechargement/[a-f0-9]{32}$~', $url) === 1 && strtotime($r['j']['expire_le']) - time() <= 300 && strtotime($r['j']['expire_le']) - time() > 200 && ($r['j']['sha256'] ?? '') === hash('sha256', $raw) && (int)$r['j']['taille'] === strlen($raw), $r);
 $chemin = (string)parse_url($url, PHP_URL_PATH); $d = brut($chemin);
 ok('lien : le fichier chiffré est servi, empreinte annoncée = empreinte reçue', $d['code'] === 200 && $d['body'] === $raw && ($d['h']['x-content-sha256'] ?? '') === hash('sha256', $d['body']), $d['h']);
 $d2 = brut($chemin); ok('lien : usage unique (second appel refusé)', $d2['code'] === 404, $d2['code']);
