@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.21.1 — pastille « Installer » : brique `boutoninstaller` 1.3.0
+- `boutoninstaller.js` 1.3.0 copié tel quel de `lib` (commit 4004900) ; option `evite: ['.topbar .iconbtn']` : la pastille ne recouvre plus aide / profil / notifications
+
 ## 2026.12.20.2 — thème saisonnier 1.1.0 (mode travail intermédiaire)
 - `themedynamique.js` / `.css` 1.1.0 copiés tels quels de `lib` (commit 364ffd8) : en mode travail, guirlande, vœux d'une ligne, neige et étoiles très légères
 

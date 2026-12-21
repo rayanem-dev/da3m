@@ -1,5 +1,20 @@
 [
  {
+  "version": "2026.12.21.1",
+  "fr": [
+   "Le bouton « Installer » ne cache plus les boutons du haut de l'écran (aide, profil, notifications).",
+   "Il se replace tout seul quand il risque de gêner."
+  ],
+  "en": [
+   "The “Install” button no longer hides the buttons at the top of the screen (help, profile, notifications).",
+   "It moves out of the way by itself when it could get in the way."
+  ],
+  "ar": [
+   "لم يعد زر «تثبيت» يخفي أزرار أعلى الشاشة (المساعدة والملف الشخصي والإشعارات).",
+   "ويغيّر مكانه تلقائياً عندما قد يعيق."
+  ]
+ },
+ {
   "version": "2026.12.20.2",
   "fr": [
    "Sur les écrans de travail, le décor de fête est un peu plus présent : un petit mot de vœux sous l'en-tête et une neige ou des étoiles très légères.",
