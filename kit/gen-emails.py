@@ -4,7 +4,7 @@ Images hébergées sur le site public (dossier mail/ + icon-192.png, publiés pa
 Usage : python3 -I kit/gen-emails.py"""
 import html, os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
-SITE = 'https://siraj.jawladev.com/'; MAIL = 'siraj@jawladev.com'; FORM = 'https://jawladev.com/#contact/siraj'
+SITE = 'https://siraj.jawladev.com/'; MAIL = 'siraj@jawladev.com'; FORM = 'https://jawladev.com/#contact/siraj'; TRY = 'https://jawladev.com/#siraj'
 NAVY, DEEP, GOLD, CREAM = '#0E1B40', '#1F3470', '#E8B84A', '#F5F1E6'
 e = html.escape
 
@@ -117,8 +117,8 @@ def render(m):
 <tr><td style="padding:14px 32px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM};border-radius:12px"><tr><td align="center" style="padding:22px 20px">
  <div style="font-size:19px;font-weight:bold;color:{NAVY};margin-bottom:8px">{e(m['offer_title'])}</div>
  <div style="font-size:15px;line-height:1.6;color:#4a5164;margin-bottom:16px">{e(m['offer'])}</div>
- <a href="{SITE}essai.html" style="display:inline-block;background:{GOLD};color:{NAVY};text-decoration:none;font-weight:bold;font-size:16px;padding:13px 28px;border-radius:26px">{e(m['cta'])}</a>
- <div style="font-size:13px;color:#6B7385;margin-top:12px" dir="ltr"><a href="{SITE}" style="color:#6B7385">{SITE.replace('https://', '')}</a> &nbsp;·&nbsp; demo / demo</div></td></tr></table></td></tr>
+ <a href="{TRY}" style="display:inline-block;background:{GOLD};color:{NAVY};text-decoration:none;font-weight:bold;font-size:16px;padding:13px 28px;border-radius:26px">{e(m['cta'])}</a>
+ <div style="font-size:13px;color:#6B7385;margin-top:12px" dir="ltr"><a href="{TRY}" style="color:#6B7385">{TRY.replace('https://', '')}</a></div></td></tr></table></td></tr>
 <tr><td style="padding:18px 32px 8px;text-align:{al}">{ask}<p style="margin:0 0 4px;font-size:16px;color:#1B2233;text-align:{al}">{e(m['bye'])}</p></td></tr>
 <tr><td style="padding:4px 32px 28px;text-align:{al}"><div style="font-size:17px;font-weight:bold;color:{NAVY}">{e(m['name'])}</div><div style="font-size:14.5px;color:#4a5164;margin:2px 0 6px">{e(m['alias'])}</div>
  <div style="font-size:15px;color:#1B2233" dir="ltr">&#9993; <a href="mailto:{MAIL}" style="color:{DEEP};text-decoration:none">{MAIL}</a> &nbsp;·&nbsp; <a href="{FORM}" style="color:{DEEP};text-decoration:none">jawladev.com/#contact/siraj</a></div></td></tr>

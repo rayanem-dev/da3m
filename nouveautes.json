@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "2026.12.22.1",
+   "date": "2026-12-22",
+   "fr": [
+    "L'écran de connexion est simplifié : il ne sert plus qu'à se connecter.",
+    "Pour découvrir Siraj, un lien discret mène à l'essai gratuit."
+   ],
+   "en": [
+    "The sign-in screen is simpler: it is now only for signing in.",
+    "To discover Siraj, a discreet link leads to the free trial."
+   ],
+   "ar": [
+    "أصبحت شاشة الدخول أبسط: صارت مخصصة لتسجيل الدخول فقط.",
+    "ولاكتشاف سراج، يوجد رابط هادئ يقود إلى التجربة المجانية."
+   ]
+  },
+  {
    "version": "2026.12.21.1",
    "date": "2026-12-21",
    "fr": [

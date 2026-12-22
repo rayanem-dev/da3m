@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 2026.12.22.1 — parcours de vente unique (décision du propriétaire, via JawlaDev)
+- Écran de connexion : connexion seulement ; plus de bouton « Essayer la démo » ni de lien d'évaluation, remplacés par un lien discret « Pas encore client ? Essayer gratuitement » vers https://jawladev.com/#siraj
+- `essai.html` conservée (lien envoyé par la vitrine après inscription) mais `noindex` et plus liée depuis l'application ; remise à zéro nocturne inchangée
+- Kit : adresses et QR codes vers https://jawladev.com/#siraj (sources des générateurs)
+
 ## 2026.12.21.1 — pastille « Installer » : brique `boutoninstaller` 1.3.0
 - `boutoninstaller.js` 1.3.0 copié tel quel de `lib` (commit 4004900) ; option `evite: ['.topbar .iconbtn']` : la pastille ne recouvre plus aide / profil / notifications
 
