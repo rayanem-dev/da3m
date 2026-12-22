@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.22.4",
+   "date": "2026-12-22",
+   "fr": [
+    "L'aide peut maintenant s'ouvrir directement sur le bon guide depuis un lien."
+   ],
+   "en": [
+    "The help can now open directly on the right guide from a link."
+   ],
+   "ar": [
+    "يمكن الآن فتح المساعدة مباشرة على الدليل المناسب انطلاقاً من رابط."
+   ]
+  },
+  {
    "version": "2026.12.22.3",
    "date": "2026-12-22",
    "fr": [

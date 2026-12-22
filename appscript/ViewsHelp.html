@@ -17,7 +17,9 @@ VIEWS.aide = { title: _('Aide'), fn: function (box) {
       h('span', { class: 'aide-n' }, String(i + 1)), h('span', { class: 'grow' }, aideTr(tp.t)), ic('chevD'));
     body.appendChild(h('ol', { class: 'aide-steps' }, tp.steps.map(function (s) { return h('li', null, aideTr(s)); })));
     tp.img.forEach(function (n) { body.appendChild(h('img', { class: 'aide-shot', src: aideImg(n), alt: aideTr(tp.t), loading: 'lazy', onerror: function () { this.style.display = 'none'; } })); });
-    add(box, h('div', { class: 'card aide' }, head, body));
+    if (S.aideOpen === tp.id) { body.hidden = false; head.setAttribute('aria-expanded', 'true'); head.classList.add('on'); setTimeout(function () { try { head.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } }, 50); }
+    add(box, h('div', { class: 'card aide', id: 'aide-' + tp.id }, head, body));
   });
+  S.aideOpen = '';
 } };
 </script>

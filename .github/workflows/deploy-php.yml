@@ -25,7 +25,7 @@ on:
         default: false
   push:
     branches: [claude/nice-edison-6j9blo, main]
-    paths: ['php/**', 'nouveautes.json']
+    paths: ['php/**', 'nouveautes.json', 'naim-kb.json']
 
 concurrency:
   group: deploy-php-siraj
@@ -117,7 +117,7 @@ jobs:
           # page publique « essai gratuit » et logos qu'elle affiche
           cp php/public/essai.html php/public/siraj-mark.svg php/public/siraj-word.svg out/public/
           # ressources que l'interface lit à côté d'elle (fonds, conditions, version, aide illustrée)
-          cp bg-left.webp bg-right.webp conditions.html confidentialite.html version.json nouveautes.json out/public/
+          cp bg-left.webp bg-right.webp conditions.html confidentialite.html version.json nouveautes.json naim-kb.json out/public/
           cp -r aide out/public/aide
           cp -r mail out/public/mail
           [ "$AVEC_INSTALL" = "true" ] && cp php/public/install.php out/public/ || true

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 2026.12.22.4 — base de passages pour l'assistant Naïm
+- `naim-kb.json` publié à la racine du site, GÉNÉRÉ depuis l'aide intégrée (`kit/aide.json`) par `appscript/dev/gen-naim-kb.js` (schéma 1, 84 passages fr / ar / en, `version` = version.json, jamais le rôle éditeur) ; un test échoue s'il est périmé : à régénérer à chaque livraison
+- Liens profonds `https://siraj.jawladev.com/#aide-<guide>` : après connexion, l'aide s'ouvre sur le bon guide
+- `.htaccess` : `naim-kb.json` en JSON UTF-8, sans cache ; workflow PHP : fichier publié
+
 ## 2026.12.22.3 — plus de dépôt public de demandes d'essai
 - Retiré : appel public `api.php?prospect=` (PHP) / `?prospect=` (Apps Script), `Prospects::soumettre`, formulaire d'`essai.html` (page et démo conservées). Tous les prospects passent par la vitrine ; fiches déjà reçues et console conservées.
 

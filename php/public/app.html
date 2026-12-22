@@ -599,6 +599,7 @@ function startApp() {
     setLang(stored || u.langue || b.ecole.langue || 'fr'); document.title = (b.ecole.nom || 'Siraj'); S.route = 'home'; S.params = {}; S.stack = [];
     buildShell(); if (u.cgu_ok || S.support) render(); mountFooter(); if (!u.cgu_ok && !S.support) cguSheet(); if (u.invite) { setTimeout(function () { toast(t('Bienvenue ! Pensez à changer votre mot de passe (menu profil).'), 'ok'); }, 800); }
     clearInterval(S.poll); S.poll = setInterval(refreshBadges, 60000);
+    var ah = /^#aide-([a-z0-9-]+)$/.exec(location.hash || ''); if (ah && (u.cgu_ok || S.support) && u.role !== 'owner') { S.aideOpen = ah[1]; go('aide', {}, true); } // lien profond depuis l'assistant Naïm (naim-kb.json)
   }).catch(function (e) { showLogin(e.message); });
 }
 function refreshBadges() { if (!S.user || S.user.role === 'owner') return; call('boot').then(function (b) { var changed = b.non_lues !== S.boot.non_lues || b.messages_non_lus !== S.boot.messages_non_lus; S.boot.non_lues = b.non_lues; S.boot.messages_non_lus = b.messages_non_lus; if (changed) paintBadges(); }).catch(function () { /* silencieux */ }); }
@@ -1451,8 +1452,10 @@ VIEWS.aide = { title: _('Aide'), fn: function (box) {
       h('span', { class: 'aide-n' }, String(i + 1)), h('span', { class: 'grow' }, aideTr(tp.t)), ic('chevD'));
     body.appendChild(h('ol', { class: 'aide-steps' }, tp.steps.map(function (s) { return h('li', null, aideTr(s)); })));
     tp.img.forEach(function (n) { body.appendChild(h('img', { class: 'aide-shot', src: aideImg(n), alt: aideTr(tp.t), loading: 'lazy', onerror: function () { this.style.display = 'none'; } })); });
-    add(box, h('div', { class: 'card aide' }, head, body));
+    if (S.aideOpen === tp.id) { body.hidden = false; head.setAttribute('aria-expanded', 'true'); head.classList.add('on'); setTimeout(function () { try { head.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } }, 50); }
+    add(box, h('div', { class: 'card aide', id: 'aide-' + tp.id }, head, body));
   });
+  S.aideOpen = '';
 } };
 </script>
 
