@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.22.2 — lien « Essayer gratuitement »
+- Le lien (connexion, bandeau de démo, kit, QR codes) mène directement au formulaire : https://jawladev.com/#siraj/essai
+
 ## 2026.12.22.1 — parcours de vente unique (décision du propriétaire, via JawlaDev)
 - Écran de connexion : connexion seulement ; plus de bouton « Essayer la démo » ni de lien d'évaluation, remplacés par un lien discret « Pas encore client ? Essayer gratuitement » vers https://jawladev.com/#siraj
 - `essai.html` conservée (lien envoyé par la vitrine après inscription) mais `noindex` et plus liée depuis l'application ; remise à zéro nocturne inchangée

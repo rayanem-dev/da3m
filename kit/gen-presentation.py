@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 NAVY, DEEP, GOLD, CREAM, INK, MUTED, WHITE = (RGBColor.from_string(x) for x in ('0E1B40', '1F3470', 'E8B84A', 'F5F1E6', '1B2233', '6B7385', 'FFFFFF'))
 PALE = RGBColor.from_string('CADCFC'); SOFT = RGBColor.from_string('9FB4FF')
 W, H = 13.333, 7.5
-SITE = 'https://jawladev.com/#siraj'; MAIL = 'siraj@jawladev.com'; CONTACT = 'https://jawladev.com/#contact/siraj'
+SITE = 'https://jawladev.com/#siraj/essai'; MAIL = 'siraj@jawladev.com'; CONTACT = 'https://jawladev.com/#contact/siraj'
 
 EN = {
 "La gestion de votre école de soutien, simple et claire": "Running your tutoring school, simple and clear",
@@ -83,7 +83,7 @@ EN = {
 "Essai gratuit sans engagement : toutes les fonctions, avec vos vraies données.": "Free trial, no commitment: every feature, with your real data.",
 "Essayez Siraj dans votre école": "Try Siraj in your school",
 "© 2026 JawlaDev — Tous droits réservés": "© 2026 JawlaDev — All rights reserved",
-"Essai gratuit : jawladev.com/#siraj": "Free trial: jawladev.com/#siraj",
+"Essai gratuit : jawladev.com/#siraj/essai": "Free trial: jawladev.com/#siraj/essai",
 "Démonstration en un clic — identifiant demo, mot de passe demo": "One-click demo — login demo, password demo",
 "Proposer une démonstration en direct sur l'école de démonstration, puis ouvrir la demande d'essai avec le directeur.": "Offer a live demo on the demo school, then open the trial request with the director.",
 }
@@ -244,7 +244,7 @@ def build(lang):
     # 13 — contact
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, NAVY)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Siraj dans votre école', 'جرّبوا سراج في مدرستكم'), size=44, bold=True, color=GOLD, font=HEAD)
-    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai gratuit : jawladev.com/#siraj', 'تجربة مجانية: jawladev.com/#siraj'), size=24, bold=True, color=WHITE)
+    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai gratuit : jawladev.com/#siraj/essai', 'تجربة مجانية: jawladev.com/#siraj/essai'), size=24, bold=True, color=WHITE)
     text(s, 0.9, 3.9, 11.5, 0.6, L('Démonstration en un clic — identifiant demo, mot de passe demo', 'عرض تجريبي بضغطة واحدة — المعرّف demo وكلمة السر demo'), size=20, color=PALE)
     text(s, 0.9, 4.6, 11.5, 0.6, {'fr': 'Contact : ', 'en': 'Contact: ', 'ar': 'للتواصل: '}[lang] + MAIL + {'fr': '  ·  formulaire : ', 'en': '  ·  form: ', 'ar': '  ·  الاستمارة: '}[lang] + 'jawladev.com/#contact/siraj', size=20, color=WHITE)
     text(s, 0.9, 5.7, 11.5, 0.6, 'سراج — إدارة ذكية وبسيطة لمدارس الدعم', size=22, color=GOLD)

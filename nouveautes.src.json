@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.22.2",
+  "fr": [
+   "Le lien « Essayer gratuitement » de l'écran de connexion mène directement au formulaire d'inscription."
+  ],
+  "en": [
+   "The “Try it for free” link on the sign-in screen now goes straight to the sign-up form."
+  ],
+  "ar": [
+   "رابط «جرّبوه مجاناً» في شاشة الدخول يقود الآن مباشرة إلى استمارة التسجيل."
+  ]
+ },
+ {
   "version": "2026.12.22.1",
   "fr": [
    "L'écran de connexion est simplifié : il ne sert plus qu'à se connecter.",

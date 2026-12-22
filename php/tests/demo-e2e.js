@@ -31,7 +31,7 @@ async function routes(p, tag) {
     await p.addInitScript(([l, t]) => { try { localStorage.setItem('d3-lang', l); localStorage.setItem('d3-theme', t); } catch (e) { /* ignore */ } }, [lang, theme]);
     await p.goto(BASE + '/'); await p.waitForSelector('#login'); await p.waitForSelector('.demo-box, #login a[href*="jawladev.com"]');
     if ((await p.locator('#login button:has-text("démo"), #login a[href*="essai.html"]').count()) > 0) errors.push(`${tag} la connexion propose encore une démo ou une demande d'essai`);
-    if ((await p.locator('#login a[href="https://jawladev.com/#siraj"]').count()) !== 1) errors.push(`${tag} lien « Essayer gratuitement » absent`);
+    if ((await p.locator('#login a[href="https://jawladev.com/#siraj/essai"]').count()) !== 1) errors.push(`${tag} lien « Essayer gratuitement » absent`);
     await p.screenshot({ path: `${OUT}/${lang}-${theme}-${vp.width}-login.png` });
     // démo en un clic (directeur) puis changement de profil par le bandeau
     await p.goto(BASE + '/?demo=directeur'); await p.waitForSelector('#shell'); await p.waitForSelector('.install >> text=/./');

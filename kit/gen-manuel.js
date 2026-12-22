@@ -11,19 +11,19 @@ const TXT = {
     introP: ['Siraj réunit en un seul espace la direction, les secrétaires, les professeurs et les parents d\'une école de soutien. Chaque personne se connecte avec son compte et ne voit que ce qui la concerne.',
       'Le vocabulaire est le même partout : une <b>session</b> est un paquet de séances payé d\'un coup ; une <b>séance</b> est un cours ; côté école, les paiements sont des <b>encaissements</b> ; côté parent, on parle de « payé » et de « reste à payer ». La semaine commence le dimanche.',
       'Chaque écran existe en français, en arabe (lecture de droite à gauche) et en anglais, en mode clair ou sombre : boutons en bas à droite. Siraj s\'installe comme une application sur téléphone et ordinateur.',
-      'Pour essayer sans rien créer, rendez-vous sur <b>https://jawladev.com/#siraj</b> et cliquez sur « Essayer gratuitement » : après une courte inscription (nom, e-mail), vous recevez le lien d\'une école fictive, remise à zéro chaque nuit.'],
+      'Pour essayer sans rien créer, rendez-vous sur <b>https://jawladev.com/#siraj/essai</b> et cliquez sur « Essayer gratuitement » : après une courte inscription (nom, e-mail), vous recevez le lien d\'une école fictive, remise à zéro chaque nuit.'],
     roles: { admin: 'Directeur et secrétaire', prof: 'Professeur', parent: 'Parent / élève' }, partie: 'Partie', aide: 'Besoin d\'aide ?', aideP: 'Dans l\'application, le bouton « ? » en haut à droite ouvre ces mêmes guides. Pour toute question, contactez votre école ou JawlaDev : siraj@jawladev.com ou https://jawladev.com/#contact/siraj.' },
   ar: { titre: 'دليل الاستخدام', sous: 'تسيير مدارس الدعم: الدروس والتلاميذ والمدفوعات والتقييم والتقويم المشترك', ver: 'الإصدار', sommaire: 'الفهرس', intro: 'قبل البدء',
     introP: ['يجمع سراج في فضاء واحد إدارة مدرسة الدعم والسكرتارية والأساتذة والأولياء. يدخل كل شخص بحسابه ولا يرى إلا ما يخصّه.',
       'المصطلحات موحَّدة: <b>الدورة</b> مجموعة حصص تُدفع دفعة واحدة، و<b>الحصة</b> هي الدرس، وعلى مستوى المدرسة تُسمّى المدفوعات <b>تحصيلات</b>، أما الوليّ فيرى «المدفوع» و«المتبقي». يبدأ الأسبوع يوم الأحد.',
       'كل شاشة متوفرة بالفرنسية والعربية (من اليمين إلى اليسار) والإنجليزية، بوضع فاتح أو داكن: الأزرار أسفل اليمين. يُثبَّت سراج كتطبيق على الهاتف والحاسوب.',
-      'للتجربة دون إنشاء أي شيء، افتحوا <b>https://jawladev.com/#siraj</b> واضغطوا «جرّبوه مجاناً»: بعد تسجيل قصير (الاسم والبريد الإلكتروني) يصلكم رابط مدرسة وهمية تُعاد تهيئتها كل ليلة.'],
+      'للتجربة دون إنشاء أي شيء، افتحوا <b>https://jawladev.com/#siraj/essai</b> واضغطوا «جرّبوه مجاناً»: بعد تسجيل قصير (الاسم والبريد الإلكتروني) يصلكم رابط مدرسة وهمية تُعاد تهيئتها كل ليلة.'],
     roles: { admin: 'المدير والسكرتيرة', prof: 'الأستاذ', parent: 'الوليّ / التلميذ' }, partie: 'الجزء', aide: 'تحتاج مساعدة؟', aideP: 'داخل التطبيق، يفتح الزر «؟» أعلى اليمين هذه الأدلة نفسها. لأي سؤال تواصل مع مدرستك أو مع JawlaDev: siraj@jawladev.com أو https://jawladev.com/#contact/siraj.' },
   en: { titre: 'User manual', sous: 'Tutoring school management: classes, students, payments, reviews, shared calendar', ver: 'Version', sommaire: 'Contents', intro: 'Before you start',
     introP: ['Siraj brings the management, secretaries, teachers and parents of a tutoring school into one space. Everyone signs in with their own account and only sees what concerns them.',
       'The vocabulary is the same everywhere: a <b>session</b> is a bundle of classes paid at once; a <b>class</b> is one lesson; on the school side payments are <b>collections</b>; parents see “paid” and “left to pay”. The week starts on Sunday.',
       'Every screen exists in French, Arabic (right to left) and English, in light or dark mode: buttons at the bottom right. Siraj installs like an app on phone and computer.',
-      'To try it without creating anything, go to <b>https://jawladev.com/#siraj</b> and click “Try it for free”: after a short sign-up (name, e-mail) you receive the link to a fictional school, reset every night.'],
+      'To try it without creating anything, go to <b>https://jawladev.com/#siraj/essai</b> and click “Try it for free”: after a short sign-up (name, e-mail) you receive the link to a fictional school, reset every night.'],
     roles: { admin: 'Director and secretary', prof: 'Teacher', parent: 'Parent / student' }, partie: 'Part', aide: 'Need help?', aideP: 'In the app, the “?” button at the top right opens these same guides. For any question, contact your school or JawlaDev: siraj@jawladev.com or https://jawladev.com/#contact/siraj.' }
 };
 function html(lang) {

@@ -4,7 +4,7 @@ var CFG = {
   CODE_EDITEUR: 'ADMIN', // code réservé : console de l'éditeur (gestion des écoles)
   APP_SHELL_URL: 'https://siraj.jawladev.com/', // page d'accueil installable (liens d'invitation ?c=CODE)
   COPYRIGHT: '© 2026 JawlaDev — Tous droits réservés',
-  VERSION: '2026.12.22.1',
+  VERSION: '2026.12.22.2',
   CGU_VERSION: '2026-10-2', // version des conditions d'utilisation (legal/conditions.json) : changer = nouvelle acceptation demandée à tous
   TABLES: {
     Params: ['cle', 'valeur'],

@@ -530,14 +530,14 @@ function demoGo(role, btn) {
   guard(call('demoStart', role), btn).then(function (r) { S.token = r.token; sstore.set('d3-tk', r.token); store.del('d3-rm'); S.code = 'DEMO'; store.set('d3-code', 'DEMO'); startApp(); });
 }
 function demoBox() { // parcours de vente unique : plus de démo sans inscription, un seul lien discret vers la vitrine
-  return h('p', { class: 'small muted', style: 'margin:16px 0 0;text-align:center' }, t('Pas encore client ?'), ' ', h('a', { href: 'https://jawladev.com/#siraj', rel: 'noopener' }, t('Essayer gratuitement')));
+  return h('p', { class: 'small muted', style: 'margin:16px 0 0;text-align:center' }, t('Pas encore client ?'), ' ', h('a', { href: 'https://jawladev.com/#siraj/essai', rel: 'noopener' }, t('Essayer gratuitement')));
 }
 function demoBar() {
   if (!S.boot || !S.boot.demo) return null;
   var go = function (role) { return function (e) { var b = e.currentTarget; call('logout').catch(function () { /* ignore */ }).then(function () { sstore.del('d3-tk'); S.token = ''; demoGo(role, b); }); }; };
   return h('div', { class: 'install', style: 'border-radius:0;justify-content:center;flex-wrap:wrap;gap:6px' }, ic('eye'), h('b', null, t('Démonstration')), ' — ', t('données fictives, remises à zéro chaque nuit'),
     h('span', { class: 'small' }, t('Voir en tant que :')), [['directeur', 'Directeur'], ['secretaire', 'Secrétaire'], ['prof', 'Professeur'], ['parent', 'Parent / Élève']].map(function (x) { return h('button', { class: 'btn ghost sm', style: 'color:#fff;border-color:rgba(255,255,255,.6)', onclick: go(x[0]) }, t(x[1])); }),
-    h('a', { class: 'btn gold sm', href: 'https://jawladev.com/#siraj', rel: 'noopener' }, t('Essayer gratuitement')));
+    h('a', { class: 'btn gold sm', href: 'https://jawladev.com/#siraj/essai', rel: 'noopener' }, t('Essayer gratuitement')));
 }
 var LOGO = '';
 function svgUri(svg) { return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg); }
