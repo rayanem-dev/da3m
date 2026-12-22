@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.22.5 — bouton de l'assistant Naïm (brique lib `naim` 1.0.0)
+- `naim.js` copié tel quel de `lib`, monté par `index.php` (`Naim.monter({app:'siraj'})`, en bas à gauche, au-dessus de la barre d'onglets sur mobile) ; la pastille Installer l'évite ; CSP déjà couverte (`*.jawladev.com`)
+
 ## 2026.12.22.4 — base de passages pour l'assistant Naïm
 - `naim-kb.json` publié à la racine du site, GÉNÉRÉ depuis l'aide intégrée (`kit/aide.json`) par `appscript/dev/gen-naim-kb.js` (schéma 1, 84 passages fr / ar / en, `version` = version.json, jamais le rôle éditeur) ; un test échoue s'il est périmé : à régénérer à chaque livraison
 - Liens profonds `https://siraj.jawladev.com/#aide-<guide>` : après connexion, l'aide s'ouvre sur le bon guide

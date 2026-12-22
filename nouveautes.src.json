@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.22.5",
+  "fr": [
+   "Un assistant, Naïm, répond à vos questions sur l'utilisation de Siraj : touchez le bouton « Naïm » en bas à gauche."
+  ],
+  "en": [
+   "An assistant, Naïm, answers your questions about using Siraj: tap the “Naïm” button at the bottom left."
+  ],
+  "ar": [
+   "مساعد اسمه نعيم يجيب عن أسئلتكم حول استخدام سراج: اضغطوا على زر «نعيم» في أسفل اليسار."
+  ]
+ },
+ {
   "version": "2026.12.22.4",
   "fr": [
    "L'aide peut maintenant s'ouvrir directement sur le bon guide depuis un lien."
