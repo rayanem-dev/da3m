@@ -56,8 +56,9 @@ async function routes(p, tag) {
   await p.fill('#login input[type=password]', 'demo'); await p.click('#login button[type=submit]'); await p.waitForSelector('#shell', { timeout: 15000 });
   await p.context().close();
   p = await ctx(b, { viewport: { width: 1000, height: 900 }, tag: 'essai' });
-  await p.goto(BASE + '/essai.html'); await p.waitForSelector('#f');
-  await p.fill('#ecole', 'École de test e2e'); await p.fill('#email', 'e2e@test.dz'); await p.fill('#nom', 'Testeur'); await p.click('#send'); await p.waitForSelector('#msg.ok', { timeout: 8000 }).catch(() => errors.push('essai : demande non confirmée'));
+  await p.goto(BASE + '/essai.html'); await p.waitForSelector('#demo');
+  if ((await p.locator('form, #f').count()) > 0) errors.push('essai : le formulaire de demande devrait être retiré');
+  const dep = await p.evaluate(() => fetch('api.php?prospect=e30', { cache: 'no-store' }).then((r) => r.status)); if (dep !== 400) errors.push('essai : api.php?prospect doit être refusé (400), reçu ' + dep);
   await p.screenshot({ path: `${OUT}/essai.png`, fullPage: true });
   await p.click('#lang button:nth-child(2)'); if ((await p.evaluate(() => document.documentElement.dir)) !== 'rtl') errors.push('essai : arabe non RTL');
   await b.close();

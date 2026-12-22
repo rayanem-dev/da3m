@@ -4,7 +4,6 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.resolve !== undefined) { var out; try { Store.setTenant('', ''); out = Object.assign({ ok: true }, Tenants.resolve(p.resolve)); } catch (err) { out = { ok: false, error: err.message }; } return json_(out); }
   if (p.entreprises !== undefined || p.ecoles !== undefined) { var v; try { Store.setTenant('', ''); v = { ok: true, ecoles: Tenants.vitrine() }; } catch (err) { v = { ok: false, error: err.message }; } return json_(v); }
-  if (p.prospect !== undefined) { var d; try { Store.setTenant('', ''); d = Prospects.soumettre(JSON.parse(Utilities.newBlob(Utilities.base64Decode(String(p.prospect).replace(/-/g, '+').replace(/_/g, '/'))).getDataAsString('UTF-8'))); } catch (err) { d = { ok: false, error: err.message }; } return json_(d); }
   if (p.ical) { try { return ContentService.createTextOutput(Ical.feed(p.ical)).setMimeType(ContentService.MimeType.ICAL); } catch (err) { return ContentService.createTextOutput('Lien invalide').setMimeType(ContentService.MimeType.TEXT); } }
   if (p.ping) return json_({ ok: true, version: CFG.VERSION });
   return HtmlService.createTemplateFromFile('Index').evaluate().setTitle('Siraj')

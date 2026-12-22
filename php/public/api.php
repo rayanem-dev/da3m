@@ -10,10 +10,6 @@ if ($m === 'GET') { // adresses publiques (équivalent de doGet d'Apps Script)
         if (isset($_GET['ical'])) { try { header('Content-Type: text/calendar; charset=utf-8'); echo Ical::feed($_GET['ical']); } catch (Throwable $e) { header('Content-Type: text/plain; charset=utf-8'); echo 'Lien invalide'; } exit; }
         if (isset($_GET['resolve'])) { try { $json(['ok' => true] + Tenants::resolve((string)$_GET['resolve'])); } catch (SirajError $e) { $json(['ok' => false, 'error' => $e->getMessage()]); } }
         if (isset($_GET['ecoles']) || isset($_GET['entreprises'])) $json(['ok' => true, 'ecoles' => Tenants::vitrine()]);
-        if (isset($_GET['prospect'])) {
-            try { $d = json_decode((string)base64_decode(strtr((string)$_GET['prospect'], '-_', '+/')), true); $json(Prospects::soumettre(is_array($d) ? $d : [])); }
-            catch (SirajError $e) { $json(['ok' => false, 'error' => $e->getMessage()]); }
-        }
         if (isset($_GET['ping'])) $json(['ok' => true, 'version' => CFG()['VERSION']]);
     } catch (Throwable $e) { error_log($e->getMessage()); $json(['ok' => false, 'error' => 'Service indisponible'], 500); }
     $json(['ok' => false, 'error' => 'Requête invalide'], 400);

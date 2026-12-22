@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Siraj — Évaluation gratuite</title>
-<meta name="description" content="Siraj : la gestion des écoles de soutien. Essayez la démonstration en un clic ou demandez une évaluation gratuite.">
+<meta name="description" content="Siraj : la gestion des écoles de soutien. Essayez la démonstration en un clic.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
@@ -49,7 +49,6 @@ footer{padding:26px 0 40px;text-align:center}footer a{color:inherit}
     <p data-t="sub"></p>
     <div class="row">
       <a class="btn" id="demo" href="./?demo=directeur" data-t="demo"></a>
-      <a class="btn ghost" href="#essai" data-t="trial"></a>
     </div>
     <p class="small muted" style="margin:14px 0 0" data-t="demoNote"></p>
     <p class="small" style="margin:8px 0 0"><span data-t="demoAs"></span> <a href="./?demo=secretaire" data-t="demoSec"></a> · <a href="./?demo=prof" data-t="demoProf"></a> · <a href="./?demo=parent" data-t="demoPar"></a></p>
@@ -63,18 +62,6 @@ footer{padding:26px 0 40px;text-align:center}footer a{color:inherit}
     <div class="card"><b data-t="p3t"></b><span class="muted" data-t="p3"></span></div>
     <div class="card"><b data-t="p4t"></b><span class="muted" data-t="p4"></span></div>
   </div>
-  <h2 id="essai" data-t="formT"></h2>
-  <p class="muted" data-t="formP"></p>
-  <form id="f" novalidate>
-    <div><label for="ecole" data-t="fEcole"></label><input id="ecole" autocomplete="organization" maxlength="80" required></div>
-    <div><label for="nom" data-t="fNom"></label><input id="nom" autocomplete="name" maxlength="80"></div>
-    <div><label for="email" data-t="fEmail"></label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>
-    <div><label for="tel" data-t="fTel"></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
-    <div><label for="message" data-t="fMsg"></label><textarea id="message" rows="3" maxlength="1000"></textarea></div>
-    <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
-    <div id="msg" class="msg" role="status" aria-live="polite"></div>
-    <button class="btn" id="send" type="submit" data-t="send"></button>
-  </form>
 </main>
 <footer class="wrap small muted">
   <div data-t="contact"></div>
@@ -105,30 +92,15 @@ footer{padding:26px 0 40px;text-align:center}footer a{color:inherit}
   cur = (q && q[1]) || get('d3-lang') || ((navigator.language || 'fr').slice(0, 2));
   if (!T[cur]) cur = 'fr';
   var th = get('d3-theme'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
-  var msg = document.getElementById('msg');
   function apply() {
     var d = T[cur]; document.documentElement.lang = cur; document.documentElement.dir = cur === 'ar' ? 'rtl' : 'ltr';
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = d[n.getAttribute('data-t')]; });
     var box = document.getElementById('lang'); while (box.firstChild) box.removeChild(box.firstChild);
     Object.keys(L).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = L[k]; b.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); b.addEventListener('click', function () { cur = k; set('d3-lang', k); apply(); }); box.appendChild(b); });
     document.getElementById('demo').setAttribute('href', './?demo=directeur');
-    document.title = 'Siraj — ' + d.trial;
+    document.title = 'Siraj — ' + d.demo;
   }
   apply();
-  function b64url(o) { var s = unescape(encodeURIComponent(JSON.stringify(o))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault(); var d = T[cur]; msg.className = 'msg'; msg.textContent = '';
-    var v = function (id) { return document.getElementById(id).value.trim(); };
-    if (v('ecole').length < 2) { msg.className = 'msg err'; msg.textContent = d.errEcole; return; }
-    if (!/^\S+@\S+\.\S+$/.test(v('email'))) { msg.className = 'msg err'; msg.textContent = d.errEmail; return; }
-    var btn = document.getElementById('send'); btn.disabled = true;
-    var data = { ecole: v('ecole'), nom: v('nom'), email: v('email'), tel: v('tel'), message: v('message'), site: v('site') };
-    fetch('api.php?prospect=' + b64url(data), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) {
-      btn.disabled = false;
-      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = d.ok; document.getElementById('f').reset(); }
-      else { msg.className = 'msg err'; msg.textContent = (r && r.error) || d.errNet; }
-    }).catch(function () { btn.disabled = false; msg.className = 'msg err'; msg.textContent = d.errNet; });
-  });
 })();
 </script>
 </body>

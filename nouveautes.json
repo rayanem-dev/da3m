@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.22.3",
+   "date": "2026-12-22",
+   "fr": [
+    "Les demandes d'essai passent désormais uniquement par le site JawlaDev : la page d'essai ne contient plus de formulaire."
+   ],
+   "en": [
+    "Trial requests now go only through the JawlaDev website: the trial page no longer has a form."
+   ],
+   "ar": [
+    "أصبحت طلبات التجربة تمرّ حصراً عبر موقع JawlaDev: لم تعد صفحة التجربة تحتوي على استمارة."
+   ]
+  },
+  {
    "version": "2026.12.22.2",
    "date": "2026-12-22",
    "fr": [

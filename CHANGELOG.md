@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.22.3 — plus de dépôt public de demandes d'essai
+- Retiré : appel public `api.php?prospect=` (PHP) / `?prospect=` (Apps Script), `Prospects::soumettre`, formulaire d'`essai.html` (page et démo conservées). Tous les prospects passent par la vitrine ; fiches déjà reçues et console conservées.
+
 ## 2026.12.22.2 — lien « Essayer gratuitement »
 - Le lien (connexion, bandeau de démo, kit, QR codes) mène directement au formulaire : https://jawladev.com/#siraj/essai
 
