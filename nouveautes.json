@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.23.1",
+   "date": "2026-12-23",
+   "fr": [
+    "Le bouton de l'assistant Naïm devient une pastille ronde plus discrète, avec un accès direct à l'essai gratuit."
+   ],
+   "en": [
+    "The Naïm assistant button is now a smaller round badge, with a direct link to the free trial."
+   ],
+   "ar": [
+    "أصبح زر المساعد نعيم شارة مستديرة أكثر تحفظاً، مع رابط مباشر إلى التجربة المجانية."
+   ]
+  },
+  {
    "version": "2026.12.22.5",
    "date": "2026-12-22",
    "fr": [

@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.23.1 — brique lib `naim` 1.3.0
+- `naim.js` recopié tel quel de `lib` main (pastille d'icône, action « Essayer gratuitement ») ; options et règles d'hôte inchangées
+
 ## 2026.12.22.5 — bouton de l'assistant Naïm (brique lib `naim` 1.0.0)
 - `naim.js` copié tel quel de `lib`, monté par `index.php` (`Naim.monter({app:'siraj'})`, en bas à gauche, au-dessus de la barre d'onglets sur mobile) ; la pastille Installer l'évite ; CSP déjà couverte (`*.jawladev.com`)
 

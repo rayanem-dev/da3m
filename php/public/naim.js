@@ -9,7 +9,7 @@
  */
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.Naim = factory(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.3.0';
   var QUESTION_MAX = 300;
 
   /* ---------- textes FR / EN / AR (un test vérifie qu'aucune traduction ne manque) ---------- */
@@ -21,7 +21,7 @@
       introApp: 'Bonjour, je suis Naïm, l\'assistant automatique. Posez une question sur l\'utilisation de {app} : je réponds avec l\'aide publiée.',
       note: 'Assistant automatique : il ne cite que l\'aide publiée. N\'écrivez pas de données personnelles.',
       lire: 'Lire la suite', source: 'Source', vous: 'Vous', reponseDe: 'Réponse de Naïm',
-      actDemo: 'Essayer la démo', actEvaluation: 'Demander une évaluation gratuite', actOuvrir: 'Ouvrir l\'application', actFormulaire: 'Contacter l\'équipe',
+      actEssai: 'Essayer gratuitement', actOuvrir: 'Ouvrir l\'application', actFormulaire: 'Contacter l\'équipe',
       ecrire: 'Écrire à {email}', formulaire: 'Ouvrir le formulaire',
       erreurReseau: 'Je n\'arrive pas à joindre le service pour le moment. Réessayez dans un instant.', erreurLimite: 'Trop de questions en peu de temps. Réessayez dans une minute.', erreurLongue: 'La question est trop longue (300 caractères au plus).',
       suggestions: 'Exemples de questions', s1: 'Je gère une station service', s2: 'J\'ai une crèche', s3: 'Comment vous contacter ?'
@@ -33,7 +33,7 @@
       introApp: 'Hello, I\'m Naïm, the automatic assistant. Ask a question about using {app}: I answer with the published help.',
       note: 'Automatic assistant: it only quotes the published help. Do not enter personal data.',
       lire: 'Read more', source: 'Source', vous: 'You', reponseDe: 'Answer from Naïm',
-      actDemo: 'Try the demo', actEvaluation: 'Request a free trial', actOuvrir: 'Open the application', actFormulaire: 'Contact the team',
+      actEssai: 'Try for free', actOuvrir: 'Open the application', actFormulaire: 'Contact the team',
       ecrire: 'Write to {email}', formulaire: 'Open the form',
       erreurReseau: 'I can\'t reach the service right now. Please try again in a moment.', erreurLimite: 'Too many questions in a short time. Please try again in a minute.', erreurLongue: 'The question is too long (300 characters at most).',
       suggestions: 'Example questions', s1: 'I own a petrol station', s2: 'Which app can I use to run a nursery?', s3: 'How do I contact you?'
@@ -45,7 +45,7 @@
       introApp: 'مرحبًا، أنا نعيم، المساعد الآلي. اطرح سؤالًا عن استعمال {app}: أجيب انطلاقًا من المساعدة المنشورة.',
       note: 'مساعد آلي: يقتبس فقط من المساعدة المنشورة. لا تكتب بيانات شخصية.',
       lire: 'اقرأ المزيد', source: 'المصدر', vous: 'أنت', reponseDe: 'جواب نعيم',
-      actDemo: 'جرّب العرض التجريبي', actEvaluation: 'اطلب تقييمًا مجانيًا', actOuvrir: 'افتح التطبيق', actFormulaire: 'تواصل مع الفريق',
+      actEssai: 'جرّب مجانًا', actOuvrir: 'افتح التطبيق', actFormulaire: 'تواصل مع الفريق',
       ecrire: 'راسل {email}', formulaire: 'افتح النموذج',
       erreurReseau: 'تعذّر الوصول إلى الخدمة حاليًا. أعد المحاولة بعد قليل.', erreurLimite: 'أسئلة كثيرة في وقت قصير. أعد المحاولة بعد دقيقة.', erreurLongue: 'السؤال طويل جدًا (300 حرف على الأكثر).',
       suggestions: 'أمثلة على الأسئلة', s1: 'عندي محطة وقود', s2: 'كيف أتواصل معكم؟', s3: 'أريد لعب الدومينو'
@@ -58,11 +58,12 @@
     'html[data-theme="dark"] .naim-racine{--naim-accent:var(--bdp-accent,#6fa8dc);--naim-on-accent:var(--bdp-on-accent,#0b1620);--naim-bg:var(--bdp-card,#16222f);--naim-ink:var(--bdp-ink,#e8eef4);--naim-muted:var(--bdp-muted,#a3b3c3);--naim-line:var(--bdp-line,#2c3d4f);--naim-carte:#1d2c3b;--naim-ombre:0 10px 30px rgba(0,0,0,.55)}',
     '.naim-racine.naim-droite{left:auto;right:14px}',
     '.naim-racine *,.naim-racine *::before,.naim-racine *::after{box-sizing:border-box}',
-    '.naim-bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--naim-accent);color:var(--naim-on-accent);font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--naim-ombre)}',
-    '.naim-bouton svg{width:22px;height:22px;flex:none}',
+    '.naim-bouton{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:var(--naim-accent);color:var(--naim-on-accent);font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--naim-ombre)}',
+    '.naim-bouton svg{width:28px;height:28px;flex:none}',
+    '.naim-bouton-texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '.naim-bouton:hover{filter:brightness(1.08)}',
     '.naim-racine button:focus-visible,.naim-racine a:focus-visible,.naim-racine input:focus-visible{outline:3px solid var(--naim-orange);outline-offset:2px}',
-    '.naim-panneau{position:absolute;bottom:56px;left:0;width:min(390px,calc(100vw - 28px));max-height:min(600px,calc(100vh - 100px));max-height:min(600px,calc(100dvh - 100px));display:flex;flex-direction:column;background:var(--naim-bg);border:1px solid var(--naim-line);border-radius:16px;box-shadow:var(--naim-ombre);overflow:hidden}',
+    '.naim-panneau{position:absolute;bottom:64px;left:0;width:min(390px,calc(100vw - 28px));max-height:min(600px,calc(100vh - 100px));max-height:min(600px,calc(100dvh - 100px));display:flex;flex-direction:column;background:var(--naim-bg);border:1px solid var(--naim-line);border-radius:16px;box-shadow:var(--naim-ombre);overflow:hidden}',
     '.naim-droite .naim-panneau{left:auto;right:0}',
     '.naim-panneau[hidden]{display:none}',
     '.naim-tete{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--naim-accent);color:var(--naim-on-accent)}',
@@ -74,7 +75,13 @@
     '.naim-journal{position:relative;flex:1;min-height:120px;overflow-y:auto;overflow-x:hidden;padding:12px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}',
     '.naim-msg{max-width:100%;min-width:0}',
     '.naim-vous{align-self:flex-end;max-width:88%;background:var(--naim-accent);color:var(--naim-on-accent);padding:8px 12px;border-radius:14px;border-end-end-radius:4px}',
-    '.naim-naim{align-self:stretch;display:flex;flex-direction:column;gap:8px}',
+    '.naim-naim{align-self:stretch;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;row-gap:8px}',
+    '.naim-naim>*{grid-column:2}',
+    '.naim-naim>.naim-avatar{grid-column:1;grid-row:1;align-self:start}',
+    '.naim-avatar{display:inline-flex;width:28px;height:28px;flex:none}',
+    '.naim-avatar svg{width:28px;height:28px;display:block}',
+    '.naim-tete .naim-avatar{width:34px;height:34px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.55)}',
+    '.naim-tete .naim-avatar svg{width:34px;height:34px}',
     '.naim-bulle{background:var(--naim-carte);border:1px solid var(--naim-line);padding:8px 12px;border-radius:14px;border-end-start-radius:4px;margin:0}',
     '.naim-carte{background:var(--naim-carte);border:1px solid var(--naim-line);border-inline-start:4px solid var(--naim-orange);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}',
     '.naim-carte h3{margin:0;font-size:15px;line-height:1.3;color:var(--naim-ink)}',
@@ -94,10 +101,17 @@
     '.naim-envoyer{flex:none;min-height:42px;padding:0 14px;border:0;border-radius:10px;background:var(--naim-accent);color:var(--naim-on-accent);font:inherit;font-weight:600;cursor:pointer}',
     '.naim-envoyer[disabled]{opacity:.55;cursor:default}',
     '.naim-note{margin:0;padding:0 12px 10px;font-size:12px;color:var(--naim-muted)}',
-    '@media (max-width:520px){.naim-racine{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.naim-racine.naim-droite{left:auto;right:10px}.naim-panneau{position:fixed;left:8px;right:8px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px)}.naim-droite .naim-panneau{left:8px;right:8px}}',
+    '@media (max-width:520px){.naim-racine{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.naim-racine.naim-droite{left:auto;right:10px}.naim-panneau{position:fixed;left:8px;right:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px)}.naim-droite .naim-panneau{left:8px;right:8px}}',
     '@media (prefers-reduced-motion:reduce){.naim-racine *{transition:none!important;animation:none!important}}'
   ].join('\n');
 
+  // pastille de Naïm (réseau bleu et orange du logo) : icône fixe écrite ici, aucune donnée
+  var AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1d4e89"/><g stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"><path d="M16 9.5 9.5 21M16 9.5 22.5 21M9.5 21h13M16 9.5V16M16 16 9.5 21M16 16l6.5 5"/></g><circle cx="16" cy="9.5" r="2.6" fill="#e8892b"/><circle cx="9.5" cy="21" r="2.3" fill="#fff"/><circle cx="22.5" cy="21" r="2.3" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#e8892b"/></svg>';
+  function avatar() {
+    var a = el('span', 'naim-avatar', null, { 'aria-hidden': 'true' });
+    a.appendChild(document.importNode(new DOMParser().parseFromString(AVATAR, 'image/svg+xml').documentElement, true));
+    return a;
+  }
   var ICONE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><circle cx="9" cy="9.5" r=".9" fill="currentColor"/><circle cx="12" cy="9.5" r=".9" fill="currentColor"/><circle cx="15" cy="9.5" r=".9" fill="currentColor"/></svg>';
 
   var DEFAUT = {
@@ -155,9 +169,9 @@
     return a;
   }
   function action(type, url) {
-    var cles = { demo: 'actDemo', evaluation: 'actEvaluation', ouvrir: 'actOuvrir', formulaire: 'actFormulaire' };
+    var cles = { essai: 'actEssai', ouvrir: 'actOuvrir', formulaire: 'actFormulaire' };
     if (!cles[type]) return null;
-    var a = lien('naim-action' + (type === 'demo' ? ' naim-primaire' : ''), t(cles[type]), url);
+    var a = lien('naim-action' + (type === 'essai' ? ' naim-primaire' : ''), t(cles[type]), url);
     if (a) a.addEventListener('click', function (ev) { if (typeof etat.opt.surAction === 'function' && etat.opt.surAction(type, a.href) === false) ev.preventDefault(); });
     return a;
   }
@@ -187,7 +201,7 @@
     return box;
   }
   function afficher(r) {
-    var m = el('div', 'naim-msg naim-naim', null, { 'aria-label': t('reponseDe') });
+    var m = el('div', 'naim-msg naim-naim', null, { 'aria-label': t('reponseDe') }); m.appendChild(avatar());
     if (r.statut === 'reponse') {
       if (r.reponse) m.appendChild(el('p', 'naim-bulle', r.reponse)); // phase 2 : réponse rédigée à partir des passages
       (r.reponses || []).forEach(function (x) { m.appendChild(carte(x)); });
@@ -197,7 +211,7 @@
     }
     return ajouter(m, true);
   }
-  function messageSimple(texte) { var m = el('div', 'naim-msg naim-naim'); m.appendChild(el('p', 'naim-bulle', texte)); return ajouter(m); }
+  function messageSimple(texte) { var m = el('div', 'naim-msg naim-naim'); m.appendChild(avatar()); m.appendChild(el('p', 'naim-bulle', texte)); return ajouter(m); }
 
   /* ---------- appel du moteur ---------- */
   function demander(q) {
@@ -255,7 +269,7 @@
     var svg = new DOMParser().parseFromString(ICONE, 'image/svg+xml').documentElement; // icône fixe écrite ici, aucune donnée
     ic.appendChild(document.importNode(svg, true)); bouton.appendChild(ic); bouton.appendChild(el('span', 'naim-bouton-texte', ''));
     var panneau = el('section', 'naim-panneau', null, { id: 'naim-panneau', role: 'dialog', 'aria-modal': 'false' }); panneau.hidden = true;
-    var tete = el('header', 'naim-tete'); var tt = el('div', 'naim-tete-texte');
+    var tete = el('header', 'naim-tete'); tete.appendChild(avatar()); var tt = el('div', 'naim-tete-texte');
     var titre = el('p', 'naim-titre'); var sous = el('p', 'naim-sous'); tt.appendChild(titre); tt.appendChild(sous);
     var fermerB = el('button', 'naim-fermer', '×', { type: 'button' }); tete.appendChild(tt); tete.appendChild(fermerB);
     var journal = el('div', 'naim-journal', null, { id: 'naim-journal', role: 'log', 'aria-live': 'polite' });
@@ -269,7 +283,7 @@
     var cible = typeof opt.cible === 'string' ? document.querySelector(opt.cible) : opt.cible; (cible || document.body).appendChild(racine);
     Object.assign(etat, { racine: racine, bouton: bouton, panneau: panneau, titre: titre, sous: sous, fermer: fermerB, journal: journal, champ: champ, envoyer: envoyer, note: note });
 
-    var intro = el('p', 'naim-bulle'); var mIntro = el('div', 'naim-msg naim-naim'); mIntro.appendChild(intro); journal.appendChild(mIntro); etat.intro = intro;
+    var intro = el('p', 'naim-bulle'); var mIntro = el('div', 'naim-msg naim-naim'); mIntro.appendChild(avatar()); mIntro.appendChild(intro); journal.appendChild(mIntro); etat.intro = intro;
     etat.listePuces = function () {
       var s = opt.suggestions === null ? (opt.app === 'vitrine' ? [t('s1'), t('s2'), t('s3')] : []) : opt.suggestions; return s;
     };
