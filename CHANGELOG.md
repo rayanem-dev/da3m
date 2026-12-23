@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.12.23.2 — aucun chevauchement entre éléments flottants
+- Mobile : le bouton Naïm et les réglages langue / thème se placent au-dessus de la barre d'onglets, dont la hauteur est mesurée (`--tb`, profil éditeur : 72 px au lieu de 55 px)
+- Nouveau test `php/tests/flottants-e2e.js` : mesure par rectangles, tous profils, tous écrans, FR / AR / EN, clair / sombre, 390 px et 1280 px, démo comprise
+
 ## 2026.12.23.1 — brique lib `naim` 1.3.0
 - `naim.js` recopié tel quel de `lib` main (pastille d'icône, action « Essayer gratuitement ») ; options et règles d'hôte inchangées
 

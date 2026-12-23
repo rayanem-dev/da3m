@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.23.2",
+  "fr": [
+   "Les boutons flottants (assistant Naïm, installation, langue et thème) ne se chevauchent plus, sur téléphone comme sur ordinateur."
+  ],
+  "en": [
+   "The floating buttons (Naïm assistant, install, language and theme) no longer overlap, on phones and computers."
+  ],
+  "ar": [
+   "لم تعد الأزرار العائمة (المساعد نعيم، التثبيت، اللغة والمظهر) تتداخل، على الهاتف وعلى الحاسوب."
+  ]
+ },
+ {
   "version": "2026.12.23.1",
   "fr": [
    "Le bouton de l'assistant Naïm devient une pastille ronde plus discrète, avec un accès direct à l'essai gratuit."
