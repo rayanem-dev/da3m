@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.24.2",
+   "date": "2026-12-24",
+   "fr": [
+    "Petites améliorations en coulisses pour la future application Android."
+   ],
+   "en": [
+    "Small behind-the-scenes improvements for the upcoming Android app."
+   ],
+   "ar": [
+    "تحسينات صغيرة في الكواليس لتطبيق أندرويد القادم."
+   ]
+  },
+  {
    "version": "2026.12.24.1",
    "date": "2026-12-24",
    "fr": [
@@ -272,22 +285,6 @@
    ],
    "ar": [
     "تُمحى النسخ الاحتياطية القديمة من تلقاء نفسها لتوفير المساحة."
-   ]
-  },
-  {
-   "version": "2026.12.06.2",
-   "date": "2026-12-06",
-   "fr": [
-    "Recherche instantanée (loupe ou touche « / ») : élèves, parents, groupes et écrans.",
-    "Centre de rapports pour tous vos exports Excel et CSV ; les montants et dates impossibles sont refusés avec un message clair."
-   ],
-   "en": [
-    "Instant search (magnifier or “/” key): students, parents, groups and pages.",
-    "A reports centre for all your Excel and CSV exports; impossible amounts and dates are refused with a clear message."
-   ],
-   "ar": [
-    "بحث فوري (العدسة أو مفتاح «/»): التلاميذ والأولياء والأفواج والصفحات.",
-    "مركز تقارير لكل تصديراتكم بصيغة Excel وCSV؛ وتُرفض المبالغ والتواريخ المستحيلة برسالة واضحة."
    ]
   }
  ]

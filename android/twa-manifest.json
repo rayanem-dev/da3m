@@ -31,7 +31,7 @@
     "path": "./siraj-android.keystore",
     "alias": "siraj"
   },
-  "appVersionName": "1",
+  "appVersion": "1",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",

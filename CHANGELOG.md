@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.12.24.2 — application Android : première compilation réussie
+- APK + AAB compilés et signés avec une clé de test jetable (hors dépôt) : paquet `com.jawladev.siraj`, version 2026.12.24.2, nom « Siraj »
+- Correction : la clé Bubblewrap est `appVersion` (et non `appVersionName`, qui laissait le nom de version vide) — configuration, workflow et test
+
 ## 2026.12.24.1 — préparation de l'application Android (TWA)
 - `android/` : configuration Bubblewrap (`com.jawladev.siraj`) et pas à pas ; workflow `android.yml` (manuel, secrets du propriétaire, ne publie rien) ; `/.well-known/assetlinks.json` (vide, rempli au déploiement par la variable `ANDROID_SHA256`) servi par `.htaccess` ; test `appscript/dev/android.test.js`
 - Non vérifié : la compilation de l'APK / AAB (pas d'Android SDK ni de clé ici) ; à valider par un premier lancement chez le propriétaire

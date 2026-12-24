@@ -61,10 +61,10 @@ jobs:
           printf '%s' "$KS" | base64 -d > siraj-android.keystore
           node -e "
             const fs = require('fs'); const m = JSON.parse(fs.readFileSync('twa-manifest.json', 'utf8'));
-            m.appVersionName = JSON.parse(fs.readFileSync('../version.json', 'utf8')).version; m.appVersionCode = Number(process.env.RUN);
+            m.appVersion = JSON.parse(fs.readFileSync('../version.json', 'utf8')).version; m.appVersionCode = Number(process.env.RUN);
             if (process.env.ALIAS) m.signingKey.alias = process.env.ALIAS;
             fs.writeFileSync('twa-manifest.json', JSON.stringify(m, null, 2));"
-          echo "Version Android : $(node -p "require('./twa-manifest.json').appVersionName") (code $RUN)"
+          echo "Version Android : $(node -p 'require("./twa-manifest.json").appVersion') (code $RUN)"
 
       - name: Générer le projet Android et construire
         working-directory: android
