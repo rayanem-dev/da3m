@@ -5,3 +5,13 @@ node_modules/
 __pycache__/
 kit/captures/
 kit/.manuel-*.html
+
+# Android : jamais de clé de signature dans le dépôt
+*.keystore
+*.jks
+*.p12
+android/app/
+android/build/
+android/*.apk
+android/*.aab
+android/*.idsig

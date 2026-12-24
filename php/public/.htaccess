@@ -29,6 +29,11 @@ AddType application/manifest+json .webmanifest
   <FilesMatch "^version\.json$">
     Header set Access-Control-Allow-Origin "https://jawladev.com"
   </FilesMatch>
+  # application Android (TWA) : liens d'actifs numériques, lus par Google sans redirection ni cache long
+  <FilesMatch "^assetlinks\.json$">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
   # base de passages de l'assistant Naïm (générée depuis l'aide : appscript/dev/gen-naim-kb.js)
   <FilesMatch "^naim-kb\.json$">
     Header set Content-Type "application/json; charset=utf-8"
@@ -40,7 +45,7 @@ AddType application/manifest+json .webmanifest
 <FilesMatch "\.json$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(version|manifest|nouveautes|naim-kb|themedynamique)\.json$">
+<FilesMatch "^(version|manifest|nouveautes|naim-kb|themedynamique|assetlinks)\.json$">
   Require all granted
 </FilesMatch>
 <Files "_boot.php">

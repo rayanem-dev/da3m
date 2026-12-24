@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.24.1",
+  "fr": [
+   "Siraj se prépare à arriver sur Android : rien ne change pour vous pour l'instant."
+  ],
+  "en": [
+   "Siraj is getting ready for Android: nothing changes for you for now."
+  ],
+  "ar": [
+   "يستعد سراج للوصول إلى أندرويد: لا يتغيّر شيء بالنسبة لكم حالياً."
+  ]
+ },
+ {
   "version": "2026.12.23.2",
   "fr": [
    "Les boutons flottants (assistant Naïm, installation, langue et thème) ne se chevauchent plus, sur téléphone comme sur ordinateur."
@@ -255,21 +267,6 @@
   "ar": [
    "بحث فوري (العدسة أو مفتاح «/»): التلاميذ والأولياء والأفواج والصفحات.",
    "مركز تقارير لكل تصديراتكم بصيغة Excel وCSV؛ وتُرفض المبالغ والتواريخ المستحيلة برسالة واضحة."
-  ]
- },
- {
-  "version": "2026.12.06.1",
-  "fr": [
-   "Après la fin de la licence, l'école reste ouverte 7 jours en lecture seule avant d'être suspendue.",
-   "Journal d'activité pour la direction : qui a fait quoi, et quand."
-  ],
-  "en": [
-   "After the licence ends, the school stays open read-only for 7 days before being suspended.",
-   "An activity log for the director: who did what, and when."
-  ],
-  "ar": [
-   "بعد انتهاء الرخصة تبقى المدرسة مفتوحة للقراءة فقط 7 أيام قبل إيقافها.",
-   "سجل نشاط للإدارة: من فعل ماذا ومتى."
   ]
  }
 ]

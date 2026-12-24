@@ -106,6 +106,7 @@ jobs:
         env:
           SERVER_APP_PATH: ${{ secrets.SERVER_APP_PATH }}
           AVEC_INSTALL: ${{ inputs.avec_install }}
+          ANDROID_SHA256: ${{ vars.ANDROID_SHA256 }}
         run: |
           mkdir -p out/app/data out/public
           cp -r php/src out/app/src
@@ -122,6 +123,14 @@ jobs:
           cp -r mail out/public/mail
           [ "$AVEC_INSTALL" = "true" ] && cp php/public/install.php out/public/ || true
           printf '%s' "${SERVER_APP_PATH%/}" > out/public/base.txt
+          mkdir -p out/public/.well-known
+          cp php/public/.well-known/assetlinks.json out/public/.well-known/assetlinks.json
+          if [ -n "$ANDROID_SHA256" ]; then
+            ANDROID_SHA256="$ANDROID_SHA256" node -e "
+              const e = (process.env.ANDROID_SHA256 || '').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+              if (e.some((x) => !/^([0-9A-F]{2}:){31}[0-9A-F]{2}\$/.test(x))) { console.error('ANDROID_SHA256 invalide : attendu AA:BB:… (32 octets)'); process.exit(1); }
+              require('fs').writeFileSync('out/public/.well-known/assetlinks.json', JSON.stringify([{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: 'com.jawladev.siraj', sha256_cert_fingerprints: e } }], null, 2) + '\n');"
+          fi
           printf 'Require all denied\n' > out/app/.htaccess
           find out -type f | sort | head -80
 

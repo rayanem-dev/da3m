@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 2026.12.24.1 — préparation de l'application Android (TWA)
+- `android/` : configuration Bubblewrap (`com.jawladev.siraj`) et pas à pas ; workflow `android.yml` (manuel, secrets du propriétaire, ne publie rien) ; `/.well-known/assetlinks.json` (vide, rempli au déploiement par la variable `ANDROID_SHA256`) servi par `.htaccess` ; test `appscript/dev/android.test.js`
+- Non vérifié : la compilation de l'APK / AAB (pas d'Android SDK ni de clé ici) ; à valider par un premier lancement chez le propriétaire
+
 ## 2026.12.23.2 — aucun chevauchement entre éléments flottants
 - Mobile : le bouton Naïm et les réglages langue / thème se placent au-dessus de la barre d'onglets, dont la hauteur est mesurée (`--tb`, profil éditeur : 72 px au lieu de 55 px)
 - Nouveau test `php/tests/flottants-e2e.js` : mesure par rectangles, tous profils, tous écrans, FR / AR / EN, clair / sombre, 390 px et 1280 px, démo comprise

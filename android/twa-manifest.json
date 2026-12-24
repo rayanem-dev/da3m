@@ -1,0 +1,39 @@
+{
+  "packageId": "com.jawladev.siraj",
+  "host": "siraj.jawladev.com",
+  "name": "Siraj — سراج",
+  "launcherName": "Siraj",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#0E1B40",
+  "themeColorDark": "#0E1B40",
+  "navigationColor": "#0E1B40",
+  "navigationColorDark": "#0E1B40",
+  "navigationDividerColor": "#0E1B40",
+  "navigationDividerColorDark": "#0E1B40",
+  "backgroundColor": "#0E1B40",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://siraj.jawladev.com/icon-512.png",
+  "maskableIconUrl": "https://siraj.jawladev.com/icon-maskable-512.png",
+  "webManifestUrl": "https://siraj.jawladev.com/manifest.json",
+  "fullScopeUrl": "https://siraj.jawladev.com/",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./siraj-android.keystore",
+    "alias": "siraj"
+  },
+  "appVersionName": "1",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "minSdkVersion": 23
+}

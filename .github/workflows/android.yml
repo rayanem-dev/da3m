@@ -1,0 +1,99 @@
+# Application Android de Siraj (TWA générée par Bubblewrap) : paquet de test (APK) et paquet Play Store (AAB).
+#
+# LANCEMENT : À LA MAIN SEULEMENT (Actions → « Android (TWA) » → Run workflow), par le propriétaire.
+# Ne publie RIEN sur le Play Store : les paquets sont des artefacts du run (14 jours) ; l'envoi dans la console Play se fait à la main.
+#
+# SECRETS du dépôt (Settings → Secrets and variables → Actions) — jamais dans le dépôt ni dans une conversation :
+#   ANDROID_KEYSTORE_BASE64    le fichier de clé de signature, encodé :  base64 -w0 siraj-android.keystore
+#   ANDROID_KEYSTORE_PASSWORD  mot de passe du fichier de clé
+#   ANDROID_KEY_PASSWORD       mot de passe de la clé
+#   (facultatif) ANDROID_KEY_ALIAS  alias de la clé, « siraj » par défaut
+# VARIABLE (publique) ANDROID_SHA256 : empreinte(s) SHA-256 du certificat, utilisée par le déploiement du site (assetlinks.json).
+# Voir android/README.md.
+name: Android (TWA)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier les secrets du propriétaire
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in KS KSP KP; do
+            [ -n "${!v}" ] || { echo "::error::Secret manquant (voir android/README.md, étape 3) : le propriétaire doit créer ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD et ANDROID_KEY_PASSWORD."; exit 1; }
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurer Bubblewrap (JDK et Android SDK de l'exécuteur)
+        run: |
+          npm install -g @bubblewrap/cli@1.28.1
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
+      - name: Préparer la configuration et la clé
+        working-directory: android
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RUN: ${{ github.run_number }}
+        run: |
+          printf '%s' "$KS" | base64 -d > siraj-android.keystore
+          node -e "
+            const fs = require('fs'); const m = JSON.parse(fs.readFileSync('twa-manifest.json', 'utf8'));
+            m.appVersionName = JSON.parse(fs.readFileSync('../version.json', 'utf8')).version; m.appVersionCode = Number(process.env.RUN);
+            if (process.env.ALIAS) m.signingKey.alias = process.env.ALIAS;
+            fs.writeFileSync('twa-manifest.json', JSON.stringify(m, null, 2));"
+          echo "Version Android : $(node -p "require('./twa-manifest.json').appVersionName") (code $RUN)"
+
+      - name: Générer le projet Android et construire
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
+          ls -l *.apk *.aab
+
+      - name: Empreinte du certificat (à comparer avec la variable ANDROID_SHA256)
+        working-directory: android
+        env:
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          keytool -list -v -keystore siraj-android.keystore -alias "${ALIAS:-siraj}" -storepass "$KSP" | grep -E "SHA256|Alias" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Conserver les paquets (la clé n'est jamais conservée)
+        uses: actions/upload-artifact@v4
+        with:
+          name: siraj-android
+          path: |
+            android/app-release-signed.apk
+            android/app-release-bundle.aab
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f android/siraj-android.keystore
