@@ -76,6 +76,9 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+          # le modèle Bubblewrap 1.28.1 référence jcenter (service fermé) : remplacé par Maven Central
+          grep -rl 'jcenter()' --include='*.gradle' . | xargs -r sed -i 's/jcenter()/mavenCentral()/g'
+          ! grep -rq 'jcenter' --include='*.gradle' . || { echo '::error::jcenter encore présent'; exit 1; }
           # Maven Central répond parfois 429 (trop de requêtes) : jusqu'à 3 essais
           for i in 1 2 3; do
             bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json && break

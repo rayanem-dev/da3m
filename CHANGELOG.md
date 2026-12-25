@@ -1,5 +1,7 @@
 # Journal des versions
 
+## 2026.12.25.2 — workflow Android : jcenter remplacé par mavenCentral après `bubblewrap update`
+
 ## 2026.12.25.1 — workflow Android durci (retours de Boutika)
 - liens bin/ et lib/ à la racine du SDK, 3 essais contre les 429 de Maven, résumé `aapt2 dump badging`
 

@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.25.2",
+   "date": "2026-12-25",
+   "fr": [
+    "Préparation de l'application Android : dernières vérifications."
+   ],
+   "en": [
+    "Android app preparation: final checks."
+   ],
+   "ar": [
+    "التحضير لتطبيق أندرويد: آخر التحققات."
+   ]
+  },
+  {
    "version": "2026.12.25.1",
    "date": "2026-12-25",
    "fr": [
@@ -269,22 +282,6 @@
    ],
    "ar": [
     "تقترح النسخة التجريبية الآن «اطلب تقييمًا مجانيًا»."
-   ]
-  },
-  {
-   "version": "2026.12.06.4",
-   "date": "2026-12-06",
-   "fr": [
-    "Vos données sont sauvegardées chaque nuit : la direction peut les télécharger ou les restaurer.",
-    "Elle peut aussi tout effacer, avec une copie de sécurité faite avant."
-   ],
-   "en": [
-    "Your data is backed up every night: the director can download or restore it.",
-    "They can also erase everything, with a safety copy made first."
-   ],
-   "ar": [
-    "تُحفظ بياناتكم كل ليلة: يمكن للإدارة تحميلها أو استعادتها.",
-    "ويمكنها أيضًا محو كل شيء، مع نسخة أمان تُنجز قبل ذلك."
    ]
   }
  ]
