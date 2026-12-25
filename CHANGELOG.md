@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.25.1 — workflow Android durci (retours de Boutika)
+- liens bin/ et lib/ à la racine du SDK, 3 essais contre les 429 de Maven, résumé `aapt2 dump badging`
+
 ## 2026.12.24.2 — application Android : première compilation réussie
 - APK + AAB compilés et signés avec une clé de test jetable (hors dépôt) : paquet `com.jawladev.siraj`, version 2026.12.24.2, nom « Siraj »
 - Correction : la clé Bubblewrap est `appVersion` (et non `appVersionName`, qui laissait le nom de version vide) — configuration, workflow et test

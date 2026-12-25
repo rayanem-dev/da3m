@@ -47,6 +47,9 @@ jobs:
       - name: Configurer Bubblewrap (JDK et Android SDK de l'exécuteur)
         run: |
           npm install -g @bubblewrap/cli@1.28.1
+          # Bubblewrap exige bin/ et lib/ à la racine du SDK : liens vers cmdline-tools/latest
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          for d in bin lib; do [ -e "$SDK/$d" ] || sudo ln -s "$SDK/cmdline-tools/latest/$d" "$SDK/$d"; done
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
@@ -73,8 +76,15 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
-          bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
+          # Maven Central répond parfois 429 (trop de requêtes) : jusqu'à 3 essais
+          for i in 1 2 3; do
+            bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json && break
+            [ "$i" = 3 ] && { echo "::error::La compilation a échoué 3 fois"; exit 1; }
+            sleep 90
+          done
           ls -l *.apk *.aab
+          AAPT2=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT2" dump badging app-release-signed.apk | grep -E "^package|application-label:|launchable-activity" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Empreinte du certificat (à comparer avec la variable ANDROID_SHA256)
         working-directory: android

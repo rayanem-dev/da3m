@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.25.1",
+  "fr": [
+   "Préparation de l'application Android : fiabilité améliorée."
+  ],
+  "en": [
+   "Android app preparation: improved reliability."
+  ],
+  "ar": [
+   "التحضير لتطبيق أندرويد: موثوقية أفضل."
+  ]
+ },
+ {
   "version": "2026.12.24.2",
   "fr": [
    "Petites améliorations en coulisses pour la future application Android."
@@ -252,18 +264,6 @@
   "ar": [
    "تُحفظ بياناتكم كل ليلة: يمكن للإدارة تحميلها أو استعادتها.",
    "ويمكنها أيضًا محو كل شيء، مع نسخة أمان تُنجز قبل ذلك."
-  ]
- },
- {
-  "version": "2026.12.06.3",
-  "fr": [
-   "Les anciennes sauvegardes s'effacent d'elles-mêmes pour libérer de la place."
-  ],
-  "en": [
-   "Old backups now erase themselves to free up space."
-  ],
-  "ar": [
-   "تُمحى النسخ الاحتياطية القديمة من تلقاء نفسها لتوفير المساحة."
   ]
  }
 ]
