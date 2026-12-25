@@ -20,6 +20,7 @@ test('workflow Android : lancement manuel seulement, secrets du propriétaire, a
   assert.ok(/^on:\s*\n\s+workflow_dispatch:\s*$/m.test(y) && !/\n\s+(push|pull_request|schedule):/.test(y), 'doit être manuel');
   for (const s of ['ANDROID_KEYSTORE_BASE64', 'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_PASSWORD']) assert.ok(y.includes('secrets.' + s), s);
   assert.ok(!/play\.google|r0adkll|upload-google-play|PLAY_/i.test(y.replace(/^\s*#.*$/gm, '').replace(/Play Store/g, '')), 'ne publie rien sur le Play Store');
+  assert.ok(/minifyEnabled true'? \|\| \{/.test(y) || y.includes('minifyEnabled false'), 'R8 désactivé (sinon plantage au lancement)');
   assert.ok(/rm -f android\/siraj-android\.keystore/.test(y), 'la clé est effacée en fin de run');
 });
 test('assetlinks.json : valide, vide ou au bon paquet ; .htaccess le sert (JSON UTF-8, sans cache) ; déploiement du site le publie', () => {

@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.25.3",
+  "fr": [
+   "Préparation de l'application Android : correction d'un plantage au lancement."
+  ],
+  "en": [
+   "Android app preparation: fix for a crash at launch."
+  ],
+  "ar": [
+   "التحضير لتطبيق أندرويد: إصلاح تعطل عند التشغيل."
+  ]
+ },
+ {
   "version": "2026.12.25.2",
   "fr": [
    "Préparation de l'application Android : dernières vérifications."
@@ -249,18 +261,6 @@
   "ar": [
    "أصبحت ملاحظات الإصدار تُنشر الآن للواجهة التعريفية.",
    "تحسينات صغيرة في الاعتمادية."
-  ]
- },
- {
-  "version": "2026.12.06.5",
-  "fr": [
-   "La démonstration propose maintenant « Demander une évaluation gratuite »."
-  ],
-  "en": [
-   "The demo now offers “Request a free evaluation”."
-  ],
-  "ar": [
-   "تقترح النسخة التجريبية الآن «اطلب تقييمًا مجانيًا»."
   ]
  }
 ]

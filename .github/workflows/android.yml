@@ -79,6 +79,9 @@ jobs:
           # le modèle Bubblewrap 1.28.1 référence jcenter (service fermé) : remplacé par Maven Central
           grep -rl 'jcenter()' --include='*.gradle' . | xargs -r sed -i 's/jcenter()/mavenCentral()/g'
           ! grep -rq 'jcenter' --include='*.gradle' . || { echo '::error::jcenter encore présent'; exit 1; }
+          # R8 (minifyEnabled) renomme une classe d'androidbrowserhelper : plantage au lancement (« Component class R.u does not exist »)
+          grep -rl 'minifyEnabled true' --include='*.gradle' . | xargs -r sed -i 's/minifyEnabled true/minifyEnabled false/g'
+          ! grep -rq 'minifyEnabled true' --include='*.gradle' . || { echo '::error::minifyEnabled true encore présent'; exit 1; }
           # Maven Central répond parfois 429 (trop de requêtes) : jusqu'à 3 essais
           for i in 1 2 3; do
             bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json && break

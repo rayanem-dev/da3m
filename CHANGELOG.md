@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.25.3 — workflow Android : R8 désactivé
+- `minifyEnabled true` → `false` après `bubblewrap update` (l'APK plantait au lancement : « Component class R.u does not exist », retour de Sijil sur téléphone), avec contrôle bloquant
+
 ## 2026.12.25.2 — workflow Android : jcenter remplacé par mavenCentral après `bubblewrap update`
 
 ## 2026.12.25.1 — workflow Android durci (retours de Boutika)
