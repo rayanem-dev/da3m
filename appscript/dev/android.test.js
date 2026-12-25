@@ -6,6 +6,7 @@ test('twa-manifest.json : paquet com.jawladev.siraj, adresse de production, mêm
   assert.strictEqual(tw.packageId, 'com.jawladev.siraj'); assert.strictEqual(tw.host, 'siraj.jawladev.com'); assert.strictEqual(tw.fullScopeUrl, 'https://siraj.jawladev.com/');
   assert.strictEqual(tw.webManifestUrl, 'https://siraj.jawladev.com/manifest.json'); assert.strictEqual(tw.display, pwa.display); assert.strictEqual(tw.themeColor, pwa.theme_color); assert.strictEqual(tw.backgroundColor, pwa.background_color);
   assert.ok('appVersion' in tw && !('appVersionName' in tw), 'Bubblewrap lit « appVersion » (pas appVersionName : le nom de version resterait vide)');
+  assert.strictEqual(tw.enableSiteSettingsShortcut, true, 'sinon ManageDataLauncherActivity manque au manifeste et l\'application plante au lancement');
   assert.strictEqual(tw.enableNotifications, false, 'pas de notifications push web dans Siraj');
   for (const u of [tw.iconUrl, tw.maskableIconUrl]) { const f = u.replace('https://siraj.jawladev.com/', ''); assert.ok(fs.existsSync(path.join(ROOT, 'php/public', f)), 'icône publiée absente : ' + f); }
   assert.ok(pwa.icons.some((i) => i.sizes === '192x192') && pwa.icons.some((i) => i.sizes === '512x512') && pwa.icons.some((i) => i.purpose === 'maskable'));

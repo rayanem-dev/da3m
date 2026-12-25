@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.25.4 — Android : enableSiteSettingsShortcut = true
+- Sans lui Bubblewrap 1.28.1 ne déclare pas `ManageDataLauncherActivity` et l'application plante au lancement (retour de Sijil, testé sur téléphone) ; contrôle ajouté au workflow
+
 ## 2026.12.25.3 — workflow Android : R8 désactivé
 - `minifyEnabled true` → `false` après `bubblewrap update` (l'APK plantait au lancement : « Component class R.u does not exist », retour de Sijil sur téléphone), avec contrôle bloquant
 

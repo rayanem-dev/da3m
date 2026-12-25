@@ -91,6 +91,8 @@ jobs:
           ls -l *.apk *.aab
           AAPT2=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/aapt2 | sort -V | tail -1)
           "$AAPT2" dump badging app-release-signed.apk | grep -E "^package|application-label:|launchable-activity" | tee -a "$GITHUB_STEP_SUMMARY"
+          # sans ce composant, l'application plante au lancement (« Component class … does not exist »)
+          "$AAPT2" dump xmltree --file AndroidManifest.xml app-release-signed.apk | grep -q 'ManageDataLauncherActivity' || { echo '::error::ManageDataLauncherActivity absent du manifeste (enableSiteSettingsShortcut doit valoir true)'; exit 1; }
 
       - name: Empreinte du certificat (à comparer avec la variable ANDROID_SHA256)
         working-directory: android

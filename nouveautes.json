@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.25.4",
+   "date": "2026-12-25",
+   "fr": [
+    "Préparation de l'application Android : second correctif de démarrage."
+   ],
+   "en": [
+    "Android app preparation: second startup fix."
+   ],
+   "ar": [
+    "التحضير لتطبيق أندرويد: إصلاح ثانٍ لمشكلة التشغيل."
+   ]
+  },
+  {
    "version": "2026.12.25.3",
    "date": "2026-12-25",
    "fr": [
@@ -266,22 +279,6 @@
    "ar": [
     "يمكنكم الآن حفظ نسخة من مدرستكم متى شئتم، ثم استعادتها بإعادة كتابة اسمها.",
     "يقترح عليكم شريط تثبيت سراج على هاتفكم أو حاسوبكم."
-   ]
-  },
-  {
-   "version": "2026.12.08.1",
-   "date": "2026-12-08",
-   "fr": [
-    "Les notes de version sont maintenant publiées pour la vitrine.",
-    "Petites améliorations de fiabilité."
-   ],
-   "en": [
-    "Release notes are now published for the showcase.",
-    "Small reliability improvements."
-   ],
-   "ar": [
-    "أصبحت ملاحظات الإصدار تُنشر الآن للواجهة التعريفية.",
-    "تحسينات صغيرة في الاعتمادية."
    ]
   }
  ]
