@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.25.5 — Android : minSdk 24, mode APK d'essai
+- `minSdkVersion` 24 ; option `cle_de_test` du workflow Android : clé jetable créée dans le run, aucun secret, artefact « siraj-android-ESSAI » inutilisable pour le Play Store
+
 ## 2026.12.25.4 — Android : enableSiteSettingsShortcut = true
 - Sans lui Bubblewrap 1.28.1 ne déclare pas `ManageDataLauncherActivity` et l'application plante au lancement (retour de Sijil, testé sur téléphone) ; contrôle ajouté au workflow
 

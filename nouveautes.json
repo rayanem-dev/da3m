@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.25.5",
+   "date": "2026-12-25",
+   "fr": [
+    "Application Android : version d'essai prête à être testée."
+   ],
+   "en": [
+    "Android app: test version ready to try."
+   ],
+   "ar": [
+    "تطبيق أندرويد: نسخة تجريبية جاهزة للاختبار."
+   ]
+  },
+  {
    "version": "2026.12.25.4",
    "date": "2026-12-25",
    "fr": [
@@ -263,22 +276,6 @@
    "ar": [
     "لكل مدرسة الآن نسختها الاحتياطية الخاصة كل ليلة، تُحفظ سبعة أيام ثم نسخة كل شهر.",
     "تبقى الاستعادة مقتصرة على مدرستكم، بإعادة كتابة اسمها."
-   ]
-  },
-  {
-   "version": "2026.12.11.1",
-   "date": "2026-12-11",
-   "fr": [
-    "Vous pouvez maintenant sauvegarder votre école quand vous le souhaitez, puis la restaurer en retapant son nom.",
-    "Un bandeau vous propose d'installer Siraj sur votre téléphone ou votre ordinateur."
-   ],
-   "en": [
-    "You can now back up your school whenever you like, then restore it by retyping its name.",
-    "A banner now offers to install Siraj on your phone or computer."
-   ],
-   "ar": [
-    "يمكنكم الآن حفظ نسخة من مدرستكم متى شئتم، ثم استعادتها بإعادة كتابة اسمها.",
-    "يقترح عليكم شريط تثبيت سراج على هاتفكم أو حاسوبكم."
    ]
   }
  ]

@@ -14,6 +14,11 @@ name: Android (TWA)
 
 on:
   workflow_dispatch:
+    inputs:
+      cle_de_test:
+        description: "APK d'ESSAI : signer avec une clé jetable créée dans le run (aucun secret requis, paquet inutilisable pour le Play Store)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,6 +31,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Vérifier les secrets du propriétaire
+        if: ${{ !inputs.cle_de_test }}
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -60,8 +66,19 @@ jobs:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           RUN: ${{ github.run_number }}
+          ESSAI: ${{ inputs.cle_de_test }}
         run: |
-          printf '%s' "$KS" | base64 -d > siraj-android.keystore
+          if [ "$ESSAI" = "true" ]; then
+            # clé JETABLE, créée et détruite dans ce run : jamais de clé du propriétaire, jamais publiable
+            ALIAS=siraj
+            P=$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 20)
+            echo "::add-mask::$P"
+            keytool -genkeypair -keystore siraj-android.keystore -alias siraj -keyalg RSA -keysize 2048 -validity 30 -storepass "$P" -keypass "$P" -dname 'CN=Siraj ESSAI jetable'
+            echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$P" >> "$GITHUB_ENV"; echo "BUBBLEWRAP_KEY_PASSWORD=$P" >> "$GITHUB_ENV"; echo "KSP_ESSAI=$P" >> "$GITHUB_ENV"
+            echo '### APK d ESSAI (clé jetable, non publiable)' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s' "$KS" | base64 -d > siraj-android.keystore
+          fi
           node -e "
             const fs = require('fs'); const m = JSON.parse(fs.readFileSync('twa-manifest.json', 'utf8'));
             m.appVersion = JSON.parse(fs.readFileSync('../version.json', 'utf8')).version; m.appVersionCode = Number(process.env.RUN);
@@ -72,8 +89,8 @@ jobs:
       - name: Générer le projet Android et construire
         working-directory: android
         env:
-          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ inputs.cle_de_test && env.KSP_ESSAI || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ inputs.cle_de_test && env.KSP_ESSAI || secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
           # le modèle Bubblewrap 1.28.1 référence jcenter (service fermé) : remplacé par Maven Central
@@ -97,15 +114,15 @@ jobs:
       - name: Empreinte du certificat (à comparer avec la variable ANDROID_SHA256)
         working-directory: android
         env:
-          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KSP: ${{ inputs.cle_de_test && env.KSP_ESSAI || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ inputs.cle_de_test && 'siraj' || secrets.ANDROID_KEY_ALIAS }}
         run: |
           keytool -list -v -keystore siraj-android.keystore -alias "${ALIAS:-siraj}" -storepass "$KSP" | grep -E "SHA256|Alias" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Conserver les paquets (la clé n'est jamais conservée)
         uses: actions/upload-artifact@v4
         with:
-          name: siraj-android
+          name: ${{ inputs.cle_de_test && 'siraj-android-ESSAI' || 'siraj-android' }}
           path: |
             android/app-release-signed.apk
             android/app-release-bundle.aab

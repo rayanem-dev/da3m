@@ -12,6 +12,10 @@ test('twa-manifest.json : paquet com.jawladev.siraj, adresse de production, mêm
   assert.ok(pwa.icons.some((i) => i.sizes === '192x192') && pwa.icons.some((i) => i.sizes === '512x512') && pwa.icons.some((i) => i.purpose === 'maskable'));
   assert.ok(!/password|motdepasse|secret/i.test(rd('android/twa-manifest.json').replace(/"signingKey"[\s\S]*?\}/, '')), 'aucun mot de passe dans la configuration');
 });
+test('mode essai : clé jetable créée dans le run, jamais publiable', () => {
+  const y = rd('.github/workflows/android.yml'); assert.ok(y.includes('cle_de_test') && y.includes('siraj-android-ESSAI') && y.includes('-validity 30'));
+  assert.strictEqual(JSON.parse(rd('android/twa-manifest.json')).minSdkVersion, 24);
+});
 test('aucune clé de signature suivie par git ; .gitignore les bloque', () => {
   const suivis = execSync('git ls-files', { cwd: ROOT }).toString().split('\n').filter((f) => /\.(keystore|jks|p12|aab|apk)$/i.test(f)); assert.deepStrictEqual(suivis, []);
   const g = rd('.gitignore'); for (const m of ['*.keystore', '*.jks', '*.aab', '*.apk']) assert.ok(g.includes(m), m);
