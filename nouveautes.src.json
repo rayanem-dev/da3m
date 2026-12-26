@@ -1,5 +1,17 @@
 [
  {
+  "version": "2026.12.26.1",
+  "fr": [
+   "Application Android : contrôle automatique du démarrage ajouté."
+  ],
+  "en": [
+   "Android app: automatic startup check added."
+  ],
+  "ar": [
+   "تطبيق أندرويد: إضافة فحص تلقائي للتشغيل."
+  ]
+ },
+ {
   "version": "2026.12.25.5",
   "fr": [
    "Application Android : version d'essai prête à être testée."
@@ -240,21 +252,6 @@
   ],
   "ar": [
    "أصبح زر «تثبيت» شارة صغيرة تحمل شعار سراج في أعلى الشاشة."
-  ]
- },
- {
-  "version": "2026.12.12.1",
-  "fr": [
-   "Chaque école a maintenant sa propre sauvegarde chaque nuit, conservée sept jours puis une par mois.",
-   "La restauration reste limitée à votre école, en retapant son nom."
-  ],
-  "en": [
-   "Each school now has its own backup every night, kept for seven days and then one per month.",
-   "Restoring remains limited to your school, by retyping its name."
-  ],
-  "ar": [
-   "لكل مدرسة الآن نسختها الاحتياطية الخاصة كل ليلة، تُحفظ سبعة أيام ثم نسخة كل شهر.",
-   "تبقى الاستعادة مقتصرة على مدرستكم، بإعادة كتابة اسمها."
   ]
  }
 ]

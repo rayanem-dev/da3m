@@ -16,6 +16,9 @@ test('mode essai : clé jetable créée dans le run, jamais publiable', () => {
   const y = rd('.github/workflows/android.yml'); assert.ok(y.includes('cle_de_test') && y.includes('siraj-android-ESSAI') && y.includes('-validity 30'));
   assert.strictEqual(JSON.parse(rd('android/twa-manifest.json')).minSdkVersion, 24);
 });
+test('mode essai : contrôle de lancement sur émulateur', () => {
+  const y = rd('.github/workflows/android.yml'); assert.ok(y.includes('android-emulator-runner') && y.includes('FATAL EXCEPTION') && y.includes('if: ${{ inputs.cle_de_test }}'));
+});
 test('aucune clé de signature suivie par git ; .gitignore les bloque', () => {
   const suivis = execSync('git ls-files', { cwd: ROOT }).toString().split('\n').filter((f) => /\.(keystore|jks|p12|aab|apk)$/i.test(f)); assert.deepStrictEqual(suivis, []);
   const g = rd('.gitignore'); for (const m of ['*.keystore', '*.jks', '*.aab', '*.apk']) assert.ok(g.includes(m), m);

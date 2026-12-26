@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 2026.12.26.1 — Android : contrôle de lancement sur émulateur
+- job `lancement` (mode essai) : émulateur Android 14, installation de l'APK, lancement, échec si FATAL EXCEPTION dans logcat (astuce de Nadi)
+
 ## 2026.12.25.5 — Android : minSdk 24, mode APK d'essai
 - `minSdkVersion` 24 ; option `cle_de_test` du workflow Android : clé jetable créée dans le run, aucun secret, artefact « siraj-android-ESSAI » inutilisable pour le Play Store
 
